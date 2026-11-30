@@ -59,4 +59,62 @@
             "width": 234
           },
           "zIndex": 0
-        
+        },
+        {
+          "location": {
+            "x": 311.807434371525,
+            "y": 382.41684427367807
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "b65a9136-906d-4c13-952d-f2b76bb25c2e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 327.63151104941142,
+            "y": -50
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "afe6e83b-9222-4119-9ea2-1e89de6bb049",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1732.5005403400835,
+            "y": 204.20842213683903
+          },
+          "nodeIndex": "Date Window",
+          "nodeLineageTag": "1e3e2f34-f179-48ab-89c9-6ef22c19371b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 643.45761766091221,
+            "y": 153.36654522211143
+          },
+          "nodeIndex": "Invoice Lines",
+          "nodeLineageTag": "52b08e15-ca80-4d12-b2c3-911af5bd38c0",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 930.49227504184876,
+            "y": -21.324653671127294
+          },
+          "nodeIndex": "Orders",
