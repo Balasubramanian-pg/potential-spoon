@@ -2,4 +2,7 @@
   "version": "1.0",
   "artifacts": [
     {
-      "repor
+      "report": {
+        "path": "Sales Cockpit.Report"
+      }
+    }
