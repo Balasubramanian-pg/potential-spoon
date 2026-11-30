@@ -11,4 +11,13 @@ table Product
 
 	column 'Product Group'
 		dataType: string
-		lineag
+		lineageTag: c6fae932-993c-49f8-b9ed-0d0709344488
+		summarizeBy: none
+		sourceColumn: Product Group
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\products.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.Promote
