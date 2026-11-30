@@ -1,0 +1,358 @@
+/// Measure table. Holds every measure of the report, grouped in numbered display folders from base measures (1) to page-specific text measures (9).
+/// The single hidden column exists only because a table needs one; it is never used.
+table Sales
+	lineageTag: c5e9ee57-15a3-49b1-a8bf-f04f0da5a42b
+
+	/// Sales revenue net of discounts, including incidental revenue associated with the sale (e.g. shipping charges). Base measure of the model.
+	measure Sales =
+			-- WHAT:  revenue of the invoiced / posted sales lines.
+			-- ADAPT: point this at your own amount column; every other measure follows.
+			SUM ( 'Invoice Lines'[Revenue] )
+		formatString: #,##0.00
+		displayFolder: 1 Base measures
+		lineageTag: 84b10111-9970-44e4-a321-9da1c9ec45b3
+
+	/// Sales budget (plan) from 'Budget Lines'. Comparison base when the Compare slicer is set to Plan.
+	measure Budget =
+			-- WHAT:  plan / budget amount by day ('Budget Lines' has one row per month, dated on the 1st).
+			-- ADAPT: any plan table works as long as it has a date column related to 'Date'[Date].
+			SUM ( 'Budget Lines'[Budget Amount] )
+		displayFolder: 1 Base measures
+		lineageTag: 7bcf07d8-db09-4ec8-a406-52af734e74e6
+
+	/// "As of" date of the whole report. Fixed to 15 Sep 2026 because the sample data is static. Actuals run up to this day, plan and prior year are cut to the same window.
+	measure 'Anchor Date' =
+			-- WHAT:  the "as of" date: the default window end, and the month that counts as current.
+			-- ADAPT: with live data use TODAY (), or MAX ( 'Invoice Lines'[Invoice Date] ) to follow the
+			--        last posting. The sample data is static, so the date is fixed here.
+			DATE ( 2026, 9, 15 )
+		formatString: yyyy-mm-dd
+		displayFolder: 2 Time window & slicers
+		lineageTag: 19296c30-8b10-412e-ba69-3678ac744e47
+
+	/// Plan cut to the same day range as the actuals: completed months in full, the current month pro-rated by elapsed days. Works per month on an axis as well.
+	measure 'Plan Same Window' =
+			-- WHAT:  plan for exactly the days the actuals cover.
+			-- HOW:   the plan table has one row per month, so the month that contains the window end is
+			--        pro-rated by day: 15 of 30 days elapsed = 50 % of that month's plan.
+			-- ADAPT: if your plan is daily, replace the whole body with
+			--        CALCULATE ( [Budget], KEEPFILTERS ( 'Date'[Date] >= WindowStart && 'Date'[Date] <= WindowEnd ) )
+			VAR WindowStart   = [Window Start]
+			VAR WindowEnd     = [Window End]
+			VAR FirstOfMonth  = DATE ( YEAR ( WindowEnd ), MONTH ( WindowEnd ), 1 )
+			VAR LastOfMonth   = EOMONTH ( WindowEnd, 0 )
+			VAR ElapsedShare  = DIVIDE ( DAY ( WindowEnd ), DAY ( LastOfMonth ) )
+			VAR FullMonths =
+			    CALCULATE (
+			        [Budget],
+			        KEEPFILTERS ( 'Date'[Date] >= WindowStart && 'Date'[Date] < FirstOfMonth )
+			    )
+			VAR PartialMonth =
+			    CALCULATE (
+			        [Budget],
+			        KEEPFILTERS ( 'Date'[Date] >= FirstOfMonth && 'Date'[Date] <= LastOfMonth )
+			    ) * ElapsedShare
+			RETURN
+			    FullMonths + PartialMonth
+		formatString: #,##0 "€"
+		displayFolder: 3 Revenue vs comparison
+		lineageTag: 1f692b2a-7e16-4d23-84d7-bc56e6cc1e0f
+
+	/// Selected comparison base from the Compare slicer: 'Plan' or 'Prior year'. Defaults to Plan.
+	measure 'Selected Comparison' =
+			-- WHAT:  which comparison the page is showing right now.
+			-- ADAPT: to add a third base (e.g. "Forecast"), add a row to the 'Comparison' table and a
+			--        branch in [Comparison Value] and [Trend Deviation].
+			SELECTEDVALUE ( 'Comparison'[Compare], "Plan" )
+		displayFolder: 2 Time window & slicers
+		lineageTag: deb7e214-4b7b-4292-8471-5162171694be
+
+	/// Start of the analysis window, taken from the date slicer on the disconnected table Date Window. Falls back to Jan 1 of the current year when nothing is selected.
+	measure 'Window Start' =
+			-- WHAT:  first day of the analysis window (from the date slicer).
+			-- HOW:   'Date Window' is a disconnected copy of the calendar, so the slicer does NOT filter
+			--        the facts directly - the measures read its MIN / MAX instead. That keeps the full
+			--        month axis (including forecast months) visible.
+			VAR SlicerStart = MIN ( 'Date Window'[Date] )
+			RETURN
+			    IF ( ISBLANK ( SlicerStart ), DATE ( YEAR ( [Anchor Date] ), 1, 1 ), SlicerStart )
+		formatString: yyyy-mm-dd
+		displayFolder: 2 Time window & slicers
+		lineageTag: b68cc22e-bf13-4ef0-9b91-895f35a6ab82
+
+	/// End of the analysis window from the date slicer. Plan and prior year are cut here. Falls back to the anchor date (today). Not to be confused with [Anchor Date], which separates actual from forecast.
+	measure 'Window End' =
+			-- WHAT:  last day of the analysis window (from the date slicer).
+			-- NOTE:  choose Dec 31 in the slicer and the full-year plan is shown; leave it at today and
+			--        plan and prior year are cut to the same year-to-date range as the actuals.
+			VAR SlicerEnd = MAX ( 'Date Window'[Date] )
+			RETURN
+			    IF ( ISBLANK ( SlicerEnd ), [Anchor Date], SlicerEnd )
+		formatString: yyyy-mm-dd
+		displayFolder: 2 Time window & slicers
+		lineageTag: 4c77de7a-7984-48fc-8d2e-73f112017e40
+
+	/// Actual revenue inside the selected window, intersected with the axis context (e.g. one month on the trend chart, one customer in a table row).
+	measure 'Revenue Actual' =
+			-- WHAT:  [Sales] limited to the slicer window.
+			-- HOW:   KEEPFILTERS intersects the window with whatever the visual already filters on 'Date',
+			--        so on a month axis you get that month's share of the window, not the whole window.
+			VAR WindowStart = [Window Start]
+			VAR WindowEnd   = [Window End]
+			RETURN
+			    CALCULATE (
+			        [Sales],
+			        KEEPFILTERS ( 'Date'[Date] >= WindowStart && 'Date'[Date] <= WindowEnd )
+			    )
+		formatString: #,##0 "€"
+		displayFolder: 3 Revenue vs comparison
+		lineageTag: 5037c708-a66f-4826-b7af-535119eb970e
+
+	/// Prior-year revenue for the same window shifted back 12 months, so actual and prior year always cover identical day ranges.
+	measure 'Prior Year Same Window' =
+			-- WHAT:  [Sales] one year earlier, for the same day range as the actuals.
+			-- HOW:   DATEADD shifts the axis context (e.g. the month), EDATE shifts the window bounds.
+			VAR WindowStart = [Window Start]
+			VAR WindowEnd   = [Window End]
+			RETURN
+			    CALCULATE (
+			        [Sales],
+			        DATEADD ( 'Date'[Date], -12, MONTH ),
+			        KEEPFILTERS (
+			            'Date'[Date] >= EDATE ( WindowStart, -12 )
+			                && 'Date'[Date] <= EDATE ( WindowEnd, -12 )
+			        )
+			    )
+		formatString: #,##0 "€"
+		displayFolder: 3 Revenue vs comparison
+		lineageTag: ca9a66ef-f7eb-4a9f-ace6-516e65b42f00
+
+	/// THE comparison value: plan or prior year depending on the Compare slicer. One denominator for bar, colour and percentage of the same row - two denominators would produce visible contradictions.
+	measure 'Comparison Value' =
+			-- WHAT:  the number every "vs" on the page is measured against.
+			-- WHY:   bar length, colour and percentage of one row must share ONE denominator,
+			--        otherwise a row can show 107 % in red.
+			IF ( [Selected Comparison] = "Prior year", [Prior Year Same Window], [Plan Same Window] )
+		formatString: #,##0 "€"
+		displayFolder: 3 Revenue vs comparison
+		lineageTag: 3e06a197-7579-498b-a81c-89d6148c0f50
+
+	/// Target achievement = actual / comparison. Green from 100 %, red below (binary, no amber).
+	measure 'Target Achievement' =
+			-- WHAT:  actual divided by the selected comparison. 1.00 = exactly on plan / prior year.
+			-- USED:  KPI cards, headline answer, rankings, bullet bars, colours - all read this one measure.
+			DIVIDE ( [Revenue Actual], [Comparison Value] )
+		formatString: 0.0 %
+		displayFolder: 3 Revenue vs comparison
+		lineageTag: 449d9ba1-06eb-4d50-8548-8d6f0d6d587e
+
+	/// English label of the comparison base for titles and subtitles: 'plan' or 'prior year'.
+	measure 'Comparison Label' =
+			-- WHAT:  lower-case word used inside sentences ("... fall short of plan").
+			IF ( [Selected Comparison] = "Prior year", "prior year", "plan" )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: e41fa4b0-4d63-49c4-b015-5af711a9cef6
+
+	/// The ONE central period line of the page: window start - end and comparison base. Every visual refers to this instead of hard-coding a period in its subtitle.
+	measure 'Period Line' =
+			-- WHAT:  "Actual Jan 1 – Sep 15, 2026 · plan cut to the same window" in the page header.
+			VAR WindowStart = [Window Start]
+			VAR WindowEnd   = [Window End]
+			RETURN
+			    IF (
+			        ISBLANK ( WindowStart ),
+			        BLANK (),
+			        "Actual " & FORMAT ( WindowStart, "MMM d", "en-US" )
+			            & " – " & FORMAT ( WindowEnd, "MMM d, yyyy", "en-US" )
+			            & " · " & [Comparison Label] & " cut to the same window"
+			    )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 4d45b712-f746-486e-aaaf-0fba4d20e675
+
+	/// Headline question of the page. Switches with the comparison base.
+	measure 'Headline Question' = IF ( [Selected Comparison] = "Prior year", "Are we above prior year?", "Are we on plan?" )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 1eac9606-642f-4a4c-9ae1-bb2c3d6bfdf9
+
+	/// Headline answer: 'Yes -' / 'No -' plus target achievement in percent.
+	measure 'Headline Answer' =
+			-- WHAT:  "Yes: 102.8 %" or "No: 78.3 %". Reads the same measure as the ring and the colours,
+			--        so headline and cards can never disagree.
+			VAR Achievement = [Target Achievement]
+			RETURN
+			    IF (
+			        ISBLANK ( Achievement ),
+			        "no comparison value",
+			        IF ( Achievement >= 1, "Yes: ", "No: " ) & FORMAT ( Achievement, "0.0 %", "en-US" )
+			    )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 1d0be06a-8c75-4dc8-9c7d-8d7e62c3c378
+
+	/// Binary colour for target achievement: green #36A063 from 100 %, red #E25C5C below. Used for conditional formatting of the percentage column.
+	measure 'Color Target Achievement' =
+			-- WHAT:  hex colour for the percentage column (conditional formatting -> field value).
+			IF ( [Target Achievement] >= 1, "#36A063", "#E25C5C" )
+		displayFolder: 8 Page - Ranking tables
+		lineageTag: a103dc3f-f792-444f-9fe4-f3d628ca3177
+
+	/// Subtitle of the trend chart, computed live: the strongest and the weakest completed month of the year.
+	measure 'Subtitle Trend' =
+			-- WHAT:  "Strongest month Mar 2026 at 72M € · weakest Aug 2026 at 38M €".
+			-- HOW:   one row per COMPLETED month of the current year (the current month is partial and
+			--        would always be the weakest), actual per month via context transition, TOPN both ways.
+			VAR Anchor       = [Anchor Date]
+			VAR CurrentMonth = DATE ( YEAR ( Anchor ), MONTH ( Anchor ), 1 )
+			VAR MonthsSoFar =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Month Start] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'Date'[Year] = YEAR ( Anchor ),
+			        'Date'[Month Start] < CurrentMonth
+			    )
+			VAR MonthTable =
+			    ADDCOLUMNS (
+			        MonthsSoFar,
+			        "@actual",
+			            VAR ThisMonth = 'Date'[Month Start]
+			            RETURN CALCULATE ( [Revenue Actual], REMOVEFILTERS ( 'Date' ), 'Date'[Month Start] = ThisMonth )
+			    )
+			VAR WithValue = FILTER ( MonthTable, NOT ISBLANK ( [@actual] ) )
+			VAR Strongest = TOPN ( 1, WithValue, [@actual], DESC )
+			VAR Weakest   = TOPN ( 1, WithValue, [@actual], ASC )
+			RETURN
+			    IF (
+			        ISBLANK ( COUNTROWS ( WithValue ) ),
+			        BLANK (),
+			        "Strongest month " & MAXX ( Strongest, FORMAT ( 'Date'[Month Start], "MMM yyyy", "en-US" ) )
+			            & " at " & FORMAT ( MAXX ( Strongest, [@actual] ) / 1000000, "#,##0", "en-US" ) & "M €"
+			            & " · weakest " & MAXX ( Weakest, FORMAT ( 'Date'[Month Start], "MMM yyyy", "en-US" ) )
+			            & " at " & FORMAT ( MAXX ( Weakest, [@actual] ) / 1000000, "#,##0", "en-US" ) & "M €"
+			    )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 7c1bbf78-8977-45b2-855a-b006937e216b
+
+	/// Title of the trend chart.
+	measure 'Title Deviation' = "Which months deviate most?"
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: f11b76d4-e620-4348-a1f2-7330054463ab
+
+	/// Subtitle of the deviation chart, computed live: how many of the months so far are behind the comparison and which month has the largest gap.
+	measure 'Subtitle Deviation' =
+			-- WHAT:  "4 of 9 months so far are behind plan · largest deviation Sep 2026 at +43.5M €".
+			-- HOW:   one row per month of the current year up to the anchor month, deviation per month via
+			--        context transition, then count and rank.
+			VAR Anchor       = [Anchor Date]
+			VAR CurrentMonth = DATE ( YEAR ( Anchor ), MONTH ( Anchor ), 1 )
+			VAR MonthsSoFar =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Month Start] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'Date'[Year] = YEAR ( Anchor ),
+			        'Date'[Month Start] <= CurrentMonth
+			    )
+			VAR MonthTable =
+			    ADDCOLUMNS (
+			        MonthsSoFar,
+			        "@deviation",
+			            VAR ThisMonth = 'Date'[Month Start]
+			            RETURN CALCULATE ( [Trend Deviation], REMOVEFILTERS ( 'Date' ), 'Date'[Month Start] = ThisMonth )
+			    )
+			VAR WithValue    = FILTER ( MonthTable, NOT ISBLANK ( [@deviation] ) )
+			VAR MonthCount   = COUNTROWS ( WithValue )
+			VAR MonthsBehind = COALESCE ( COUNTROWS ( FILTER ( WithValue, [@deviation] < 0 ) ), 0 )
+			VAR Largest      = TOPN ( 1, WithValue, ABS ( [@deviation] ), DESC )
+			VAR LargestMonth = MAXX ( Largest, FORMAT ( 'Date'[Month Start], "MMM yyyy", "en-US" ) )
+			VAR LargestValue = MAXX ( Largest, [@deviation] )
+			RETURN
+			    IF (
+			        ISBLANK ( MonthCount ) || MonthCount = 0,
+			        BLANK (),
+			        MonthsBehind & " of " & MonthCount & " months so far "
+			            & IF ( MonthsBehind = 1, "is", "are" ) & " behind " & [Comparison Label]
+			            & " · largest deviation " & LargestMonth & " at "
+			            & IF ( LargestValue < 0, "−", "+" )
+			            & FORMAT ( ABS ( LargestValue ) / 1000000, "#,##0.0", "en-US" ) & "M €"
+			    )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 1890143e-3d95-47b1-b8f0-08cb25d1c89f
+
+	/// Colour of the deviation columns: green #36A063 when actual is above the comparison, red #E25C5C below.
+	measure 'Color Trend Deviation' =
+			-- WHAT:  hex colour per column, bound to the column chart's data colour (fx).
+			-- ADAPT: the two hex codes are the only thing to change for a different palette.
+			IF ( [Trend Deviation] >= 0, "#36A063", "#E25C5C" )
+		displayFolder: 5 Trend chart series
+		lineageTag: a312a096-68d9-4172-b8f7-523b6cbd6219
+
+	/// Title of the customer ranking. Switches between 'beat' and 'fall short' with the Top/Bottom slicer (Ranking Customers).
+	measure 'Title Customers' =
+			VAR Direction = SELECTEDVALUE ( 'Ranking Customers'[Direction], "Bottom" )
+			RETURN
+			    IF (
+			        Direction = "Top",
+			        "Which customers beat their " & [Comparison Label] & "?",
+			        "Which customers fall short of " & [Comparison Label] & "?"
+			    )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 467e9ea5-af78-4e68-8406-b29cef905154
+
+	/// Subtitle of the customer ranking, computed live: how many customers are above or below the comparison.
+	measure 'Subtitle Customers' =
+			-- WHAT:  "95 of 200 customers below plan".
+			-- HOW:   ALLSELECTED so page slicers apply but the table's own Top-5 filter does not.
+			-- ADAPT: to rank a different field, replace 'Customer'[Customer Name] here AND in
+			--        [Rank Customers], [Bullet Chart Customers] and [KPI Card Customers].
+			VAR Direction = SELECTEDVALUE ( 'Ranking Customers'[Direction], "Bottom" )
+			VAR MemberList =
+			    ADDCOLUMNS (
+			        FILTER ( ALLSELECTED ( 'Customer'[Customer Name] ), NOT ISBLANK ( [Target Achievement] ) ),
+			        "@achievement", [Target Achievement]
+			    )
+			VAR Total = COUNTROWS ( MemberList )
+			VAR Below = COALESCE ( COUNTROWS ( FILTER ( MemberList, [@achievement] < 1 ) ), 0 )
+			VAR Above = Total - Below
+			RETURN
+			    IF (
+			        ISBLANK ( Total ),
+			        BLANK (),
+			        IF (
+			            Direction = "Top",
+			            Above & " of " & Total & " customers above " & [Comparison Label],
+			            Below & " of " & Total & " customers below " & [Comparison Label]
+			        )
+			    )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: dbb8147c-f803-4389-978f-2aab85355670
+
+	/// Title of the product ranking. Switches between 'beat' and 'fall short' with the Top/Bottom slicer (Ranking Products).
+	measure 'Title Products' =
+			VAR Direction = SELECTEDVALUE ( 'Ranking Products'[Direction], "Bottom" )
+			RETURN
+			    IF (
+			        Direction = "Top",
+			        "Which products beat their " & [Comparison Label] & "?",
+			        "Which products fall short of " & [Comparison Label] & "?"
+			    )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 8da56cd1-2893-4cd4-96bc-00cac408a794
+
+	/// Subtitle of the product ranking, computed live: how many product groups are above or below the comparison.
+	measure 'Subtitle Products' =
+			-- WHAT:  "3 of 12 product groups below plan". Same construction as [Subtitle Customers].
+			VAR Direction = SELECTEDVALUE ( 'Ranking Products'[Direction], "Bottom" )
+			VAR MemberList =
+			    ADDCOLUMNS (
+			        FILTER ( ALLSELECTED ( 'Product'[Product Group] ), NOT ISBLANK ( [Target Achievement] ) ),
+			        "@achievement", [Target Achievement]
+			    )
+			VAR Total = COUNTROWS ( MemberList )
+			VAR Below = COALESCE ( COUNTROWS ( FILTER ( MemberList, [@achievement] < 1 ) ), 0 )
+			VAR Above = Total - Below
+			RETURN
+			    IF (
+			        ISBLANK ( Total ),
+			        BLANK (),
+			        IF (
+			            Direction = "Top",
+			            Above & " of " & Total & " product groups above " & [Comparison Label],
+			            Below & " of " & Total & " product groups below " & [Comparison Lab
