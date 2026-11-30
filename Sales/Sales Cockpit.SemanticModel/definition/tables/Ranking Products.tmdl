@@ -10,4 +10,14 @@ table 'Ranking Products'
 		sourceColumn: [Direction]
 		sortByColumn: Sort
 
-	co
+	column Sort
+		dataType: int64
+		isHidden
+		lineageTag: f59660a7-edec-4df9-976f-375c4bdf742b
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+	partition 'Ranking Products' = calculated
+		mode: import
+		source = DATATABLE ( "Direction", STRING, "Sort", INTEGER, { { "Bottom", 1 }, { "Top", 2 } } )
+
