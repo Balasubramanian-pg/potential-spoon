@@ -22,3 +22,27 @@
                     "SourceRef": {
                       "Entity": "Product"
                     }
+                  },
+                  "Property": "Product Group"
+                }
+              },
+              "queryRef": "Product.Product Group",
+              "nativeQueryRef": "Product Group",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue Actual"
+                }
+              },
+    
