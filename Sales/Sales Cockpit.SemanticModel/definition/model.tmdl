@@ -15,4 +15,16 @@ annotation PBI_QueryOrder = ["Account Manager", "Customer", "Product", "Orders",
 
 ref table 'Account Manager'
 ref table Customer
-ref ta
+ref table Product
+ref table Orders
+ref table Date
+ref table 'Invoice Lines'
+ref table 'Budget Lines'
+ref table Sales
+ref table Comparison
+ref table 'Ranking Customers'
+ref table 'Ranking Products'
+ref table 'Date Window'
+
+ref cultureInfo en-US
+
