@@ -1,0 +1,19 @@
+/// Calendar table.
+table Date
+	lineageTag: afe6e83b-9222-4119-9ea2-1e89de6bb049
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 889c6c18-ede2-4aaa-b925-f64dca787060
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 45a4a3
