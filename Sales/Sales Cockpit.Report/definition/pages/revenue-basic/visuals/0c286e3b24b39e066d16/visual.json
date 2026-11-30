@@ -21,4 +21,18 @@
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Sales"
-                    
+                    }
+                  },
+                  "Property": "Revenue Actual"
+                }
+              },
+              "queryRef": "Sales.Revenue Actual",
+              "nativeQueryRef": "Revenue Actual",
+              "displayName": "Revenue"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
