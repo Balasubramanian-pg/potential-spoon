@@ -25,4 +25,25 @@
       "54f1ec2c37c08ad36331",
       "4675e11d56f393e31086",
       "1fa466c1ac116dadb3b5",
-      "570
+      "57033873fdfac334aaf9",
+      "4482a9ea1d2dcc4459af",
+      "25e1af840236c65e27d7"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "revenue",
+    "sections": {
+      "revenue": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "b2047bba5c68f3b1ee6c": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}
