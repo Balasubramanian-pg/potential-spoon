@@ -5,4 +5,9 @@
       "report": {
         "path": "Sales Cockpit.Report"
       }
-    }
+    }
+  ],
+  "settings": {
+    "enableAutoRecovery": true
+  }
+}
