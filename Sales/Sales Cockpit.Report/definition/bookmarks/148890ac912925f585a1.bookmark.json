@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Revenue — filters closed",
+  "name": "148890ac912925f585a1",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "b2047bba5c68f3b1ee6c",
+      "f4ace32f7a4076d68eec",
+      "10fd3428bd1f2cd5ade2",
+      "3202d9655c2fcfdc6e2d",
+      "0505999d9b72b0b19e77",
+      "9fb2ed7db
