@@ -22,4 +22,17 @@
                     "SourceRef": {
                       "Entity": "Sales"
                     }
-            
+                  },
+                  "Property": "Target Achievement"
+                }
+              },
+              "queryRef": "Sales.Target Achievement",
+              "nativeQueryRef": "Target Achievement",
+              "displayName": "Target Achievement"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
