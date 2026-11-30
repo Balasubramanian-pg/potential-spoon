@@ -35,4 +35,36 @@
       "type": "SharedResources",
       "items": [
         {
-     
+          "name": "Fluent2-CY26SU07",
+          "path": "BaseThemes/Fluent2-CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "bg-revenue.png",
+          "path": "bg-revenue.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-chev-l-on.png",
+          "path": "icon-chev-l-on.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-chev-r-on.png",
+          "path": "icon-chev-r-on.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-customer.png",
+          "path": "icon-customer.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-manager.png",
+          "path": "icon-manager.png
