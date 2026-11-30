@@ -1,0 +1,14 @@
+/// Orders, with their order type.
+table Orders
+	lineageTag: 71452895-5330-4b13-bd17-f6c661cbe85b
+
+	column OrderKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0626dc8f-2379-45da-befb-abd68551ca1f
+		summarizeBy: none
+		sourceColumn: OrderKey
+
+	column 'Order Type'
+		dataType: string
+		lineageTag: e
