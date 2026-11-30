@@ -1,0 +1,14 @@
+/// Products, grouped into product groups.
+table Product
+	lineageTag: fabff5dd-c793-4101-8640-da89b14982f5
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ed36e95-8d52-4d48-8bd1-e87654f28df4
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column 'Product Group'
+		dataType: string
+		lineag
