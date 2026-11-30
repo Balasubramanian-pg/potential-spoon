@@ -11,4 +11,13 @@ table 'Account Manager'
 
 	column 'Manager Name'
 		dataType: string
-		lineageTag: 572e1032
+		lineageTag: 572e1032-af0b-4e8d-855a-f073767eb19d
+		summarizeBy: none
+		sourceColumn: Manager Name
+
+	partition 'Account Manager' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\account-managers.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.Promo
