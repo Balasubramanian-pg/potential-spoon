@@ -18,4 +18,15 @@ relationship 0b107a52-45f5-f1f3-a280-2b1ef13b24b9
 	fromColumn: 'Invoice Lines'.'Invoice Date'
 	toColumn: Date.Date
 
-relationship 0dc78a50-0a9b-bc5b-0929
+relationship 0dc78a50-0a9b-bc5b-0929-390f479f93b9
+	fromColumn: 'Budget Lines'.'Budget Date'
+	toColumn: Date.Date
+
+relationship 53fdd569-460b-23f9-8bf7-38428a76883f
+	fromColumn: 'Budget Lines'.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship 4dcffc63-6884-df87-db5c-b2fe1c2a46ba
+	fromColumn: 'Budget Lines'.ProductKey
+	toColumn: Product.ProductKey
+
