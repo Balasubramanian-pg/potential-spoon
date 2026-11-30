@@ -667,4 +667,311 @@ table Sales
 			    IF (
 			        ISBLANK ( Actual ),
 			        BLANK (),
-			        [KPI Card Frame] & He
+			        [KPI Card Frame] & Header & Ring & RowPlan & RowPriorYear & Sparkline & "</svg>"
+			    )
+		displayFolder: 6 Page - KPI cards (HTML)
+		lineageTag: a65238c4-0336-4127-a442-524e071eb288
+
+	/// HTML Content card 'Customers': share of customers on target as a progress bar, plus best and worst customer. Returns an HTML/SVG string.
+	measure 'KPI Card Customers' =
+			-- WHAT:  how many customers reach their comparison, who is best and worst, share as ring + bar.
+			-- HOW:   one row per visible customer with its target achievement (ALLSELECTED = page slicers
+			--        apply), then count, share, TOPN for best and worst.
+			-- ADAPT: replace 'Customer'[Customer Name] (3x) with any other dimension column and the
+			--        caption "CUSTOMERS" - that is all. [KPI Card Products] is exactly this with 'Product'[Product Group].
+			-- ---------------------------------------------------------------- numbers
+			VAR MemberList =
+			    ADDCOLUMNS (
+			        FILTER ( ALLSELECTED ( 'Customer'[Customer Name] ), NOT ISBLANK ( [Target Achievement] ) ),
+			        "@achievement", [Target Achievement]
+			    )
+			VAR Total    = COUNTROWS ( MemberList )
+			-- COALESCE: COUNTROWS returns BLANK, not 0, when nothing matches - without it the card stays empty.
+			VAR OnTarget = COALESCE ( COUNTROWS ( FILTER ( MemberList, [@achievement] >= 1 ) ), 0 )
+			VAR Share    = DIVIDE ( OnTarget, Total )
+			VAR ShareColor = IF ( Share >= 0.5, "#36A063", "#E25C5C" )
+			VAR Best      = TOPN ( 1, MemberList, [@achievement], DESC )
+			VAR BestName  = SUBSTITUTE ( LEFT ( MAXX ( Best, 'Customer'[Customer Name] ), 22 ), "&", "&amp;" )
+			VAR BestValue = MAXX ( Best, [@achievement] )
+			VAR Worst      = TOPN ( 1, MemberList, [@achievement], ASC )
+			VAR WorstName  = SUBSTITUTE ( LEFT ( MAXX ( Worst, 'Customer'[Customer Name] ), 22 ), "&", "&amp;" )
+			VAR WorstValue = MINX ( Worst, [@achievement] )
+			VAR BarWidth   = FORMAT ( Share * 268, "0.0", "en-US" )
+			-- ---------------------------------------------------------------- SVG building blocks
+			VAR Header =
+			    "<text x='0' y='11' font-size='10' font-weight='600' letter-spacing='0.8' fill='#909090'>CUSTOMERS "
+			        & [On Target Label] & "</text>"
+			        & "<text x='0' y='50' font-size='30' font-weight='700' fill='#242424'>" & FORMAT ( OnTarget, "0" )
+			        & "<tspan font-size='14' font-weight='600' fill='#909090' dx='3'>of " & Total & "</tspan></text>"
+			VAR Ring =
+			    "<circle cx='236' cy='38' r='24' fill='none' stroke='#E5E7EB' stroke-width='6'/>"
+			        & IF (
+			            Share > 0,
+			            "<circle cx='236' cy='38' r='24' fill='none' stroke='" & ShareColor & "' stroke-width='6'"
+			                & " stroke-linecap='round' pathLength='100' stroke-dasharray='"
+			                & FORMAT ( MIN ( Share, 1 ) * 100, "0.0", "en-US" ) & " 100' transform='rotate(-90 236 38)'/>",
+			            ""
+			        )
+			        & "<text x='236' y='42.5' text-anchor='middle' font-size='13' font-weight='700' fill='#242424'>"
+			        & FORMAT ( Share * 100, "0", "en-US" ) & "%</text>"
+			VAR RowBest =
+			    "<text x='0' y='86' font-size='11.5' fill='#909090'>best</text>"
+			        & "<text x='66' y='86' font-size='11.5' font-weight='600' fill='#3C3C3C'>" & BestName & "</text>"
+			        & "<text x='268' y='86' text-anchor='end' font-size='11.5' font-weight='600' fill='"
+			        & IF ( BestValue >= 1, "#36A063", "#E25C5C" ) & "'>" & FORMAT ( BestValue, "0 %", "en-US" ) & "</text>"
+			VAR RowWorst =
+			    "<text x='0' y='108' font-size='11.5' fill='#909090'>worst</text>"
+			        & "<text x='66' y='108' font-size='11.5' font-weight='600' fill='#3C3C3C'>" & WorstName & "</text>"
+			        & "<text x='268' y='108' text-anchor='end' font-size='11.5' font-weight='600' fill='#E25C5C'>"
+			        & FORMAT ( WorstValue, "0 %", "en-US" ) & "</text>"
+			VAR ProgressBar =
+			    "<text x='0' y='162' font-size='11' font-weight='600' fill='#36A063'>" & OnTarget & " " & LOWER ( [On Target Label] ) & "</text>"
+			        & "<text x='268' y='162' text-anchor='end' font-size='11' font-weight='600' fill='#E25C5C'>" & ( Total - OnTarget ) & " below</text>"
+			        & "<rect x='0' y='172' width='268' height='10' rx='5' fill='#F3C1BE'/>"
+			        & "<rect x='0' y='172' width='" & BarWidth & "' height='10' rx='5' fill='#36A063'/>"
+			RETURN
+			    IF (
+			        ISBLANK ( Total ) || Total = 0,
+			        BLANK (),
+			        [KPI Card Frame] & Header & Ring & RowBest & RowWorst & ProgressBar & "</svg>"
+			    )
+		displayFolder: 6 Page - KPI cards (HTML)
+		lineageTag: 0d4fd651-9166-4666-bec3-506661af2463
+
+	/// HTML Content card 'Regions': share of regions on target, one dot per region ranked by achievement, best and worst named. Returns an HTML/SVG string.
+	measure 'KPI Card Regions' =
+			-- WHAT:  like the customer card, but the footer shows one dot per region instead of a bar.
+			-- HOW:   regions are ranked (dense) by achievement; the rank sets the x position, centred
+			--        around x = 134 with 52 px spacing. Works well up to ~5 regions.
+			-- ADAPT: the two-letter codes come from the SWITCH in the Dots VAR; add your regions there.
+			VAR MemberList0 =
+			    ADDCOLUMNS (
+			        FILTER ( ALLSELECTED ( 'Customer'[Region] ), NOT ISBLANK ( [Target Achievement] ) ),
+			        "@achievement", [Target Achievement]
+			    )
+			VAR MemberList  = ADDCOLUMNS ( MemberList0, "@rank", RANKX ( MemberList0, [@achievement], , DESC, DENSE ) )
+			VAR Total    = COUNTROWS ( MemberList )
+			VAR OnTarget = COALESCE ( COUNTROWS ( FILTER ( MemberList, [@achievement] >= 1 ) ), 0 )
+			VAR Share    = DIVIDE ( OnTarget, Total )
+			VAR ShareColor = IF ( Share >= 0.5, "#36A063", "#E25C5C" )
+			VAR Best       = TOPN ( 1, MemberList, [@achievement], DESC )
+			VAR BestName   = MAXX ( Best, 'Customer'[Region] )
+			VAR BestValue  = MAXX ( Best, [@achievement] )
+			VAR Worst      = TOPN ( 1, MemberList, [@achievement], ASC )
+			VAR WorstName  = MAXX ( Worst, 'Customer'[Region] )
+			VAR WorstValue = MINX ( Worst, [@achievement] )
+			-- ---------------------------------------------------------------- one dot per region
+			VAR Dots =
+			    CONCATENATEX (
+			        MemberList,
+			        VAR X = FORMAT ( 134 + ( [@rank] - ( Total + 1 ) / 2 ) * 52, "0.0", "en-US" )
+			        VAR Code =
+			            SWITCH (
+			                'Customer'[Region],
+			                "Germany", "DE", "Switzerland", "CH", "Austria", "AT", "Netherlands", "NL", "Italy", "IT",
+			                LEFT ( UPPER ( 'Customer'[Region] ), 2 )
+			            )
+			        VAR DotColor = IF ( [@achievement] >= 1, "#36A063", "#E25C5C" )
+			        RETURN
+			            "<circle cx='" & X & "' cy='156' r='8' fill='" & DotColor & "'/>"
+			                & "<text x='" & X & "' y='179' text-anchor='middle' font-size='10' font-weight='600' fill='#3C3C3C'>" & Code & "</text>"
+			                & "<text x='" & X & "' y='191' text-anchor='middle' font-size='9' fill='" & DotColor & "'>"
+			                & FORMAT ( [@achievement], "0 %", "en-US" ) & "</text>",
+			        "", [@rank], ASC
+			    )
+			-- ---------------------------------------------------------------- SVG building blocks
+			VAR Header =
+			    "<text x='0' y='11' font-size='10' font-weight='600' letter-spacing='0.8' fill='#909090'>REGIONS "
+			        & [On Target Label] & "</text>"
+			        & "<text x='0' y='50' font-size='30' font-weight='700' fill='#242424'>" & FORMAT ( OnTarget, "0" )
+			        & "<tspan font-size='14' font-weight='600' fill='#909090' dx='3'>of " & Total & "</tspan></text>"
+			VAR Ring =
+			    "<circle cx='236' cy='38' r='24' fill='none' stroke='#E5E7EB' stroke-width='6'/>"
+			        & IF (
+			            Share > 0,
+			            "<circle cx='236' cy='38' r='24' fill='none' stroke='" & ShareColor & "' stroke-width='6'"
+			                & " stroke-linecap='round' pathLength='100' stroke-dasharray='"
+			                & FORMAT ( MIN ( Share, 1 ) * 100, "0.0", "en-US" ) & " 100' transform='rotate(-90 236 38)'/>",
+			            ""
+			        )
+			        & "<text x='236' y='42.5' text-anchor='middle' font-size='13' font-weight='700' fill='#242424'>"
+			        & FORMAT ( Share * 100, "0", "en-US" ) & "%</text>"
+			VAR RowBest =
+			    "<text x='0' y='86' font-size='11.5' fill='#909090'>best</text>"
+			        & "<text x='66' y='86' font-size='11.5' font-weight='600' fill='#3C3C3C'>" & BestName & "</text>"
+			        & "<text x='268' y='86' text-anchor='end' font-size='11.5' font-weight='600' fill='"
+			        & IF ( BestValue >= 1, "#36A063", "#E25C5C" ) & "'>" & FORMAT ( BestValue, "0 %", "en-US" ) & "</text>"
+			VAR RowWorst =
+			    "<text x='0' y='108' font-size='11.5' fill='#909090'>worst</text>"
+			        & "<text x='66' y='108' font-size='11.5' font-weight='600' fill='#3C3C3C'>" & WorstName & "</text>"
+			        & "<text x='268' y='108' text-anchor='end' font-size='11.5' font-weight='600' fill='"
+			        & IF ( WorstValue >= 1, "#36A063", "#E25C5C" ) & "'>" & FORMAT ( WorstValue, "0 %", "en-US" ) & "</text>"
+			RETURN
+			    IF (
+			        ISBLANK ( Total ) || Total = 0,
+			        BLANK (),
+			        [KPI Card Frame] & Header & Ring & RowBest & RowWorst & Dots & "</svg>"
+			    )
+		displayFolder: 6 Page - KPI cards (HTML)
+		lineageTag: 7785ac16-5e36-4fd4-94f0-85224963b046
+
+	/// Trend-chart series 'Plan': plan per month. Months up to the window end are cut like the actuals, later months show the full month plan up to year end.
+	measure 'Trend Plan' =
+			-- WHAT:  grey dashed line of the trend chart.
+			-- HOW:   past months = the pro-rated plan (same cut as the actuals), months after the anchor
+			--        date = the full month plan, so the line continues to December.
+			VAR Anchor      = [Anchor Date]
+			VAR WindowStart = [Window Start]
+			VAR YearEnd     = DATE ( YEAR ( Anchor ), 12, 31 )
+			VAR AxisStart   = MIN ( 'Date'[Date] )
+			RETURN
+			    IF (
+			        AxisStart < WindowStart || AxisStart > YearEnd,
+			        BLANK (),
+			        IF ( AxisStart > Anchor, [Budget], [Plan Same Window] )
+			    )
+		formatString: #,##0 "€"
+		displayFolder: 5 Trend chart series
+		lineageTag: 38c4150e-6d16-4341-904a-f81593ed0595
+
+	/// Trend-chart series 'Prior year': the same month one year earlier. Past months cut like the actuals, later months show the full prior-year month.
+	measure 'Trend Prior Year' =
+			-- WHAT:  green dashed line of the trend chart. Same construction as [Trend Plan].
+			VAR Anchor      = [Anchor Date]
+			VAR WindowStart = [Window Start]
+			VAR YearEnd     = DATE ( YEAR ( Anchor ), 12, 31 )
+			VAR AxisStart   = MIN ( 'Date'[Date] )
+			RETURN
+			    IF (
+			        AxisStart < WindowStart || AxisStart > YearEnd,
+			        BLANK (),
+			        IF (
+			            AxisStart > Anchor,
+			            CALCULATE ( [Sales], DATEADD ( 'Date'[Date], -12, MONTH ) ),
+			            [Prior Year Same Window]
+			        )
+			    )
+		formatString: #,##0 "€"
+		displayFolder: 5 Trend chart series
+		lineageTag: 96a0e553-5a70-4897-aeaf-7da173a5e18f
+
+	/// Deviation columns of the trend chart: actual minus the selected comparison (plan or prior year) per month. Blank where there is no actual yet.
+	measure 'Trend Deviation' =
+			-- WHAT:  the columns of "Which months deviate most?".
+			-- NOTE:  blank when the month has no actual - otherwise every future month would show
+			--        minus the full plan. No format string on purpose: the visual sets the display unit.
+			VAR ActualLine = [Trend Actual]
+			VAR Reference  = IF ( [Selected Comparison] = "Prior year", [Trend Prior Year], [Trend Plan] )
+			RETURN
+			    IF ( ISBLANK ( ActualLine ), BLANK (), ActualLine - Reference )
+		displayFolder: 5 Trend chart series
+		lineageTag: dcd9988b-24af-4608-b09d-ab10661c6bb6
+
+	/// HTML Content card 'Products': share of product groups on target as a progress bar, plus best and worst group. Returns an HTML/SVG string.
+	measure 'KPI Card Products' =
+			-- WHAT:  identical to [KPI Card Customers], grouped by product group.
+			-- ADAPT: only 'Product'[Product Group] (3x) and the caption differ from the customer card.
+			VAR MemberList =
+			    ADDCOLUMNS (
+			        FILTER ( ALLSELECTED ( 'Product'[Product Group] ), NOT ISBLANK ( [Target Achievement] ) ),
+			        "@achievement", [Target Achievement]
+			    )
+			VAR Total    = COUNTROWS ( MemberList )
+			VAR OnTarget = COALESCE ( COUNTROWS ( FILTER ( MemberList, [@achievement] >= 1 ) ), 0 )
+			VAR Share    = DIVIDE ( OnTarget, Total )
+			VAR ShareColor = IF ( Share >= 0.5, "#36A063", "#E25C5C" )
+			VAR Best      = TOPN ( 1, MemberList, [@achievement], DESC )
+			VAR BestName  = SUBSTITUTE ( LEFT ( MAXX ( Best, 'Product'[Product Group] ), 22 ), "&", "&amp;" )
+			VAR BestValue = MAXX ( Best, [@achievement] )
+			VAR Worst      = TOPN ( 1, MemberList, [@achievement], ASC )
+			VAR WorstName  = SUBSTITUTE ( LEFT ( MAXX ( Worst, 'Product'[Product Group] ), 22 ), "&", "&amp;" )
+			VAR WorstValue = MINX ( Worst, [@achievement] )
+			VAR BarWidth   = FORMAT ( Share * 268, "0.0", "en-US" )
+			VAR Header =
+			    "<text x='0' y='11' font-size='10' font-weight='600' letter-spacing='0.8' fill='#909090'>PRODUCT GROUPS "
+			        & [On Target Label] & "</text>"
+			        & "<text x='0' y='50' font-size='30' font-weight='700' fill='#242424'>" & FORMAT ( OnTarget, "0" )
+			        & "<tspan font-size='14' font-weight='600' fill='#909090' dx='3'>of " & Total & "</tspan></text>"
+			VAR Ring =
+			    "<circle cx='236' cy='38' r='24' fill='none' stroke='#E5E7EB' stroke-width='6'/>"
+			        & IF (
+			            Share > 0,
+			            "<circle cx='236' cy='38' r='24' fill='none' stroke='" & ShareColor & "' stroke-width='6'"
+			                & " stroke-linecap='round' pathLength='100' stroke-dasharray='"
+			                & FORMAT ( MIN ( Share, 1 ) * 100, "0.0", "en-US" ) & " 100' transform='rotate(-90 236 38)'/>",
+			            ""
+			        )
+			        & "<text x='236' y='42.5' text-anchor='middle' font-size='13' font-weight='700' fill='#242424'>"
+			        & FORMAT ( Share * 100, "0", "en-US" ) & "%</text>"
+			VAR RowBest =
+			    "<text x='0' y='86' font-size='11.5' fill='#909090'>best</text>"
+			        & "<text x='66' y='86' font-size='11.5' font-weight='600' fill='#3C3C3C'>" & BestName & "</text>"
+			        & "<text x='268' y='86' text-anchor='end' font-size='11.5' font-weight='600' fill='"
+			        & IF ( BestValue >= 1, "#36A063", "#E25C5C" ) & "'>" & FORMAT ( BestValue, "0 %", "en-US" ) & "</text>"
+			VAR RowWorst =
+			    "<text x='0' y='108' font-size='11.5' fill='#909090'>worst</text>"
+			        & "<text x='66' y='108' font-size='11.5' font-weight='600' fill='#3C3C3C'>" & WorstName & "</text>"
+			        & "<text x='268' y='108' text-anchor='end' font-size='11.5' font-weight='600' fill='#E25C5C'>"
+			        & FORMAT ( WorstValue, "0 %", "en-US" ) & "</text>"
+			VAR ProgressBar =
+			    "<text x='0' y='162' font-size='11' font-weight='600' fill='#36A063'>" & OnTarget & " " & LOWER ( [On Target Label] ) & "</text>"
+			        & "<text x='268' y='162' text-anchor='end' font-size='11' font-weight='600' fill='#E25C5C'>" & ( Total - OnTarget ) & " below</text>"
+			        & "<rect x='0' y='172' width='268' height='10' rx='5' fill='#F3C1BE'/>"
+			        & "<rect x='0' y='172' width='" & BarWidth & "' height='10' rx='5' fill='#36A063'/>"
+			RETURN
+			    IF (
+			        ISBLANK ( Total ) || Total = 0,
+			        BLANK (),
+			        [KPI Card Frame] & Header & Ring & RowBest & RowWorst & ProgressBar & "</svg>"
+			    )
+		displayFolder: 6 Page - KPI cards (HTML)
+		lineageTag: 7c3a91d2-4e58-4b17-9a20-5d8e6f1b3c47
+
+	/// Caption above the customer/product share in the KPI cards. With prior year as comparison, 'on target' would claim a target that is not measured - so it says 'above prior year' instead.
+	measure 'On Target Label' =
+			-- WHAT:  upper-case caption for the KPI cards ("CUSTOMERS ON TARGET" / "CUSTOMERS ABOVE PRIOR YEAR").
+			IF ( [Selected Comparison] = "Prior year", "ABOVE PRIOR YEAR", "ON TARGET" )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 3de3499c-cb2d-46b8-9961-3c02aa8a27a7
+
+	/// Shared opening of every KPI card: CSS reset plus the SVG root element. Change the viewBox here and every card follows.
+	measure 'KPI Card Frame' =
+			-- WHAT:  the <style> reset and the <svg> root tag that every card starts with.
+			-- NOTE:  preserveAspectRatio='none' stretches the drawing to the visual's size, so the
+			--        cards can be resized on the canvas without breaking the layout.
+			"<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:transparent}"
+			    & "svg{display:block;position:absolute;top:0;left:0;width:100%;height:100%}</style>"
+			    & "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 268 192' width='268' height='192'"
+			    & " preserveAspectRatio='none' font-family='Segoe UI'>"
+		displayFolder: 6 Page - KPI cards (HTML)
+		lineageTag: 4535787c-e1bf-46ee-8717-35106a29e797
+
+	/// Trend-chart series 'Actual': actual revenue per month inside the selected window. Blank for months after the window end, so the line stops at today.
+	measure 'Trend Actual' =
+			-- WHAT:  black line of the trend chart, one value per axis month.
+			-- HOW:   [Revenue Actual] already respects the window; the guard only keeps the axis from
+			--        stretching to months before the window start.
+			VAR WindowStart = [Window Start]
+			VAR YearEnd     = DATE ( YEAR ( [Anchor Date] ), 12, 31 )
+			VAR AxisStart   = MIN ( 'Date'[Date] )
+			RETURN
+			    IF ( AxisStart < WindowStart || AxisStart > YearEnd, BLANK (), [Revenue Actual] )
+		formatString: #,##0 "€"
+		displayFolder: 5 Trend chart series
+		lineageTag: a40c0e86-78b2-4fe6-8479-a8742f6d3056
+
+	/// Placeholder column - a measure table needs one column; hidden, never used.
+	column '- Sales -'
+		isHidden
+		lineageTag: d769eea3-5708-4fae-96d6-3955dbad358e
+		summarizeBy: none
+		sourceColumn: [- Sales -]
+
+	partition Sales = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "- Sales -", STRING,
+				    { { "- Sales -" } }
+				)
+
