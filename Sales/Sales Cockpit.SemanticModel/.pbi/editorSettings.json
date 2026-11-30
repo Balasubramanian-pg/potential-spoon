@@ -1,4 +1,6 @@
 {
   "version": "1.0",
   "autodetectRelationships": true,
-  "parallelQ
+  "parallelQueryLoading": true,
+  "typeDetectionEnabled": true,
+  "relationshipImp
