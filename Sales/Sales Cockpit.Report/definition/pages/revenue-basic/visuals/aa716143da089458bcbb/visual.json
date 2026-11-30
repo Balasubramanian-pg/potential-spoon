@@ -45,4 +45,31 @@
                   "Property": "Revenue Actual"
                 }
               },
-    
+              "queryRef": "Sales.Revenue Actual",
+              "nativeQueryRef": "Revenue Actual",
+              "displayName": "Revenue"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Sales"
+                  }
+                },
+                "Property": "Revenue Actual"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    }
+  }
+}
