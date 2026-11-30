@@ -45,4 +45,31 @@
                   "Property": "Trend Deviation"
                 }
               },
-     
+              "queryRef": "Sales.Trend Deviation",
+              "nativeQueryRef": "Trend Deviation",
+              "displayName": "Deviation"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Date"
+                  }
+                },
+                "Property": "Month Start"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    }
+  }
+}
