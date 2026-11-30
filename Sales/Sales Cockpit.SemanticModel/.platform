@@ -3,4 +3,9 @@
   "metadata": {
     "type": "SemanticModel",
     "displayName": "Sales Cockpit"
-  
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0e61555a-b80a-4a6b-83e5-adb8ac443a53"
+  }
+}
