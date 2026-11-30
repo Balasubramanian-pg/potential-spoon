@@ -1,1 +1,2 @@
-/// Folder that holds the CSV files of the sample data. Point this to the "data" folder of the download, then 
+/// Folder that holds the CSV files of the sample data. Point this to the "data" folder of the download, then refresh.
+expression DataFolder = "C:\SalesCockpit\data" meta [IsParameterQuery=true, Type="Text", IsParameter
