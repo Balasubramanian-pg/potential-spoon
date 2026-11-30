@@ -7,4 +7,11 @@
     "z": 27000,
     "height": 900,
     "width": 1300,
-    "
+    "tabOrder": 9600
+  },
+  "visualGroup": {
+    "displayName": "Filterpanel",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}
