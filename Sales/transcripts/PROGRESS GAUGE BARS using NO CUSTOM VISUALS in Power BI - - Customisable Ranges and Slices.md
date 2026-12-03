@@ -327,4 +327,168 @@ Source: https://www.youtube.com/watch?v=PrAeLyQzSUc
 
 **[6:46]** going to go to the reference line we're
 
-**[6:48]** going to add the line 
+**[6:48]** going to add the line and we're going to
+
+**[6:49]** choose a constant line to add here and
+
+**[6:53]** under the value we're going to choose
+
+**[6:56]** conditional formatting and then from
+
+**[6:57]** here we're going to base the field value
+
+**[7:00]** on that progress so as you can see what
+
+**[7:03]** it will do is it will add this line in
+
+**[7:05]** here so it's giving us 100% which is
+
+**[7:07]** like at the very end of our rag I'm just
+
+**[7:10]** going to make it a little bit more
+
+**[7:11]** prominent so make it black make it
+
+**[7:14]** solids and make it not transparent and
+
+**[7:17]** we're just going to add a data label on
+
+**[7:19]** it so we're going to
+
+**[7:21]** say the data or the style of it should
+
+**[7:24]** be either the name so the Target or both
+
+**[7:29]** just going to rename that
+
+**[7:31]** into
+
+**[7:35]** progress there we go so if we choose a
+
+**[7:38]** different month here there we go so as
+
+**[7:40]** you can see it shows you where that
+
+**[7:42]** progress is against the rag bar and it
+
+**[7:45]** gives you the percentage on the data
+
+**[7:46]** label which is super handy now what I
+
+**[7:49]** really really like about this solution
+
+**[7:51]** is that it's super flexible with um kind
+
+**[7:55]** of how you visualize it because it's
+
+**[7:56]** using a sort of default visual so for
+
+**[7:59]** example example at the moment like it's
+
+**[8:01]** using a horizontal stack to bar chart
+
+**[8:04]** but I believe if you just convert this
+
+**[8:06]** into a stacked one it gives you kind of
+
+**[8:09]** the same effects so it gives you your
+
+**[8:12]** progress against rag so it's giving you
+
+**[8:14]** green Amber and red and then the
+
+**[8:16]** progress bar or the progress line the
+
+**[8:19]** same way that you would see it on the
+
+**[8:20]** sideways version another thing that you
+
+**[8:22]** can customize here are the number of
+
+**[8:24]** thresholds that you want in your gauge
+
+**[8:27]** so for example and just in this instance
+
+**[8:30]** we had our scenario to be showing the
+
+**[8:33]** red Amber and green values but you might
+
+**[8:36]** instead for example want to add a
+
+**[8:39]** different color or maybe you have more
+
+**[8:41]** thresholds than this and in which case
+
+**[8:44]** you just simply make sure you add
+
+**[8:46]** another measure and change a different
+
+**[8:48]** color and it will just you be able to
+
+**[8:50]** just use it here as long as all of those
+
+**[8:52]** measures add up to 100% it should kind
+
+**[8:56]** of match up or be correct datawise
+
+**[8:59]** another thing is that the thresholds
+
+**[9:02]** that you have so for example here in our
+
+**[9:05]** chart doesn't need to be all equally
+
+**[9:08]** distributed so for example the moment
+
+**[9:10]** each of these measures are 33% because
+
+**[9:14]** it's like 100% divided by three however
+
+**[9:17]** let's say you have a bigger tolerance
+
+**[9:19]** and you might want your green to be up
+
+**[9:22]** to
+
+**[9:23]** 50% we'll change the Amber to
+
+**[9:26]** 25 and then the red to
+
+**[9:31]** 25 so as you can see as long as your
+
+**[9:34]** sections add up to 100% you can adjust
+
+**[9:37]** kind of how big those thresholds are or
+
+**[9:39]** how many thresholds you might want to
+
+**[9:41]** use and that's really it for this video
+
+**[9:44]** I hope you now know how easy it is to
+
+**[9:46]** create something like a progress gauge
+
+**[9:49]** charts in powerbi thanks for watching as
+
+**[9:51]** usual give this video a like if you
+
+**[9:53]** found it useful give it a dislike if you
+
+**[9:55]** didn't so to do better for next time ask
+
+**[9:57]** your questions in the comment section
+
+**[9:58]** box below so I can help you and you can
+
+**[10:00]** help others if you like this video we
+
+**[10:02]** have a patron page where you can support
+
+**[10:04]** the channel and get exclusive perks like
+
+**[10:06]** Early Access demo files and credits at
+
+**[10:08]** the end of these videos thanks again for
+
+**[10:09]** watching and see you in the next one
+
+**[10:11]** bye-bye
