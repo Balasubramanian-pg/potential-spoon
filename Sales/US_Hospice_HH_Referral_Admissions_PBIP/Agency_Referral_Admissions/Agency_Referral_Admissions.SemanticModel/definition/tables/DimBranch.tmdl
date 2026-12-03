@@ -28,4 +28,33 @@ table DimBranch
 
 	column region
 		dataType: string
-		lineageTag: b568a191-7b68-4a28-8df9-c53
+		lineageTag: b568a191-7b68-4a28-8df9-c539feed1c89
+		summarizeBy: none
+		sourceColumn: region
+
+	column monthlyAdmitTarget
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 936d1919-5ad9-4560-9875-7c8c8bfd89b6
+		summarizeBy: sum
+		sourceColumn: monthlyAdmitTarget
+
+	column clinicalCapacityPct
+		dataType: int64
+		formatString: 0
+		lineageTag: f39d7f86-f356-4770-a45b-d2af38e2e9dc
+		summarizeBy: average
+		sourceColumn: clinicalCapacityPct
+
+	column nursingFte
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 2df31a07-a319-4e4a-a08a-e13e19d59f8f
+		summarizeBy: sum
+		sourceColumn: nursingFte
+
+	partition DimBranch-CSV = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\A
