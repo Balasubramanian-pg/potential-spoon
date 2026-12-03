@@ -157,4 +157,84 @@ Source: https://www.youtube.com/watch?v=3WmkDb1eUE0
 
 **[3:42]** end we'll be giving it as a LS as
 
-**[3:46]** performance unde
+**[3:46]** performance underscore level now from we
+
+**[3:50]** want it from the employees table so
+
+**[3:53]** employe is here now let's run this
+
+**[3:57]** query so we got our output so we have
+
+**[4:00]** employee ID name performance rating
+
+**[4:03]** salary and performance level we have
+
+**[4:06]** classified it into top performer good
+
+**[4:08]** performer and others now if we see Alis
+
+**[4:12]** has performance rating excellent and
+
+**[4:14]** salary 8,000 so we are considering it as
+
+**[4:17]** a top
+
+**[4:18]** performer now Bob has a performance
+
+**[4:21]** rating good and salary 6,000 so it will
+
+**[4:25]** come under good performance then Charlie
+
+**[4:28]** performance rating average and salary is
+
+**[4:30]** 4,000 so it's coming as others in this
+
+**[4:34]** way we have classified all the 10
+
+**[4:36]** records so this is the
+
+**[4:39]** output we
+
+**[4:40]** wanted okay so this is how we have
+
+**[4:43]** solved it we used Cas statement and we
+
+**[4:46]** have saved it as performance underscore
+
+**[4:48]** level in the case statement we used the
+
+**[4:50]** when statement to classify into top
+
+**[4:54]** performer good performer than others and
+
+**[4:57]** we are using end because both this
+
+**[5:00]** condition right performance rating equal
+
+**[5:02]** to excellent and salary greater than
+
+**[5:05]** 7,000 both needs to be true then only
+
+**[5:08]** we'll be classifying it as a top
+
+**[5:10]** performer then same in the second case
+
+**[5:14]** as well both performance rating equal to
+
+**[5:17]** good and salary greater than 5,000
+
+**[5:19]** should be true then only we'll be
+
+**[5:21]** considering it as good performer others
+
+**[5:25]** else will be putting it under the
+
+**[5:28]** category others
+
+**[5:30]** I hope you got the idea how we solved it
+
+**[5:33]** using cash
+
+**[5:35]** statement thank you we'll see you in the
+
+**[5:37]** next video
