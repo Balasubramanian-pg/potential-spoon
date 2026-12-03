@@ -100,4 +100,64 @@
             },
             {
               "field": {
-        
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Preventable Revenue at Risk"
+                }
+              },
+              "queryRef": "FactReferrals.Preventable Revenue at Risk",
+              "nativeQueryRef": "Preventable Revenue at Risk",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Intake SLA & Auth Turnaround Bottleneck Matrix by Payer'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Auth hours, median days to SOC, non-admit rate, and preventable revenue at risk'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
