@@ -118,4 +118,62 @@ with tab2:
     with col_r2:
         recalls_df = data['fda_recalls']
         st.markdown("**Recent Enforcements Table**")
-        st.dataframe(recalls_df[['recall_number', 'classification
+        st.dataframe(recalls_df[['recall_number', 'classification', 'recalling_firm', 'reason_for_recall', 'status', 'distribution_pattern']], use_container_width=True)
+
+# Tab 3: CDC Chronic Disease
+with tab3:
+    st.subheader("🩺 CDC Chronic Disease Indicators (Socrata Open API)")
+    st.markdown("Epidemiological chronic health markers across US states from `data.cdc.gov`.")
+    
+    col_c1, col_c2 = st.columns([1, 2])
+    with col_c1:
+        fig_cdc = px.pie(
+            data['cdc_summary'],
+            names="topic",
+            values="indicator_count",
+            title="Chronic Disease Focus Areas",
+            hole=0.4
+        )
+        st.plotly_chart(fig_cdc, use_container_width=True)
+
+    with col_c2:
+        cdc_df = data['cdc_chronic']
+        st.dataframe(cdc_df[['location_desc', 'topic', 'question', 'data_value', 'data_value_unit']].dropna().head(20), use_container_width=True)
+
+# Tab 4: Hospice Demographics
+with tab4:
+    st.subheader("🏥 California Inpatient Hospice Care Demographics")
+    trends_df = data['trends']
+    fig_trends = px.bar(
+        trends_df,
+        x="year",
+        y="total_discharges",
+        color="hospice_type",
+        barmode="group",
+        title="Annual Discharges by Hospice Care Type (Home vs Facility)",
+        labels={"total_discharges": "Discharges", "year": "Year", "hospice_type": "Type"},
+        template="plotly_white"
+    )
+    st.plotly_chart(fig_trends, use_container_width=True)
+
+    demo_df = data['demo']
+    selected_demo = st.selectbox("Select Demographic Group", [d for d in demo_df['demographics'].unique() if d != 'PatientCounty'])
+    grouped_sub = demo_df[demo_df['demographics'] == selected_demo].groupby('subgroup')['total_patients'].sum().reset_index()
+    fig_demo = px.bar(grouped_sub.sort_values(by="total_patients", ascending=False), x="subgroup", y="total_patients", title=f"Distribution by {selected_demo}")
+    st.plotly_chart(fig_demo, use_container_width=True)
+
+# Tab 5: County Utilization
+with tab5:
+    st.subheader("🗺️ California County-Level Hospice Care Utilization")
+    county_df = data['county']
+    fig_county = px.bar(
+        county_df.head(15),
+        x="total_county_discharges",
+        y="county_name",
+        orientation="h",
+        title="Top 15 California Counties by Total Hospice Discharges",
+        color="total_county_discharges",
+        color_continuous_scale="Blues"
+    )
+    fig_county.update_layout(yaxis=dict(autorange="reversed"))
+    st.plotly_chart(fig_county, use_container_width=True)
