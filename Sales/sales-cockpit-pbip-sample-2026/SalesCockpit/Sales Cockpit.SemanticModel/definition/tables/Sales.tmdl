@@ -355,4 +355,316 @@ table Sales
 			        IF (
 			            Direction = "Top",
 			            Above & " of " & Total & " product groups above " & [Comparison Label],
-			            Below & " of " & Total & " product groups below " & [Comparison Lab
+			            Below & " of " & Total & " product groups below " & [Comparison Label]
+			        )
+			    )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 9bc8cf0b-4468-4d17-ac2e-e35c6c8c2513
+
+	/// Actual revenue as a compact label: M EUR, k EUR or EUR depending on size.
+	measure 'Revenue Actual Label' =
+			-- WHAT:  "431.2M €", "820k €" or "725 €" - one string, picks the unit by size.
+			-- ADAPT: change "€" and the thresholds here; the KPI cards carry the same logic inline.
+			VAR Amount = [Revenue Actual]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Amount ),         BLANK (),
+			        ABS ( Amount ) >= 1000000,  FORMAT ( Amount / 1000000, "#,##0.0", "en-US" ) & "M €",
+			        ABS ( Amount ) >= 1000,     FORMAT ( Amount / 1000, "#,##0", "en-US" ) & "k €",
+			                                    FORMAT ( Amount, "#,##0", "en-US" ) & " €"
+			    )
+		displayFolder: 7 Page - Titles & subtitles
+		lineageTag: 1da80ec7-2502-43ef-b0cd-464a7ef4c327
+
+	/// Bullet chart as an SVG data URL for the image column of the customer table: grey track = comparison, coloured bar = actual, label in percent. All visible rows share one scale (max of actual/comparison), so bar lengths are comparable.
+	measure 'Bullet Chart Customers' =
+			-- WHAT:  one bullet bar per row: grey track = comparison, coloured bar = actual, tick at 100 %.
+			-- HOW:   returned as a data URL, so the column needs Data category = Image URL in the model.
+			--        Inside a data URL '#' must be written %23 and '%' must be written %25.
+			-- SCALE: the largest actual or comparison among the VISIBLE rows fills the full 200 px,
+			--        so all bars of one table are comparable.
+			-- ADAPT: swap 'Customer'[Customer Name] for another field; colours are the two %23 codes.
+			VAR Actual     = [Revenue Actual]
+			VAR Reference  = [Comparison Value]
+			VAR VisibleRows    = FILTER ( ALLSELECTED ( 'Customer'[Customer Name] ), NOT ISBLANK ( [Revenue Actual] ) )
+			VAR ScaleMax   = MAXX ( VisibleRows, MAX ( [Revenue Actual], [Comparison Value] ) )
+			VAR TrackWidth = 200
+			VAR RefLength  = TrackWidth * DIVIDE ( Reference, ScaleMax )
+			VAR ActLength  = TrackWidth * DIVIDE ( Actual, ScaleMax )
+			VAR Ratio      = DIVIDE ( Actual, Reference )
+			VAR BarColor   = IF ( Ratio >= 1, "%2336A063", "%23E25C5C" )
+			VAR Label      = FORMAT ( Ratio * 100, "0.0", "en-US" ) & " %25"
+			RETURN
+			    IF (
+			        ISBLANK ( Ratio ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,"
+			            & "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 285 26'>"
+			            & "<rect x='2' y='7' width='" & ROUND ( RefLength, 1 ) & "' height='12' rx='6' fill='%23E5E7EB'/>"
+			            & "<rect x='2' y='9' width='" & ROUND ( ActLength, 1 ) & "' height='8' rx='4' fill='" & BarColor & "'/>"
+			            & "<line x1='" & ROUND ( 2 + RefLength, 1 ) & "' y1='2' x2='" & ROUND ( 2 + RefLength, 1 )
+			            & "' y2='24' stroke='%23242424' stroke-width='1.5'/>"
+			            & "<text x='283' y='19' text-anchor='end' font-family='Segoe UI' font-size='14' font-weight='600' fill='"
+			            & BarColor & "'>" & Label & "</text>"
+			            & "</svg>"
+			    )
+		displayFolder: 8 Page - Ranking tables
+		lineageTag: ec598d6f-6a30-4f8a-8a0f-72fedf99541e
+		dataCategory: ImageUrl
+
+	/// Bullet chart as an SVG data URL for the image column of the product table. Same construction as the customer bullet.
+	measure 'Bullet Chart Products' =
+			-- WHAT:  same as [Bullet Chart Customers], scaled over the visible product groups.
+			VAR Actual     = [Revenue Actual]
+			VAR Reference  = [Comparison Value]
+			VAR VisibleRows    = FILTER ( ALLSELECTED ( 'Product'[Product Group] ), NOT ISBLANK ( [Revenue Actual] ) )
+			VAR ScaleMax   = MAXX ( VisibleRows, MAX ( [Revenue Actual], [Comparison Value] ) )
+			VAR TrackWidth = 200
+			VAR RefLength  = TrackWidth * DIVIDE ( Reference, ScaleMax )
+			VAR ActLength  = TrackWidth * DIVIDE ( Actual, ScaleMax )
+			VAR Ratio      = DIVIDE ( Actual, Reference )
+			VAR BarColor   = IF ( Ratio >= 1, "%2336A063", "%23E25C5C" )
+			VAR Label      = FORMAT ( Ratio * 100, "0.0", "en-US" ) & " %25"
+			RETURN
+			    IF (
+			        ISBLANK ( Ratio ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,"
+			            & "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 285 26'>"
+			            & "<rect x='2' y='7' width='" & ROUND ( RefLength, 1 ) & "' height='12' rx='6' fill='%23E5E7EB'/>"
+			            & "<rect x='2' y='9' width='" & ROUND ( ActLength, 1 ) & "' height='8' rx='4' fill='" & BarColor & "'/>"
+			            & "<line x1='" & ROUND ( 2 + RefLength, 1 ) & "' y1='2' x2='" & ROUND ( 2 + RefLength, 1 )
+			            & "' y2='24' stroke='%23242424' stroke-width='1.5'/>"
+			            & "<text x='283' y='19' text-anchor='end' font-family='Segoe UI' font-size='14' font-weight='600' fill='"
+			            & BarColor & "'>" & Label & "</text>"
+			            & "</svg>"
+			    )
+		displayFolder: 8 Page - Ranking tables
+		lineageTag: b88f4815-0323-4ba3-8046-18a03df40081
+		dataCategory: ImageUrl
+
+	/// Rank of the customer by target achievement - ascending for Bottom (worst first), descending for Top. Blank outside the top 5, so a visual-level filter 'is not blank' keeps exactly 5 rows. Sorting the table by this measure follows the slicer automatically.
+	measure 'Rank Customers' =
+			-- WHAT:  1..5 for the five customers to show, blank for everyone else.
+			-- HOW:   RANKX over ALLSELECTED (page slicers apply, the row itself does not). Direction follows
+			--        the Top/Bottom slicer, so the table can always sort ascending on this measure.
+			-- USED:  the table has a visual-level filter "Rank Customers is not blank" = Top 5.
+			-- ADAPT: change the 5 for a longer list; swap 'Customer'[Customer Name] for another field.
+			VAR Direction = SELECTEDVALUE ( 'Ranking Customers'[Direction], "Bottom" )
+			VAR MemberList =
+			    FILTER ( ALLSELECTED ( 'Customer'[Customer Name] ), NOT ISBLANK ( [Target Achievement] ) )
+			VAR RankValue =
+			    IF (
+			        Direction = "Top",
+			        RANKX ( MemberList, [Target Achievement], , DESC, DENSE ),
+			        RANKX ( MemberList, [Target Achievement], , ASC, DENSE )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( [Target Achievement] ) && RankValue <= 5, RankValue )
+		formatString: 0
+		displayFolder: 8 Page - Ranking tables
+		lineageTag: a4e22ec7-c4ee-4ed1-bb1c-3dac438bd9d3
+
+	/// Rank of the product group by target achievement, same construction as the customer rank but driven by the second Top/Bottom slicer (Ranking Products).
+	measure 'Rank Products' =
+			-- WHAT:  same as [Rank Customers], for product groups and the second Top/Bottom slicer.
+			VAR Direction = SELECTEDVALUE ( 'Ranking Products'[Direction], "Bottom" )
+			VAR MemberList =
+			    FILTER ( ALLSELECTED ( 'Product'[Product Group] ), NOT ISBLANK ( [Target Achievement] ) )
+			VAR RankValue =
+			    IF (
+			        Direction = "Top",
+			        RANKX ( MemberList, [Target Achievement], , DESC, DENSE ),
+			        RANKX ( MemberList, [Target Achievement], , ASC, DENSE )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( [Target Achievement] ) && RankValue <= 5, RankValue )
+		formatString: 0
+		displayFolder: 8 Page - Ranking tables
+		lineageTag: 91e698a0-f7b9-4381-ba5c-1fc656d72564
+
+	/// Caption of the 'Region' chip, with a dot when a filter is active.
+	measure 'Filter Chip Caption Region' = "REGION" & IF ( ISFILTERED ( 'Customer'[Region] ), "  ●", "" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: bd6b8efb-4b5c-4f5e-a218-9711afd17968
+
+	/// Fill colour of the 'Region' chip in the filter panel: green when filtered, white otherwise.
+	measure 'Filter Chip Fill Region' = IF ( ISFILTERED ( 'Customer'[Region] ), "#86EFAC", "#FFFFFF" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: 5344a966-3eb1-4bc6-9327-d29c471c9965
+
+	/// Caption of the 'Product group' chip, with a dot when a filter is active.
+	measure 'Filter Chip Caption Product Group' = "PRODUCT GROUP" & IF ( ISFILTERED ( 'Product'[Product Group] ), "  ●", "" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: 7f383694-462d-4c5d-87a5-a61a0beca065
+
+	/// Fill colour of the 'Product group' chip in the filter panel: green when filtered, white otherwise.
+	measure 'Filter Chip Fill Product Group' = IF ( ISFILTERED ( 'Product'[Product Group] ), "#86EFAC", "#FFFFFF" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: 8df8afaf-9904-47e9-811a-e85a6e315ff0
+
+	/// Caption of the 'Customer' chip, with a dot when a filter is active.
+	measure 'Filter Chip Caption Customer' = "CUSTOMER" & IF ( ISFILTERED ( 'Customer'[Customer Name] ), "  ●", "" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: a6916c1f-5ee5-48d2-b230-21fb4aa11ce7
+
+	/// Fill colour of the 'Customer' chip in the filter panel: green when the field is filtered, white otherwise.
+	measure 'Filter Chip Fill Customer' = IF ( ISFILTERED ( 'Customer'[Customer Name] ), "#86EFAC", "#FFFFFF" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: 5ea55ac7-374b-40e1-a743-e270c11dcd79
+
+	/// Caption of the 'Account manager' chip, with a dot when a filter is active.
+	measure 'Filter Chip Caption Account Manager' = "ACCOUNT MANAGER" & IF ( ISFILTERED ( 'Account Manager'[Manager Name] ), "  ●", "" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: 7081317a-dbbe-4402-be56-21bf5c8ec9f0
+
+	/// Fill colour of the 'Account manager' chip in the filter panel: green when filtered, white otherwise.
+	measure 'Filter Chip Fill Account Manager' = IF ( ISFILTERED ( 'Account Manager'[Manager Name] ), "#86EFAC", "#FFFFFF" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: e26d7902-35cb-492b-b2dc-c8a571a8dbf3
+
+	/// Caption of the 'Order type' chip, with a dot when a filter is active.
+	measure 'Filter Chip Caption Order Type' = "ORDER TYPE" & IF ( ISFILTERED ( 'Orders'[Order Type] ), "  ●", "" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: bcada96f-ea47-49be-878a-6ca350274f95
+
+	/// Fill colour of the 'Order type' chip in the filter panel: green when filtered, white otherwise.
+	measure 'Filter Chip Fill Order Type' = IF ( ISFILTERED ( 'Orders'[Order Type] ), "#86EFAC", "#FFFFFF" )
+		displayFolder: 9 Page - Filter panel
+		lineageTag: 6255a573-8af2-4fc9-8400-35a6b3e28cb4
+
+	/// HTML Content card 'Revenue': actual vs plan and vs prior year with a progress ring and a sparkline of the months so far. Returns a complete HTML/SVG string for the HTML Content custom visual.
+	measure 'KPI Card Revenue' =
+			-- WHAT:  the first card. Big number = actual, ring = actual / plan, two rows = vs plan and
+			--        vs prior year, sparkline = actual per month of the current year up to today.
+			-- ADAPT: swap [Revenue Actual] / [Plan Same Window] / [Prior Year Same Window] for any
+			--        other trio (e.g. margin); the caption is the literal "REVENUE" in the Header VAR.
+			-- ---------------------------------------------------------------- numbers
+			VAR Anchor       = [Anchor Date]
+			VAR AnchorYear   = YEAR ( Anchor )
+			VAR CurrentMonth = DATE ( AnchorYear, MONTH ( Anchor ), 1 )
+			VAR Actual       = [Revenue Actual]
+			VAR Plan         = [Plan Same Window]
+			VAR PriorYear    = [Prior Year Same Window]
+			VAR DeltaPlan    = Actual - Plan
+			VAR DeltaPY      = Actual - PriorYear
+			VAR RatioPlan    = DIVIDE ( Actual, Plan )
+			VAR GrowthPY     = DIVIDE ( Actual, PriorYear ) - 1
+			VAR ColorPlan    = IF ( RatioPlan >= 1, "#36A063", "#E25C5C" )
+			VAR ColorPY      = IF ( GrowthPY >= 0, "#36A063", "#E25C5C" )
+			-- ---------------------------------------------------------------- compact number texts
+			VAR PlanText =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Plan ),            "–",
+			        ABS ( Plan ) >= 10000000,    FORMAT ( Plan / 1000000, "#,##0", "en-US" ) & "M €",
+			        ABS ( Plan ) >= 1000000,     FORMAT ( Plan / 1000000, "#,##0.0", "en-US" ) & "M €",
+			        ABS ( Plan ) >= 1000,        FORMAT ( Plan / 1000, "#,##0", "en-US" ) & "k €",
+			                                     FORMAT ( Plan, "#,##0", "en-US" ) & " €"
+			    )
+			VAR PriorYearText =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( PriorYear ),          "–",
+			        ABS ( PriorYear ) >= 10000000,  FORMAT ( PriorYear / 1000000, "#,##0", "en-US" ) & "M €",
+			        ABS ( PriorYear ) >= 1000000,   FORMAT ( PriorYear / 1000000, "#,##0.0", "en-US" ) & "M €",
+			        ABS ( PriorYear ) >= 1000,      FORMAT ( PriorYear / 1000, "#,##0", "en-US" ) & "k €",
+			                                        FORMAT ( PriorYear, "#,##0", "en-US" ) & " €"
+			    )
+			VAR DeltaPlanText =
+			    IF ( DeltaPlan < 0, "−", "+" )
+			        & SWITCH (
+			            TRUE (),
+			            ABS ( DeltaPlan ) >= 10000000,  FORMAT ( ABS ( DeltaPlan ) / 1000000, "#,##0", "en-US" ) & "M €",
+			            ABS ( DeltaPlan ) >= 1000000,   FORMAT ( ABS ( DeltaPlan ) / 1000000, "#,##0.0", "en-US" ) & "M €",
+			            ABS ( DeltaPlan ) >= 1000,      FORMAT ( ABS ( DeltaPlan ) / 1000, "#,##0", "en-US" ) & "k €",
+			                                            FORMAT ( ABS ( DeltaPlan ), "#,##0", "en-US" ) & " €"
+			        )
+			        & " · " & FORMAT ( RatioPlan, "0 %", "en-US" )
+			VAR DeltaPYText =
+			    IF ( DeltaPY < 0, "−", "+" )
+			        & SWITCH (
+			            TRUE (),
+			            ABS ( DeltaPY ) >= 10000000,  FORMAT ( ABS ( DeltaPY ) / 1000000, "#,##0", "en-US" ) & "M €",
+			            ABS ( DeltaPY ) >= 1000000,   FORMAT ( ABS ( DeltaPY ) / 1000000, "#,##0.0", "en-US" ) & "M €",
+			            ABS ( DeltaPY ) >= 1000,      FORMAT ( ABS ( DeltaPY ) / 1000, "#,##0", "en-US" ) & "k €",
+			                                          FORMAT ( ABS ( DeltaPY ), "#,##0", "en-US" ) & " €"
+			        )
+			        & " · " & IF ( GrowthPY < 0, "−", "+" ) & FORMAT ( ABS ( GrowthPY ), "0 %", "en-US" )
+			-- ---------------------------------------------------------------- sparkline data
+			-- One point per month of the current year up to the current month. x spreads 12 months over
+			-- 264 px, y scales the largest month to 44 px above the baseline at y = 188.
+			VAR Months =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Month Start] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'Date'[Year] = AnchorYear,
+			        'Date'[Month Start] <= CurrentMonth
+			    )
+			VAR MonthValues =
+			    ADDCOLUMNS (
+			        Months,
+			        "@value",
+			            VAR ThisMonth = 'Date'[Month Start]
+			            RETURN CALCULATE ( [Revenue Actual], REMOVEFILTERS ( 'Date' ), 'Date'[Month Start] = ThisMonth )
+			    )
+			VAR MaxValue = MAXX ( MonthValues, [@value] )
+			VAR Points =
+			    CONCATENATEX (
+			        MonthValues,
+			        FORMAT ( 2 + ( MONTH ( 'Date'[Month Start] ) - 1 ) * 264 / 11, "0.0", "en-US" )
+			            & "," & FORMAT ( 188 - DIVIDE ( [@value], MaxValue ) * 44, "0.0", "en-US" ),
+			        " ", 'Date'[Month Start], ASC
+			    )
+			VAR TodayX = FORMAT ( 2 + ( MONTH ( CurrentMonth ) - 1 ) * 264 / 11, "0.0", "en-US" )
+			VAR TodayY =
+			    FORMAT (
+			        188 - DIVIDE ( MAXX ( FILTER ( MonthValues, 'Date'[Month Start] = CurrentMonth ), [@value] ), MaxValue ) * 44,
+			        "0.0", "en-US"
+			    )
+			-- ---------------------------------------------------------------- SVG building blocks
+			VAR Header =
+			    "<text x='0' y='11' font-size='10' font-weight='600' letter-spacing='0.8' fill='#909090'>REVENUE</text>"
+			        & "<text x='0' y='50' font-size='30' font-weight='700' fill='#242424'>"
+			        & FORMAT ( Actual / 1000000, "#,##0", "en-US" )
+			        & "<tspan font-size='14' font-weight='600' fill='#909090' dx='3'>M €</tspan></text>"
+			VAR Ring =
+			    -- grey track, coloured arc up to 100 %, a second darker arc for the part above 100 %
+			    "<circle cx='236' cy='38' r='24' fill='none' stroke='#E5E7EB' stroke-width='6'/>"
+			        & IF (
+			            RatioPlan > 0,
+			            "<circle cx='236' cy='38' r='24' fill='none' stroke='" & ColorPlan & "' stroke-width='6'"
+			                & " stroke-linecap='round' pathLength='100' stroke-dasharray='"
+			                & FORMAT ( MIN ( RatioPlan, 1 ) * 100, "0.0", "en-US" ) & " 100' transform='rotate(-90 236 38)'/>",
+			            ""
+			        )
+			        & IF (
+			            RatioPlan > 1,
+			            "<circle cx='236' cy='38' r='30' fill='none' stroke='#0C2E1B' stroke-width='3'"
+			                & " stroke-linecap='round' pathLength='100' stroke-dasharray='"
+			                & FORMAT ( MIN ( RatioPlan - 1, 1 ) * 100, "0.0", "en-US" ) & " 100' transform='rotate(-90 236 38)'/>",
+			            ""
+			        )
+			        & "<text x='236' y='42.5' text-anchor='middle' font-size='13' font-weight='700' fill='#242424'>"
+			        & IF ( ISBLANK ( RatioPlan ), "–", FORMAT ( RatioPlan * 100, "0", "en-US" ) & "%" ) & "</text>"
+			VAR RowPlan =
+			    "<text x='0' y='86' font-size='11.5' fill='#909090'>vs plan</text>"
+			        & "<text x='66' y='86' font-size='11.5' font-weight='600' fill='#3C3C3C'>" & PlanText & "</text>"
+			        & "<text x='268' y='86' text-anchor='end' font-size='11.5' font-weight='600' fill='" & ColorPlan & "'>"
+			        & DeltaPlanText & "</text>"
+			VAR RowPriorYear =
+			    "<text x='0' y='108' font-size='11.5' fill='#909090'>vs prior yr</text>"
+			        & "<text x='66' y='108' font-size='11.5' font-weight='600' fill='#3C3C3C'>" & PriorYearText & "</text>"
+			        & "<text x='268' y='108' text-anchor='end' font-size='11.5' font-weight='600' fill='" & ColorPY & "'>"
+			        & DeltaPYText & "</text>"
+			VAR Sparkline =
+			    -- filled area + line for the months so far, dot on the current month
+			    "<polygon points='2,188 " & Points & " " & TodayX & ",188' fill='#9CA3AF' opacity='0.12'/>"
+			        & "<polyline points='" & Points & "' fill='none' stroke='#9CA3AF' stroke-width='1.8' stroke-linejoin='round'/>"
+			        & "<circle cx='" & TodayX & "' cy='" & TodayY & "' r='2.8' fill='#6B7280'/>"
+			RETURN
+			    IF (
+			        ISBLANK ( Actual ),
+			        BLANK (),
+			        [KPI Card Frame] & He
