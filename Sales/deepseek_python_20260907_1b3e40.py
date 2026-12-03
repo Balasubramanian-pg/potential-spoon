@@ -60,4 +60,34 @@ def main():
 
         # Extract heading text from the first line
         heading_line = section_lines[0]
-        heading_match = re.match(r'^##\
+        heading_match = re.match(r'^##\s+(.*)$', heading_line)
+        if not heading_match:
+            continue   # shouldn't happen
+        heading_text = heading_match.group(1).strip()
+
+        # Build safe filename
+        safe_heading = sanitize_filename(heading_text)
+        section_num = i + 1
+        new_filename = f"{chapter_display}.{section_num} {safe_heading}.md"
+        new_filepath = os.path.join(output_dir, new_filename)
+
+        # Write the section content
+        with open(new_filepath, 'w', encoding='utf-8') as f_out:
+            f_out.writelines(section_lines)
+
+        print(f"Created: {new_filepath}")
+
+        # Git add & commit this single file
+        try:
+            subprocess.check_call(['git', 'add', new_filepath])
+            commit_msg = f"Add {new_filename}"
+            subprocess.check_call(['git', 'commit', '-m', commit_msg])
+            print(f"Committed: {new_filename}")
+        except subprocess.CalledProcessError as e:
+            print(f"Git error while processing {new_filename}: {e}")
+            # You may choose to abort or continue; we continue here.
+
+    print("\nAll done.")
+
+if __name__ == "__main__":
+    main()
