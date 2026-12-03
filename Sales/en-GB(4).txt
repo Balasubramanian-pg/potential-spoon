@@ -1,0 +1,42 @@
+In this video we will look at a small
+piece of code that does an end to end
+pipeline summary for one document from
+the 20 news groups document from the 20
+news groups data set. The objective is
+to show how one document passes through
+the full pipeline. So what we have in
+the beginning is raw text.
+We will do the clean text after
+preprocessing, then we will do a TFIDF
+factor representation. And then we will
+use a classifier to predict what is the
+category of that particular document
+and compare it with the original to see
+whether the prediction is correct or
+not. So we are choosing the 7th
+document for ease or simplicity of
+demonstration. We are using the 7th
+document in the uh continuous groups
+data set, right? And then we are using
+this classifier, right? Our predicted
+label number is classified or predict
+single vector. We're using the 7th
+document. What are we doing with the
+7th document? This is our document from
+the test set. 7th document we're
+picking up and we are running a
+classifier on the 7th document on that
+single document. Now this particular
+CLF is nothing but the classifier that
+we trained earlier, right before we
+trained this classifier, which is a
+logistic regression classifier. What we
+had done was we had created our clean
+text, right, using
+simple techniques like word tognizing,
+removing, uh, punctuation marks, and
+also removing stop words. And finally,
+we had done the FIDF factorization with
+maximum features set to 3000. After
+that, we had trained a logistic
+regressio
