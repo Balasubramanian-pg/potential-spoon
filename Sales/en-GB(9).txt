@@ -1,0 +1,40 @@
+So far we've seen techniques like canny
+edge detection and Harris Connor
+detection, and Shitomasi corner
+detection, hog, etc. to extract
+features from images. In this video, we
+will see. How to take those features
+and train a machine learning model. So
+what we'll be doing is we will use raw
+pixels in the first step to train a
+logistic regression classifier and see
+what model accuracy we're getting. And
+in the second step, we will take Haw
+features and feed them into the machine
+learning classifier, logistic
+regression classifier, and train the
+model on that and see what accuracy it
+produces. So look at the code here,
+first part is raw pixel classifier. We
+are taking. It wasn't cleaning samples,
+right, and this X-ray flat was already
+created earlier if you recall. So we
+are taking this and start uh training
+set. We are splitting the training set
+into a data set, we are splitting the
+training set into, we're splitting the
+data set in training and testing, where
+the interest ratio is 80/20, right? And
+then we are training a logistic
+regression classifier on this data set,
+which is raw pixel values, right? And
+then we are looking at what is the
+prediction on the validation set, and
+this is our report that we're getting.
+The accuracy score is 91.85, and this
+is a detailed report for image, uh, for
+every label for zero, we're getting an
+F1 score of 0.96, for label one, we're
+getting an F1 score of 97, for label
+we're getting an F1 score of 89%, and
+so on
