@@ -19,4 +19,17 @@
               {
                 "textRuns": [
                   {
-                    "value": "Acute Hospita
+                    "value": "Acute Hospitals generate 54% of referrals, yet Physician Practices yield +10 pts higher conversion",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#051c2c"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Referral Channel Mix, Partner Account Quadrant Segmentation & Account Executive Territory Scorecard",
+          
