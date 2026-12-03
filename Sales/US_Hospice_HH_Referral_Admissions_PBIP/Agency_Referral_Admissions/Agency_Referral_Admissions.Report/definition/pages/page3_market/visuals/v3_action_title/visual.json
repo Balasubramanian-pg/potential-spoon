@@ -32,4 +32,32 @@
                 "textRuns": [
                   {
                     "value": "Referral Channel Mix, Partner Account Quadrant Segmentation & Account Executive Territory Scorecard",
-          
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#64748b"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
