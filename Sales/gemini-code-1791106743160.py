@@ -135,4 +135,140 @@ slides_data = [
         "header": "KNN Computational Complexity",
         "bullets": [
             "Time Complexity: O(nd + n log k)",
-            "Phase Breakdown: Distance phase (nd) combined with Isolation phase (n log k)."
+            "Phase Breakdown: Distance phase (nd) combined with Isolation phase (n log k).",
+            "Latency Impact: Exceptionally hostile toward massive matrices during inference."
+        ],
+        "notes": "Final Equation: High N (samples) or high D (dimensions) crashes the algorithm's viability in latency-sensitive environments."
+    },
+    {
+        "title": "SLIDE 14 | W7_L1_V1 | SINGULAR MODEL VULNERABILITY",
+        "header": "Transition to Ensemble Architectures",
+        "bullets": [
+            "Single-Point Vulnerability: Deploying singular models—whether eager trees or lazy neighbors—inherently exposes predictive architectures to fatal single-point vulnerabilities."
+        ],
+        "notes": "Transition: We move from individual algorithms to the meta-architectures used to stabilize them. Welcome to Ensemble Learning."
+    },
+    {
+        "title": "SLIDE 15 | W7_L1_V1 | THE SINGULAR ORACLE VULNERABILITY",
+        "header": "The Singular Oracle Problem",
+        "bullets": [
+            "Isolated Oracle: A singular, highly complex predictive model acts as an isolated oracle burdened by unchecked statistical blind spots.",
+            "Overfitting Risk: Relying on one classifier guarantees vulnerability to data variance and localized overfitting anomalies."
+        ],
+        "notes": "The Flaw: Like trusting a single doctor's diagnosis for open-heart surgery. It is statistically safer to seek second opinions."
+    },
+    {
+        "title": "SLIDE 16 | W7_L1_V1 | THE ENSEMBLE MECHANISM",
+        "header": "The Wisdom of Crowds",
+        "bullets": [
+            "Meta-Aggregation: Training multiple distinct classifiers and aggregating predictions systematically smooths out localized errors.",
+            "Empirical Resilience: Individual errors cancel out, leaving the strong, shared underlying signal intact."
+        ],
+        "notes": "Wisdom of Crowds: The errors of individual models cancel each other out, leaving the strong, shared underlying signal intact."
+    },
+    {
+        "title": "SLIDE 17 | W7_L1_V1 | ARCHITECTURAL CONSTRAINTS",
+        "header": "Core Design Constraints of Ensembles",
+        "bullets": [
+            "Algorithmic Diversity: Homogenous (all trees) vs. Heterogenous (SVM + Tree + KNN).",
+            "Aggregation Logic: Majority voting (classification) or numerical averaging (regression).",
+            "Network Topology: Trained in parallel isolation or sequential dependencies."
+        ],
+        "notes": "Design Constraints: Every ensemble method simply provides different answers to these three questions."
+    },
+    {
+        "title": "SLIDE 18 | W7_L1_V1 | THE TRADEOFF CURVE",
+        "header": "The Bias-Variance Dilemma",
+        "bullets": [
+            "High Bias: Underfitting (model is too simple to capture patterns).",
+            "High Variance: Overfitting (model is overly complex and memorizes noise).",
+            "Core Tension: Model instability is dictated mathematically by the tension between these two forces."
+        ],
+        "notes": "The Core Dilemma: High Bias = Underfitting. High Variance = Overfitting. Bagging and Boosting are specialized tactics to fix these specific regions."
+    },
+    {
+        "title": "SLIDE 19 | W7_L1_V1 | STRATEGIC SPECIALIZATION",
+        "header": "Bagging vs. Boosting Specialization",
+        "bullets": [
+            "Bagging Tactics: Constructs highly complex models and forces them to stabilize, aggressively suppressing High Variance.",
+            "Boosting Tactics: Fuses multiple weak, simplistic models to escalate capacity, aggressively suppressing High Bias."
+        ],
+        "notes": "Strategic Deployment: If your Decision Tree is overfitting, you use Bagging. If your model is underfitting, you use Boosting."
+    },
+    {
+        "title": "SLIDE 20 | W7_L1_V2 | BAGGING INTRODUCTION",
+        "header": "Bootstrap Aggregation (Bagging)",
+        "bullets": [
+            "Methodology Focus: Weaponizing the Bagging methodology against high-variance overfitting in tree-based architectures."
+        ],
+        "notes": "Transition: Zooming in specifically on Bagging and the mechanics of preventing tree-based rote memorization."
+    },
+    {
+        "title": "SLIDE 21 | W7_L1_V2 | THE DEEP TREE PATHOLOGY",
+        "header": "The Pathology of Deep Trees",
+        "bullets": [
+            "Rote Memorization: Unconstrained deep decision trees perfectly memorize both fundamental patterns and stochastic noise.",
+            "Resilience Collapse: Building hyper-specific rulesets on complete datasets destroys empirical performance on unseen vectors."
+        ],
+        "notes": "Overfitting Review: A tree with infinite depth simply memorizes every row in the database. It is not learning, it is recording."
+    },
+    {
+        "title": "SLIDE 22 | W7_L1_V2 | INFORMATIONAL STARVATION",
+        "header": "Informational Starvation via Bagging",
+        "bullets": [
+            "Restricted Access: No individual classifier is ever permitted to view the entire training matrix.",
+            "Forced Generalization: Training on disjoint subsets forces models to generalize on varied data fragments, preventing universal noise memorization."
+        ],
+        "notes": "The Bagging Solution: If a model never sees the whole picture, it cannot memorize the whole picture. It is forced to generalize."
+    },
+    {
+        "title": "SLIDE 23 | W7_L1_V2 | THE BOOTSTRAPPING PHASE",
+        "header": "Phase 1: The Bootstrapping Phase",
+        "bullets": [
+            "Random Sampling: Strictly employs random sampling with replacement to construct K unique training bags.",
+            "Duplicate & Omit: Allows specific data rows to appear multiple times in a bag while others are omitted."
+        ],
+        "notes": "Bootstrapping Mechanics: Random sampling with replacement is critical. It allows the same data row to appear multiple times in a bag."
+    },
+    {
+        "title": "SLIDE 24 | W7_L1_V2 | MODEL TRAINING",
+        "header": "Phase 2: Parallel Model Training",
+        "bullets": [
+            "Independent Training: Trains independent, unpruned classification engines exclusively on isolated bootstrapped matrices.",
+            "Perfect Parallelizability: Because Bag 1 models do not depend on Bag 2 outcomes, training processes deploy simultaneously across distributed CPU cores."
+        ],
+        "notes": "Computational Speed: Bagging is highly efficient. You can train 500 trees simultaneously on 500 different CPU cores."
+    },
+    {
+        "title": "SLIDE 25 | W7_L1_V2 | THE AGGREGATION PHASE",
+        "header": "Phase 3: Statistical Convergence",
+        "bullets": [
+            "Classification Fusion: Employs Majority Voting mode calculation.",
+            "Regression Fusion: Employs Numerical Averaging mean calculation to fuse diverse sub-model outputs."
+        ],
+        "notes": "Aggregation Logic: If 300 trees predict 'Malignant' and 200 predict 'Benign,' majority voting outputs 'Malignant.'"
+    },
+    {
+        "title": "SLIDE 26 | W7_L1_V2 | BASE ESTIMATOR SELECTION",
+        "header": "Why Decision Trees for Bagging?",
+        "bullets": [
+            "Structural Instability: Unpruned trees exhibit massive variance, making them mathematically ideal base estimators.",
+            "Maximum Stabilization Yield: Deploying bagging over models that compile fast but are notoriously unstable maximizes system stabilization."
+        ],
+        "notes": "Why Trees? Unpruned trees have massive variance. Bagging is a variance-reduction tool. They are a mathematically perfect pairing."
+    },
+    {
+        "title": "SLIDE 27 | W7_L1_V2 | SECURITY IMPLICATIONS",
+        "header": "Adversarial Robustness",
+        "bullets": [
+            "Evasion Resistance: Modifying a single coordinate instantly flips a singular tree, but ensembles require inverting hundreds of models.",
+            "Security Benefit: Extremely difficult for targeted adversarial data injections to fool 500 distinct decision trees simultaneously."
+        ],
+        "notes": "Robustness: A major security benefit. It is very hard to craft an adversarial attack that fools 500 different decision trees simultaneously."
+    },
+    {
+        "title": "SLIDE 28 | W7_L1_V2 | STRUCTURAL REDUNDANCY",
+        "header": "The Correlation Problem in Basic Bagging",
+        "bullets": [
+            "Greedy Identical Splits: If all 500 trees use the exact same root split due to a dominant feature, the ensemble creates clones rather than diverse models.",
+            "Branch Redundancy: Identical information-gain searches across overlapping bootstrap bags construct functionally identical
