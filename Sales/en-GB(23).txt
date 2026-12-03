@@ -74,4 +74,81 @@ the eigenvectors in descending order of
 the eigenvalues, the first principal
 component is the one with the highest
 eigenvalue, meaning it captures the
-most variants. So 
+most variants. So to summarise, PCA
+builds a covariance matrix to see how
+features relate. It uses eigenvectors
+to find new axes that explain variances.
+It uses eigenvalues to measure how
+important each axis is. It sorts and
+selects the most important axis, which
+is the ones with the largest
+eigenvalues, and projects the data into
+this new simpler space. Can we
+interpret principal components if so
+much transformation happens? Sometimes
+it's possible, but it's not always
+straightforward. In fact, that's one of
+the disadvantages of PCA. Principal
+components are linear combinations of
+our original features. That means that
+each principal component is made up of
+weighted sums of the original variables.
+These weights tell us how much each
+original feature contributes to the
+component. Let's say our data set has 4
+features height, weight, age, and
+income, and we perform PCA. And let's
+say the weights of the first principal
+component looks like this PC1 is equal
+to 0.6 times height plus 0.6 times
+weight plus 0.1 times age plus 0.2
+times income. This tells us that PC1
+mainly or the first principal component,
+mainly represents a combination of
+height and weight, and PC1 may thus be
+interpreted as a body size component.
+But there's a trade-off. Principal
+components are mathematically optimal,
+not necessarily intuitive. Because they
+are based only on variants, they don't
+know anything about what the features
+actually mean. Sometimes the
+combinations are hard to interpret,
+especially if all features contribute
+in a mixed or subtle way. They're also
+affected by outliers. So if we have to
+interpret principal components, then we
+generally look at the loadings of the
+PCA components, and they tell us which
+features are the most important. For
+each principal component, we visualise
+the data projected onto the principal
+components by using scatter plots of
+PC1 versus PC2 and then colouring by
+class or label, and then we also
+examine feature correlations which
+helps us understand what variance is
+being captured.
+Now let's look at some code for PCA.
+We're using a data set of handwritten
+the load digits function from Psychic
+Learn loads a data set of handwritten
+digits. It is used for classification
+pattern recognition tasks. The key
+features of the of this data set are
+that there are 1797 samples or images
+of handwritten images. There are 10
+classes, that's 09. Each data is an 8
+by 8 grade scale image. Therefore,
+there's 64 features. Uh sample, and
+each feature is a pixel value, which is
+an integer from 0 to 16 representing
+the intensity of that pixel. The target
+is the actual digit, which is 0 to 9
+that the image represents. So before
+PCA,
+the size of this data set, the shape of
+this data set is 1797.64. Now, we, this
+is a visualisation of the data set.
+This is the visualisation of the 1st 5
+label
