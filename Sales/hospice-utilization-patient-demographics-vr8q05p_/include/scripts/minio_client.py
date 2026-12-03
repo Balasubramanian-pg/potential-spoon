@@ -33,4 +33,20 @@ def upload_dataframe_to_minio(df, object_name, bucket_name='healthcare-raw', cli
         object_name,
         data=BytesIO(csv_bytes),
         length=len(csv_bytes),
-        conte
+        content_type='application/csv'
+    )
+    print(f'Uploaded {object_name} to MinIO bucket {bucket_name}.')
+
+def upload_json_to_minio(data_dict, object_name, bucket_name='healthcare-raw', client=None):
+    if client is None:
+        client = get_minio_client()
+    ensure_bucket_exists(client, bucket_name)
+    json_bytes = json.dumps(data_dict, indent=2).encode('utf-8')
+    client.put_object(
+        bucket_name,
+        object_name,
+        data=BytesIO(json_bytes),
+        length=len(json_bytes),
+        content_type='application/json'
+    )
+    print(f'Uploaded {object_name} to MinIO bucket {bucket_name}.')
