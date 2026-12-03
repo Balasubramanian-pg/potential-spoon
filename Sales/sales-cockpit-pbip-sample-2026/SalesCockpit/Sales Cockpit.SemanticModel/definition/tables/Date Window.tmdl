@@ -1,0 +1,3 @@
+/// Disconnected copy of the date column for the from-to slicer.
+/// Deliberately disconnected: a slicer on it does NOT filter the fact tables directly, only through
+/// [Window Start] / [Window End] inside the measures. That keeps the
