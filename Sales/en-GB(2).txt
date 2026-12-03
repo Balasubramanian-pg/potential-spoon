@@ -96,4 +96,104 @@ online discussion forum covering topics
 ranging from sports and politics to
 science and religion. It's widely used
 for text classification experiments
-because it offers
+because it offers a diverse, realistic
+set of text data with clear labelled
+categories. There are categories for
+atheism, graphics, electronics,
+baseball, hockey, etc. So this is a
+sample document from the 20 news Group
+data set. Uh, if you look at the data
+set down below, we will see words that
+are relevant to electronics because
+this is tagged as an electronic
+document. Electronic past documents. So
+there's words like Tesla, there's
+transformer, a computer screen. There
+are other documents that are relevant
+to the electronics field. So, hence,
+this particular document is classified
+as an electronic document, and this is
+basically messages from the online
+discussion forum that's related to
+electronics. Like this, there are
+several other categories like, uh,
+graphics, baseball, hockey, etc. the 20
+distinct categories of documents.
+We're loading the data set here,
+getting the data set from the SK Learn
+data set library, and the next thing is
+to notice here is the. NLTK libraries
+that we are importing. NLTK stands for
+Natural Language Toolit. It's a popular
+open source Python library designed to
+work with human language data. NLTK is
+used to organise text, which is to
+split sentences and words, remove stop
+words, which is common words like the,
+is, and, and, tag parts of speech as
+noun, verb, adjective, etc. Stem or
+lematize words, which is to reduce
+words to their root forms, parse
+grammar, which is to understand the
+sentence structure, and several other
+utilities. Very popular library for, uh,
+NLP NLTK's Word tokenize uses the punct
+tokenizer. Punct is an unsupervised
+model trained on a large corpora like
+English texts from several sources to
+learn how to split sentences and words
+accurately. Stop words is a corpus
+provided by NLPK containing common
+words in many languages that often
+carry little unique meaning for tasks
+like classification. It's a predefined
+list compiled from several linguistic
+sources. We can also change the
+dictionary that we're using, so we'll
+be referring to a different set of
+stopwords or language resources if we
+choose to do so. Now, downloading some
+required NLTK resources in this
+particular piece of code. And finally,
+we are now ready to load and inspect
+the 20 news group data set. So this is
+the API fetch 20 news groups that helps
+us load the data set into the news
+groups variable. We are printing the
+data set shape. The output is 18846 and
+2, which is about 18,000 and 19,000
+lines of records, and there is the
+first record is the, the first feature
+of the column is the text itself, and
+the second one is the Uh, category or
+the label for each document. Here are
+the sample rows. Here are the sample.
+Here is what the data set looks like.
+This is the shape of the data set that
+we just saw, and these are the target
+categories. That's why it's called 20
+news groups, right? And some sample
+rows, the 1st 3 sample rows. This is
+the first document, and the target is
+and class is 10, which means that
+document has got to do with hockey.
+This is the second document, and the
+target class is 3, which means it's got
+to do with hardware. Right, so this is
+how our data set looks like. Now, we're
+performing some basic text cleaning on
+the 20 newsgroup data set.
+We have a function, clean text that
+we're defining that it does 3 or 4
+things here. The first one is it does
+word tokenizing, which is breaking
+sentences into individual words. Then
+it converts all the special characters,
+numbers, punctuations, etc. and we're
+keeping only the alphabetic words. And
+the third thing it does is removing
+stop words, right? Like the
+prepositions, conjunctions, etc. is
+getting removed here. And finally, it's
+joining all these into the clean
+sentenc
