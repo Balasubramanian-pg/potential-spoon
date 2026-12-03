@@ -262,4 +262,78 @@
     <div class="grid-cell">
       <div class="cell-index">05 Engineering</div>
       <div class="visual-anchor">
-        <svg width="24" height="24" viewBox="0 0 2
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--crimson)" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+      <div class="cell-title">Feature Derivation</div>
+      <ul class="detail-list">
+        <li>Mean Arterial Pressure (MAP) calculation</li>
+        <li>Log transform: Creatinine, Urea</li>
+        <li>StandardScaler robust normalization</li>
+      </ul>
+    </div>
+
+    <!-- PHASE 6 -->
+    <div class="grid-cell">
+      <div class="cell-index">06 Baseline</div>
+      <div class="visual-anchor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--crimson)" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="cell-title">Logistic Regression</div>
+      <ul class="detail-list">
+        <li>L2 regularized fit on clean train set</li>
+        <li>Coefficient extraction (<span class="highlight">95% CI</span>)</li>
+        <li>Log-Odds clinical interpretation</li>
+      </ul>
+    </div>
+
+    <!-- PHASE 7 -->
+    <div class="grid-cell">
+      <div class="cell-index">07 Refinement</div>
+      <div class="visual-anchor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--crimson)" stroke-width="1.5"><path d="M10 2v7.31"/><path d="M14 2v7.31"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+      </div>
+      <div class="cell-title">Penalty Evaluation</div>
+      <ul class="detail-list">
+        <li>L1 (Lasso) vs L2 (Ridge) vs Elastic-Net</li>
+        <li>Balanced class weighting for imbalance</li>
+      </ul>
+    </div>
+
+    <!-- PHASE 8 -->
+    <div class="grid-cell">
+      <div class="cell-index">08 Calibration</div>
+      <div class="visual-anchor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--crimson)" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="cell-title">Decision Tuning</div>
+      <ul class="detail-list">
+        <li>ROC-AUC, PR-AUC, Brier Score</li>
+        <li>Cost-penalty threshold optimization</li>
+      </ul>
+    </div>
+
+    <!-- FINAL OUTPUT ROW -->
+    <div class="grid-cell span-full">
+      <div class="output-badge">Final Deliverable</div>
+      <div style="flex-grow:1;">
+        <div class="cell-title" style="margin-bottom:8px;">Business & Underwriting Translation</div>
+        <ul class="detail-list" style="display:flex; gap:32px; flex-wrap:wrap;">
+          <li>Probabilistic outputs → Discrete Risk Stratification Scorecards</li>
+          <li>Audit trail preservation from ingestion to scoring logic</li>
+          <li>Actuarial risk band documentation for stakeholders</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-zone">
+    <span>Source: Clinical ML Pipeline Framework</span>
+    <span>CONFIDENTIAL — Internal Stakeholder Review Only</span>
+  </div>
+
+</div>
+
+</body>
+</html>
