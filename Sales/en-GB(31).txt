@@ -1,0 +1,41 @@
+In this video, let's look at
+information theoretic measures as
+filter methods for feature selection.
+Information theoretic measures are
+rooted in information theory, which
+deals with how much information is
+there in data. If a feature gives us a
+lot of information about the target,
+it's valuable. If it tells us nothing
+new, it's not helpful.
+The key concept here is mutual
+information. One of the most widely
+used information theoretic measures for
+feature selection is mutual information.
+It measures how much knowing one
+variable tells us about another.
+Imagine we're trying to predict whether
+a customer will churn. If we know their
+contract type and that strongly reduces
+our uncertainty about churn, then
+contract type has high mutual
+information with churn. If we know
+their favorite color and it doesn't
+help us predict tone at all, then
+mutual information is near zero in this
+particular case. Again, why is this
+useful? The strength of information
+theoretic measures is that they don't
+assume linear relationships. They can
+capture any kind of dependency, whether
+it's linear or nonlinear, or even more
+complex interactions. Pearson's
+correlation, if you recall, might miss
+nonlinear patterns, but mutual
+information can still detect that a
+feature and the target are connected.
+That makes these measures extremely
+versatile, especially with real world
+messy data. In practice, using
+information theoretic measures for
+feature selection
