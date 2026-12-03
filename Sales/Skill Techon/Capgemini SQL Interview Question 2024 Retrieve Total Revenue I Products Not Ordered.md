@@ -89,4 +89,102 @@ Source: https://www.youtube.com/watch?v=osxYW3MIt84
 
 **[1:51]** queries first we need to find the total
 
-**[1:55]** revenue generate
+**[1:55]** revenue generated from each product so
+
+**[1:59]** to find the total revenue generated from
+
+**[2:01]** each product what we need to do is we
+
+**[2:04]** need to join the orders and products
+
+**[2:05]** table and calculate the revenue for each
+
+**[2:09]** product now let's write the query so
+
+**[2:12]** select so we'll be giving the product
+
+**[2:16]** table the alas name as P so we'll be
+
+**[2:18]** using p dot product
+
+**[2:22]** name
+
+**[2:25]** comma we are going to use the sum
+
+**[2:27]** aggregation function sum to calculate
+
+**[2:30]** the revenue so from order table we want
+
+**[2:34]** the quantity so o do
+
+**[2:40]** quantity
+
+**[2:41]** plus we want the product Price p do
+
+**[2:49]** product and this will give the ls M
+
+**[2:53]** total
+
+**[2:58]** seven from the want the orders orders
+
+**[3:03]** o now we are going to use join so this
+
+**[3:07]** join means the inner joint so we are
+
+**[3:10]** going to use the inner join so we are
+
+**[3:12]** going to join
+
+**[3:13]** products p on now we are going to give
+
+**[3:18]** the condition where so on we want to
+
+**[3:21]** join the orders table and products table
+
+**[3:25]** on o do product
+
+**[3:28]** ID equ Al to P do product
+
+**[3:34]** ID and we group the item we are going to
+
+**[3:38]** use Group by P do
+
+**[3:43]** name now let's run
+
+**[3:49]** this so we got our result so we have
+
+**[3:52]** product name and total revenue so for
+
+**[3:55]** for product J we have total revenue 57
+
+**[3:59]** for product V we have total revenue 35
+
+**[4:02]** for product H 48 e32 a25 f36 c25 and
+
+**[4:10]** i51 so we used join and the aggregation
+
+**[4:14]** function sum to get the total
+
+**[4:17]** revenue so here join we used inner join
+
+**[4:21]** to combine records from orders and
+
+**[4:24]** products table based on the matching
+
+**[4:27]** product ID
+
+**[4:30]** then we selected here we selected the
+
+**[4:32]** product name from the products table and
+
+**[4:35]** we calculated the total revenue using
+
+**[4:38]** the aggregation function okay I think
+
+**[4:41]** here we made a mistake so this won't be
+
+**[4:44]** plus sign actually it will be a
+
+**[4:45]** multiplication sign because quantity
+
+**[4:49]** into product price and the sum
