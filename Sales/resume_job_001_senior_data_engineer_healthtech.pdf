@@ -22,4 +22,23 @@ Accomplished Senior Data & Analytics Engineer with 8+ years of experience design
 
 ### Senior Data & Analytics Engineer | Beacon Health Solutions
 *Boston, MA (Hybrid) | 2021-03 – Present*
-- **Technologies:** Snowflake, dbt, Python, SQL, AWS (S3, Lambda, Glue), Airflow, Great Expectat
+- **Technologies:** Snowflake, dbt, Python, SQL, AWS (S3, Lambda, Glue), Airflow, Great Expectations, Tableau, Docker
+- Engineered scalable dbt data pipelines ingesting 50M+ annual medical and pharmacy claims (EDI 837/835, FHIR) with automated data quality testing via Great Expectations.
+- Mentored a team of 4 data engineers and established standard CI/CD workflows using GitHub Actions, dbt Cloud, and Docker.
+- Enforced strict HIPAA, HITECH, and HITRUST data compliance, including automated PII masking, column-level security, and audit logging in Snowflake.
+- Lead the architecture and implementation of a cloud-native healthcare claims and clinical analytics warehouse in Snowflake serving 200+ analysts and clinical researchers.
+- Spearheaded the zero-downtime migration of legacy Oracle claims data warehouse to Snowflake, saving $320K in annual infrastructure costs.
+
+### Data Engineer / BI Developer | Vanguard Cloud Technologies
+*Cambridge, MA | 2018-06 – 2021-02*
+- **Technologies:** Python, SQL, PostgreSQL, AWS Redshift, Apache Spark, Airflow, Power BI, Tableau, Git
+- Developed modular PySpark ETL jobs on AWS EMR and orchestrated multi-dependency workflows using Apache Airflow DAGs.
+- Designed and tuned PostgreSQL and AWS Redshift schemas, indexes, and materialized views, improving dashboard load speeds by 60%.
+- Architected batch and streaming data ingestion pipelines processing 25M+ daily user telemetry logs and SaaS subscription events.
+- Partnered with product managers and data scientists to build A/B testing analysis pipelines and user churn prediction features.
+- Automated customer usage billing pipeline, eliminating 15 hours of weekly manual reconciliation and recovering $180K in unbilled usage.
+
+### Junior Data Analyst & SQL Developer | Apex Analytics Group
+*Waltham, MA | 2016-05 – 2018-05*
+- **Technologies:** SQL, Python, PostgreSQL, Excel, Tableau, Linux/Bash
+- Replaced legacy manual spreadsheet reporting with automated daily 
