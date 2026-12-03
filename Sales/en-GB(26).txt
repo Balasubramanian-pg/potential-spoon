@@ -39,4 +39,46 @@ that capture the meaning or sentiment.
 In the text, similarly, if you're
 working with images, raw pixel values
 can be very high dimensional and hard
-to interpret. Feature ex
+to interpret. Feature extraction
+techniques like edge detection,
+histogram of oriented gradients, etc.
+help summarize key patterns in images
+that models can use to classify objects
+or detect anomalies.
+Let's talk about a few categories of
+feature extraction methods that we
+might encounter. One is statistical
+features, which are simple summaries of
+data such as mean, variance, skewness,
+or kurtosis. For example, if you're
+analyzing time series data, extracting
+these features over rolling windows can
+help models detect trends or anomalies.
+Domain specific transformations in many
+fields, experts have developed standard
+ways of extracting meaningful features.
+For example, in signal processing,
+using the Fourier transform or wavelet
+transform to analyze frequency
+components. In finance, computing
+technical indicators like moving
+averages or volatility. Another
+approach is dimensionality reduction.
+This is reducing the number of features
+while retaining essential information.
+Techniques like principal component
+analysis or singular value
+decomposition transform high
+dimensional data into fewer dimensions
+that explain most of the variants or
+preserved structure. For example,
+suppose we have hundreds of sensor
+readings from an IoT device. PCA can
+help us identify the key underlying
+patterns by combining correlated
+features into principal components. Yet
+another technique is learned
+representations. Modern machine
+learning techniques often rely on
+automatically learning features. Deep
+learning models such as convolut
