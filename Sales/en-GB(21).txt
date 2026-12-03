@@ -155,4 +155,80 @@ calculate guinea value for these. How
 do we calculate guinea entropy? Forget
 about this. So some magic we do and we
 get the number here, which is, let's
-suppose g
+suppose guinea value, GINI,
+right, or entropy value. Right, we
+calculate the entropy value. The guy
+having the highest information gain,
+which is a summation of entropy values,
+will be retained, rest would be removed.
+So information gain. Is essentially
+calculated for all the features and
+which feature, whichever feature is
+giving me highest importance, will be
+written information gained again out of
+point but will not be actually asked in
+the exams as well, but I'm giving you
+pointers and I'm motivating you for the
+next course. So this is the last video,
+so that is why we are doing it now.
+So as I said, permuting feature
+importance is a moderate, agnostic,
+reliable. Another way of finding
+important features is calculating the
+aggregation of sharply values. So if
+you remember, sharp values were used to
+look into local explanation. If I have
+end data points, I'm going to calculate.
+Sharply values for all of them, and
+then I'm going to aggregate them. This
+is a very simplistic way of saying it,
+but this is how it would work, right?
+So calculate sharp value of each
+feature and each sample, and then
+aggregate it. The aggregation would not
+be a simple average. It would be an
+intelligent aggregation, but that is a
+fundamental idea. So sharp 2 power is
+that it bridges the gap between local
+explanations and global explanations,
+and then we are going to aggregate it.
+So we are going to aggregate the
+results, and this is how it would look
+like. Again, just a pointer, we are not
+discussing this in deep, we will not be
+asked in the exam, but if you are
+motivated to read about this. A lot of
+content available on the internet which
+will give you direction that this is
+the area if you want to look into
+explanations. For example, this is on
+Xis I'm plotting the mean sharp values,
+and these are the different features.
+Relationship is the most important
+feature and country is the least
+important feature in the prediction. So
+you can calculate the sharply value for
+each. Sample, aggregate it, right, on
+why when you aggregate it and plot the
+x axis shows the mean absolute sharp
+values for each feature and Y will show
+you a list of features and you can
+identify which are the most important
+features. These are just the pointer.
+I'm not talking about how to calculate
+it. This will not be asked in the exam.
+This is not part of the syllabus. But
+if you're interested in explainability.
+Which is cutting edge research work
+done today for building any data
+science pipeline. Please feel free to
+read more about it on the internet and
+various sources. So in summary, in this
+video, we looked into the difference
+between local explanations and global
+explanations, and we also looked into
+two ways of calculating global
+explanations. One is feature importance
+space, and the second one is
+aggregating the sharp values. Thank you
+for attending. Take care. Bye bye.
