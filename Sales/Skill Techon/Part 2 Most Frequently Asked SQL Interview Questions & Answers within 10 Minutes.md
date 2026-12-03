@@ -179,4 +179,92 @@ Source: https://www.youtube.com/watch?v=eybLzE2Borw
 
 **[4:17]** sys from dual. Question number 18. What
 
-**[4:21]** is a stored proced
+**[4:21]** is a stored procedure? A stored
+
+**[4:23]** procedure is a pre-ompiled collection of
+
+**[4:27]** SQL statements stored in the database.
+
+**[4:30]** It can be executed as a single unit to
+
+**[4:33]** perform a specific task improving
+
+**[4:36]** performance, security and reusability.
+
+**[4:41]** You can create a store procedure using
+
+**[4:43]** the command create procedure. Suppose we
+
+**[4:46]** are creating a procedure for get
+
+**[4:48]** employee count. So you can use the
+
+**[4:50]** syntax create procedure get employee
+
+**[4:53]** count as begin. Then inside begin you
+
+**[4:57]** need to write the command select count
+
+**[4:59]** star from employees then you need to end
+
+**[5:01]** the procedure end.
+
+**[5:05]** Now if you want to call this procedure
+
+**[5:07]** you can directly use call get employee
+
+**[5:10]** count. Question number 19. What are
+
+**[5:12]** triggers in SQL? So triggers in SQL are
+
+**[5:16]** automatic actions or events that are
+
+**[5:19]** triggered by specific changes in a
+
+**[5:22]** database such as insert, update or
+
+**[5:24]** delete operations. They are used to
+
+**[5:27]** enforce business rules, maintain data
+
+**[5:30]** integrity or log changes.
+
+**[5:34]** Question number 20. This is one of the
+
+**[5:36]** most asked interview question. How to
+
+**[5:39]** retrieve the second highest salary? We
+
+**[5:41]** can simply write the query select max
+
+**[5:44]** salary from employees where salary less
+
+**[5:47]** than inside the bracket we need to write
+
+**[5:50]** select max salary from employees. So
+
+**[5:52]** what happening here is first select max
+
+**[5:55]** salary from employees inside the work
+
+**[5:57]** close is executed you'll get the max
+
+**[5:59]** salary then the outer query is executed.
+
+**[6:02]** So you will get max salary which will
+
+**[6:04]** always be less than the maximum salaries
+
+**[6:07]** we'll get the second highest salary.
+
+**[6:10]** This query finds the maximum salary less
+
+**[6:13]** than the highest salary, effectively
+
+**[6:15]** returning the second highest. Thank you.
+
+**[6:18]** We'll see you in the next video with
+
+**[6:20]** some more most frequently asked SQL
+
+**[6:23]** interview questions and answers.
