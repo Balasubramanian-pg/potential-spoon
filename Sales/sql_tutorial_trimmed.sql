@@ -155,4 +155,165 @@ FROM `your_project.your_dataset.orders`
 WHERE status = 'completed'          -- filters rows BEFORE grouping
 GROUP BY country
 HAVING COUNT(*) > 5                 -- filters groups AFTER aggregation
-ORDER BY completed_or
+ORDER BY completed_orders DESC;
+
+
+-- ============================================================
+-- SECTION 10: CASE WHEN — Conditional logic
+-- ============================================================
+-- CASE WHEN lets you add if/else logic inside a query.
+-- It creates a new column based on conditions.
+-- Always close with END, optionally alias with AS.
+-- You can use CASE WHEN inside GROUP BY for grouped summaries.
+
+SELECT
+    CASE
+        WHEN discount_pct IS NULL OR discount_pct = 0 THEN 'No Discount'
+        WHEN discount_pct <= 10                       THEN 'Low'
+        WHEN discount_pct <= 15                       THEN 'Mid'
+        ELSE                                               'High'
+    END                AS discount_tier,  -- multi-condition CASE
+    CASE segment
+        WHEN 'Premium'  THEN 'High Value'
+        WHEN 'Standard' THEN 'Mid Value'
+        ELSE                 'Entry Level'
+    END                AS value_label,    -- shorthand CASE on a single column
+    COUNT(*)           AS order_count
+FROM `your_project.your_dataset.orders`
+GROUP BY discount_tier, value_label
+ORDER BY order_count DESC;
+
+
+-- ============================================================
+-- SECTION 11: IS NULL / COALESCE — Handling missing values
+-- ============================================================
+-- NULL means a value is missing or unknown.
+-- IS NULL / IS NOT NULL check for missing values.
+-- You cannot use = NULL — it always returns nothing.
+-- COALESCE returns the first non-NULL value from a list.
+
+SELECT
+    customer_id,
+    first_name,
+    email,
+    COALESCE(email, 'no-email@unknown.com')  AS email_clean,    -- replace NULL with default
+    discount_pct,
+    COALESCE(discount_pct, 0)               AS discount_clean   -- replace NULL with 0
+FROM `your_project.your_dataset.orders`
+WHERE email IS NULL                -- filter: only rows missing email
+   OR discount_pct IS NULL;        -- OR also missing discount
+
+
+-- ============================================================
+-- SECTION 12: CAST + SAFE_CAST — Type conversion
+-- ============================================================
+-- CAST converts a value from one data type to another.
+-- SAFE_CAST is BigQuery-specific: returns NULL instead of crashing
+-- on a bad conversion. Always prefer SAFE_CAST when data quality
+-- is uncertain.
+
+SELECT
+    order_id,
+    order_date,
+    CAST(order_date AS STRING)          AS order_date_text,  -- DATE → STRING
+    discount_pct,
+    CAST(discount_pct AS INT64)         AS discount_int,     -- FLOAT → INT
+    SAFE_CAST(discount_pct AS INT64)    AS discount_safe     -- safe version: NULL on error
+FROM `your_project.your_dataset.orders`
+WHERE discount_pct IS NOT NULL
+LIMIT 20;
+
+
+-- ============================================================
+-- SECTION 13: String Functions — UPPER, LOWER, CONCAT, TRIM
+-- ============================================================
+-- String functions let you clean and reshape text data.
+-- UPPER / LOWER: standardise case.
+-- CONCAT: join multiple strings together.
+-- TRIM: remove leading and trailing spaces.
+-- LENGTH: count characters in a string.
+
+SELECT
+    customer_id,
+    CONCAT(
+        UPPER(TRIM(first_name)), ' ',
+        UPPER(TRIM(last_name))
+    )                              AS full_name_upper,  -- CONCAT + UPPER + TRIM combined
+    LOWER(TRIM(email))             AS email_clean,      -- LOWER + TRIM
+    city,
+    LENGTH(city)                   AS city_name_length  -- number of characters
+FROM `your_project.your_dataset.orders`
+WHERE email IS NOT NULL
+ORDER BY full_name_upper;
+
+
+-- ============================================================
+-- SECTION 14: Date Functions — DATE_DIFF, DATE_TRUNC, EXTRACT, DATE_ADD
+-- ============================================================
+-- DATE_DIFF: number of days/months/years between two dates.
+-- DATE_TRUNC: round a date down to the start of a period (month, year…).
+-- EXTRACT: pull out a single part of a date (year, month, day of week…).
+-- DATE_ADD: add an interval to a date.
+
+SELECT
+    order_id,
+    order_date,
+    DATE_DIFF(CURRENT_DATE(), order_date, DAY)  AS days_since_order, -- days between dates
+    DATE_TRUNC(order_date, MONTH)               AS order_month,      -- first day of month
+    EXTRACT(YEAR  FROM order_date)              AS order_year,       -- extract year
+    EXTRACT(MONTH FROM order_date)              AS order_month_num,  -- extract month number
+    DATE_ADD(order_date, INTERVAL 30 DAY)       AS estimated_delivery -- add 30 days
+FROM `your_project.your_dataset.orders`
+ORDER BY order_date DESC
+LIMIT 20;
+
+
+-- ============================================================
+-- SECTION 15: INNER JOIN
+-- ============================================================
+-- JOIN combines rows from two tables based on a shared key.
+-- INNER JOIN returns only rows that have a match in BOTH tables.
+-- Rows without a match on either side are dropped.
+-- Alias your tables (AS o, AS oi) to keep the query readable.
+
+SELECT
+    o.order_id,
+    o.first_name,
+    o.last_name,
+    o.order_date,
+    o.status,
+    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS order_total  -- aggregate after join
+FROM `your_project.your_dataset.orders`           AS o
+INNER JOIN `your_project.your_dataset.order_items` AS oi
+    ON o.order_id = oi.order_id
+GROUP BY o.order_id, o.first_name, o.last_name, o.order_date, o.status
+ORDER BY order_total DESC
+LIMIT 20;
+
+
+-- ============================================================
+-- SECTION 16: LEFT JOIN
+-- ============================================================
+-- LEFT JOIN returns ALL rows from the left table,
+-- plus matching rows from the right table.
+-- If there is no match, the right-table columns are NULL.
+-- Filtering WHERE right_table.col IS NULL finds unmatched rows.
+
+-- All orders with their items — unmatched orders show NULL on right side.
+-- Then filter to find orders with no items at all.
+SELECT
+    o.order_id,
+    o.status,
+    o.order_date,
+    oi.product_name,                -- NULL when no matching item exists
+    oi.quantity
+FROM `your_project.your_dataset.orders`           AS o
+LEFT JOIN `your_project.your_dataset.order_items` AS oi
+    ON o.order_id = oi.order_id
+WHERE oi.order_item_id IS NULL;     -- keep only orders with NO items
+
+
+-- ============================================================
+-- SECTION 17: UNION ALL
+-- ============================================================
+-- UNION ALL stacks the results of 
