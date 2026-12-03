@@ -117,4 +117,77 @@
                   "Value": "true"
                 }
               }
-            },
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Columns: Total Referrals & Admissions · Line: Conversion Rate %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ca8ea193adc5c37d0d3f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "monthYear"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "bc0ef02ede5e1f4f0b74",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Total Referrals"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8fe718d5d541ab1ffa97",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Total Admissions"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a9f4bc154e353131fddf",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Conversion Rate %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
