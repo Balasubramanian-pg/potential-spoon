@@ -283,4 +283,132 @@ Source: https://www.youtube.com/watch?v=y972b2GHcOA
 
 **[7:05]** start from
 
-**[7:08]** the employees city table. Le
+**[7:08]** the employees city table. Let's copy
+
+**[7:10]** this here. Now let's run our query.
+
+**[7:15]** Okay. Now we got our output. So we have
+
+**[7:18]** employee ID, manager ID, employee name
+
+**[7:21]** and level. So for Ellis the level is one
+
+**[7:24]** because the manager ID is null. For Bob
+
+**[7:28]** the level is two because the manager ID
+
+**[7:30]** is one. For Charlie also level is two
+
+**[7:33]** because one is the manager ID. So for
+
+**[7:35]** Bob and Charlie the manager is Alice. So
+
+**[7:40]** in the same way all these outputs are
+
+**[7:42]** there. So this is how we can do it using
+
+**[7:45]** recursive city. So now let's understand
+
+**[7:50]** this query one by one. So this whole
+
+**[7:52]** query with recursive employee city. So
+
+**[7:55]** this is the initial city or we can say
+
+**[7:58]** best case. So this first part of the
+
+**[8:01]** city it's also known as the base case.
+
+**[8:05]** It selects all employees who have null
+
+**[8:08]** as their manager ID. meaning they are
+
+**[8:11]** the top level employees. In this case,
+
+**[8:14]** Lis it assigns a level value of one to
+
+**[8:18]** this employees representing the top
+
+**[8:20]** level of the hierarchy.
+
+**[8:23]** So the result of the basis only Ellis is
+
+**[8:26]** selected with level equal to one. Now
+
+**[8:30]** the next part so this second part of the
+
+**[8:33]** query is the recursive test. It uses the
+
+**[8:37]** result of the previous city starting
+
+**[8:39]** with lis in the best case and joins it
+
+**[8:43]** with the employees table. Again the join
+
+**[8:46]** condition on E dot manager ID equal to C
+
+**[8:49]** dot employee ID ensures that it selects
+
+**[8:52]** all employees who report to the
+
+**[8:54]** employees already retrieved.
+
+**[8:57]** Example employees whose manager ID
+
+**[9:00]** matches the employee ID of those already
+
+**[9:03]** processed.
+
+**[9:04]** It increments the level by one each time
+
+**[9:07]** the recursion goes one step deeper into
+
+**[9:10]** the hierarchy. The first recursive call
+
+**[9:12]** find employees who report to Alice, Bob
+
+**[9:15]** and Charlie level two. Second recursive
+
+**[9:17]** call find employees who report to Bob,
+
+**[9:20]** David and Eve, level three. And
+
+**[9:22]** employees who report to Charlie, Frank
+
+**[9:25]** level three. Third recursive call find
+
+**[9:28]** employees who report to David.
+
+**[9:30]** Grace level equal to four. The recursion
+
+**[9:34]** stops when there are no more employees
+
+**[9:37]** to process.
+
+**[9:38]** Now this part it selects all the rows
+
+**[9:41]** returned by the recursive city. It shows
+
+**[9:44]** the entire hierarchy of employees along
+
+**[9:47]** with their level in the hierarchy. So
+
+**[9:49]** this is how we have find out the
+
+**[9:53]** solution for this query using the
+
+**[9:55]** recursive city. I hope you got an idea
+
+**[9:58]** of how to use recursive CT. If you have
+
+**[10:01]** any questions regarding this or any
+
+**[10:04]** other SQL question which you want to
+
+**[10:06]** solve us, you can put it in the comment
+
+**[10:08]** section. We'll look into it and answer
+
+**[10:10]** it accordingly. Thank you for watching.
+
+**[10:13]** We'll see you in the next
