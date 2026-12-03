@@ -166,4 +166,88 @@ signal feature set with no extra noise.
 So to summarise, Sulov is the
 intelligent philtre that cleans up our
 feature space before deeper
-model-drive
+model-driven selection kicks in. And
+it's built into feature risk, so we get
+all the benefits without having to code
+this logic manually. So Feature Wiz
+first applies the Suov method to
+quickly remove highly correlated
+features and less informative features.
+This step, as we discussed, drastically
+reduces redundancy by keeping only the
+most relevant uncorrelated features.
+Now what happens after Sulo is done?
+Once that's done, Feature Wiz runs an
+XG boost-based feature importance
+analysis on this trimmed feature set.
+XG Boost is a powerful gradient
+boosting algorithm and evaluates. How
+important each feature is for
+predicting the target by building
+multiple decision trees. The
+combination of Sulof and XG Boost is
+smart and efficient. Sulo cleans the
+feature space up front, making sure XG
+Boost doesn't waste time evaluating
+redundant features. And then XG Boost
+kicks in and it ranks and eliminates
+features based on their predictive
+power. By layering these two steps,
+Sulo followed by XGBoost feature
+elimination, Feature Wiz delivers a
+compact, high quality set of features
+optimised for our model. This two-stage
+process helps balance speed and
+accuracy, especially for data sets with
+hundreds of thousands of features. So
+these are the features that are given
+by Feature Wiz after running Sulo and
+XG Boost internally on it. Now what
+we're doing next is to compare moral
+accuracy before and after feature risk,
+right? So on the German credit data set,
+we are building a random forest
+classifier on the data we have before
+feature risk, and then we are also
+building another random forest
+classifier after we do featurewi, which
+is x_featurewiz. We'll have the
+features that are selected after
+feature, so it's coming from the
+selected features data frame, right? So
+there are two classifiers that we are
+training. With a train test split of
+70/30, 1 on the original data set and
+the second one on the selected features
+after feature whiz is done, we're doing
+an evaluation of these two models,
+that's before feature Wiz and after
+feature whiz, what does the
+classification report look like. So
+here's our classification report. The
+accuracy is 76% before feature risk,
+and after feature visits 71%. There's a
+slight reduction in accuracy. It could
+be the case that some important
+features have been removed, some
+actually important features have been
+removed, but then we see this kind of
+behaviour, right, 71 to 76 in our case,
+not too much of a difference, but, uh,
+because this is not really production
+code, but if we have to go into details
+of this, we may have to look deeply
+into why the feature selection for
+featurewa
+resulted in a lower accuracy than that
+on the original data set. And this
+particular plot just visualises the
+feature importances after feature wiz.
+So this is the top 10 features after we
+did, uh, the feature wiz on the
+original data set. So what we saw was
+the, was yet another tool to do
+automatic feature selection, which is
+called Feature Wiz, which we saw was a
+combination of a method called Sulo and
+XG boost.
