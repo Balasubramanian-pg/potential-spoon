@@ -420,4 +420,246 @@
   #s7 .img-right {
     position: absolute;
     right: 30px; top: 372px;
-    width: 470px; heigh
+    width: 470px; height: 278px;
+    object-fit: cover;
+    filter: grayscale(100%);
+  }
+
+  /* ===================== SLIDE 8 – TEAM ===================== */
+  #s8 { background: #e5e5e5; }
+  #s8 .vertical-text {
+    position: absolute;
+    left: 28px; top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: center center;
+    font-size: 80px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 8px;
+    white-space: nowrap;
+  }
+  #s8 .team-grid {
+    position: absolute;
+    left: 120px; right: 50px;
+    top: 90px;
+    display: flex;
+    gap: 16px;
+  }
+  #s8 .member { flex: 1; text-align: center; }
+  #s8 .member img {
+    width: 100%; height: 380px;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(100%);
+    margin-bottom: 20px;
+  }
+  #s8 .member h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  #s8 .member p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ===================== SLIDE 9 – CONTACT ===================== */
+  #s9 { background: #e5e5e5; }
+  #s9 .left-img {
+    position: absolute;
+    left: 60px; top: 110px;
+    width: 680px; height: 560px;
+    object-fit: cover;
+    filter: grayscale(100%);
+  }
+  #s9 .right {
+    position: absolute;
+    right: 60px; top: 110px;
+    width: 440px;
+  }
+  #s9 h2 {
+    font-size: 100px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #s9 .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  #s9 .contact-item svg {
+    width: 32px; height: 32px;
+    stroke: #888; fill: none;
+    flex-shrink: 0;
+  }
+  #s9 .contact-item span {
+    font-size: 16px;
+    color: #333;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+  }
+
+  /* ===================== SLIDE 10 – THANK YOU ===================== */
+  #s10 { background: #e5e5e5; }
+  #s10 .right-img {
+    position: absolute;
+    right: 0; top: 90px;
+    width: 1120px; height: 580px;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(100%);
+  }
+  #s10 .vertical-text {
+    position: absolute;
+    left: 28px; top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: center center;
+    font-size: 90px;
+    font-weight: 300;
+    color: #111;
+    letter-spacing: 12px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== SLIDE 1 – COVER ======================== -->
+<div class="slide" id="s1">
+  <img class="bg-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&q=80" alt="Architecture">
+  <div class="overlay"></div>
+
+  <!-- Logo -->
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 10v11M16 10v11M12 10v11"/></svg>
+    <div class="logo-text">INGOUDE<br>COMPANY</div>
+  </div>
+
+  <!-- Year -->
+  <div class="year">20<br>25</div>
+
+  <!-- Main text -->
+  <div class="content">
+    <div class="tag">Building<br>Construction</div>
+    <h1>Architecture
+      <span class="arrow-badge">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4-4 4M3 12h18"/></svg>
+      </span>
+    </h1>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact">
+    <span>
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+      www.reallygreatsite.com
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.09 5.18 2 2 0 015.08 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      +123-456-7890
+    </span>
+  </div>
+
+  <div class="sidebar" style="height:120px;bottom:0;"></div>
+</div>
+
+<!-- ======================== SLIDE 2 – ABOUT ======================== -->
+<div class="slide" id="s2">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 10v11M16 10v11M12 10v11"/></svg>
+    <div class="logo-text">INGOUDE<br>COMPANY</div>
+  </div>
+  <div class="header-line"></div>
+
+  <div class="left-col">
+    <img class="img-top" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="">
+    <img class="img-mid" src="https://images.unsplash.com/photo-1467533003447-e295ff1b0435?w=800&q=80" alt="">
+    <img class="img-bot" src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=900&q=80" alt="">
+  </div>
+
+  <div class="right-col">
+    <h2>
+      <span>About Our</span>
+      <span style="display:flex;align-items:center;gap:10px;">Architecture
+        <span class="arrow-badge" style="width:52px;height:52px;padding:0;justify-content:center;">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" style="width:22px;height:22px;stroke:#888;fill:none;"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4-4 4M3 12h18"/></svg>
+        </span>
+      </span>
+    </h2>
+    <p class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint</p>
+    <p class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud</p>
+  </div>
+
+  <div class="sidebar" style="height:120px;"></div>
+</div>
+
+<!-- ======================== SLIDE 3 – PROJECT ======================== -->
+<div class="slide" id="s3">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 10v11M16 10v11M12 10v11"/></svg>
+    <div class="logo-text">INGOUDE<br>COMPANY</div>
+  </div>
+  <div class="header-line"></div>
+
+  <div class="left-col">
+    <h2>
+      <span class="line1">Our
+        <span class="arrow-badge" style="width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" style="width:20px;height:20px;stroke:#888;fill:none;"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4-4 4M3 12h18"/></svg>
+        </span>
+      </span>
+      <span>Project</span>
+    </h2>
+    <p class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    <p class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  </div>
+
+  <div class="right-col">
+    <img class="img1" src="https://images.unsplash.com/photo-1545156521-63ab9f3e3f05?w=600&q=80" alt="">
+    <img class="img2" src="https://images.unsplash.com/photo-1582407947304-fd86f28f4d37?w=600&q=80" alt="">
+  </div>
+
+  <div class="sidebar" style="height:120px;"></div>
+</div>
+
+<!-- ======================== SLIDE 4 – OUR BUILDING ======================== -->
+<div class="slide" id="s4">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 10v11M16 10v11M12 10v11"/></svg>
+    <div class="logo-text">INGOUDE<br>COMPANY</div>
+  </div>
+  <div class="header-line"></div>
+
+  <h2 id="s4-h2">Our Building
+    <span class="arrow-badge" style="width:52px;height:52px;padding:0;display:inline-flex;align-items:center;justify-content:center;margin-left:14px;">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" style="width:22px;height:22px;stroke:#888;fill:none;"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4-4 4M3 12h18"/></svg>
+    </span>
+  </h2>
+  <div class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum</div>
+
+  <div class="imgs">
+    <img class="i1" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="">
+    <img class="i2" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1000&q=80" alt="">
+  </div>
+
+  <div class="sidebar" style="height:120px;"></div>
+</div>
+
+<!-- ======================== SLIDE 5 – VISION ======================== -->
+<div class="slide" id="s5">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 10v11M16 10v11M12 10v11"/></svg>
+    <div class="logo-text">INGOUDE<br>COMPANY</div>
+  </div>
+  <div class="header-line"></div>
