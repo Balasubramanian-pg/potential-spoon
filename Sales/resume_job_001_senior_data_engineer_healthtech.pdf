@@ -41,4 +41,34 @@ Accomplished Senior Data & Analytics Engineer with 8+ years of experience design
 ### Junior Data Analyst & SQL Developer | Apex Analytics Group
 *Waltham, MA | 2016-05 – 2018-05*
 - **Technologies:** SQL, Python, PostgreSQL, Excel, Tableau, Linux/Bash
-- Replaced legacy manual spreadsheet reporting with automated daily 
+- Replaced legacy manual spreadsheet reporting with automated daily Python/Tableau reports, saving 10 hours/week.
+- Wrote complex analytical SQL queries, CTEs, window functions, and stored procedures for financial transaction analysis and reporting.
+- Created automated Python data extraction scripts interacting with third-party REST APIs and flat file feeds.
+- Designed operational Tableau dashboards tracking sales performance, pipeline conversion, and customer acquisition costs.
+- Performed exploratory data analysis and root cause investigations for data quality discrepancies.
+
+---
+
+## KEY PROJECTS & ARCHITECTURE
+
+### Enterprise Healthcare Claims & Provider Data Mart
+*Snowflake, dbt, Python, SQL, AWS S3, Airflow, Great Expectations*
+- Architected an end-to-end Snowflake & dbt data mart ingesting multi-source clinical claims and EHR feeds to compute provider scorecards and cost-of-care metrics.
+- **Impact & Scale:** Enabled real-time provider network analytics for 1.2M covered lives and reduced claims processing backlog by 75%. (50M+ records processed annually; 45-minute daily pipeline SLA; 99.9% data reliability.)
+
+### Automated Real-Time Telemetry & Event Streaming Platform
+*Python, PySpark, Kafka, AWS Redshift, Docker, Airflow*
+- Built distributed stream ingestion pipelines utilizing Python, Kafka, and PySpark to aggregate SaaS product telemetry events into cloud analytical stores.
+- **Impact & Scale:** Provided product engineering with sub-minute visibility into application error spikes and feature adoption. (25M+ events/day processed with <5 sec end-to-end latency.)
+
+---
+
+## EDUCATION
+- **Bachelor of Science in Computer Science & Information Systems** – Northeastern University, 2016 (Magna Cum Laude)
+
+---
+
+## CERTIFICATIONS
+- **SnowPro Core Certified** – Snowflake (2022)
+- **dbt Certified Developer** – dbt Labs (2023)
+- **AWS Certified Solutions Architect – Associate** – Amazon Web Services (2021)
