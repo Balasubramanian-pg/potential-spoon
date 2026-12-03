@@ -38,4 +38,46 @@ class means are far apart and
 individual class values are light. How
 is it used for feature selection? It's
 very straightforward. Compute the
-feature score for each feature
+feature score for each feature, rank
+the features by their scores. Select
+the top ranked features, and features
+with high Fisher score are strong
+discriminators. So again, let's look at
+some code that illustrates the concept
+of Fisher score, doing a custom
+implementation here. The first thing
+we're doing is to convert that target
+variable which is churn to numeric 0 or
+1, so yes becomes 1 and 0 becomes no
+becomes 0. So this is what we will do.
+We have to do first before we use the
+Fisher score calculation because
+without this conversion we will get. Uh,
+Nan results because mathematical
+operations and strings are invalid,
+right, so this is the first thing that
+we do now we are defining custom
+Fisher's core function, right? What
+we're doing here is calculating the
+mean and variants for class 0 and the
+mean and variants for class 1. So this
+particular line here, it takes all the
+rows which have. Class 0, and then
+finds out the mean. And This particular
+line
+calculates the variance for all the
+classes for which the class label is
+zero. Similarly, here. Again, we are
+calculating the mean variants for class
+1, so Y is equal to 1 is what this
+particular two lines do. And then
+finally we're applying the Fisher score
+formula, which is a function of mean of
+class 0, mean of class 1, variance of
+class 0, and variance of class 1, and
+the score is a function of the
+numerator and denominator as defined
+here, right? So this is how the, the
+Fisher score is calculated. So it's
+basically mean. Of class 0 minus mean
+of class 1 squared,
