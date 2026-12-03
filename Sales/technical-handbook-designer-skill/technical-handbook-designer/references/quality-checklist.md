@@ -34,4 +34,19 @@ Use this checklist for prototype review and final release.
 - [ ] Long tables and diagrams do not break awkwardly across pages.
 
 ## Build and PDF
-- [ ] HTML 
+- [ ] HTML is self-contained or all dependencies are documented.
+- [ ] Fonts render correctly.
+- [ ] Links work.
+- [ ] Page numbers and bookmarks work where supported.
+- [ ] Print backgrounds and colours render correctly.
+- [ ] No content is clipped or overflowing.
+- [ ] No unexpected blank pages appear.
+- [ ] Code blocks wrap or scroll appropriately in the intended medium.
+
+## Final visual inspection
+- [ ] Contact sheets reviewed for consistency.
+- [ ] Every page checked for overflow and clipping.
+- [ ] Dense pages checked at actual print size.
+- [ ] Chapter transitions checked.
+- [ ] Final PDF re-opened after the last build.
+- [ ] QA report records the final build inspected.
