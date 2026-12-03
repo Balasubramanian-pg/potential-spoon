@@ -379,4 +379,196 @@ Source: https://www.youtube.com/watch?v=aFSNZFdWk5A
 
 **[7:35]** just make them all white just so that
 
-**[7:38]** they're hidden so as
+**[7:38]** they're hidden so as you can see from
+
+**[7:40]** here as I make these selections the
+
+**[7:43]** ranking is still happening but it's just
+
+**[7:45]** not visible for the users just because
+
+**[7:47]** they don't really need that information
+
+**[7:49]** so now let's extend this solution a bit
+
+**[7:50]** cuz at the moment we are able to sort
+
+**[7:52]** ascending or descending based on the
+
+**[7:55]** sales measure however what if we want to
+
+**[7:58]** change which measure is being sorted now
+
+**[8:01]** if you look at the ranking measure that
+
+**[8:04]** we've created here in one of the
+
+**[8:06]** parameters is going to be the same
+
+**[8:07]** concept so all we need to do is just
+
+**[8:09]** replace this parameter to be using the
+
+**[8:12]** measure that we want to sort it by and
+
+**[8:14]** um the easiest way that I found that we
+
+**[8:17]** could do this is by simply just
+
+**[8:18]** extending this by creating kind of a
+
+**[8:20]** switch function to change the values
+
+**[8:23]** dynamically Within These rank X it's
+
+**[8:25]** going to look a little bit dirty but
+
+**[8:27]** this is the only way that I manage to
+
+**[8:29]** make it work so just follow along with
+
+**[8:33]** what I'm doing here so in this true
+
+**[8:34]** statement where it's ascending I'm going
+
+**[8:36]** to just I'm just going to cut the rank X
+
+**[8:39]** bits that we want or we were using and
+
+**[8:41]** then from here I'm going to just create
+
+**[8:44]** a switch statement inside so this switch
+
+**[8:47]** statement needs to check another table
+
+**[8:49]** which is the one that checks what column
+
+**[8:52]** it needs to sort by and actually I
+
+**[8:54]** haven't really done it yet so I'm going
+
+**[8:57]** to just put it back to how it was was
+
+**[8:59]** and we're just going to create that
+
+**[9:00]** table really quickly and it's the same
+
+**[9:02]** concept as the ascending and descending
+
+**[9:04]** table so we're going to say
+
+**[9:08]** sales unit price
+
+**[9:11]** orders and then I'm going to call this
+
+**[9:13]** measures the table is sort by just load
+
+**[9:18]** it I'm going to copy this
+
+**[9:21]** one just so that we don't have to
+
+**[9:23]** reformat anything going to drag in the
+
+**[9:27]** measures oops
+
+**[9:33]** just expand it a bit just so we can see
+
+**[9:35]** everything here we go so as you make the
+
+**[9:38]** selection we theoretically should be
+
+**[9:40]** changing the parameters in the rank so
+
+**[9:44]** we're going to go back to this one we're
+
+**[9:45]** going to write our switch statement once
+
+**[9:47]** more so switch and then from here we're
+
+**[9:50]** going to create another selected
+
+**[9:53]** value from the sort by
+
+**[9:57]** measures and then we're going to do or
+
+**[10:00]** add a few parameters here so if the
+
+**[10:02]** value is sales then we're going to sort
+
+**[10:05]** it by sales as s thing if whatever
+
+**[10:08]** selected is
+
+**[10:10]** orders we're going to change and sort it
+
+**[10:13]** by orders so I'm hoping you you're
+
+**[10:16]** getting the idea by
+
+**[10:17]** now
+
+**[10:21]** price and then for the default we'll
+
+**[10:25]** just use sales here it shouldn't really
+
+**[10:28]** hit that so okay so now that we've
+
+**[10:30]** created that switch statements we are
+
+**[10:33]** going to copy that and we're going to do
+
+**[10:35]** the same thing on the L statements but
+
+**[10:37]** obviously it's the opposite way around
+
+**[10:39]** so just copy and paste and then we'll
+
+**[10:41]** just change these to
+
+**[10:44]** descending so hopefully if I've done
+
+**[10:47]** everything right now at the moment it's
+
+**[10:50]** unit price ascending if I click
+
+**[10:52]** descending there we go so it works so if
+
+**[10:55]** we change the selection to be orders
+
+**[10:57]** descending it's giving us the category
+
+**[11:00]** with the highest order sort it by
+
+**[11:02]** ascending there we go and that's really
+
+**[11:04]** it for this video I hope you now know
+
+**[11:05]** how easy it is to make the Sorting of
+
+**[11:08]** your columns a little bit more
+
+**[11:10]** accessible to your user thanks for
+
+**[11:12]** watching as usual give this video a like
+
+**[11:14]** if you found it useful give it a dislike
+
+**[11:15]** if you didn't SED to do better for next
+
+**[11:17]** time ask your questions in the comment
+
+**[11:19]** section box below so I can help you and
+
+**[11:21]** you can help others if you like this
+
+**[11:23]** video we have a patron page where you
+
+**[11:24]** can support the channel and get
+
+**[11:25]** exclusive perks like Early Access demo
+
+**[11:28]** files and credits at the end of these
+
+**[11:30]** videos thanks again for watching and see
+
+**[11:31]** you in the next one bye-bye
