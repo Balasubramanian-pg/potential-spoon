@@ -28,4 +28,20 @@ a specific model. They also often yield
 better performance than filter methods
 because they consider interactions
 between features.
-But there is a trade-o
+But there is a trade-off, they can be
+computationally expensive since they
+need to train the model many times on
+different subsets of features.
+Two types of wrapper methods are
+sequential forward selection and
+sequential backward selection. SFS
+starts with no features and adds one
+feature at a time, and SBS starts with
+all the features and removes one
+feature at a time.
+In short, wrapper methods are a
+powerful, model-driven approach to
+feature selection. It's great when we
+want the best possible predictive
+performance and are OK with the extra
+computation.
