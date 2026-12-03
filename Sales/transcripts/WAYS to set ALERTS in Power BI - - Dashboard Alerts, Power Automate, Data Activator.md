@@ -213,4 +213,222 @@ Source: https://www.youtube.com/watch?v=B1JSEh30J1c
 
 **[4:02]** set it a title that's because you can
 
-**[4:04]** cre
+**[4:04]** create multiple alerts across you know
+
+**[4:06]** different reports across different cards
+
+**[4:08]** you can set the rules for you know it's
+
+**[4:11]** for that measure and you can change the
+
+**[4:13]** condition if it's above or below you
+
+**[4:15]** just set the value here under the
+
+**[4:16]** threshold and then how often you want to
+
+**[4:19]** get notified so either at most every 24
+
+**[4:22]** hours or at most once an hour so
+
+**[4:24]** basically what this means is that when
+
+**[4:26]** your data gets refreshed how often do
+
+**[4:29]** you want to get notified now it's
+
+**[4:32]** especially useful if you're using sort
+
+**[4:33]** of direct query reports where your data
+
+**[4:37]** updates regularly so that's when you
+
+**[4:39]** would use at most once an hour but for
+
+**[4:41]** everyone else you probably would want to
+
+**[4:43]** just use at most every 24 hours you can
+
+**[4:47]** probably just set it by default but just
+
+**[4:48]** bear in mind the sort of timings of when
+
+**[4:51]** you want to get notified based on these
+
+**[4:53]** settings then at the bottom here you can
+
+**[4:55]** see there is takebox here send me an
+
+**[4:57]** email too along with a notification I
+
+**[5:00]** always just leave this tick box ticked
+
+**[5:02]** and that's because that sends me an
+
+**[5:04]** email as well the notification that they
+
+**[5:07]** send you is the notification in here the
+
+**[5:09]** notification center which usually I
+
+**[5:12]** don't pay attention to this so is
+
+**[5:14]** actually much better if it's through
+
+**[5:16]** email so that's a lot more visible now
+
+**[5:19]** as you can see the options here are
+
+**[5:21]** fairly simple but at the same time
+
+**[5:23]** fairly limited because you cannot add
+
+**[5:26]** some more conditions or maybe just chain
+
+**[5:28]** up some more action based on you know
+
+**[5:31]** the the alerts that you've set up so if
+
+**[5:32]** you want to have a bit more
+
+**[5:34]** customization you will see this button
+
+**[5:36]** use Microsoft power automate to trigger
+
+**[5:38]** additional actions to add some more
+
+**[5:40]** customization elements into your alerts
+
+**[5:43]** so let's click that button and let's go
+
+**[5:45]** to Power automate and see what we can
+
+**[5:47]** set up with this feature so clicking the
+
+**[5:49]** button takes us to the power automate
+
+**[5:52]** which is one of the tools in the sort of
+
+**[5:55]** power Suite I guess that's what what
+
+**[5:57]** it's called it's completely free as as
+
+**[5:59]** far as I've used it for the majority of
+
+**[6:02]** things that you use and um it's pretty
+
+**[6:04]** handy so I'm going to show you very
+
+**[6:06]** briefly how how you work with it but I
+
+**[6:08]** did cover it already in previous videos
+
+**[6:10]** so if you have watched my videos for a
+
+**[6:12]** long time I'm sure you'll be familiar
+
+**[6:13]** with this tool so clicking that button
+
+**[6:16]** from powerbi automatically brings us to
+
+**[6:18]** this section of power automate which
+
+**[6:20]** creates a uh a flow for us automatically
+
+**[6:24]** where we can link up custom actions that
+
+**[6:26]** will be triggered based on the alerts
+
+**[6:28]** that we've set up so so we're just going
+
+**[6:30]** to click continue from here and it will
+
+**[6:32]** take us to this this view now I'm just
+
+**[6:35]** going to switch it back to the old
+
+**[6:37]** designer just because I'm more familiar
+
+**[6:39]** with uh with with the old designer here
+
+**[6:41]** but the idea here is that you have a
+
+**[6:44]** trigger and then you have an action and
+
+**[6:46]** power automate lets you customize all of
+
+**[6:49]** that in a visual manner so that means
+
+**[6:51]** that setting all of these up is very
+
+**[6:53]** easy even for business users so the
+
+**[6:56]** first thing that we're going to do from
+
+**[6:57]** here is we're going to
+
+**[6:59]** bring up the alert ID here which is
+
+**[7:01]** which alert to is to be triggered now
+
+**[7:04]** nothing is showing up here because we
+
+**[7:05]** didn't actually save the alert that
+
+**[7:07]** we've created so let's say I'm just
+
+**[7:09]** going to create an example alert here so
+
+**[7:12]** let's just say we want to get notified
+
+**[7:14]** if it reaches for for 1.4
+
+**[7:19]** million we'll just hit
+
+**[7:22]** save and let's see if it's going to I
+
+**[7:25]** think we just need to refresh this all
+
+**[7:28]** let let's close CL this and let's go
+
+**[7:30]** back to the alerts part so again manage
+
+**[7:33]** alerts let's follow that link let's
+
+**[7:36]** click continue from
+
+**[7:38]** here go back to the old designer and
+
+**[7:41]** from here when we click the drop down it
+
+**[7:43]** should hopefully show up here the the
+
+**[7:45]** trigger name is called sales so that's
+
+**[7:47]** the first step so we are now monitoring
+
+**[7:50]** for a trigger so when a trigger happens
+
+**[7:52]** what do we want it to do so as an
+
+**[7:54]** example let's just keep it simple for
+
+**[7:56]** now let's say we just want it to send an
+
+**[7:58]** email so here uh when I click the plus
+
+**[8:00]** button it asks me to choose an operation
+
+**[8:03]** which is basically what the action uh
+
+**[8:05]** what action needs to happen so we're
+
+**[8:07]** going to look for send an email which is
+
+**[8:11]** either of these so you just simply click
+
+**[8:13]** one of them and here you go so as you
+
+**[8:15]** can see already it gives me a lot more
+
+**[8:17]** customizability
