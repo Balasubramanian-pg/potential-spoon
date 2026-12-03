@@ -1,0 +1,155 @@
+Hello to all of you.
+We are in the course Data Preprocessing.
+We are in the module 8 Dataplanability,
+Video 2, Understanding the Data
+Distribution Part 2. So the learning
+objective of this video is we're going
+to explore dataset distribution,
+skewness, and outlier using box plots
+and histogram, and then we're going to
+look into two different types of data
+distribution, which is normal
+distribution and uniform distribution.
+So let's start right away. So we are
+talking about, given a data set, can we
+visualise? Can we see the data
+distribution in it, right? So there are
+ways of visualising the data
+distribution in a given data. One way
+of visualising the data distribution is
+using histotogram. So given a data set,
+you want to visualise the data
+distribution in it, and one way of
+doing it is histogram. Another one is
+called Blot, which we are going to see
+next. So what is histogram? We have
+seen that in the past as well. Let me
+quickly revise what we have done.
+The most common and intuitive way of
+visualising the data distribution is
+histogram. It's the easiest way to
+build and that it gives a huge amount
+of clarity about the data distribution
+of a particular data set.
+A histogram is not a simple bar chart.
+It groups continuous values into a
+series of. Intervals called bins and
+then plot the frequency of data points
+or count of data points inside each bin.
+If you remember, we have done a
+numericalical on it, we were given
+these sort of points and we made bin.
+And then build a histogram on it, right?
+So let's suppose like this. So there
+were 2 bins, and we build that, right?
+So here in a histogram, typically x
+axis represents the range of values,
+right, of a particular variable divided
+into bins, right? So I have this is one
+bin, this is another bin, this is
+another bin, and so on. So I have a
+number of bins here, right?
+And on y axis, so this is my x axis, on
+y axis I have what is the frequency of
+number of or count of data points
+inside each bin. So in this bin, the
+frequency is roughly 45. In this bin,
+the frequency might be 5. In this bin,
+the Frequency must be around 90 and so
+on, right? So x axis talks about the
+range of values of the particular
+variable divided into bins, and on y
+axis we are talking about or plotting
+the frequency or count of an observed
+value data point inside each bin.
+Now moving forward, right, so the shape
+of the histogram visually helps us in
+understanding the data distribution of
+an inner curriculum data set. It allows
+us to immediately see where the data is
+concentrated. Now here you can see data
+is in this particular data set. The
+data is concentrated here. In this part,
+the data is not concentrated. In this
+part, data is not concentrated. Why I'm
+saying concentrated? See. At this
+bucket or this bin, the number of data
+points are roughly 90. Here in this bin,
+the number of data points must be 2 or
+3.
+Here, the number of data points would
+be again 2 or something like that. So
+majority of the points are lying in
+this area, right? And that we can
+easily see with the help of an
+histogram. So the shape of the
+histogram.
+Help us in visualising the data
+distribution. Easily we can see where
+the data points are concentrated and
+how it is spread, whether it is
+symmetrical, non-symmetrical, we'll see
+it in a minute. On the other hand, if
+you want further elaborate.
+Looking for visualisation of data
+distribution, you can look into
+something called box plot. So histogram
+is one way of visualising the data set.
+Another way or better way of
+visualising the data set is called box
+plot.
+Box plot is a powerful visualisation
+tool with 5 numbers 70, right? Given a
+data set, we build a box plot of it.
+Box plot is a 5 number summary. What
+are those 5 numbers? What is the
+minimum value in the data set? What is
+the maximum value in the data set? What
+is the median in the data set? What is
+the value of 1st quartile and third
+quartile, Q1 and Q3, right? So let's
+suppose this is the data set, this is
+the scale I have, and this is the data
+set I've been given. So first I'm going
+to calculate what is the lowest value
+in the data set, right? Lowest extreme.
+What is the largest value in the data
+set?
+Right? What is the median value in the
+data set?
+And then upper coral tile would come
+here and lower coral tile will come
+here, right? So this would be the range,
+right? So box represents IQR which is
+middle 50 values of the data set.
+These are 50% of the values in the data
+set. This part is the 50% value on the
+data set. It is two quartile. It's
+corre 2 and quartile, 1 and 3, right
+now. Whiskers, the whiskers extends to
+maximum and minimum, often 1.5 of IQR.
+Outliers can be plotted as the
+individual data points, right? So let's
+see an example. So histogram is great
+to see data skewness, but box plot can
+reveal these things on a skewness with
+much more clarity. A box plot is a 5
+number summary which is minimum maximum.
+Median first quartile, which is Q1, and
+third quartile, which is Q3.
+So if I have symmetric data is given to
+me, symmetric distribution is given to
+me, this is how the box plot of that
+would look like, right? The median will
+be at the centre box and the whiskers,
+right? Line extended from the box will
+be at equal length.
+Right, you can see, right. On the other
+hand, in a positively skewed data set
+or data distribution, the median would
+be closer to the border bottom of Q1,
+closer to the bottom of Q1, right? And
+the upper whisker will be much higher
+than the lower whisker.
+On the other hand, If you have
+n
