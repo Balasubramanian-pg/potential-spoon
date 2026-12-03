@@ -1,0 +1,84 @@
+In this module we are looking at a
+feature selection tool that's fast,
+efficient, and model driven. It's
+called Feature Wiz. Unlike other
+libraries like TS Fresh that rely
+purely on statistical tests, Feature
+Wiz takes a model-based approach to
+identify the most relevant features for
+our machine learning task. It's
+designed to reduce dimensionality,
+improve performance, speed up training.
+And it's especially useful when you're
+working with wide data sets that have
+hundreds of thousands of features. So
+what makes Feature Whiz stand out?
+First, it uses a technique called
+recursive XG boost feature elimination.
+That means that it repeatedly builds
+XGBoost models and evaluates the
+contribution of each feature,
+gradually eliminating the least
+important ones. Feature Whiz also
+supports multi-colinearity reduction.
+Which means it checks for highly
+correlated features and removes
+redundant ones to avoid overfitting and
+make our model more interpretable, and
+the best thing is that it's fully
+automated with just a single function
+call.
+Feature Wiz can analyse our data set,
+identify our target, select the best
+features, and even handle missing
+values and coding along the way. Let's
+see how this works using an example. We
+are again using the, the German credit
+data set, and we're loading the data
+set using the Fetch OpenML API. We're
+first doing some cleaning and
+preprocessing here. We're cleaning the,
+the column names, removing spaces and
+special characters, and also converting
+the target to binary, so good is set to
+1 and bad is set to 0. And We are
+separating the features and the target,
+and finally combining the features and
+target into one single data frame. So
+this is how the data is looking like
+1000 rows, 21 columns, and this is the
+1st 5 rows of the data set. Next, we
+are importing Feature Wiz, right? Uh,
+so we are importing Feature Wiz library,
+and then we are ready to run Feature
+Wiz on the data set. Right, so the one
+API that does all of it is this feature
+with API which is supported by the
+library of the same name. It has a few
+arguments to it. Data_FW feature wiz.
+This is the complete data set with the
+target column that we are passing as
+the first argument. This is the name of
+the target variable. The third argument
+here is correlation limit. What does
+this tell the API? This particular
+argument controls how aggressively it
+removes correlated features, and this
+is. 7 is the maximum allowable
+correlation between selected features.
+There's another parameter called
+feature engineering which is set to
+interactions. This tells feature wiz to
+automatically create interaction
+features, that is, combinations of
+existing features that might reveal
+deeper relationships. For example, if
+we have features like age and income,
+feature wiz might generate a new
+feature like age times income. These
+interactions can help capture nonlinear
+patterns or conditional effects that a
+single feature cannot explain on its
+own. It's especially useful when we
+suspect that relationships between
+variables aren't strictl
