@@ -143,4 +143,150 @@ Source: https://www.youtube.com/watch?v=X3MEEPu1HF8
 
 **[2:39]** done fantastic so now the installation
 
-**[2:42]** is complete so you not
+**[2:42]** is complete so you notice that it
+
+**[2:44]** downloaded and installed the majority of
+
+**[2:46]** the packages that we'll need and it's
+
+**[2:47]** even created a local host server for us
+
+**[2:51]** to start working with now in order to
+
+**[2:54]** start working with uh servers in
+
+**[2:56]** databases you need to be using the SQL
+
+**[2:58]** Server management Studio Studio which is
+
+**[3:00]** the one that I typically use and it
+
+**[3:02]** doesn't come as part of this
+
+**[3:04]** installation so you'll need to install
+
+**[3:05]** that separately in order to kind of
+
+**[3:07]** manage that so you'll need to follow
+
+**[3:10]** this link install SS SMS which will take
+
+**[3:13]** you to this screen which is right here
+
+**[3:15]** I'll also leave a link uh below the link
+
+**[3:19]** for this specific page it will just take
+
+**[3:21]** you to this uh Microsoft page here which
+
+**[3:24]** will allow you to get this link to
+
+**[3:27]** download the SMS so let's download it
+
+**[3:30]** and let's try to install it so let's
+
+**[3:32]** just give it a few minutes to download
+
+**[3:35]** okay so now that that's downloaded let's
+
+**[3:37]** just install SS SMS here so I'm just
+
+**[3:39]** going to open it and it's going to ask
+
+**[3:41]** me where to install it so like before
+
+**[3:44]** you can either leave it to your C drive
+
+**[3:47]** which is where everyone typically keeps
+
+**[3:49]** it but I'm going to keep my my one
+
+**[3:51]** somewhere else I'm going to keep it in
+
+**[3:52]** my D
+
+**[3:58]** drive so we'll just keep give it a few
+
+**[4:00]** minutes to
+
+**[4:05]** install okay so now we have installed
+
+**[4:09]** the ssms let's try now and let's open up
+
+**[4:14]** the SQL Server management studio so let
+
+**[4:16]** me just open it up here so I'm just
+
+**[4:18]** going to type SQL Server management
+
+**[4:20]** Studio to open it up and what it's doing
+
+**[4:23]** is it's asking me to connect to a server
+
+**[4:26]** which in this case we're just going to
+
+**[4:27]** use Local Host because that is what the
+
+**[4:29]** SQL server that we installed earlier
+
+**[4:31]** created for us so when I hit connect it
+
+**[4:33]** will just open up this screen so this
+
+**[4:35]** means that we are pretty much ready to
+
+**[4:37]** work with a server to install our
+
+**[4:40]** databases so the last thing that we need
+
+**[4:42]** to do is to install and create those
+
+**[4:44]** different tables and columns around
+
+**[4:46]** Northwind database now I'm going to open
+
+**[4:49]** up the screen here which is the last
+
+**[4:52]** place that we need to download The
+
+**[4:53]** Promise we're almost finished so here is
+
+**[4:55]** the GitHub link where the SQL command is
+
+**[4:58]** for installing the Northwind database so
+
+**[5:02]** here we there are a few things here the
+
+**[5:04]** one that you need is the second one this
+
+**[5:06]** one install Northwind dsql so if you
+
+**[5:09]** click on that it will open up a SQL
+
+**[5:12]** script here which you can then use so
+
+**[5:14]** you can use this button at the top here
+
+**[5:16]** to copy RW file and these are basically
+
+**[5:19]** just the list of scripts that you that
+
+**[5:21]** will create the Northwind data database
+
+**[5:23]** for you we're going to go back to the
+
+**[5:25]** SQL Server management Studio we're first
+
+**[5:28]** going to create the database because the
+
+**[5:30]** script doesn't create the database for
+
+**[5:32]** you you have to create it yourself so
+
+**[5:33]** we're just going to name this one
+
+**[5:37]** Northwind and to hit okay and then we're
+
+**[5:40]** going to right click here and just new
+
+**[5:43]** query
