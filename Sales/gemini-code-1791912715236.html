@@ -354,4 +354,135 @@
                     </div>
                 `
             },
-  
+            {
+                name: "TEST",
+                title: "Then <span>automated tests</span> run, so broken code never moves ahead.",
+                content: `
+                    <div style="font-size:11px; margin-bottom:10px; color:var(--text-muted);">AUTOMATED TESTS (78 passed, 1 failed)</div>
+                    <div class="test-grid">
+                        <div class="test-box">PASS</div>
+                        <div class="test-box">PASS</div>
+                        <div class="test-box failed">FAIL</div>
+                        <div class="test-box">PASS</div>
+                    </div>
+                `
+            },
+            {
+                name: "PACKAGE",
+                title: "For example, it becomes a <span>Docker image</span>.",
+                content: `
+                    <div class="docker-stack">
+                        <div class="docker-layer" style="background:#222; color:#fff;">myapp:v1.4.2</div>
+                        <div class="docker-layer">app.jar</div>
+                        <div class="docker-layer">dependencies</div>
+                        <div class="docker-layer">runtime - JDK 21</div>
+                        <div class="docker-layer">base OS - alpine</div>
+                    </div>
+                `
+            },
+            {
+                name: "REGISTRY",
+                title: "The image is stored in a <span>container registry</span>.",
+                content: `
+                    <div class="terminal-window">
+                        <div class="terminal-header"><span>CONTAINER REGISTRY</span><span>v1.4.2</span></div>
+                        <div>$ docker push registry.io/myapp:v1.4.2</div>
+                        <div style="color: #fff; margin-top: 8px;">every version stored &nbsp;•&nbsp; ready to deploy</div>
+                    </div>
+                `
+            },
+            {
+                name: "STAGING",
+                title: "A production-like environment for <span>testing</span>.",
+                content: `
+                    <div style="font-size:11px; margin-bottom:8px;">STAGING &nbsp;➞&nbsp; production-like copy</div>
+                    <div style="font-size:10px; color:var(--text-muted);">
+                        • smoke tests &nbsp;|&nbsp; • integration tests &nbsp;|&nbsp; • QA sign-off
+                    </div>
+                `
+            },
+            {
+                name: "PROD",
+                title: "All verified? It is <span>released to production</span>.",
+                content: `
+                    <div class="terminal-window" style="text-align:center;">
+                        <div style="font-size:14px; color:#fff; font-weight:bold; margin-bottom:5px;">PRODUCTION</div>
+                        <div style="font-size:11px; color:#00ff66;">rolling update &nbsp;•&nbsp; zero downtime</div>
+                        <div style="font-size:10px; color:var(--text-muted); margin-top:8px;">real users connected</div>
+                    </div>
+                `
+            }
+        ];
+
+        let currentStage = 0;
+        let isPlaying = true;
+        let timer = null;
+
+        const stageNodes = document.querySelectorAll('.stage-node');
+        const explanationHeader = document.getElementById('explanationHeader');
+        const visualCard = document.getElementById('visualCard');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+
+        function updateUI() {
+            stageNodes.forEach((node, index) => {
+                node.classList.remove('active', 'passed');
+                const cube = node.querySelector('.cube-icon');
+                if (index < currentStage) {
+                    node.classList.add('passed');
+                    cube.textContent = '✓';
+                } else if (index === currentStage) {
+                    node.classList.add('active');
+                    cube.textContent = '●';
+                } else {
+                    cube.textContent = '';
+                }
+            });
+
+            explanationHeader.innerHTML = stages[currentStage].title;
+            visualCard.innerHTML = stages[currentStage].content;
+        }
+
+        function nextStage() {
+            currentStage = (currentStage + 1) % stages.length;
+            updateUI();
+        }
+
+        function prevStage() {
+            currentStage = (currentStage - 1 + stages.length) % stages.length;
+            updateUI();
+        }
+
+        function startLoop() {
+            timer = setInterval(() => {
+                if (isPlaying) {
+                    nextStage();
+                }
+            }, 3500);
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            playPauseBtn.textContent = isPlaying ? "Pause" : "Play";
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            nextStage();
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            prevStage();
+        });
+
+        stageNodes.forEach((node, index) => {
+            node.addEventListener('click', () => {
+                currentStage = index;
+                updateUI();
+            });
+        });
+
+        // Initialize
+        updateUI();
+        startLoop();
+    </script>
+</body>
+</html>
