@@ -274,4 +274,233 @@
     }
 
     .gate-line.highlight {
-      backg
+      background: var(--db-red);
+    }
+
+    .gate-caption {
+      margin-top: 6px;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.2;
+      width: 70px;
+    }
+
+    .gate-caption.alert {
+      color: var(--db-red);
+    }
+
+    /* ================= LOWER GOVERNANCE & POLICY MATRIX ================= */
+    .footer-grid {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 340px 1.5px 440px 1.5px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .v-divider {
+      background: var(--border);
+      height: 100%;
+      width: 1.5px;
+    }
+
+    .policy-col-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--db-red);
+      margin-bottom: 2px;
+    }
+
+    .policy-col-header {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    /* Security Rules List */
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .rule-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .rule-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--db-red);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .rule-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .rule-text span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Environment Comparison Micro-Table */
+    .env-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+
+    .env-table th {
+      text-align: left;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 6px;
+      border-bottom: 1.5px solid var(--border);
+      font-size: 8.5px;
+    }
+
+    .env-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .env-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Identity Banner Box */
+    .identity-callout {
+      background: #FFFFFF;
+      border: 1.2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-left: 4px solid var(--db-red);
+    }
+
+    .identity-tag {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--db-red);
+      letter-spacing: 0.8px;
+    }
+
+    .identity-headline {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .identity-desc {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* ================= SUB-FOOTER LINEAGE ================= */
+    .meta-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5px;
+      color: #94A3B8;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slide-canvas">
+    
+    <!-- ================= 1. HEADER ZONE ================= -->
+    <div class="header-zone">
+      <div>
+        <div class="category-badge mono">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          SDLC &amp; PROMOTION // 6.0
+        </div>
+        <h1 class="slide-title">Environments &amp; Multi-Tier Promotion Flow</h1>
+        <p class="slide-subtitle">Catalog Isolation Boundaries, Quality Gates, Protected Main &amp; Service Principal Execution</p>
+      </div>
+
+      <div class="kpi-group">
+        <div class="kpi-card">
+          <div class="kpi-label mono">BRANCH TOPOLOGY</div>
+          <div class="kpi-value">feature ➔ dev ➔ main</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label mono">MAIN GOVERNANCE</div>
+          <div class="kpi-value">Protected Strict</div>
+        </div>
+        <div class="kpi-card accent">
+          <div class="kpi-label mono">PROD IDENTITY</div>
+          <div class="kpi-value">Service Principal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 2. HORIZONTAL PROMOTION PIPELINE ================= -->
+    <div class="flow-wrapper">
+      
+      <!-- STAGE 0: FEATURES -->
+      <div class="stage-card">
+        <div class="stage-header">
+          <span class="stage-title">feature/*</span>
+          <span class="stage-pill mono">SOURCE</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-row">
+            <span class="metric-key">TRIGGER</span>
+            <span class="metric-val">Manual / Push</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">DEVELOPER SCOPE</span>
+            <span class="metric-val">Local / Sandbox Iteration</span>
+          </div>
+        </div>
+        <span class="mode-tag mono">SANDBOX</span>
+      </div>
+
+      <!-- GATE 1: PR VALIDATION -->
+      <div class="gate-bridge">
+        <div class="gate-line"></div>
+        <div class="gate-icon-bubble">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <span class="gate-caption mono">PR / Unit + Lint</span>
+      </div>
+
+      <!-- STAGE 1: DEV -->
+      <div class="stage-card">
+        <div class="stage-header">
+          <span class="stage-title">dev</span>
+          <span class="stage-pill mono">TIER 1</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-row">
+            <span class="metric-key">TARGET CATALOG</span>
+            <span class="metric-val code mono">pharma_dev</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">TRIGGER</span>
+            <span class="metric-val">dev branch merge</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">PURPOS
