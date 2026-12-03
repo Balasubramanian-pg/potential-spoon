@@ -21,4 +21,28 @@
                   "Expression": {
                     "SourceRef": {
                       "Entity": "FactReferrals"
-       
+                    }
+                  },
+                  "Property": "Avg Auth Turnaround (Hrs)"
+                }
+              },
+              "queryRef": "FactReferrals.Avg Auth Turnaround (Hrs)",
+              "nativeQueryRef": "Avg Auth Turnaround (Hrs)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+           
