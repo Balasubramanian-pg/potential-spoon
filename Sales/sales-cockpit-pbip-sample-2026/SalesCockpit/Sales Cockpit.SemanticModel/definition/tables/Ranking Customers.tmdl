@@ -2,4 +2,13 @@
 table 'Ranking Customers'
 	lineageTag: e957a200-6033-4585-a0e7-ab1a799ddeac
 
-	/// Bottom or Top. Sorted by Sort so Bottom comes first - the button s
+	/// Bottom or Top. Sorted by Sort so Bottom comes first - the button slicer takes its order from the model, and single-select pre-selects the first entry.
+	column Direction
+		dataType: string
+		lineageTag: 2e63d8a1-558e-42c6-83ba-35ef013a7914
+		summarizeBy: none
+		sourceColumn: [Direction]
+		sortByColumn: Sort
+
+	column Sort
+		dataType: i
