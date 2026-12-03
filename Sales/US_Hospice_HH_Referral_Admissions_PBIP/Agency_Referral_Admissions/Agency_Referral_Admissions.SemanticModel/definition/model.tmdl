@@ -6,4 +6,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["F
+annotation PBI_QueryOrder = ["FactReferrals","DimBranch","DimReferrer","DimDate","DataFolderPath"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FactReferrals
+ref table DimBra
