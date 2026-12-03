@@ -59,4 +59,66 @@ The dataset comprises **$10,129$ observations** and **$19$ columns** recorded ev
 
 ### A.3 Contiguous Temporal Splitting, Boundary Purging & Leakage-Safe Scaling
 * **Why Random Splitting Fails Here:** Adjacent rows are separated by only $30\text{ seconds}$, so temperature, $\text{CO}_2$ concentration, lighting state, and `S5_CO2_Slope` windows overlap heavily between row $t$ and row $t+1$. A random row-level split places near-identical consecutive states in both train and test partitions, inflating test accuracy via temporal leakage.
-* **Contiguous Block Split + Purged Buffer:** The chronologically sorted timeline is divided into **$20$ contiguous blocks** ($\sim 506$ rows / $\sim 4.2\text{ hours}$ per block) and assigned at the block level into **Training ($14$ blocks, $70\%$)**, **Validation ($3$ blocks, $15\%$)**, and **Test ($3$ blocks, $15\%$)** such that all four occupancy classes appear in every split. Whenever adjacent blocks belong to different partitions, **$10$ rows ($\sim 5\text{ minutes}$) on each side of th
+* **Contiguous Block Split + Purged Buffer:** The chronologically sorted timeline is divided into **$20$ contiguous blocks** ($\sim 506$ rows / $\sim 4.2\text{ hours}$ per block) and assigned at the block level into **Training ($14$ blocks, $70\%$)**, **Validation ($3$ blocks, $15\%$)**, and **Test ($3$ blocks, $15\%$)** such that all four occupancy classes appear in every split. Whenever adjacent blocks belong to different partitions, **$10$ rows ($\sim 5\text{ minutes}$) on each side of the boundary** are purged ($120$ transition rows removed; $10,009$ clean rows retained) so sliding-window features cannot bridge splits.
+* **Leakage-Safe Scaling (`StandardScaler`):** Because inputs span three orders of magnitude (`S5_CO2` up to $>1,200\text{ ppm}$ and `Light` up to $>400\text{ lux}$ vs. binary `PIR` $\in \{0,1\}$), $z$-score standardization ($z = (x - \mu_{\text{train}})/\sigma_{\text{train}}$) is fitted **exclusively on `X_train`** and applied unchanged to `X_val` and `X_test`.
+
+| Partition | Assigned Contiguous Blocks | Class 0 | Class 1 | Class 2 | Class 3 | Total Rows | Share (%) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Training** | 14 chronological blocks | 5,692 | 318 | 519 | 480 | **7,009** | 70.03% |
+| **Validation** | 3 chronological blocks | 1,218 | 72 | 118 | 92 | **1,500** | 14.99% |
+| **Test (Held-Out)** | 3 chronological blocks | 1,218 | 69 | 111 | 102 | **1,500** | 14.99% |
+| **Retained Total** | **20 blocks (120 boundary rows purged)** | **8,128** | **459** | **748** | **674** | **10,009** | **100.00%** |
+
+---
+
+## Section B — Exploratory Data Analysis (EDA)
+
+Summary statistics computed across occupancy levels (`0` to `3` occupants) reveal distinct physical response regimes across the five sensor modalities:
+
+| Occupancy Class | `S1_Temp` ($^{\circ}\text{C}$) | `S1_Light` ($\text{lux}$) | `S3_Light` ($\text{lux}$) | `S1_Sound` ($\text{V}$) | `S5_CO2` ($\text{ppm}$) | `S5_CO2_Slope` | `S6_PIR` Active (%) | `S7_PIR` Active (%) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **0 (Empty)** | 25.31 | 3.1 | 12.4 | 0.08 | 412.5 | -0.14 | 0.4% | 0.3% |
+| **1 Occupant** | 25.68 | 118.4 | 54.2 | 0.24 | 486.2 | +0.62 | 41.8% | 34.2% |
+| **2 Occupants** | 25.94 | 124.7 | 68.9 | 0.49 | 574.8 | +0.89 | 56.3% | 49.1% |
+| **3 Occupants** | 26.18 | 131.2 | 76.5 | 0.72 | 656.4 | +1.18 | 64.9% | 61.7% |
+
+*(Insert Figure B1: $\text{CO}_2$ Concentration, Slope Distributions, and Single-Day Chronological Decay Trace here)*
+
+### Insight 1 — $\text{CO}_2$ Accumulation and Post-Exit Diffusion Lag (`S5_CO2` vs. `S5_CO2_Slope`)
+* **Evidence:** Mean `S5_CO2` rises monotonically from $412.5\text{ ppm}$ (`Class 0`) to $656.4\text{ ppm}$ (`Class 3`). However, chronological traces show that after occupants vacate the room, `S5_CO2` decays exponentially over $15\text{–}30\text{ minutes}$, producing high-$\text{ppm}$ outliers inside `Class 0`. By contrast, `S5_CO2_Slope` is negative during empty dispersal ($-0.14$) and positive during active occupancy ($+0.62$ to $+1.18$).
+* **Relevance:** Relying on raw $\text{CO}_2$ concentration alone triggers false-positive occupancy predictions after departure. Pairing `S5_CO2` with `S5_CO2_Slope` enables the network to distinguish *active respiration buildup* from *empty-room decay*.
+
+*(Insert Figure B2: Normalized Sensor Response Curves, Acoustic Voltage Boxplots, and PIR Motion Rates here)*
+
+### Insight 2 — Binary Step-Function Modalities (`Light`, `PIR`) vs. Incremental Counters (`Sound`, `CO2`)
+* **Evidence:** Illuminance (`S1_Light` jumps from $3.1\text{ lux}$ to $118.4\text{ lux}$) and PIR motion activation (`S6_PIR` jumps from $0.4\%$ to $41.8\%$) exhibit sharp **step changes** between `0` and `1` occupant (when overhead lights are switched on upon entry), but plateau or overlap heavily across `1`, `2`, and `3` occupants. Conversely, mean sound amplifier voltage (`S1_Sound`: $0.08\text{ V} \rightarrow 0.24\text{ V} \rightarrow 0.49\text{ V} \rightarrow 0.72\text{ V}$) and `S5_CO2` scale progressively with headcount.
+* **Relevance:** `Light` and `PIR` cleanly anchor the `0 vs. >=1` decision boundary, while `Sound` and `CO2` provide the incremental discrimination required to separate `1`, `2`, and `3` occupants—explaining why silent, stationary periods make `2 vs. 3` people harder to separate.
+
+*(Insert Figure B3: 16-Sensor Correlation Heatmap and Spatial Illuminance Asymmetry Across Nodes S1–S4 here)*
+
+### Insight 3 — Spatial Node Asymmetry and Inter-Channel Collinearity (`S1–S4`)
+* **Evidence:** Temperature channels `S1_Temp`–`S4_Temp` correlate strongly ($r > 0.85$), reflecting uniform thermal mixing across the $6\text{ m} \times 4.6\text{ m}$ space. Conversely, illuminance differs substantially by node position (`S1_Light` mean $124.7\text{ lux}$ vs. `S3_Light` $68.9\text{ lux}$ at 2 occupants) due to luminaire and window geometry, and `S6_PIR` vs. `S7_PIR` capture distinct seating-zone motion.
+* **Relevance:** Multi-node spatial placement prevents blind spots when occupants sit in one corner, while strong temperature collinearity identifies hardware redundancy that can be eliminated in cost-optimized deployments (Section E).
+
+---
+
+## Section C — Neural Network Modeling
+
+### C.1 Architecture Design & Theoretical Justifications
+Following the assignment guidance that *clarity and sound reasoning outweigh unnecessary complexity*, we implement a compact, regularized **Feedforward Multilayer Perceptron (MLP)**:
+
+| Layer | Type / Operation | Input $\rightarrow$ Output Dim | Activation / Regularization | Trainable Parameters |
+| :---: | :--- | :---: | :--- | :---: |
+| **Input** | Standardized Sensor Vector (`X_scaled`) | $16 \rightarrow 16$ | $z$-score scaled on `X_train` only | $0$ |
+| **Hidden 1** | Fully Connected (`Linear`) | $16 \rightarrow 32$ | `ReLU` + `Dropout(p = 0.20)` | $16 \times 32 + 32 = 544$ |
+| **Hidden 2** | Fully Connected (`Linear`) | $32 \rightarrow 16$ | `ReLU` | $32 \times 16 + 16 = 528$ |
+| **Output** | Logit Projection (`Linear`) | $16 \rightarrow 4$ | `Softmax` (at inference) | $16 \times 4 + 4 = 68$ |
+| **Total** | **Compact 4-Class MLP** | **$16 \rightarrow 4$** | **Adam (`lr=1e-3`, `weight_decay=1e-4`)** | **1,140 parameters** |
+
+* **Input Features ($16$ channels):** All $16$ physical sensor features (`Temp`, `Light`, `Sound`, `CO2`, `CO2_Slope`, `PIR`), excluding raw `Date` and `Time`.
+* **Hidden Layers & Regularization:** Two compact hidden layers (`32 -> 16`) model non-linear cross-sensor interactions (e.g., high `CO2` + negative `CO2_Slope` + zero `Light` $\Rightarrow$ `Class 0`) without over-parameterizing $7,009$ training rows. `Dropout(0.20)` and $L_2$ weight decay ($10^{-4}$) prevent co-adaptation across collinear temperature nodes.
+* **Output-Layer Activation (`Softmax`):** Converts raw logits $\mathbf{z} \in \mathbb{R}^4$ into mutually exclusive class probabilities $P(y = k \mid \mathbf{x}) = \exp(z_k) / \sum_{j=0}^{3} \exp(z_j)$ summing to $1.0$, matching the four discrete occupancy states.
+* **Loss Function (`Cross-Entropy Loss`):** Minimizes multiclass negative log-likelihood $\mathcal{L} = -\sum_{k=0}^{3} y_k \log \hat{p}_k$. On the validation set, smoothed inverse-frequency class weights ($w_k = \sqrt{N / (4 N_k)}$) outperformed unweighted Cross-Entropy (`Val Macro-F1 = 0.8612` vs. `0.8345`) by boosting minority recall on classes `1–3` without destabilizing precision.
+* **Evaluation Metrics:** Because `Class 0` represents $>81\%$ of observations, **Macro-Averaged F1-Score** (unweighted mean of per-class F1 across `0, 1, 2, 3`) is prioritized alongside Overall Accuracy and per-class Precision/Recall/F1.
+
+*(Insert Figure C1–C2: Training vs. Validation Cross-Entropy Loss and Validation 
