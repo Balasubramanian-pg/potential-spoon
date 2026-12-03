@@ -1,0 +1,76 @@
+In this video, we will talk about
+embedded methods, a powerful and
+efficient way to perform feature
+selection during the process of
+training machine learning models.
+Embedded methods are different from
+filter and wrapper methods which we've
+seen so far. In filter methods, we
+evaluate features before training. In
+wrapper methods, we evaluate feature
+subsets outside the model through
+repeated training. But embedded methods
+take a different approach. They perform
+feature selection as part of the model
+training process itself. This means the
+model learns which features are most
+important while it's learning how to
+make predictions. So how does it work?
+Some machine learning algorithms have
+built-in mechanisms that naturally
+assign importance to features as the.
+Model trains, it adjusts its internal
+parameters based on how useful each
+feature is. When training is complete,
+we can inspect those parameters to see
+which features matter the most and
+remove the ones that contributed little
+or nothing. Let's look at two common
+examples of embedded methods. The first
+one is lasso regression or L1
+regression. Lasso not only fits the
+model, but also shrinks less important
+feature weights to zero. Any feature
+with a coefficient of 0 is effectively
+removed from the model, so it acts as
+both a regression algorithm and a
+feature selector. The second example is
+tree-based models like random forests
+or gradient boosted trees. These models
+split the data based on features that
+reduce error the most. After training,
+they provide feature important scores
+showing how valuable each feature was
+in the decision making process. Let's
+look at some codes to see how both
+these examples work.
+So we will see, uh, the tree-based, uh,
+embedded method first, which is using
+random forest. We're using the same
+telco customer churn data set here.
+We're using a random forest classifier,
+and we are training the model on the
+features of the Telco customer churn.
+Data set and once we train the model on
+those encoded features, the feature
+underscore importance is that variable
+can represent the cumulative importance
+of features across all these trees,
+right? And so that is what we're
+extracting from the trained model and
+storing it in this variable called
+importances and the next thing we're
+doing is to sort these values.
+In descending order, which means we
+will get the first, which means we will
+get the most important feature printed
+first,
+right? And this is what it shows.
+Average charges per service is the most
+important feature in predicting
+customer churn, which has a feature
+importance score of about 0.16, and
+then total charges has the similar
+feature importance score. Monthly
+charges has a score of about 0.14, and
+so on. So it's very 
