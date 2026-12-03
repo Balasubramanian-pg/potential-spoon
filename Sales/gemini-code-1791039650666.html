@@ -297,4 +297,92 @@
 
         <!-- COLUMN 2: Transformation Engine (Process) -->
         <div class="grid-column">
-            <div class="column-title">2. Preprocessing Architecture Engine</d
+            <div class="column-title">2. Preprocessing Architecture Engine</div>
+            <div class="engine-wrapper">
+                
+                <div class="engine-node">
+                    <div class="node-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B11226" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.22-10.27l-5.32 5.32"></path></svg>
+                        Data Cleaning
+                    </div>
+                    <ul class="node-list">
+                        <li>Impute missing values</li>
+                        <li>Binning & regression for noise</li>
+                        <li>Outlier clustering</li>
+                    </ul>
+                </div>
+
+                <div class="engine-node">
+                    <div class="node-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B11226" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                        Data Integration
+                    </div>
+                    <ul class="node-list">
+                        <li>Schema unification</li>
+                        <li>Entity identification</li>
+                        <li>Redundancy correlation</li>
+                    </ul>
+                </div>
+
+                <div class="engine-node">
+                    <div class="node-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B11226" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                        Data Reduction
+                    </div>
+                    <ul class="node-list">
+                        <li>Dimensionality reduction</li>
+                        <li>Data cube aggregation</li>
+                        <li>Numerosity sampling</li>
+                    </ul>
+                </div>
+
+                <div class="engine-node">
+                    <div class="node-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B11226" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Transformation
+                    </div>
+                    <ul class="node-list">
+                        <li>Attribute scaling</li>
+                        <li>Hierarchy generation</li>
+                    </ul>
+                    <div class="math-formula">v' = (v - min) / (max - min)</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- COLUMN 3: Outputs (KPIs) -->
+        <div class="grid-column">
+            <div class="column-title">3. Target State Assets (Outputs)</div>
+            
+            <div class="kpi-card">
+                <div class="kpi-value">High</div>
+                <div class="kpi-label">Interpretability</div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-value">Robust</div>
+                <div class="kpi-label">Algorithm Accuracy</div>
+            </div>
+
+            <div class="kpi-card" style="border-left: 3px solid #B11226;">
+                <div class="kpi-value">Reduced</div>
+                <div class="kpi-label">Computational Overhead</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- STRICT FOOTER -->
+    <div class="slide-footer">
+        <div class="footer-metadata">
+            <span class="metadata-item"><strong>W2 L1:</strong> The Reality of Raw Data & Preprocessing</span>
+            <span>|</span>
+            <span class="homework-note">HW: Read "Data Preprocessing in Data Mining" (García et al., 2015) Ch 2.</span>
+        </div>
+        <div class="slide-number">23</div>
+    </div>
+</div>
+
+</body>
+</html>
