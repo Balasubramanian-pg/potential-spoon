@@ -70,4 +70,130 @@ def create_bain_deck():
         # 24 - Content: Transformation
         {"type": "content", "title": "Normalization scales varying data distributions into unified target spaces.", "subtitle": "Prevents large-magnitude attributes from dominating distance calculations.", "col1": "Min-Max Normalization\nLinearly scales data to a specific range, typically [0.0, 1.0].", "col2": "Z-Score Standardization\nCenters data around a mean of 0 with a standard deviation of 1.", "col3": "Decimal Scaling\nMoves the decimal point based on the maximum absolute value.", "keyword": "v' = (v - min) / (max - min)", "lesson": "W2 L4 - Preprocessing", "hw": "Normalize [10, 20, 30] using Min-Max [0, 1]."},
         # 25 - Content: Discretization
-        {"type": "content", "title": "Discretization converts continuous fields into discrete conceptual intervals.", "subtitle": "Generat
+        {"type": "content", "title": "Discretization converts continuous fields into discrete conceptual intervals.", "subtitle": "Generates concept hierarchies essential for decision tree algorithms.", "col1": "Binning Strategies\nSmooth noise by organizing continuous values into localized buckets.", "col2": "Equal-Width Binning\nDivides range into N intervals of equal size. (Susceptible to outliers).", "col3": "Equal-Frequency Binning\nDivides range so each bin contains the same number of tuples.", "keyword": "Concept Hierarchies", "lesson": "W2 L4 - Preprocessing", "hw": "Bin age data into equal-width intervals of 10 years."},
+        # 26 - Conclusion
+        {"type": "conclusion", "title": "Preprocessing is the critical bridge between raw storage and intelligence.", "subtitle": "Without rigorous reduction, integration, and normalization, algorithms optimize for noise.", "col1": "The Foundation\nKnow your objects and attributes before modeling.", "col2": "The Reality\nRaw data is inherently broken and biased.", "col3": "The Transformation\nArchitect insights through disciplined scaling and reduction.", "keyword": "End of Module", "lesson": "W2 L1-L4 Synthesis", "hw": "Begin Assignment 1: Data Cleansing Pipeline."}
+    ]
+
+    # ---------------------------------------------------------
+    # HELPER FUNCTIONS FOR BAIN LAYOUT
+    # ---------------------------------------------------------
+    def apply_font(run, size, bold=False, color=CHARCOAL):
+        run.font.name = 'Avenir Next Cyr'
+        run.font.size = Pt(size)
+        run.font.bold = bold
+        run.font.color.rgb = color
+
+    def add_footer(slide, lesson, hw, num):
+        # Crimson separator line
+        line = slide.shapes.add_shape(MSO_SHAPE.LINE_INVERSE, Inches(0.5), Inches(6.8), Inches(12.33), Inches(0))
+        line.line.color.rgb = CRIMSON
+        line.line.width = Pt(1.5)
+        
+        # Footer text box
+        txBox = slide.shapes.add_textbox(Inches(0.5), Inches(6.9), Inches(12.33), Inches(0.4))
+        tf = txBox.text_frame
+        p = tf.paragraphs[0]
+        p.text = f"{lesson}  |  HW: {hw}                                                                                                                                   {num}"
+        apply_font(p.runs[0], 10, bold=True, color=SLATE)
+
+    def build_title_slide(slide, data, slide_num):
+        tx = slide.shapes.add_textbox(Inches(1), Inches(2.5), Inches(11), Inches(2))
+        p = tx.text_frame.paragraphs[0]
+        p.text = data["title"]
+        apply_font(p.runs[0], 36, bold=True, color=CRIMSON)
+        
+        sub = slide.shapes.add_textbox(Inches(1), Inches(4), Inches(9), Inches(1))
+        p2 = sub.text_frame.paragraphs[0]
+        p2.text = data["subtitle"]
+        apply_font(p2.runs[0], 18, color=SLATE)
+        add_footer(slide, "Course Synthesis", "Review Module Requirements", slide_num)
+
+    def build_separator_slide(slide, data, slide_num):
+        slide.background.fill.solid()
+        slide.background.fill.fore_color.rgb = CRIMSON
+        tx = slide.shapes.add_textbox(Inches(1), Inches(3), Inches(11), Inches(1.5))
+        p = tx.text_frame.paragraphs[0]
+        p.text = data["title"]
+        apply_font(p.runs[0], 32, bold=True, color=RGBColor(255, 255, 255))
+        add_footer(slide, "Module Transition", "Check Syllabus", slide_num)
+
+    def build_content_slide(slide, data, slide_num):
+        # Title
+        title_box = slide.shapes.add_textbox(Inches(0.5), Inches(0.5), Inches(12), Inches(0.8))
+        pt = title_box.text_frame.paragraphs[0]
+        pt.text = data["title"]
+        apply_font(pt.runs[0], 24, bold=True, color=CHARCOAL)
+        
+        # Subtitle
+        sub_box = slide.shapes.add_textbox(Inches(0.5), Inches(1.1), Inches(11), Inches(0.5))
+        ps = sub_box.text_frame.paragraphs[0]
+        ps.text = data["subtitle"]
+        apply_font(ps.runs[0], 14, color=SLATE)
+
+        # 3-Column Grid setup
+        cols = [data["col1"], data["col2"], data["col3"]]
+        for i, col_text in enumerate(cols):
+            x_pos = Inches(0.5 + (i * 4.2))
+            
+            # Sub-header for column
+            split_text = col_text.split('\n')
+            h_text = split_text[0]
+            b_text = split_text[1] if len(split_text) > 1 else ""
+
+            # Top accent line for grid
+            line = slide.shapes.add_shape(MSO_SHAPE.LINE_INVERSE, x_pos, Inches(2.2), Inches(3.8), Inches(0))
+            line.line.color.rgb = SLATE
+            
+            box = slide.shapes.add_textbox(x_pos, Inches(2.4), Inches(3.8), Inches(2.5))
+            tf = box.text_frame
+            tf.word_wrap = True
+            
+            ph = tf.paragraphs[0]
+            ph.text = h_text.upper()
+            apply_font(ph.runs[0], 11, bold=True, color=SLATE)
+            
+            pb = tf.add_paragraph()
+            pb.text = "\n" + b_text
+            apply_font(pb.runs[0], 13, color=CHARCOAL)
+
+        # Keyword Exam Badge
+        if "keyword" in data:
+            kw = slide.shapes.add_textbox(Inches(0.5), Inches(5.5), Inches(4), Inches(0.5))
+            kw.fill.solid()
+            kw.fill.fore_color.rgb = KEYWORD_BG
+            pkw = kw.text_frame.paragraphs[0]
+            pkw.text = data["keyword"]
+            pkw.alignment = PP_ALIGN.CENTER
+            apply_font(pkw.runs[0], 11, bold=True, color=CRIMSON)
+
+        add_footer(slide, data["lesson"], data["hw"], slide_num)
+
+    # ---------------------------------------------------------
+    # GENERATOR LOOP
+    # ---------------------------------------------------------
+    for i, slide_data in enumerate(slides_data):
+        slide = prs.slides.add_slide(blank_layout)
+        slide_num = str(i + 1).zfill(2)
+        
+        if slide_data["type"] == "title":
+            build_title_slide(slide, slide_data, slide_num)
+        elif slide_data["type"] == "separator":
+            build_separator_slide(slide, slide_data, slide_num)
+        elif slide_data["type"] in ["content", "conclusion", "index"]:
+            # Standardizing index/conclusion into the 3-column architecture for visual consistency
+            if slide_data["type"] == "index":
+                slide_data["subtitle"] = "Navigating the Preprocessing Pipeline"
+                slide_data["col1"] = "Part 1 & 2\nData Objects, Attributes, and Formats."
+                slide_data["col2"] = "Part 3\nThe Reality of Raw Data and Quality Mandates."
+                slide_data["col3"] = "Part 4\nForging Insights via Data Preprocessing."
+                slide_data["lesson"] = "Index"
+                slide_data["hw"] = "N/A"
+            build_content_slide(slide, slide_data, slide_num)
+
+    # Save output
+    prs.save('Data_Preprocessing_Master_Deck.pptx')
+    print("Presentation generated successfully: Data_Preprocessing_Master_Deck.pptx")
+
+if __name__ == '__main__':
+    create_bain_deck()
