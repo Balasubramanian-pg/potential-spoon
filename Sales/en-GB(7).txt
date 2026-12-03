@@ -1,0 +1,64 @@
+In this session we're going to look at
+one of the most popular edge detection
+techniques in computer vision, which is
+the canny edge detection. But before we
+do that, what is an edge in the context
+of image processing? Edges are
+essentially discontinuities in the
+image's pixel intensity values. These
+discontinuities can be changes from
+light to dark or vice versa or any
+other significant change in pixel
+values. Edge detection algorithms aim
+to find these transitions and mark the
+corresponding pixels as edge points. A
+basic method to detect edges is.
+Calculate the rate of change of image
+intensity at each pixel. This rate of
+change is called gradient. The
+gradients are discovered using what are
+called philtres or kernels, which are
+small matrices, and they are convolved
+over the original image to detect the
+changes in intensity. There are other
+methods that use Gaussian philtre to
+smooth the image. And then apply a
+Laplacian operator to detect edges like
+Laplacian of Gaussian or difference of
+Gaussian. Another example is canny edge
+detection. This is more sophisticated
+because it applies a series of steps to
+detect edges, and in this video we will
+focus on canny edge detection. So let's
+understand what it is and how it works.
+Canny edge detection is an algorithm
+designed to find. Meaningful edges in
+an image which are those places where
+there's a strong change in intensity.
+It's not just a single philtre, but a
+multi-step process designed to deliver
+clean, thin, and connected edges while
+reducing noise. What are the key steps
+in canny edge detection? This process
+can be broken down into 5 main stages
+after the image is converted to
+grayscale. First one is noise reduction,
+which is, before looking for edges, we
+smooth the image using a Gaussian
+philtre. This helps suppress noise that
+might false edges. The second step is
+gradient calculation in which we
+calculate the intensity gradient at
+each pixel. This tells us how rapidly
+brightness is changing and in which
+direction. Operators like Sobel are
+commonly used here, and it's
+fundamentally a kernel. The third step
+is non-maximum suppression. This step
+effectively thins out the edges and
+produces a cleaner representation of
+the actual edges in the image. In this
+step, the algorithm examines each
+pixel's gradient magnitude and
+orientation and compares it with the
+neighbouring 
