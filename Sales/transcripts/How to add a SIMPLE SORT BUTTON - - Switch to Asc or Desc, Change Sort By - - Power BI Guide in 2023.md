@@ -185,4 +185,198 @@ Source: https://www.youtube.com/watch?v=aFSNZFdWk5A
 
 **[3:29]** instead referring to the actual icon so
 
-**[3:32]** for this
+**[3:32]** for this one we're going to say
+
+**[3:35]** ascending and then for this one we're
+
+**[3:38]** going to say the sending and uh now
+
+**[3:41]** we're going to load
+
+**[3:44]** it once it's finished loading we're just
+
+**[3:47]** going to Simply bring in the label into
+
+**[3:50]** our report here change it into a
+
+**[3:53]** slicer and uh we're going to just
+
+**[3:55]** convert this into a
+
+**[3:58]** tile
+
+**[4:01]** just make it a little bit smaller remove
+
+**[4:04]** the
+
+**[4:05]** header and that's your first step done
+
+**[4:07]** so now you have a slicer selection panel
+
+**[4:11]** that lets you select from ascending or
+
+**[4:12]** descending it's not really linked to
+
+**[4:14]** anything yet but we're going to go
+
+**[4:15]** through it now the next thing is that
+
+**[4:17]** we'll need to use the rank function in
+
+**[4:19]** order to rank the categories based on
+
+**[4:22]** what is selected here in the slicer if
+
+**[4:24]** it should be ranked ascending or
+
+**[4:26]** descending so we're going to start by
+
+**[4:28]** creating a simple measure for that and
+
+**[4:30]** then we're going to expand on it a
+
+**[4:31]** little bit more later for the more
+
+**[4:33]** advanced features so I'm going to create
+
+**[4:35]** a new measure
+
+**[4:37]** here I'm going to name this one
+
+**[4:41]** rank and from here we're going to just
+
+**[4:44]** use I'm we're going to start by writing
+
+**[4:47]** the rank X function which is the one
+
+**[4:49]** that will control how your table is
+
+**[4:51]** ranked so I'm going to start with rank X
+
+**[4:54]** here and we're going to say rank x uh
+
+**[4:57]** use the table categories and the
+
+**[4:59]** expression that we want to use is the
+
+**[5:00]** sales so we're going to focus on just
+
+**[5:02]** one measure for now to sort and the
+
+**[5:05]** value will leave it empty and then for
+
+**[5:08]** the order we're going to use
+
+**[5:10]** ascending so if I just hit enter
+
+**[5:14]** here and put this into my table
+
+**[5:19]** here oh I missed out something here
+
+**[5:22]** which is just the wrapping it why all
+
+**[5:26]** selected here we go so as you can see
+
+**[5:29]** now if I sort this in certain order like
+
+**[5:32]** an ascending order you'll see that the
+
+**[5:35]** rank or how this measure ranks the
+
+**[5:37]** category is similar to how the sales is
+
+**[5:40]** ranked in ascending order so if I click
+
+**[5:43]** the sales column here you will see that
+
+**[5:45]** the ranking is the same way so we're
+
+**[5:47]** basically doing the same thing except
+
+**[5:50]** that we are using a separate column for
+
+**[5:53]** it and the reason why we're doing that
+
+**[5:55]** is because we want to make sure that the
+
+**[5:58]** table is always sorting based on the
+
+**[6:00]** rank here in this column so that way as
+
+**[6:03]** you can see at the moment it's ranking
+
+**[6:05]** ascending now if I wanted that to be
+
+**[6:07]** ranked by sales descending all I have to
+
+**[6:10]** do is change the Dax or use different
+
+**[6:14]** parameter and as you can see it's
+
+**[6:16]** still come on as you can see now it's
+
+**[6:20]** still ranked 1 to8 however the order has
+
+**[6:23]** shifted it's now starting from the
+
+**[6:26]** highest sales to the lowest and this is
+
+**[6:28]** the kind of function it that we're going
+
+**[6:30]** to take advantage of so what we're going
+
+**[6:31]** to do is we're going to just copy that
+
+**[6:34]** measure that we've just written we're
+
+**[6:35]** going to write an if statement and we're
+
+**[6:38]** going to say if the selected
+
+**[6:43]** value in the
+
+**[6:45]** sort is equals to
+
+**[6:50]** ascending so this is now where we tying
+
+**[6:53]** the this slicer that we have created
+
+**[6:55]** here so it's if whatever is selected is
+
+**[6:57]** ascending then we're using the ascending
+
+**[6:59]** ordering for the sales otherwise we'll
+
+**[7:01]** use the descending so pretty simple so
+
+**[7:03]** now as you can see it's now descending
+
+**[7:05]** if I click that slicer there we go it's
+
+**[7:07]** sorting by sales ascending order so now
+
+**[7:10]** that you are able to sort the last thing
+
+**[7:13]** that I typically do is just to hide the
+
+**[7:15]** ranking column because we want the or
+
+**[7:17]** rather like what is what the values are
+
+**[7:20]** in this column is not too important to
+
+**[7:22]** the users the important thing is that
+
+**[7:23]** they're seeing the tables in the right
+
+**[7:24]** order that they want so from here I'm
+
+**[7:27]** just going to Simply do some you know
+
+**[7:29]** quick formatting so I'm going to go to
+
+**[7:31]** the rank here apply it on all of these
+
+**[7:35]** just make them all white just so that
+
+**[7:38]** they're hidden so as
