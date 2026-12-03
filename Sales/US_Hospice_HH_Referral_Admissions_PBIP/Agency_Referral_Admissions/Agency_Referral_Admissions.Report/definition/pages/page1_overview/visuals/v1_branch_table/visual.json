@@ -166,3 +166,107 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "abde214ce12dee734c36",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimBranch"
+              }
+            },
+            "Property": "region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0f2da99aae98cceb2fed",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimBranch"
+              }
+            },
+            "Property": "branchName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2735c2c096b357bba74b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Total Referrals"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b485b6169b7cdd1ce761",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Total Admissions"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0722debdfbf70bbb193d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Admit Target Attainment %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "30cf1b7d9fe9b354a470",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Conversion Rate %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "776330558a02f57da2d6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Median Days to SOC"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
