@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Prep Automator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background-dark: #121212;
+            --background-darker: #000000;
+            --background-accent: #212121;
+            --primary-accent: #4ade80; /* Near emerald-400 */
+            --input-border: #3a3a3a;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --status-bg: #1e1e1e;
+            --status-text: #c9d1d9;
+            --status-prefix: #768390;
+            --status-folder: #eacb4f;
+            --status-success: #2ea043;
+            --status-error: #f85149;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--background-dark);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1400px; /* Adjust as needed */
+            height: 90vh; /* Set height for side-by-side layout */
+            display: flex;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border-radius: 8px; /* Slight rounding for clean look */
+        }
+
+        /* --- Input Section (Left) --- */
+        .input-panel {
+            flex: 0 0 40%;
+            background-color: var(--background-darker);
+            padding: 40px;
+            box-sizing: border-box;
+            border-right: 1px solid var(--background-accent);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h2.title-h2 {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--background-accent);
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            box-sizing: border-box; /* Ensure padding doesn't push width */
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 1px var(--primary-accent);
+        }
+
+        textarea.input-control {
+            height: 250px; /* Fixed height for the big prompt box */
+            resize: vertical;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: auto; /* Push to the bottom */
+        }
+
+        .start-btn {
+            width: 80%;
+            padding: 15px;
+            background-color: transparent;
+            color: var(--primary-accent);
+            border: 2px solid var(--primary-accent);
+            border-radius: 6px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .start-btn:hover:not(:disabled) {
+            background-color: var(--primary-accent);
+            color: var(--background-darker);
+        }
+
+        .start-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            border-color: var(--text-second
