@@ -32,4 +32,32 @@ def main():
     # Find all line indices that start with '## ' (level‑2 heading)
     heading_indices = [
         i for i, line in enumerate(lines)
-        if re.match(r
+        if re.match(r'^##\s+', line)
+    ]
+
+    if not heading_indices:
+        print("No ## heading 2 found. Nothing to do.")
+        return
+
+    # Extract chapter number from the file name (e.g., "05." -> 5)
+    base_name = os.path.basename(file_path)
+    base_name_no_ext = os.path.splitext(base_name)[0]
+    match = re.match(r'^(\d+)\.', base_name_no_ext)
+    if match:
+        chapter_display = str(int(match.group(1)))   # "05" -> "5"
+    else:
+        chapter_display = "0"   # fallback if no leading number
+
+    # Create output folder: same directory as file, named after the file (without .md)
+    output_dir = os.path.join(os.path.dirname(file_path), base_name_no_ext)
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Split into sections and create files
+    for i, start_idx in enumerate(heading_indices):
+        # Determine where this section ends (next heading or EOF)
+        end_idx = heading_indices[i + 1] if i + 1 < len(heading_indices) else len(lines)
+        section_lines = lines[start_idx:end_idx]
+
+        # Extract heading text from the first line
+        heading_line = section_lines[0]
+        heading_match = re.match(r'^##\
