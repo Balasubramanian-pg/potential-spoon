@@ -79,4 +79,90 @@
               "field": {
                 "Measure": {
                   "Expression": {
-          
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Admit Target Attainment %"
+                }
+              },
+              "queryRef": "FactReferrals.Admit Target Attainment %",
+              "nativeQueryRef": "Admit Target Attainment %",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Conversion Rate %"
+                }
+              },
+              "queryRef": "FactReferrals.Conversion Rate %",
+              "nativeQueryRef": "Conversion Rate %",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Median Days to SOC"
+                }
+              },
+              "queryRef": "FactReferrals.Median Days to SOC",
+              "nativeQueryRef": "Median Days to SOC",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'US Regional & Branch Referral Scorecard'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Target attainment, conversion rate, median days to SOC, and capacity utilization'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
