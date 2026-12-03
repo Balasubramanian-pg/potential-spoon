@@ -3,3 +3,9 @@
   "metadata": {
     "type": "Report",
     "displayName": "Agency_Referral_Admissions"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4b8f1920-7d14-4d6e-9c2a-11a0c5881001"
+  }
+}
