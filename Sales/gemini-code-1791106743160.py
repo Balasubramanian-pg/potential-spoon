@@ -271,4 +271,169 @@ slides_data = [
         "header": "The Correlation Problem in Basic Bagging",
         "bullets": [
             "Greedy Identical Splits: If all 500 trees use the exact same root split due to a dominant feature, the ensemble creates clones rather than diverse models.",
-            "Branch Redundancy: Identical information-gain searches across overlapping bootstrap bags construct functionally identical
+            "Branch Redundancy: Identical information-gain searches across overlapping bootstrap bags construct functionally identical hierarchies."
+        ],
+        "notes": "The Core Problem with Basic Bagging: If all 500 trees use the exact same greedy split at the root node, you don't have 500 models—you have 500 clones."
+    },
+    {
+        "title": "SLIDE 29 | W7_L1_V2 | FORCING DIVERGENCE",
+        "header": "Foreshadowing: Forcing Divergence",
+        "bullets": [
+            "Chaotic Divergence: Systemic algorithms must forcefully inject divergence into tree construction.",
+            "Random Forest Evolution: This correlation problem is the exact mathematical mandate that evolves basic bagging into Random Forests."
+        ],
+        "notes": "Foreshadowing: This correlation problem is the exact reason Random Forests were invented. They randomly block features to force alternative splits."
+    },
+    {
+        "title": "SLIDE 30 | W4_L1_V3 | LOGICAL SPLITTING",
+        "header": "Micro-Level: Mechanics of Logical Splitting",
+        "bullets": [
+            "Transition: Analyzing how an individual tree within a bag decides to construct a branch."
+        ],
+        "notes": "Transition: Stepping back down to the micro-level. How does an individual tree within the bag decide to construct a branch?"
+    },
+    {
+        "title": "SLIDE 31 | W4_L1_V3 | HOMOGENEITY OBJECTIVE",
+        "header": "Pure Nodes & Homogeneity",
+        "bullets": [
+            "Minimizing Chaos: Tree induction continuously evaluates attribute vectors to mathematically minimize categorical heterogeneity.",
+            "Pure Node Objective: Seeking a geographical grouping where every captured tuple belongs strictly to a singular classification boundary."
+        ],
+        "notes": "The Goal of Splitting: Purity. A 50/50 mixed node offers zero predictive utility. A 100/0 node offers absolute predictive certainty."
+    },
+    {
+        "title": "SLIDE 32 | W4_L1_V3 | CHAOS QUANTIFICATION",
+        "header": "Shannon Entropy Calculation",
+        "bullets": [
+            "Quantifying Chaos: Measures statistical disorder within an evaluated node.",
+            "Formula: Entropy = - sum(Pi * log2(Pi))",
+            "Scale: Maximum entropy (1.0) at 50/50 split; Minimum entropy (0.0) at absolute purity."
+        ],
+        "notes": "Entropy: Maximum entropy (1.0) occurs at a perfect 50/50 split in binary classification. Minimum entropy (0.0) indicates absolute purity."
+    },
+    {
+        "title": "SLIDE 33 | W4_L1_V3 | THE SPLITTING MECHANISM",
+        "header": "Information Gain (IG)",
+        "bullets": [
+            "Greedy Selection: Algorithms select the attribute maximizing Information Gain locally.",
+            "Uncertainty Reduction: Subtracts weighted average child entropy from parent baseline to execute the steepest uncertainty reduction."
+        ],
+        "notes": "Information Gain: Entropy is just a measure. IG is the actual operational metric. The greedy algorithm selects the attribute that maximizes IG."
+    },
+    {
+        "title": "SLIDE 34 | W4_L1_V3 | GINI INDEX",
+        "header": "Gini Index Alternative",
+        "bullets": [
+            "Misclassification Probability: Provides a computationally cheaper alternative avoiding complex logarithms.",
+            "Formula: Gini = 1 - sum(Pi^2)",
+            "Standard Implementation: Default metric used in standard CART implementations."
+        ],
+        "notes": "Gini vs Entropy: Gini avoids complex logarithmic calculations. It is the default metric used in standard CART classification trees."
+    },
+    {
+        "title": "SLIDE 35 | W4_L1_V3 | IMPURITY METRIC COMPARISON",
+        "header": "Impurity Metric Convergence",
+        "bullets": [
+            "Identical Convergence: Both metrics equal zero at absolute purity and peak at maximum uncertainty (0.5).",
+            "Comparative Scale: Entropy peaks at 1.0 while Gini peaks at 0.5."
+        ],
+        "notes": "Metric Comparison: Both metrics equal zero at absolute purity and peak at maximum uncertainty."
+    },
+    {
+        "title": "SLIDE 36 | W4_L1_V4 | PRUNING INTRODUCTION",
+        "header": "Pruning & Preventing Overfitting",
+        "bullets": [
+            "Recursive Overload: Allowing recursive splitting to proceed unchecked mathematically guarantees structural overfitting."
+        ],
+        "notes": "Transition: We've established how trees split. Now we must establish how they stop."
+    },
+    {
+        "title": "SLIDE 37 | W4_L1_V4 | MODEL REGULARIZATION",
+        "header": "Pre-Pruning Mechanisms",
+        "bullets": [
+            "Max Depth: Limits vertical hierarchy layers.",
+            "Min Samples: Prevents splitting statistically insignificant tuple volumes.",
+            "Min Gain: Halts expansion if impurity reduction is negligible."
+        ],
+        "notes": "Pre-Pruning: Instead of bagging an unpruned tree, you can regularize a single tree. This forces the tree into the sweet spot of the bias-variance curve."
+    },
+    {
+        "title": "SLIDE 38 | W4_L1_V4 | NODAL MASS CONSTRAINTS",
+        "header": "The 2-Tuple Nodal Flaw",
+        "bullets": [
+            "Statistical Insignificance: Nodes processing negligible statistical mass cannot justify sweeping geometric generalizations.",
+            "Artifact Modeling: Terminal nodes containing only two tuples represent severe rote memorization of random noise rather than empirical reality."
+        ],
+        "notes": "The 2-Tuple Flaw: Building a decision boundary based on two data points offers zero statistical confidence. Pruning prevents this."
+    },
+    {
+        "title": "SLIDE 39 | W4_L1_V4 | INTERPRETABILITY VS PERFORMANCE",
+        "header": "White-Box Validation & Transparency",
+        "bullets": [
+            "Instant Auditability: Capacity for instant white-box validation allows human auditors to reverse-engineer specific logic paths.",
+            "Regulatory Value: A 92% accurate interpretable tree is often legally preferable to a 94% accurate opaque model in regulated industries."
+        ],
+        "notes": "Business Value: A 92% accurate, interpretable tree is often legally preferable to a 94% accurate, opaque neural network in regulated industries."
+    },
+    {
+        "title": "SLIDE 40 | MODULE SYNTHESIS | CONCLUSION",
+        "header": "Mastering Predictive Architecture",
+        "bullets": [
+            "Unified Synthesis: Balances singular model transparency against the stabilized power of aggregated crowds.",
+            "Empirical Resilience: While lazy proximity metrics and eager hierarchies map reality, bagged ensembles mathematically guarantee resilience against systemic variance."
+        ],
+        "notes": "Grand Conclusion: We have synthesized Lazy Learning, Bias-Variance, Bagging, and Decision Tree induction into a unified theory of predictive modeling."
+    }
+]
+
+for item in slides_data:
+    slide = prs.slides.add_slide(blank_layout)
+    
+    # Background card / panel
+    shape = slide.shapes.add_shape(1, Inches(0.8), Inches(0.8), Inches(11.733), Inches(5.9))
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = CARD_BG
+    shape.line.color.rgb = RGBColor(51, 65, 85)
+    
+    # Slide Tracker / Category Header
+    tb_cat = slide.shapes.add_textbox(Inches(1.2), Inches(1.2), Inches(10.5), Inches(0.5))
+    p_cat = tb_cat.text_frame.paragraphs[0]
+    p_cat.text = item["title"]
+    p_cat.font.size = Pt(11)
+    p_cat.font.bold = True
+    p_cat.font.color.rgb = ACCENT_BLUE
+    
+    # Main Slide Header
+    tb_head = slide.shapes.add_textbox(Inches(1.2), Inches(1.6), Inches(10.5), Inches(0.8))
+    p_head = tb_head.text_frame.paragraphs[0]
+    p_head.text = item["header"]
+    p_head.font.size = Pt(22)
+    p_head.font.bold = True
+    p_head.font.color.rgb = TEXT_LIGHT
+    
+    # Subtitle or Bullets
+    tb_body = slide.shapes.add_textbox(Inches(1.2), Inches(2.6), Inches(10.8), Inches(3.8))
+    tf = tb_body.text_frame
+    tf.word_wrap = True
+    
+    if "subtitle" in item:
+        p_sub = tf.paragraphs[0]
+        p_sub.text = item["subtitle"]
+        p_sub.font.size = Pt(16)
+        p_sub.font.color.rgb = TEXT_MUTED
+    elif "bullets" in item:
+        for idx, bullet in enumerate(item["bullets"]):
+            p = tf.add_paragraph() if idx > 0 else tf.paragraphs[0]
+            p.text = bullet
+            p.font.size = Pt(14)
+            p.font.color.rgb = TEXT_LIGHT
+            p.space_after = Pt(12)
+            p.level = 0
+            
+    # Instructor Notes
+    if "notes" in item:
+        notes_slide = slide.notes_slide
+        text_frame = notes_slide.notes_text_frame
+        text_frame.text = item["notes"]
+
+prs.save("Foundations_of_Ensemble_Learning.pptx")
