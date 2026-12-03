@@ -155,4 +155,88 @@ def execute_transformations(conn=None):
     conn.execute('''
     CREATE OR REPLACE TABLE fct_hospice_discharges AS
     SELECT
-     
+        row_number() OVER () AS discharge_fact_id,
+        hospice_type,
+        demographics,
+        subgroup,
+        year,
+        count
+    FROM stg_hospice_demographics;
+    ''')
+
+    conn.execute('''
+    CREATE OR REPLACE TABLE agg_annual_hospice_trends AS
+    SELECT
+        year,
+        hospice_type,
+        SUM(count) AS total_discharges
+    FROM stg_hospice_demographics
+    GROUP BY year, hospice_type
+    ORDER BY year, hospice_type;
+    ''')
+
+    conn.execute('''
+    CREATE OR REPLACE TABLE agg_demographic_distribution AS
+    SELECT
+        year,
+        demographics,
+        subgroup,
+        SUM(count) AS total_patients
+    FROM stg_hospice_demographics
+    GROUP BY year, demographics, subgroup
+    ORDER BY demographics, total_patients DESC;
+    ''')
+
+    conn.execute('''
+    CREATE OR REPLACE TABLE agg_county_hospice_utilization AS
+    SELECT
+        subgroup AS county_name,
+        SUM(count) AS total_county_discharges,
+        ROUND(AVG(count), 2) AS avg_annual_discharges
+    FROM stg_hospice_demographics
+    WHERE demographics = 'PatientCounty'
+    GROUP BY subgroup
+    ORDER BY total_county_discharges DESC;
+    ''')
+
+    # openFDA Pharmacovigilance Models
+    conn.execute('''
+    CREATE OR REPLACE TABLE agg_fda_top_adverse_reactions AS
+    SELECT
+        primary_reaction,
+        COUNT(*) AS report_count,
+        SUM(serious) AS serious_count,
+        SUM(seriousness_death) AS fatal_count,
+        SUM(seriousness_hospitalization) AS hospitalization_count
+    FROM stg_fda_adverse_events
+    GROUP BY primary_reaction
+    ORDER BY report_count DESC;
+    ''')
+
+    conn.execute('''
+    CREATE OR REPLACE TABLE agg_fda_recalls_by_class AS
+    SELECT
+        classification,
+        COUNT(*) AS total_recalls,
+        COUNT(DISTINCT recalling_firm) AS unique_manufacturers
+    FROM stg_fda_recalls
+    GROUP BY classification
+    ORDER BY total_recalls DESC;
+    ''')
+
+    # CDC Chronic Disease Summary
+    conn.execute('''
+    CREATE OR REPLACE TABLE agg_cdc_chronic_topic_summary AS
+    SELECT
+        topic,
+        COUNT(*) AS indicator_count,
+        ROUND(AVG(data_value), 2) AS avg_value
+    FROM stg_cdc_chronic_disease
+    WHERE data_value IS NOT NULL
+    GROUP BY topic
+    ORDER BY indicator_count DESC;
+    ''')
+
+    print('Healthcare data transformations executed and all analytical marts refreshed in DuckDB.')
+    if close_after:
+        conn.close()
