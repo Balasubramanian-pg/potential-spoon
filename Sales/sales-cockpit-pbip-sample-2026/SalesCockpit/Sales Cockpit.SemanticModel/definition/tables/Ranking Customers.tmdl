@@ -1,0 +1,5 @@
+/// Disconnected - Bottom or Top for the customer ranking. Controls only the sort direction inside RANKX of [Rank Customers].
+table 'Ranking Customers'
+	lineageTag: e957a200-6033-4585-a0e7-ab1a799ddeac
+
+	/// Bottom or Top. Sorted by Sort so Bottom comes first - the button s
