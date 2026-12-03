@@ -1,0 +1,86 @@
+Let's look at how time series data is
+relevant to the finance domain and the
+significance of doing feature
+engineering on the same. We will use
+time series feature engineering
+forecasting and pattern recognition in
+stock prices. We are using a simple
+simulated version of the Yahoo Finance
+data set. Let's look at the original
+data set, the Yahoo Finance data set.
+This is the data set. This data set
+provides historical market data for
+publicly traded stocks, indexes,
+exchange traded funds, ETFs, and
+cryptocurrencies. It includes features
+such as open, high, low, and close
+prices, which is OHLC prices, trading
+volume, and date of each record. The
+data set is widely used for financial
+analysis, algorithmic trading, and time
+series forecasting. It typically spans
+daily intervals but can also include
+minute level or monthly data depending
+on the source. In the simulation of the
+synthetic data here, we're using only
+two features date and. Stock closing
+prices. So again we are generating the
+dates using this particular function
+date range starting from January 1st,
+2022, December 31, 2022 for an entire
+year, and be here as a frequency
+excludes weekends and holidays, so that
+mimics stock market calendars as in
+Yahoo Finance data set. We are setting,
+we're generating stock prices using
+this function, and the base value is
+set at around 150. Now with this, we
+will extract time-based features,
+lag-based features, rolling statistics,
+and slope of the trend as the
+window-based feature, right? So this is
+our data set that we have generated. We
+will extract time-based features. If
+you recall from our previous example,
+it was extracted using this index.day,
+index.weekday, index.month, etc. Those
+are the functions or the indicators
+that we use to extract day, weekday,
+month information. We can also extract
+week of the year, uh, the ISO calendar
+week number. We can also extract the
+ISO calendar week number and finally we
+will add whether it's a weekend or not
+as a binary indicator for weekends. So
+this is extracting, uh, time-based
+features. The next thing we're doing is
+extracting lag features. We're creating
+lag 1, lag 3, and lag 7, and we're
+using the shift 1, Shift 3, and Shift 7
+APIs to create these lag features
+correspondingly, respectively. The next
+thing is rolling statistics, so we can
+extract the 7 day rolling mean and the
+7 day rolling standard deviation from
+the synthetic data set. And finally, we
+are generating a window-based feature,
+which is a a slope trend, trend of the
+slope, like we did before, we are
+taking a window of 7. And calculating a
+slope by fitting linear regression
+model on that 7 values for every window,
+right? So this is what we are doing to
+extract the slope or trend within a
+rolling window. So we've extracted so
+far these time-based features, 3 lag
+features, rolling statistics, 2 rolling
+statistics features, and 1 slope, trend
+slope feature, right? So this is simple
+and we did it with our synthetic data
+set earlier also. The next thing we
+will do is extract three domain-based
+features which is moving average. RSI
+and Bollinger band. Let's look at
+moving average, which is the first
+domain-based feature we are extracting.
+A moving average is a smooth ve
