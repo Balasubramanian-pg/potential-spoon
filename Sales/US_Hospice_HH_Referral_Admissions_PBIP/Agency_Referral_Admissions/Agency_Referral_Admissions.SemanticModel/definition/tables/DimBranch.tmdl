@@ -1,0 +1,31 @@
+table DimBranch
+	lineageTag: fd770849-661f-4d5a-bbca-9dc55f9b7438
+
+	column branchId
+		dataType: string
+		isKey
+		lineageTag: bcfa0761-6c6f-47db-b0e9-912917eb489a
+		summarizeBy: none
+		sourceColumn: branchId
+
+	column branchName
+		dataType: string
+		lineageTag: f607eed6-f794-4366-bd95-90a08b9dc6b9
+		summarizeBy: none
+		sourceColumn: branchName
+
+	column city
+		dataType: string
+		lineageTag: 892053ba-65bf-4642-9b7a-9e4872e1384b
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: 6a1b539a-0a6a-4f4a-8069-476a91ae4cf5
+		summarizeBy: none
+		sourceColumn: state
+
+	column region
+		dataType: string
+		lineageTag: b568a191-7b68-4a28-8df9-c53
