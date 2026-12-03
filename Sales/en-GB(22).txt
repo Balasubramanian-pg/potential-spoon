@@ -1,0 +1,20 @@
+We have until now, looked at several
+data sets, but most of them are sort of
+clean data sets, maybe 30 features, a
+few 1000 lines, that's about it. Real
+world datasets are much worse to look
+at. They contain thousands of features,
+sometimes even millions of them. LLMs
+like chat GPT, they contain billions of
+features. Let's talk about
+dimensionality in data and why
+dimensionality reduction is such an
+important concept in machine learning
+and data analysis. First of all, what
+does dimensionality mean? In simple
+terms, dimensionality is the number of
+features or variables describing each
+data point. Think of a table in a
+spreadsheet. Each column is a dimension.
+For example, if you have a data set
+about houses with columns 
