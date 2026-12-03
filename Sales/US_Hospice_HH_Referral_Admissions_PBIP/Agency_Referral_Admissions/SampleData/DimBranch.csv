@@ -5,4 +5,7 @@ BR-SE1,Atlanta Piedmont,Atlanta,GA,Southeast,20,89,34
 BR-SE2,Tampa Bay Coastal,Tampa,FL,Southeast,18,84,31
 BR-MA1,Baltimore Harbor,Baltimore,MD,Mid-Atlantic,16,95,27
 BR-MA2,Northern Virginia,Fairfax,VA,Mid-Atlantic,15,92,25
-BR-MW1,C
+BR-MW1,Chicago North Shore,Evanston,IL,Midwest,17,79,29
+BR-MW2,Columbus Central,Columbus,OH,Midwest,14,77,24
+BR-PN1,Seattle Sound Care,Bellevue,WA,Pacific NW,14,94,23
+BR-PN2,Portland Willamette,Portland,OR,Pacific NW,12,91,20
