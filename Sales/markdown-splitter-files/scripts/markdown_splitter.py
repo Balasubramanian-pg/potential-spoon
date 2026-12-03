@@ -207,4 +207,93 @@ def run(args: argparse.Namespace) -> int:
         return 2
 
     current_source = source_path.read_text(encoding="utf-8")
-    if INDEX_MARKER in cu
+    if INDEX_MARKER in current_source:
+        if not source_copy.exists():
+            print("ERROR: Source is a generated index, but _source.md is missing.", file=sys.stderr)
+            print("Restore _source.md or replace the source with original Markdown.", file=sys.stderr)
+            return 2
+        markdown = source_copy.read_text(encoding="utf-8")
+    else:
+        markdown = current_source
+        # Preserve the original before replacing it with a generated index.
+        source_copy.write_text(markdown.rstrip() + "\n", encoding="utf-8")
+
+    if args.validate:
+        files = [source_path]
+        files.extend(p for p in output_dir.rglob("*.md") if p.is_file())
+        errors = validate_links(files)
+        if errors:
+            print("Link validation failed:", file=sys.stderr)
+            print("\n".join(errors), file=sys.stderr)
+            return 1
+        print("Markdown links validated successfully.")
+        return 0
+
+    preamble, sections = parse_sections(markdown)
+    title_match = re.search(r"^#\s+(.+?)\s*#*\s*$", markdown, re.M)
+    title = title_match.group(1).strip() if title_match else source_path.stem
+    allocate_paths(sections, output_dir)
+
+
+    # Keep a list of generated paths in the manifest so only our own outputs
+    # can be removed when a source section is renamed or deleted.
+    old_manifest_path = output_dir / MANIFEST_NAME
+    old_generated: set[str] = set()
+    if old_manifest_path.exists():
+        try:
+            old_manifest = json.loads(old_manifest_path.read_text(encoding="utf-8"))
+            old_generated = set(old_manifest.get("generated_files", []))
+        except (json.JSONDecodeError, OSError):
+            print("WARNING: Could not read prior manifest; stale files will not be removed.", file=sys.stderr)
+
+    generated: list[str] = []
+    for section in sections:
+        relative = section["relative_path"]
+        target = output_dir / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(make_topic_file(section, source_path, output_dir), encoding="utf-8")
+        generated.append(relative)
+
+    # Remove stale files only if the previous manifest explicitly owned them.
+    for stale in old_generated - set(generated):
+        stale_path = output_dir / stale
+        if stale_path.exists() and stale_path.is_file():
+            stale_path.unlink()
+
+    index_text = build_index(title, preamble, sections, output_dir, source_path)
+    source_path.parent.mkdir(parents=True, exist_ok=True)
+    source_path.write_text(index_text, encoding="utf-8")
+
+    manifest = {
+        "version": 1,
+        "source": source_path.as_posix(),
+        "source_copy": source_copy.relative_to(output_dir).as_posix(),
+        "source_sha256": sha256(markdown),
+        "generated_files": generated,
+    }
+    old_manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+    files_to_validate = [source_path]
+    files_to_validate.extend(output_dir / path for path in generated)
+    errors = validate_links(files_to_validate)
+    if errors:
+        print("Generated files, but link validation failed:", file=sys.stderr)
+        print("\n".join(errors), file=sys.stderr)
+        return 1
+
+    print(f"Split {len(sections)} H2 sections into Markdown files.")
+    print(f"Index: {source_path}")
+    print(f"Generated content: {output_dir}")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True, help="Source Markdown file. Becomes a generated index.")
+    parser.add_argument("--output", required=True, help="Directory for generated mini Markdown files.")
+    parser.add_argument("--validate", action="store_true", help="Validate Markdown links only.")
+    return run(parser.parse_args())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
