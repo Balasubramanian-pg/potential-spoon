@@ -125,4 +125,70 @@ So we're printing the shape of the
 training set of the testing set, and
 then visualising the 1st 5 training
 images along with the corresponding
-labels, right? This is what it loo
+labels, right? This is what it looks
+like. 60,000 records, 28 by 28 pixel
+training data, 10,000 records, 28 by 28
+pixels. That's the test data, and the
+unique digit labels are 0 through 9.
+This is how the first five images look
+like. With that data set, we will try
+to philtre out the edges using CI
+detection canny edge detector. The
+first thing we do is normalise the
+pixel values by dividing each pixel
+value by 255. And that brings the range
+of pixel values from 0 to 255 to 0 to 1,
+and that helps in faster convergence of
+machine learning models and avoids
+numerical instability. The next step is
+we are flattening each image from a 28
+by 28
+to 784 1 dimensional vector. This is
+something we had done earlier also, so
+this is required for some traditional
+machine learning models like logistic
+regression. And therefore, once we do
+that, Uh, if, if we look at the shape,
+the shape of the data training data set
+changes from 60,0028 by 28 to 60,784.
+This is a change that we're seeing here
+from This original shape to this new
+flattened shape. Now let's see how we
+can use canny edge detection. So we are
+defining a function. Apply canny that
+takes in the image as an input and
+applies the canny edge detection.
+Identify the edges.
+We are importing CV2, which is the open
+CV library, and this CI is a function
+that is part of the Open CV library,
+and that helps us perform all the five
+steps that we saw in the CI edge
+detection algorithm behind the scenes,
+right? So we just invoke that function
+on the image by keeping the two
+thresholds, which was the high
+threshold and the low threshold we
+mentioned, right? So this particular
+function returns the edges as the
+output.
+This is what we do to apply CES
+detector detection on the images. What
+are we doing here? We are calling this
+function for the 1st 5 images in the
+data set, right? So the 1st 5 images,
+which originally looked like this,
+these are the 1st 5 images that we're
+passing through this apply_Cny function
+and then applying the cannyS detection
+detector on each of these, and then we
+are printing the output of the. C edge
+detection. So that's the edge detected
+result, and this is what it looks like.
+This first row is the original images,
+and the second row here are the
+corresponding images after edge
+detection using CI algorithm, right? If
+you see the edges are highlighted, and
+that's done by using CI detection
+algorithm.
