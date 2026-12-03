@@ -2,4 +2,12 @@
 table 'Ranking Products'
 	lineageTag: 41190229-4292-4db1-9ecd-77cb4b51b151
 
-	/// Bottom or Top. Sort
+	/// Bottom or Top. Sorted by Sort so Bottom comes first - the button slicer takes its order from the model, and single-select pre-selects the first entry.
+	column Direction
+		dataType: string
+		lineageTag: 92db955b-26b5-45cc-8fae-e9250a36c9f7
+		summarizeBy: none
+		sourceColumn: [Direction]
+		sortByColumn: Sort
+
+	co
