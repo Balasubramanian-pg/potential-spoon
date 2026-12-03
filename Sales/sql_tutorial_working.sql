@@ -75,4 +75,77 @@
 -- ============================================================
 -- GROUP BY groups rows that share a value so you can aggregate them.
 -- Aggregate functions: COUNT, SUM, AVG, MIN, MAX.
--- Every c
+-- Every column in SELECT must either be in GROUP BY
+-- or wrapped in an aggregate function.
+
+
+-- ============================================================
+-- SECTION 9: HAVING — Filtering after GROUP BY
+-- ============================================================
+-- WHERE filters rows BEFORE grouping.
+-- HAVING filters groups AFTER aggregation.
+-- You can use both in the same query: WHERE first, HAVING second.
+-- Rule: if your filter references an aggregate function, use HAVING.
+
+
+-- ============================================================
+-- SECTION 10: CASE WHEN — Conditional logic
+-- ============================================================
+-- CASE WHEN lets you add if/else logic inside a query.
+-- It creates a new column based on conditions.
+-- Always close with END, optionally alias with AS.
+-- You can use CASE WHEN inside GROUP BY for grouped summaries.
+
+
+-- ============================================================
+-- SECTION 11: IS NULL / COALESCE — Handling missing values
+-- ============================================================
+-- NULL means a value is missing or unknown.
+-- IS NULL / IS NOT NULL check for missing values.
+-- You cannot use = NULL — it always returns nothing.
+-- COALESCE returns the first non-NULL value from a list.
+
+
+-- ============================================================
+-- SECTION 12: CAST + SAFE_CAST — Type conversion
+-- ============================================================
+-- CAST converts a value from one data type to another.
+-- SAFE_CAST is BigQuery-specific: returns NULL instead of crashing
+-- on a bad conversion. Always prefer SAFE_CAST when data quality
+-- is uncertain.
+
+
+-- ============================================================
+-- SECTION 13: String Functions — UPPER, LOWER, CONCAT, TRIM
+-- ============================================================
+-- String functions let you clean and reshape text data.
+-- UPPER / LOWER: standardise case.
+-- CONCAT: join multiple strings together.
+-- TRIM: remove leading and trailing spaces.
+-- LENGTH: count characters in a string.
+
+
+-- ============================================================
+-- SECTION 14: Date Functions — DATE_DIFF, DATE_TRUNC, EXTRACT, DATE_ADD
+-- ============================================================
+-- DATE_DIFF: number of days/months/years between two dates.
+-- DATE_TRUNC: round a date down to the start of a period (month, year…).
+-- EXTRACT: pull out a single part of a date (year, month, day of week…).
+-- DATE_ADD: add an interval to a date.
+
+
+-- ============================================================
+-- SECTION 15: INNER JOIN
+-- ============================================================
+-- JOIN combines rows from two tables based on a shared key.
+-- INNER JOIN returns only rows that have a match in BOTH tables.
+-- Rows without a match on either side are dropped.
+-- Alias your tables (AS o, AS oi) to keep the query readable.
+
+
+-- ============================================================
+-- SECTION 16: LEFT JOIN
+-- ============================================================
+-- LEFT JOIN returns ALL rows from the left table,
+-- plus matching rows from the right table.
+-- If there
