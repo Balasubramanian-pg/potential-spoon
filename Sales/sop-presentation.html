@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standard Operating Procedures - Presentation</title>
+    
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.0/dist/reveal.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.0/dist/theme/black.min.css" id="theme">
+    
+    <!-- Custom CSS -->
+    <style>
+        /* Custom Theme Overrides */
+        .reveal {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #0f1419;
+        }
+        
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            color: #4fc3f7;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+        
+        .reveal h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 0.3em;
+        }
+        
+        .reveal h2 {
+            font-size: 2.2em;
+            margin-bottom: 0.2em;
+            border-bottom: 3px solid #4fc3f7;
+            padding-bottom: 0.2em;
+        }
+        
+        .reveal h3 {
+            font-size: 1.8em;
+            color: #81d4fa;
+        }
+        
+        .reveal p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+        
+        .reveal li {
+            font-size: 1.1em;
+            color: #b0bec5;
+            margin-bottom: 0.5em;
+        }
+        
+        .reveal .sop-number {
+            color: #4fc3f7;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        .reveal .sop-title {
+            color: #ffffff;
+            font-size: 2.5em;
+            font-weight: 600;
+        }
+        
+        .reveal .section-header {
+            background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+            color: #0f1419;
+            padding: 0.5em 1em;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .reveal .key-element {
+            color: #81d4fa;
+            font-weight: 500;
+        }
+        
+        .reveal .usage {
+            color: #a5d6a7;
+            font-style: italic;
+        }
+        
+        .reveal .footer {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #607d8b;
+            font-size: 0.8em;
+        }
+        
+        .reveal .purpose-box {
+            background: rgba(79, 195, 247, 0.1);
+            border-left: 5px solid #4fc3f7;
+            padding: 1em;
+            margin: 1em 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .reveal .elements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5em;
+            margin: 1.5em 0;
+        }
+        
+        .reveal .element-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.2em;
+            border-radius: 8px;
+            border: 1px solid rgba(79, 195, 247, 0.3);
+        }
+        
+        .reveal .element-card h4 {
+            color: #4fc3f7;
+            margin-top: 0;
+            border-bottom: 2px solid #4fc3f7;
+            padding-bottom: 0.3em;
+        }
+        
+        /* Slide backgrounds */
+        .reveal .slides section {
+            background: linear-gradient(to bottom right, #0f1419, #1a232e);
+        }
+        
+        .reveal .title-slide {
+            background: linear-gradient(135deg, #0f1419 0%, #1a232e 50%, #263238 100%);
+            text-align: center;
+        }
+        
+        .reveal .section-slide {
+            background: linear-gradient(135deg, #1a232e 0%, #0f1419 100%);
+        }
+        
+        .reveal .sop-slide {
+            background: linear-gradient(to right, rgba(79, 195, 247, 0.05), rgba(79, 195, 247, 0.02));
+        }
+        
+        /* Highlight boxes */
+        .reveal .highlight {
+            background: rgba(129, 212, 250, 0.15);
+            border-left: 4px solid #81d4fa;
+            padding: 0.8em 1.2em;
+            margin: 0.5em 0;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+    
+    <!-- Reveal.js Highlight.js plugin -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.0/plugin/highlight/monokai.css">
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- ==================== TITLE SLIDE ==================== -->
+            <section class="title-slide">
+                <h1 style="color: #4fc3f7; text-shadow: 0 0 20px rgba(79, 195, 247, 0.8);">
+                    Standard Operating Procedures
+                </h1>
+                <h3 style="color: #81d4fa; margin-top: 0.5em;">
+                    Organizational Excellence Framework
+                </h3>
+                <p style="color: #b0bec5; font-size: 1.3em; margin-top: 2em;">
+                    Version 1.0 | Last Updated: April 19, 2024
+                </p>
+                <div class="footer">
+                    Balasubramanian-pg | Standard-Operating-Procedures
+                </div>
+            </section>
+            
+            
+            <!-- ==================== AGENDA ==================== -->
+            <section class="section-slide">
+                <h2>Presentation Agenda</h2>
+                <div class="elements-grid">
+                    <div class="element-card">
+                        <h4>📋 Introduction</h4>
+                        <ul>
+                            <li>What are SOPs?</li>
+                            <li>Importance of SOPs</li>
+                            <li>How to Use These SOPs</li>
+                        </ul>
+                    </div>
+                    <div class="element-card">
+                        <h4>📊 SOP Categories</h4>
+                        <ol>
+                            <li>Business Strategy Ideation</li>
+                            <li>Data Analytics & MIS</li>
+                            <li>Data Governance</li>
+                            <li>Delegation of Authority</li>
+                            <li>Order to Cash Policy</li>
+                            <li>Procure-to-Pay (P2P) Process</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="footer">Agenda</div>
+            </section>
+            
+            
+            <!-- ==================== WHAT ARE SOPS ==================== -->
+            <section class="sop-slide">
+                <h2>What Are Standard Operating Procedures?</h2>
+                <div class="purpose-box">
+                    <p style="font-size: 1.3em; color: #e0e0e0;">
+                        <strong style="color: #4fc3f7;">SOPs are the backbone of any organization,</strong> providing a detailed framework for how tasks are performed to ensure <strong style="color: #a5d6a7;">consistency, quality, and efficiency.</strong>
+                    </p>
+                </div>
+                <br>
+                <div class="elements-grid">
+                    <div>
+                        <h4 class="key-element">✓ Consistency</h4>
+                        <p>Ensure tasks are performed the same way every time</p>
+                    </div>
+                    <div>
+                        <h4 class="key-element">✓ Quality</h4>
+                        <p>Maintain high standards across all operations</p>
+                    </div>
+                    <div>
+                        <h4 class="key-element">✓ Efficiency</h4>
+                        <p>Streamline processes and reduce waste</p>
+                    </div>
+                    <div>
+                        <h4 class="key-element">✓ Accountability</h4>
+                        <p>Define roles, responsibilities, and expectations</p>
+                    </div>
+                </div>
+                <div class="footer">Understanding SOPs</div>
+            </section>
+            
+            
+            <!-- ==================== IMPORTANCE ==================== -->
+            <section class="sop-slide">
+                <h2>Why Are SOPs Important?</h2>
+                <div class="highlight">
+                    <p style="font-size: 1.2em;">SOPs help individuals understand processes in great detail and provide clarity on responsibilities and expectations.</p>
+                </div>
+                <br>
+                <h3>Benefits:</h3>
+                <ul>
+                    <li><strong>Reduced Errors:</strong> Clear instructions minimize mistakes</li>
+                    <li><strong>Improved Training:</strong> New employees learn faster with documented processes</li>
+                    <li><strong>Compliance:</strong> Ensure adherence to regulatory requirements</li>
+                    <li><strong>Continuous Improvement:</strong> SOPs can be reviewed and updated regularly</li>
+                    <li><strong>Knowledge Preservation:</strong> Institutional knowledge is captured and retained</li>
+                </ul>
+                <div class="footer">Importance of SOPs</div>
+            </section>
+            
+            
+            <!-- ==================== HOW TO USE ==================== -->
+            <section class="sop-slide">
+                <h2>How to Use These SOPs</h2>
+                <div class="elements-grid">
+                    <div class="element-card">
+                        <h4>🔍 Step 1: Access</h4>
+                        <p>Locate the relevant SOP file for the process you need</p>
+                    </div>
+                    <div class="element-card">
+                        <h4>📋 Step 2: Follow Steps</h4>
+                        <p>Adhere to the guidelines and procedures outlined in the SOP</p>
+                    </div>
+                    <div class="element-card">
+                        <h4>❓ Step 3: Seek Clarifications</h4>
+                        <p>Contact the designated point of contact if further guidance is required</p>
+                    </div>
+                    <div class="element-card">
+                        <h4>🔄 Step 4: Update</h4>
+                        <p>Regularly review and suggest updates to ensure the SOP remains relevant</p>
+                    </div>
+                </div>
+                <div class="footer">Using SOPs Effectively</div>
+            </section>
+            
+            
+            <!-- ==================== SECTION: BUSINESS STRATEGY IDEATION ==================== -->
+            <section class="section-slide">
+                <h1 class="sop-number">1</h1>
+                <h2 class="sop-title">Business Strategy Ideation</h2>
+                <p class="usage">Structured approach for ideating, refining, and implementing business strategies</p>
+                <div class="footer">SOP #1</div>
+            </section>
+            
+            <section class="sop-slide">
+                <h2>Business Strategy Ideation</h2>
+                <div class="purpose-box">
+                    <h4>Purpose:</h4>
+                    <p>To outline a structured approach for ideating, refining, and implementing business strategies.</p>
+                </div>
+                <div class="purpose-box">
+                    <h4>Key Elements:</h4>
+                    <ul>
+                        <li><strong class="key-element">Stakeholder Involvement:</strong> Guidelines on engaging key stakeholders during brainstorming sessions</li>
+                        <li><strong class="key-element">Frameworks:</strong> Tools and methodologies like SWOT, PESTLE, and OKRs for structured strategy development</li>
+                        <li><strong class="key-element">Review Mechanism:</strong> Steps to evaluate and iterate strategies to ensure alignment with business goals</li>
+                    </ul>
+                </div>
+                <div class="purpose-box">
+                    <h4>Usage:</h4>
+                    <p class="usage">Refer to this SOP for guidance on conceptualizing and operationalizing strategic initiatives.</p>
+                </div>
+                <div class="footer">Business Strategy Ideation Details</div>
+            </section>
+            
+            <section class="sop-slide">
+                <h3>Frameworks & Methodologies</h3>
+                <div class="elements-grid">
+                    <div class="element-card">
+                        <h4>🔍 SWOT Analysis</h4>
+                        <ul>
+                            <li>Strengths</li>
+                            <li>Weaknesses</li>
+                            <li>Opportunities</li
