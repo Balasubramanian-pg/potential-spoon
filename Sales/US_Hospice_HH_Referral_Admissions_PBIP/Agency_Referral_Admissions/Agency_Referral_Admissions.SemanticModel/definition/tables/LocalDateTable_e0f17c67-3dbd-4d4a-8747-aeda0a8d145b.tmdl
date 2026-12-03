@@ -1,0 +1,40 @@
+table LocalDateTable_e0f17c67-3dbd-4d4a-8747-aeda0a8d145b
+	isHidden
+	showAsVariationsOnly
+	lineageTag: ea24efd5-2757-49ec-a36b-602bd3911146
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 3eb3853e-b808-4659-9ded-b3b4edd2e70c
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5fdfe8a4-fd26-43d4-96ed-32a2c31c45a0
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8cb9e7d6-be9b-4f27-8bee-589ad961d699
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation Template
