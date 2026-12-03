@@ -28,4 +28,37 @@ table DimDate
 	column quarterLabel
 		dataType: string
 		lineageTag: 7053fec0-c63d-4d7a-abc2-f96cb7a9a0cd
-		summarizeBy: none
+		summarizeBy: none
+		sourceColumn: quarterLabel
+
+	column monthNum
+		dataType: int64
+		lineageTag: 734ae1d8-2cf9-4baa-a8af-d5b04f1f3e69
+		summarizeBy: none
+		sourceColumn: monthNum
+
+	column monthYear
+		dataType: string
+		lineageTag: d08aac55-eb91-4993-8221-c070d72bcec7
+		summarizeBy: none
+		sourceColumn: monthYear
+		sortByColumn: monthSort
+
+	column monthSort
+		dataType: int64
+		isHidden
+		lineageTag: ee17d834-c32c-4cdb-8eb4-4e593d735f9a
+		summarizeBy: none
+		sourceColumn: monthSort
+
+	column isLTM
+		dataType: boolean
+		lineageTag: dede10b4-005d-4202-a45a-ed3db0e62920
+		summarizeBy: none
+		sourceColumn: isLTM
+
+	partition DimDate-CSV = m
+		mode: import
+		source =
+				let
+					Source = Csv.Documen
