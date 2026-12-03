@@ -135,3 +135,138 @@ AC I can choose ABC. So how many
 combinations are possible?
 1234.
 45678. So how do we determine that it
+is 2 to the power n minus 1. So this is
+not relevant, right? If none of the
+attributes are chosen, then you're not
+doing any prediction. Essentially,
+you're not taking any feature into
+account. So 2 to the power n minus 1.
+So number of where n is the number of
+attribute, where n is the number of
+attribute. So here, It was number of
+attributes were 123, so 23 minus 1,
+which was 23 is 788 minus 1 is 7, so 7.
+So you have 7 combinations to choose,
+so you have 7 subsets to choose from.
+And you can choose any subset, right?
+Of course you are going to choose the
+most important subset or most relevant
+subset or most performing subset, right,
+but you can have 8 or 7 subsets, right?
+So all possible subsets can be, if
+there are n attributes, then there are
+2 ton minus 1 possible subsets, and
+exhaustive search for an optimal subset
+can be. Expensive task. So once I have
+selected the subset, I'm going to build
+a model on it. And let's suppose I'm
+measuring the performance of the system
+based on something called accuracy. How
+accurate is the model?
+On the first subset, I will build the
+model. On the second subset, I will
+build the model, measure the accuracy.
+On the third subset again, I will build
+the model and measure the accuracy, and
+so on.
+Right, whichever is giving me the
+highest accuracy, I'm going to choose
+that. Let's suppose this one is giving
+me the highest accuracy, so this subset
+is important, and this subset says that
+only C is relevant for predicting the
+task. A and B are bad features, A and B
+are not relevant features. Or maybe
+let's suppose. This one is giving me
+the highest accuracy, so all three
+features are important.
+Right, all three features are important.
+If it is saying this one is the most
+important, highest accuracy, so A is
+not relevant, B and C are relevant. So
+A will be removed and only B and C will
+be used for doing this prediction. So
+if I have 3 features, then there are 7
+combinations. I can build the model,
+measure the accuracy, and, and then
+find out which is the best subset. But
+if there are 100 attributes. 100
+columns, then it will be 2 to the power
+100 minus 1, which will be
+computationally expensive. That means
+these number of models I have to build
+and check their accuracy, which will be
+a computationally very expensive task.
+So what we do for subset selection is
+follow something called greedy strategy.
+So local optimization choice will help
+us in, let's suppose, getting the
+global optimal solution. Right, so
+there are different methods inside
+attributes of selection. There is
+something called forward selection,
+which is step by selection based on
+accuracy, forward selection based on
+error, backward elimination, and then
+there is something called deciy
+induction. So let's see each of them
+one by one. So let's talk about forward
+selection first, forward selection,
+feature selection using forward.
+Selection.
+Right. So, let's suppose again I have 3
+attributes A, B, C. Right. How I'm
+going to perform forward selection,
+let's suppose I have 3 attributes.
+Randomly, I'm going to choose 1
+attribute to build the model. So let's
+suppose I've chosen B. To build the
+model, randomly, I'm going to choose,
+so B is selected.
+Right, now, be selected, you're going
+to build a model on it. And measure its
+accuracy.
+Right. Once B is built, now you have
+measured the accuracy. Now you randomly
+choose another attribute. Let's suppose
+I have chosen C. right? Now build
+another model with both B and C, with
+both B's already chosen, C is next time
+randomly chosen. So build a model with
+both B and C, right, and measure its
+accuracy. If accuracy of the model is
+increased, then C has positively
+contributed, so retain it. If the
+accuracy of the model comes down, so C
+has negatively contributed, remove it
+from the dataset. So now let's suppose
+C has negatively contributed, so C will
+be removed. Now choose randomly another
+attribute. So now only one attribute is
+left, which is A. So now build a model
+with A B.
+Measure it accuracy. If the accuracy is
+improved over this first iteration,
+then choose BC, BA, and B both. If the
+accuracy is reduced, then A has
+contributed negatively. Remove it from
+the data set. Right? So this is called
+forward selection based on accuracy.
+Forward selection based on error means
+instead of accuracy, you're measuring
+error in the system. You are measuring
+error in the system. If the error is
+increasing, remove that feature. If the
+error is decreasing, include that
+feature. So this is called forward
+selection. Randomly choose one by one
+features and check whether they are
+contributing positively or negatively
+to the model. Accuracy. If the model
+accuracy is increasing, retain that
+feature. If the model accuracy is
+coming down, remove that feature. If
+the error is increasing, remove that
+feature. If the error is coming down,
+include that feature. So this is called
+forward selection. Initially you wi
