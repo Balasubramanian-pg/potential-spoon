@@ -25,4 +25,18 @@ Source: https://www.youtube.com/watch?v=PDONbj8pxwQ
 
 **[0:24]** you earn skills first money later.
 
-**[0:27]** Reason number three, the big
+**[0:27]** Reason number three, the biggest one, no
+
+**[0:30]** real projects. [music]
+
+**[0:32]** Certificates don't get you hired. Proof
+
+**[0:34]** of work does. The ones who win do one
+
+**[0:38]** thing differently. They don't quit when
+
+**[0:40]** it gets hard. They stay. They build.
+
+**[0:44]** They grow. If you are still here, you
+
+**[0:46]** are already ahead of 90%.
