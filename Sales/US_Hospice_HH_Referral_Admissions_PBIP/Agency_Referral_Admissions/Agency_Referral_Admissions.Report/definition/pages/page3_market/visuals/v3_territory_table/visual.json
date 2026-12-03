@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "v3_territory_table",
+  "position": {
+    "x": 24,
+    "y": 476,
+    "z": 1030,
+    "height": 220,
+    "width": 1232,
+    "tabOrder": 1030
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimReferrer"
+                    }
+                  },
+                  "Property": "referrerName"
+                }
+              },
+              "queryRef": "DimReferrer.referrerName",
+              "nativeQueryRef": "Referer Name",
+              "active": true,
+              "displayName": "Referer Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimReferrer"
+                    }
+                  },
+                  "Property": "channel"
+                }
+              },
+              "queryRef": "DimReferrer.channel",
+              "nativeQueryRef": "Channel",
+              "active": true,
+              "displayName": "Channel"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimReferrer"
+                    }
+                  },
+                  "Property": "tier"
+                }
+              },
+              "queryRef": "DimReferrer.tier",
+              "nativeQueryRef": "Tier",
+              "active": true,
+              "displayName": "Tier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimReferrer"
+                    }
+                  },
+                  "Property": "accountExecutive"
+                }
+              },
+              "queryRef": "DimReferrer.accountExecutive",
+              "nativeQueryRef": "Account Executive",
+              "active": true,
+              "displayName": "Account Executive"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Total Referral
