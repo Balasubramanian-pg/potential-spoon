@@ -152,4 +152,89 @@ def main():
             "Snowflake Drivers and Connectors.md"
         ],
         "Domain 3.0 Data Loading Unloading and Connectivity/3.3 Connectors and Integrations/Integrations": [
-            "Storage API and Git Integ
+            "Storage API and Git Integrations.md"
+        ],
+
+        "Domain 4.0 Performance Optimization Querying and Transformation": [],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.1 Evaluate Query Performance": [],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.1 Evaluate Query Performance/Query Analysis": [
+            "Query Profile and Insights.md", "Account Usage Views.md"
+        ],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.1 Evaluate Query Performance/Workload Management": [
+            "Workload Management Best Practices.md"
+        ],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.2 Optimize Query Performance": [],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.2 Optimize Query Performance/Optimization Services": [
+            "Query Acceleration and Search Optimization.md"
+        ],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.2 Optimize Query Performance/Table Maintenance": [
+            "Clustering Keys and Materialized Views.md"
+        ],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.3 Snowflake Caching": [],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.3 Snowflake Caching/Cache Types": [
+            "Query Result Metadata and Warehouse Cache.md"
+        ],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.4 Data Transformation Techniques": [],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.4 Data Transformation Techniques/Data Handling": [
+            "Structured Semi Structured and Unstructured Data.md"
+        ],
+        "Domain 4.0 Performance Optimization Querying and Transformation/4.4 Data Transformation Techniques/SQL Optimization": [
+            "SQL Functions and Window Functions.md"
+        ],
+
+        "Domain 5.0 Data Collaboration": [],
+        "Domain 5.0 Data Collaboration/5.1 Data Collaboration and Protection": [],
+        "Domain 5.0 Data Collaboration/5.1 Data Collaboration and Protection/Resilience": [
+            "Data Replication and Failover.md", "Time Travel and Fail Safe.md"
+        ],
+        "Domain 5.0 Data Collaboration/5.1 Data Collaboration and Protection/Cloning": [
+            "Zero Copy Cloning.md"
+        ],
+        "Domain 5.0 Data Collaboration/5.2 Snowflake Data Sharing Capabilities": [],
+        "Domain 5.0 Data Collaboration/5.2 Snowflake Data Sharing Capabilities/Account Roles": [
+            "Provider Consumer and Reader Accounts.md"
+        ],
+        "Domain 5.0 Data Collaboration/5.2 Snowflake Data Sharing Capabilities/Sharing Methods": [
+            "Secure Data Sharing and Clean Rooms.md"
+        ],
+        "Domain 5.0 Data Collaboration/5.3 Snowflake Marketplace and Listings": [],
+        "Domain 5.0 Data Collaboration/5.3 Snowflake Marketplace and Listings/Distribution": [
+            "Snowflake Marketplace and Listings.md"
+        ],
+        "Domain 5.0 Data Collaboration/5.3 Snowflake Marketplace and Listings/Applications": [
+            "Native Apps.md"
+        ],
+    }
+
+    # Root Resources
+    root_files = [
+        "Domain 1.0 Snowflake AI Data Cloud Features and Architecture/Domain 1.0 Study Resources.md",
+        "Domain 2.0 Account Management and Data Governance/Domain 2.0 Study Resources.md",
+        "Domain 3.0 Data Loading Unloading and Connectivity/Domain 3.0 Study Resources.md",
+        "Domain 4.0 Performance Optimization Querying and Transformation/Domain 4.0 Study Resources.md",
+        "Domain 5.0 Data Collaboration/Domain 5.0 Study Resources.md"
+    ]
+
+    # Process Structure
+    for folder, files in structure.items():
+        # 1. Create Readme.md for every folder
+        readme_path = f"{folder}/Readme.md"
+        folder_name = folder.split('/')[-1]
+        create_github_file(readme_path, f"# {folder_name}\n\nStudy notes for {folder_name}.", token)
+        time.sleep(0.5)
+
+        # 2. Create topic files
+        for file_name in files:
+            file_path = f"{folder}/{file_name}"
+            create_github_file(file_path, f"# {file_name.replace('.md', '')}", token)
+            time.sleep(0.5)
+
+    # 3. Create study resources
+    for resource_file in root_files:
+        create_github_file(resource_file, "# Study Resources", token)
+        time.sleep(0.5)
+
+    print("\n--- Process Finished ---")
+
+if __name__ == "__main__":
+    main()
