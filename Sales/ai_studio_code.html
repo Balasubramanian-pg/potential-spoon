@@ -503,4 +503,160 @@
             <span class="metric-val">dev branch merge</span>
           </div>
           <div class="metric-row">
-            <span class="metric-key">PURPOS
+            <span class="metric-key">PURPOSE</span>
+            <span class="metric-val">Per-dev prefixes &amp; iteration</span>
+          </div>
+        </div>
+        <span class="mode-tag mono">MODE: DEVELOPMENT</span>
+      </div>
+
+      <!-- GATE 2: INTEGRATION TESTING -->
+      <div class="gate-bridge">
+        <div class="gate-line"></div>
+        <div class="gate-icon-bubble">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <span class="gate-caption mono">PR into main Integration</span>
+      </div>
+
+      <!-- STAGE 2: STAGING -->
+      <div class="stage-card">
+        <div class="stage-header">
+          <span class="stage-title">staging</span>
+          <span class="stage-pill mono">TIER 2</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-row">
+            <span class="metric-key">TARGET CATALOG</span>
+            <span class="metric-val code mono">pharma_staging</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">TRIGGER</span>
+            <span class="metric-val">Merge to main</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">INTEGRATION RUN</span>
+            <span class="metric-val">Full synthetic dataset</span>
+          </div>
+        </div>
+        <span class="mode-tag prod-mode mono">MODE: PRODUCTION</span>
+      </div>
+
+      <!-- GATE 3: MANUAL APPROVAL GATE -->
+      <div class="gate-bridge approval">
+        <div class="gate-line highlight"></div>
+        <div class="gate-icon-bubble">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF3621" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <span class="gate-caption alert mono">GitHub Env Approval</span>
+      </div>
+
+      <!-- STAGE 3: PROD -->
+      <div class="stage-card prod-card">
+        <div class="stage-header">
+          <span class="stage-title" style="color: var(--db-red);">prod</span>
+          <span class="stage-pill mono" style="background:var(--db-red); color:#FFF;">ISOLATED</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-row" style="border-color: var(--db-red-border);">
+            <span class="metric-key">TARGET CATALOG</span>
+            <span class="metric-val code mono" style="font-weight: 800;">pharma_prod</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">TRIGGER</span>
+            <span class="metric-val">Release tag / approval</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">EXECUTION</span>
+            <span class="metric-val">Scheduled production</span>
+          </div>
+        </div>
+        <span class="mode-tag prod-mode mono" style="background: var(--db-red);">MODE: PRODUCTION</span>
+      </div>
+
+    </div>
+
+    <!-- ================= 3. LOWER GOVERNANCE & POLICY MATRIX ================= -->
+    <div class="footer-grid">
+      
+      <!-- Panel 1: Protected Main Policy -->
+      <div>
+        <div class="policy-col-title mono">SECURITY GUARANTEE 01</div>
+        <div class="policy-col-header">Protected `main` Branch</div>
+        <div class="rule-item">
+          <div class="rule-dot"></div>
+          <div class="rule-text">Required Peer Reviews <span>(Enforces minimum 2 approvals)</span></div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-dot"></div>
+          <div class="rule-text">Status Checks <span>(Unit tests, linter &amp; schema diffs pass)</span></div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-dot"></div>
+          <div class="rule-text">No Direct Pushes <span>(Force push &amp; bypass strictly blocked)</span></div>
+        </div>
+      </div>
+
+      <div class="v-divider"></div>
+
+      <!-- Panel 2: Environment Breakdown Matrix -->
+      <div>
+        <div class="policy-col-title mono">CATALOG ISOLATION 02</div>
+        <div class="policy-col-header">Target Infrastructure Mapping</div>
+        <table class="env-table">
+          <thead>
+            <tr>
+              <th>ENV</th>
+              <th>BRANCH TRIGGER</th>
+              <th>CATALOG</th>
+              <th>MODE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>dev</strong></td>
+              <td>feature (manual) / dev merge</td>
+              <td class="mono code">pharma_dev</td>
+              <td><span class="mono">development</span></td>
+            </tr>
+            <tr>
+              <td><strong>staging</strong></td>
+              <td>PR into main / merge to main</td>
+              <td class="mono code">pharma_staging</td>
+              <td><span class="mono">production</span></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--db-red);">prod</strong></td>
+              <td>Release tag + Manual approval</td>
+              <td class="mono code" style="color:var(--db-red);">pharma_prod</td>
+              <td><span class="mono">production</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="v-divider"></div>
+
+      <!-- Panel 3: Identity & Zero Trust -->
+      <div>
+        <div class="policy-col-title mono">ZERO-TRUST AUDIT 03</div>
+        <div class="policy-col-header">Service Principal Execution</div>
+        <div class="identity-callout">
+          <div class="identity-tag mono">NON-HUMAN EXECUTION ONLY</div>
+          <div class="identity-headline">Automated SPN Runtime</div>
+          <div class="identity-desc">Production workflows execute strictly under dedicated Azure/GCP/AWS Service Principals. User credential impersonation is revoked.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= 4. METADATA FOOTER ================= -->
+    <div class="meta-footer mono">
+      <span>SDLC ARTIFACT // DATABRICKS LAKEHOUSE CI/CD FRAMEWORK</span>
+      <span>SECTION 6.0: ENVIRONMENTS &amp; PROMOTION FLOW</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
