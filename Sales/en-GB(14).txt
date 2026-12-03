@@ -61,4 +61,35 @@ effort, especially on large, complex
 data sets. 2, it helps discover
 non-obvious patterns and relationships.
 3, it can democratise machine learning
-by reducing depen
+by reducing dependence on deep domain
+expertise. But there are trade-offs to
+be aware of. Automated systems can
+generate too many features sometimes,
+risking overfitting if not properly
+controlled. They also do not replace
+the need for domain knowledge entirely.
+We still need to validate whether the
+automatically generated features make
+sense in context. To sum up, automated
+feature engineering is about using
+algorithms and tools to do what data
+scientists have traditionally done
+manually, which is creating and
+selecting the best representations of
+our data for machine learning. In the
+coming lessons, we will dive into
+specific techniques, tools, and best
+practises to help us use automation
+effectively in our own projects. In
+this module we will look at 3 libraries
+that help with automated feature
+engineering deep feature synthesis,
+which automatically generates features
+from relational or transactional data.
+TS Fresh time series feature extraction,
+which is to extract statistical
+features from time series data
+automatically, which and feature Wiz,
+which is used to select and rank the
+most important features using
+model-based and statistical approaches.
