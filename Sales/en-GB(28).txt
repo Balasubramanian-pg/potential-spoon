@@ -186,4 +186,99 @@ library, we're using a CBorne scatter
 plot. Which is a popular Python library
 for visual and statistical graphics.
 Here, um, we are creating a data frame
-for plotting, that tells the fun
+for plotting, that tells the function
+to use this particular data frame,
+which contains the principal components
+and a target column. In this case, it
+should have at least 2 columns named PC
+1 and PC 2, which represent the first
+two principal components, and a churn
+column.
+Which is the class or label, right, X
+is equal to PC1, Y is equal to PC2.
+These arguments tell the scatter plot
+to plot PC1 on the x axis and PC 2 on
+the y axis. PC is basically the
+principal component. This helps us
+visualize the data in the reduced 2D
+space created by PCA. So these are the
+input to the CBO cataplot function. So
+what does this, here's a plot. What
+does this plot show us? This
+Creates a 2D scatter plot of our PCA
+reduced data coloring the points by
+their churn label, and it helps us
+answer questions like do the churned
+and non-churned users form distinct
+clusters? Does PCA transformation help
+in separating these groups? Is there
+any visible structure or boundary
+between the classes? This cataplot is a
+powerful visual diagnostic. Tool, it
+lets us understand how PCA has
+transformed the data, see how well
+separated our classes are in the
+reduced space, and explore possible
+patterns or groupings at a glance. In
+practice, this plot is one of the first
+things we look at after performing PCA,
+especially for classification problems.
+Now, how much does each original
+feature contribute to PC1 and PC2,
+contribute to the individual principal
+components that we have, right? So that
+is obtained here, right? These
+particular lines of code help us
+understand what is the contribution of
+the original features to the two
+principal components. So what these
+lines of code do is to create a data
+frame that organizes the weights of the
+original features on the principal
+components from PCA. The rows is the
+principal components, which is PC1 and
+PC 2, and the columns are the original
+features. The values are rounded
+weights. How much each feature
+contributes to that component. And then
+this PCA components.t.sortvalues
+transposes the data frame, sorts it by
+ascending values of PC1, and prints it.
+So what we have is rows as original
+features and columns as principal
+components. We see that total charges
+and tenure contribute more to PC1.
+Now, here is an example of feature
+construction, which is the second
+technique that we're looking at in this
+video. Here we are constructing a new
+feature called average charges per
+service as a function of total charges
+and monthly charges and tenure. So
+average charges per service here, we
+are saying that this is total charges
+divided by monthly charges plus tenure.
+So there is a new feature that's
+getting constructed which is average
+charges per service. This is an example
+of feature construction. Right?
+There is some data cleaning and
+preprocessing before we do this so that
+we don't get any warnings or errors.
+There is a division and arithmetic that
+we're doing, so in order that we don't
+get into any warnings or errors, we are
+doing some preprocessing or cleaning
+here, and we are also cleaning the new
+column specifically to avoid any
+warning from the seaborne plot. And
+then we're plotting the new feature
+which is average charges per service,
+and this is how the plot. Looks like,
+right, so this is an example of
+creating a new feature which is average
+charges per service.
+What we saw in this video is some code
+snippets on how to do feature
+extraction using PCA and how to do
+feature construction.
