@@ -16,4 +16,21 @@ def get_minio_client():
     return Minio(endpoint, access_key=access_key, secret_key=secret_key, secure=secure)
 
 def ensure_bucket_exists(client, bucket_name='healthcare-raw'):
-    found = cli
+    found = client.bucket_exists(bucket_name)
+    if not found:
+        client.make_bucket(bucket_name)
+        print(f'Bucket {bucket_name} created successfully.')
+    else:
+        print(f'Bucket {bucket_name} already exists.')
+
+def upload_dataframe_to_minio(df, object_name, bucket_name='healthcare-raw', client=None):
+    if client is None:
+        client = get_minio_client()
+    ensure_bucket_exists(client, bucket_name)
+    csv_bytes = df.to_csv(index=False).encode('utf-8')
+    client.put_object(
+        bucket_name,
+        object_name,
+        data=BytesIO(csv_bytes),
+        length=len(csv_bytes),
+        conte
