@@ -53,4 +53,51 @@
         },
         "Values": {
           "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Avg Auth Turnaround (Hrs)"
+                }
+              },
+              "queryRef": "FactReferrals.Avg Auth Turnaround (Hrs)",
+              "nativeQueryRef": "Avg Auth Turnaround (Hrs)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Median Days to SOC"
+                }
+              },
+              "queryRef": "FactReferrals.Median Days to SOC",
+              "nativeQueryRef": "Median Days to SOC",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Non-Admit Rate %"
+                }
+              },
+              "queryRef": "FactReferrals.Non-Admit Rate %",
+              "nativeQueryRef": "Non-Admit Rate %",
+              "active": true
+            },
+            {
+              "field": {
         
