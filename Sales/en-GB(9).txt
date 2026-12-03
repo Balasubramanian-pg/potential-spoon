@@ -76,4 +76,43 @@ raw pixel values. So this example just
 illustrates in a simple manner how we
 can use extracted features from hog to
 train classifiers as against using raw
-pixels, and what
+pixels, and what is the impact of doing
+each of these. A similar thing can be
+used for canny edge detector. So the
+features that we're getting from the
+edges that we're getting from Kanier
+detector, the corners we're getting
+from uh Harris corner detection or
+Shitomasi algorithm can be fed into
+classifiers, and we can see what is the
+level of accuracy of model performance
+metrics that we're getting when we
+train models on these features. This,
+uh, piece of code, it just simply puts
+together the visual comparison before
+and after feature engineering. So we
+can look at this code in detail later,
+but if you look at the. Output, right?
+This first row is the original labels
+for the 1st 5 images in the MNIS data
+set. This is the output. The second row
+is the output of Canny S detection. The
+third one is the output of Harris
+corner detection, and the fourth one is
+Hog features, right? It's just a
+visualisation where we put all of these
+together and we can see how each one
+detects the corners, edges, and, uh,
+other features differently and how each
+one behaves differently. Just so that
+we'll be able to visualise it. In this
+module, what we saw was edge detection
+technique, canny edge detection, a
+couple of corner detection techniques
+with uh Harris corner detection and
+sheer massy detection, and also
+histogram of oriented gradients, hog
+feature extraction, and we also saw one
+more example of how we can use these
+extracted features to build or train
+machine learning models.
