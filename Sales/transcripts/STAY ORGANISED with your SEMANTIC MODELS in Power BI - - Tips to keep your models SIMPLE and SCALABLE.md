@@ -155,4 +155,158 @@ Source: https://www.youtube.com/watch?v=uVFa8yQ1Ir0
 
 **[2:53]** will just hide them again from this view
 
-**[2
+**[2:55]** next is to create and use measure tables
+
+**[2:58]** measure tables are basically empty
+
+**[3:00]** tables that you can use to organize your
+
+**[3:03]** measures so that you can group them into
+
+**[3:05]** one place since measures by defaults
+
+**[3:08]** don't have a row context they don't
+
+**[3:11]** necessarily need to live in any taable
+
+**[3:14]** so this gives you the freedom to kind of
+
+**[3:16]** move them to a measure table without
+
+**[3:19]** having any kind of severe or any
+
+**[3:21]** implications at all into how those
+
+**[3:23]** measures work so I did Cover measures or
+
+**[3:25]** measure tables a long time ago and
+
+**[3:27]** they're actually pretty simple concept
+
+**[3:28]** so all you need to do is to click enter
+
+**[3:31]** data so it will just create us an empty
+
+**[3:33]** table I'm just going to name this one
+
+**[3:34]** calculations because this is the typical
+
+**[3:36]** name that I give for my measure table if
+
+**[3:39]** you hit load you'll notice that it will
+
+**[3:41]** add a new table here on the right hand
+
+**[3:44]** side and from here you can drag in all
+
+**[3:48]** of the measures that you have so we have
+
+**[3:50]** a few measures here scattered across our
+
+**[3:53]** tabl so we're just going to go to the
+
+**[3:54]** model view we're just going to go and
+
+**[3:58]** find all of those measures and just move
+
+**[4:00]** them all to our measure table just so
+
+**[4:02]** that we can organize them so holding
+
+**[4:04]** control just going to select all of them
+
+**[4:07]** then drag them into the calculations
+
+**[4:09]** table the last thing that you want to do
+
+**[4:11]** is just hide that First Column which
+
+**[4:13]** will convert this measure in or or this
+
+**[4:16]** table into a measures table you'll know
+
+**[4:18]** that with the calculator icon next to
+
+**[4:21]** the table icon if you have a lot more
+
+**[4:23]** measures that you need to organize
+
+**[4:25]** you're not limited to just creating one
+
+**[4:27]** measure table I use just one measure
+
+**[4:29]** table by default but if I have to create
+
+**[4:31]** more you can simply just create more and
+
+**[4:33]** organize your measures in those separate
+
+**[4:36]** measure tables and that's just another
+
+**[4:38]** way for you to organize your measures
+
+**[4:39]** another way that you can organize your
+
+**[4:41]** measures is by utilizing folders now if
+
+**[4:45]** we expand on our measure table here for
+
+**[4:48]** example if you select on any of these
+
+**[4:51]** measures or actually any of the columns
+
+**[4:53]** that you have
+
+**[4:55]** or so if you select any of the columns
+
+**[4:57]** or measures that you have in your model
+
+**[5:00]** you'll notice that there is this display
+
+**[5:02]** folder in their property section so if
+
+**[5:05]** you type a value here like for example
+
+**[5:09]** totals what you will notice is that the
+
+**[5:12]** measure that you've selected gets put
+
+**[5:14]** into a folder that you've set up in this
+
+**[5:17]** display folder so from here as you can
+
+**[5:20]** see now we have the gross sales in our
+
+**[5:22]** totals and from here since we've created
+
+**[5:25]** that folder we can do the same thing on
+
+**[5:27]** our other measures or you you can just
+
+**[5:29]** simply drag them so you can drag drag it
+
+**[5:32]** to this total folder and the totals in
+
+**[5:35]** this unit sold in this totals folder and
+
+**[5:37]** there you go so you've sorted them all
+
+**[5:39]** into that folder now you can create
+
+**[5:41]** multiple folders as many as you like but
+
+**[5:44]** you can't create a folder within a
+
+**[5:46]** folder so that is the kind of limitation
+
+**[5:48]** with the display folders so for example
+
+**[5:51]** here if I select multiple measures and I
+
+**[5:53]** create for this one just name it others
+
+**[5:56]** for example as you can see it's just
+
+**[5:58]** created another folder in this measures
+
+**[6:01]** table which lets u
