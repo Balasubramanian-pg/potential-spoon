@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>AWS VPC &amp; Two-Tier Architecture — Executive Briefing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Red+Hat+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1 & 2. Charter executive structure adapted to McKinsey executive palette */
+      --background: #f4f6f9;
+      --surface-container-low: #ffffff;
+      --surface-container: #edf1f7;
+      --surface-container-high: #e1e8f2;
+
+      /* Ink */
+      --on-surface: #0b1524;
+      --on-surface-variant: #4a5568;
+
+      /* Rules & Borders */
+      --outline: #0077c8;
+      --outline-variant: #cfd8e3;
+
+      /* Accents */
+      --primary: #051c2c;
+      --on-primary: #ffffff;
+      --on-primary-muted: #d0dbe8;
+      --on-primary-rule: #254159;
+      --primary-container: #e6f2fb;
+      --on-primary-container: #051c2c;
+      --secondary: #0077c8;
+      --tertiary: #004e89;
+      --error: #c5221f;
+      --on-error: #ffffff;
+      --error-container: #fce8e6;
+      --terminal-ok: #81c995;
+      --terminal-err: #f28b82;
+
+      /* Data series */
+      --data-1: #051c2c;
+      --data-2: #0077c8;
+      --data-3: #137333;
+      --data-4: #b06000;
+      --data-context: #94a3b8;
+
+      /* Fonts — strictly Red Hat Display for headings and Google Sans for body/labels */
+      --font-headline: 'Red Hat Display', sans-serif;
+      --font-body: 'Google Sans', sans-serif;
+      --font-label: 'Google Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --navy-rule: 3px solid var(--primary);
+      --accent-rule: 2px solid var(--secondary);
+      --hairline: 1px solid var(--outline-variant);
+      --slide-shadow: 0 2px 10px rgba(5, 28, 44, 0.05);
+
+      /* 3. Shared tokens */
+      --positive: #137333;
+      --positive-container: #e6f4ea;
+      --warning: #b06000;
+      --warning-container: #fef7e0;
+      --focus: #0077c8;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Executive Cover Header */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 4px solid var(--secondary);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+    .cover-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .cover-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--on-primary-rule);
+      margin-bottom: var(--space-lg);
+    }
+    .cover-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-container);
+    }
+    .cover-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--on-primary-muted);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 26ch;
+      color: var(--on-primary);
+    }
+    .cover-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      color: var(--on-primary-muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Deck Outline Bar (in-flow jump navigation) */
+    .deck-nav-wrap {
+      max-width: 1160px;
+      margin: calc(var(--space-lg) * -1) auto 0;
+      padding: 0 var(--space-lg);
+      position: relative;
+      z-index: 2;
+    }
+    .deck-nav {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--navy-rule);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--slide-shadow);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .deck-nav-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      margin-right: var(--space-xs);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--primary);
+      background: transparent;
+      border: none;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .nav-jump:hover {
+      background-color: var(--primary-container);
+      color: var(--tertiary);
+    }
+
+    /* Main Deck Flow */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--accent-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--slide-shadow);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.1;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-sub {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Executive Slide Sheet */
+    .slide-sheet {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--navy-rule);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--slide-shadow);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .slide-sheet.reveal-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .slide-header {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .slide-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .exhibit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .exhibit-domain {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .slide-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .slide-subhead {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Two-column asymmetric exhibit grids */
+    .slide-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .slide-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .slide-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Prose & Key Synthesis Lists */
+    .prose-block p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .prose-block p:last-child { margin-bottom: 0; }
+
+    .synthesis-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .synthesis-item {
+      border-left: 3px solid var(--secondary);
+      padding-left: var(--space-md);
+    }
+    .synthesis-item strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .synthesis-item span {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Inline parameter/code chip (strictly Google Sans) */
+    .cmd-chip {
+      display: inline-block;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-xs);
+      font-size: 0.875em;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    /* Interactive Exhibit Panels */
+    .exhibit-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .panel-hint {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .ctrl-btn:hover {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .ctrl-btn[aria-pressed="true"],
+    .ctrl-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .ctrl-btn-primary {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .ctrl-btn-primary:hover {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Form Controls with Visible Top Labels */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .select-box {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    /* Architectural SVG Schematics */
+    .schematic-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover { opacity: 0.88; }
+
+    /* Inspector Readout Card */
+    .inspector-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .inspector-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .inspector-heading {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .inspector-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .inspector-rule {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Executive Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    .exec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .exec-table th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--primary);
+    }
+    .exec-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .exec-table tr:last-child td { border-bottom: none; }
+    .exec-table tr.row-highlight td {
+      background-color: var(--primary-container);
+      font-weight: 500;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .status-allow {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-deny {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .status-warn {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .status-info {
+      background: var(--primary-container);
+      color: var(--tertiary);
+    }
+
+    /* Packet Evaluation Pipeline (Exhibit 04) */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .gate-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .gate-card.gate-pass { border-top-color: var(--positive); }
+    .gate-card.gate-fail { border-top-color: var(--error); }
+    .gate-card.gate-skip { border-top-color: var(--data-context); opacity: 0.72; }
+    .gate-step {
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .gate-name {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .gate-detail {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Terminal Verification Box (Exhibit 05) */
+    .terminal-card {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .terminal-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--on-primary-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary-container);
+    }
+    .terminal-header .ctrl-btn.is-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: inset 0 0 0 1px var(--primary-container);
+    }
+    .terminal-line {
+      margin: var(--space-xs) 0;
+      word-break: break-word;
+    }
+    .terminal-out-ok { color: var(--terminal-ok); }
+    .terminal-out-err { color: var(--terminal-err); }
+
+    /* Anti-pattern Grid (Exhibit 05) */
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .pitfall-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .pitfall-card h4 {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--error);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .pitfall-card p {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Security Audit Checklist (Exhibit 06) */
+    .audit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .audit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .audit-item:hover {
+      background: var(--primary-container);
+    }
+    .audit-item[aria-checked="true"] {
+      border-left: 3px solid var(--positive);
+    }
+    .audit-item[aria-checked="false"] {
+      border-left: 3px solid var(--error);
+      background: var(--error-container);
+    }
+    .audit-box {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border-radius: var(--rounded);
+      border: 2px solid var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: var(--space-xs);
+      background: var(--surface-container-low);
+    }
+    .audit-item[aria-checked="true"] .audit-box {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .audit-text strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      color: var(--primary);
+    }
+    .audit-text span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress Bar */
+    .score-bar-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Slide Footer */
+    .slide-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Grounding / Sources Note */
+    .sources-footer {
+      max-width: 1160px;
+      margin: 0 auto var(--space-2xl);
+      padding: 0 var(--space-lg);
+    }
+    .sources-box {
+      background: var(--surface-container);
+      border-top: var(--navy-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .sources-box h3 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Container queries for internal panel adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .pipeline-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-lg) var(--space-md) var(--space-xl); }
+      .deck-nav-wrap { padding: 0 var(--space-md); margin-top: calc(var(--space-md) * -1); }
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .slide-sheet { padding: var(--space-md); }
+      .slide-split, .slide-split-reverse, .slide-equal, .pipeline-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      .sources-footer { padding: 0 var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EXECUTIVE COVER SLIDE -->
+  <header class="title-band">
+    <div class="cover-inner">
+      <div class="cover-top-row">
+        <span class="cover-kicker">Executive Architecture Briefing · AWS Cloud Networking</span>
+        <span class="cover-meta">Module 06 Synthesis &amp; 2-Tier Production Blueprint</span>
+      </div>
+      <h1>Securing the Two-Tier Cloud: How AWS VPC Architecture Separates Public Access from Private Data</h1>
+      <p class="cover-lede">
+        Most real-world cloud incidents stem from network misconfigurations rather than application bugs. By combining software-defined VPC boundaries, deterministic route tables, and layered stateful/stateless firewalls, organizations expose web services to the internet while keeping relational databases completely unreachable from public networks.
+      </p>
+    </div>
+  </header>
+
+  <!-- IN-FLOW EXHIBIT JUMP BAR -->
+  <div class="deck-nav-wrap">
+    <nav class="deck-nav" aria-label="Executive briefing exhibits">
+      <span class="deck-nav-label">Exhibits</span>
+      <button type="button" class="nav-jump" onclick="scrollToExhibit('exhibit-01')">01 · Segmentation</button>
+      <button type="button" class="nav-jump" onclick="scrollToExhibit('exhibit-02')">02 · CIDR &amp; Routing</button>
+      <button type="button" class="nav-jump" onclick="scrollToExhibit('exhibit-03')">03 · Gateways &amp; IPs</button>
+      <button type="button" class="nav-jump" onclick="scrollToExhibit('exhibit-04')">04 · NACLs vs. SGs</button>
+      <button type="button" class="nav-jump" onclick="scrollToExhibit('exhibit-05')">05 · 2-Tier Walkthrough</button>
+      <button type="button" class="nav-jump" onclick="scrollToExhibit('exhibit-06')">06 · Peering &amp; Governance</button>
+    </nav>
+  </div>
+
+  <main class="page-grid">
+
+    <!-- EXECUTIVE SUMMARY KPI STRIP -->
+    <section aria-label="Executive Summary Metrics" class="kpi-grid">
+      <div class="figure-card">
+        <div class="figure-label">Core Architectural Pattern</div>
+        <div class="figure-value">2 Tiers</div>
+        <div class="figure-sub">Public EC2 Web Tier separated from Private RDS Database Tier</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">Evaluation Sequence</div>
+        <div class="figure-value">3 Gates</div>
+        <div class="figure-sub">Route Table pathing, Stateless Subnet NACL, Stateful Instance SG</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">Direct DB Internet Exposure</div>
+        <div class="figure-value">0 Paths</div>
+        <div class="figure-sub">RDS Public Access set to No; accepts traffic solely from Web SG</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">Cross-VPC Peering Rule</div>
+        <div class="figure-value">1-to-1</div>
+        <div class="figure-sub">Non-transitive private links requiring non-overlapping CIDRs</div>
+      </div>
+    </section>
+
+    <!-- EXHIBIT 01: SEGMENTATION & VPC BOUNDARIES -->
+    <section id="exhibit-01" class="slide-sheet" aria-labelledby="h-exhibit-01">
+      <div class="slide-header">
+        <div class="slide-meta-row">
+          <span class="exhibit-tag">Exhibit 01</span>
+          <span class="exhibit-domain">VPC Basics &amp; Public vs. Private Subnets</span>
+        </div>
+        <h2 id="h-exhibit-01" class="slide-title">Network segmentation contains blast radius by isolating public entry points from private data</h2>
+        <p class="slide-subhead">A Virtual Private Cloud (VPC) acts as a fenced, software-defined plot of land inside AWS—nothing enters or leaves unless explicitly routed and permitted.</p>
+      </div>
+
+      <div class="slide-split">
+        <div class="prose-block">
+          <p>
+            Unlike traditional on-premises networks built with physical cables and routers, AWS networking is entirely software-defined. Without a VPC, cloud resources would sit in a shared space with weak isolation. Inside a VPC, architects control IP ranges, traffic direction, and layered security boundaries.
+          </p>
+          <ul class="synthesis-list">
+            <li class="synthesis-item">
+              <strong>Public Subnet = Reception Area</strong>
+              <span>Has a route pointing to an Internet Gateway (<span class="cmd-chip">IGW</span>) and assigns public IPs to host web servers and load balancers.</span>
+            </li>
+            <li class="synthesis-item">
+              <strong>Private Subnet = Employee Workspace</strong>
+              <span>Lacks a direct route to an Internet Gateway. Application logic stays hidden from direct inbound internet requests and uses a NAT Gateway for outbound updates.</span>
+            </li>
+            <li class="synthesis-item">
+              <strong>Database Tier = Locked Vault</strong>
+              <span>Resides deep inside private subnets with <span class="cmd-chip">Public Access = No</span>, reachable only by authorized application or web security groups.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="exhibit-panel">
+          <div class="panel-bar">
+            <h3 class="panel-title">Interactive VPC Layer Schematic</h3>
+            <span class="panel-hint">Select any zone or component to inspect its boundary role</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="VPC component selector">
+            <button type="button" class="ctrl-btn is-active" id="btn-zone-vpc" aria-pressed="true" onclick="selectVpcZone('vpc')">VPC Boundary</button>
+            <button type="button" class="ctrl-btn" id="btn-zone-igw" aria-pressed="false" onclick="selectVpcZone('igw')">Internet Gateway</button>
+            <button type="button" class="ctrl-btn" id="btn-zone-public" aria-pressed="false" onclick="selectVpcZone('public')">Public Subnet (EC2)</button>
+            <button type="button" class="ctrl-btn" id="btn-zone-private" aria-pressed="false" onclick="selectVpcZone('private')">Private Subnet (RDS)</button>
+            <button type="button" class="ctrl-btn" id="btn-zone-nat" aria-pressed="false" onclick="selectVpcZone('nat')">NAT Gateway</button>
+          </div>
+
+          <div class="schematic-box">
+            <svg viewBox="0 0 640 310" class="schematic-svg" role="img" aria-label="AWS VPC two-tier architecture schematic showing Internet Gateway, Public Subnet with EC2 and NAT Gateway, and Private Subnet with RDS">
+              <!-- Internet Cloud -->
+              <rect x="18" y="18" width="110" height="274" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="73" y="46" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">PUBLIC</text>
+              <text x="73" y="61" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">INTERNET</text>
+              <circle cx="73" cy="145" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="73" y="149" text-anchor="middle
