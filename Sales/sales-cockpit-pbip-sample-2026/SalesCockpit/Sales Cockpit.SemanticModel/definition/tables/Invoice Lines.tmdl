@@ -1,0 +1,26 @@
+/// Invoiced sales lines. One row per line.
+table 'Invoice Lines'
+	lineageTag: 52b08e15-ca80-4d12-b2c3-911af5bd38c0
+
+	column OrderKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f9115bc-4d46-410a-a555-fb38a6c46a68
+		summarizeBy: none
+		sourceColumn: OrderKey
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 22e77bc5-8810-4ed2-9d79-eea7956abf03
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column ManagerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a9f909ae-e5b8-435b-8240-1c3288afd53a
+		summarizeBy: none
+		sourceColumn: ManagerKey
+
+	column 
