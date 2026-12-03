@@ -10,4 +10,8 @@ relationship 26ba1c89-edda-40df-95fb-cb3bc69fd239
 	fromColumn: FactReferrals.referralDate
 	toColumn: DimDate.dateKey
 
-relat
+relationship 8f82132f-a59b-49da-82ab-0fd802940e8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReferrals.socDate
+	toColumn: LocalDateTable_e0f17c67-3dbd-4d4a-8747-aeda0a8d145b.Date
+
