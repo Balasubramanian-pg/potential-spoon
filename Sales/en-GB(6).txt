@@ -33,4 +33,40 @@ That's why traditional feature
 engineering for images focuses on
 capturing meaningful, low dimensional
 representations of visual patterns. So
-why feature engineerin
+why feature engineering? Without good
+features, even the best models struggle.
+Feature engineering for images helps us
+extract patterns that are actually
+useful for classification, detection,
+segmentation, or other tasks.
+Historically, before deep learning
+became dominant, most computer vision
+systems relied heavily on manual.
+Designed features. Even today, these
+features matter for classical methods,
+small data sets, or as inputs to hybrid
+systems. Here are 3 categories of
+feature engineering techniques we will
+encounter in this module. One is edge
+detection, which highlights boundaries
+within an image, helping to identify
+shapes. Common techniques include. The
+canny edge detector, which is what we
+will see in this module. Another one is
+corner detection techniques which
+identifies points where edges meet,
+which are useful for tasks like object
+tracking. Techniques like Harris's
+corner detection are widely used to
+detect corners, and the third one is
+histogram of oriented gradients, hog, a
+popular method that summarises local
+gradients to describe object shapes.
+Thresholding separates foreground from
+background by turning grey scale images
+into binary ones. It's simple but
+powerful for certain segmentation tasks.
+Then there's textual descriptors which
+capture patterns like smoothness,
+roughness, or repeating structures, and
+the
