@@ -91,4 +91,58 @@
           }
         }
       ],
-      "subT
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lost referrals ranked by volume and preventable revenue at risk'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "82a4ef9a498b4eef7567",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "nonAdmitReason"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ec810f51ed3d5026651c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Non-Admit Count"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
