@@ -27,4 +27,26 @@ from include.scripts.api_fetcher import (
 
 df_fda_events = fetch_openfda_adverse_events(limit=100)
 df_fda_events.to_parquet("include/data/staged_fda_events.parquet", index=False)
-print(f"  [2] openFDA Adverse Events: {len(df_fda
+print(f"  [2] openFDA Adverse Events: {len(df_fda_events)} pharmacovigilance reports fetched.")
+
+# C. openFDA Drug Recalls
+df_fda_recalls = fetch_openfda_recalls(limit=50)
+df_fda_recalls.to_parquet("include/data/staged_fda_recalls.parquet", index=False)
+print(f"  [3] openFDA Recalls: {len(df_fda_recalls)} enforcement records fetched.")
+
+# D. CDC Chronic Disease Indicators
+df_cdc = fetch_cdc_chronic_disease_indicators(limit=100)
+df_cdc.to_parquet("include/data/staged_cdc_chronic.parquet", index=False)
+print(f"  [4] CDC Socrata Chronic Disease: {len(df_cdc)} indicator records fetched.")
+
+# E. Disease Surveillance
+df_surveillance = fetch_disease_surveillance_data()
+df_surveillance.to_parquet("include/data/staged_surveillance.parquet", index=False)
+print(f"  [5] Disease Surveillance: {len(df_surveillance)} records fetched.")
+
+# Step 2: Load into DuckDB
+print("\n[Step 2/4] Loading Staged Data into DuckDB Warehouse...")
+from include.scripts.duckdb_client import load_staging_data, get_duckdb_connection, execute_transformations
+load_staging_data(df_hospice, df_surveillance, df_fda_events, df_fda_recalls, df_cdc)
+
+# Step 3: Run ELT Analyt
