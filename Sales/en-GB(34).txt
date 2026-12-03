@@ -66,4 +66,72 @@ absolute best subset, they use a greedy
 strategy, which making the locally best
 choice at each step, but they're often
 very effective in practice. So to
-summarize, SFS starts with no
+summarize, SFS starts with no features
+and adds one feature at a time based on
+which improves the performance the most,
+and SPS starts with all features and
+removes one at a time based on which
+hurts performance the least. Both are
+wrapper methods that leverage our model
+to choose the best features, not just
+based on simple scores, but on actual
+predictive power, because this models
+getting trained at every step.
+Now, let's look at some code that
+demonstrates SFS and SBS. We are using
+the same uh Telco customer churn data
+set that we were using for the rest of
+this module. And uh we are having the
+engineered feature, which is average
+charges per service added to our
+feature set.
+We are converting the target to numeric,
+so the churned yes becomes 1 and no
+becomes 0 in the mapped labels. The
+model that we're using is logistic
+regression, and this is required
+because, as I said before, the SFS and
+SBS methods work based on model
+training. Right now here we are
+applying the sequential feature
+selector API. The parameter that we are
+passing here, estimator is the model,
+which is our logistic regression model,
+and then we're telling the SFS we need
+to select the top 5 features and the
+direction is forward, which means this
+is the sequential.
+Forward selection mechanism that we are
+employing here and then we are fitting
+the selector on the full data set. And
+displaying the final selected features,
+which are 5 in number, and the top 5
+features selected using SFS is senior
+citizen tenure, phone service, monthly
+charges, and total charges. So this is
+the way we do SFS. The whole background
+work is done by this particular API. It
+might take some time, but this is the
+one that when you run it, it might take
+some time when you run it, but this is
+the one that does. The heavy lifting
+for us similarly, there is this SBS,
+right, a sequential backward selection
+similar thing here we are ensuring that
+average charges per service is there in
+our set of features and we are also
+converting the target variable to
+binary. The model that we're using is
+logistic regression and that's the one
+that we're attaching to the sequential
+feature selector API where we set the
+estimator. To the model which is
+logistic regression, we need the API to
+select the five most important features,
+and the direction is backward, which
+means we will be removing features, and
+this is how the SBS works, right? We
+are fitting the SBS selector on the
+data set and then displaying these
+selected features. The top 5 features
+selected by SBS are tenu
