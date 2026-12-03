@@ -148,4 +148,72 @@
 -- ============================================================
 -- LEFT JOIN returns ALL rows from the left table,
 -- plus matching rows from the right table.
--- If there
+-- If there is no match, the right-table columns are NULL.
+-- Filtering WHERE right_table.col IS NULL finds unmatched rows.
+
+
+-- ============================================================
+-- SECTION 17: UNION ALL
+-- ============================================================
+-- UNION ALL stacks the results of two queries on top of each other.
+-- Both queries must return the same number of columns
+-- with compatible data types.
+-- UNION ALL keeps duplicates. UNION removes them (slower — avoid unless needed).
+-- Common use case: combining data from different time periods or sources.
+
+
+-- ============================================================
+-- SECTION 18: Subqueries
+-- ============================================================
+-- A subquery is a query nested inside another query.
+-- You can place it in WHERE (to filter), FROM (as a derived table),
+-- or SELECT (as a scalar value).
+-- Use subqueries when you need the result of one query
+-- to drive another.
+
+
+-- ============================================================
+-- SECTION 19: CTEs — WITH clause
+-- ============================================================
+-- A CTE (Common Table Expression) is a named subquery defined
+-- at the top of the query using WITH.
+-- CTEs make complex queries easier to read and debug —
+-- think of them as temporary named tables.
+-- Chain multiple CTEs by separating them with a comma.
+
+
+-- ============================================================
+-- SECTION 20: Window Functions — ROW_NUMBER, RANK
+-- ============================================================
+-- Window functions perform a calculation across a set of rows
+-- related to the current row — without collapsing rows like GROUP BY.
+-- OVER() defines the window. PARTITION BY splits into groups.
+-- ROW_NUMBER: always unique. RANK: ties share the same rank (with gaps after).
+
+
+-- ============================================================
+-- SECTION 21: Window Functions — LAG / LEAD
+-- ============================================================
+-- LAG lets you look at a previous row's value within the window.
+-- LEAD lets you look at the next row's value.
+-- Very useful for comparing a value to the prior period
+-- (e.g. month-over-month revenue change).
+
+
+-- ============================================================
+-- SECTION 22: Window Functions — Running Total with SUM OVER
+-- ============================================================
+-- SUM() OVER() calculates a cumulative (running) total.
+-- ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+-- means "sum everything from the first row up to and including this row".
+-- Great for cumulative revenue, running balances, and progress tracking.
+
+
+-- ============================================================
+-- SECTION 23: QUALIFY — Filter on Window Function results
+-- ============================================================
+-- QUALIFY is BigQuery-specific (also in Snowflake).
+-- It filters rows AFTER window functions have been computed.
+-- Without QUALIFY, you would need a subquery or CTE just to filter
+-- on a window function result. QUALIFY makes it one clean query.
+-- Most common use: get the latest (or top N) row per group.
