@@ -57,4 +57,22 @@ table DimBranch
 		mode: import
 		source =
 				let
-					Source = Csv.Document(File.Contents("C:\Users\A
+					Source = Csv.Document(File.Contents("C:\Users\ASUS\Downloads\US_Hospice_HH_Referral_Admissions_PBIP\Agency_Referral_Admissions\SampleData\DimBranch.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(PromotedHeaders, {
+						{"branchId", type text},
+						{"branchName", type text},
+						{"city", type text},
+						{"state", type text},
+						{"region", type text},
+						{"monthlyAdmitTarget", Int64.Type},
+						{"clinicalCapacityPct", Int64.Type},
+						{"nursingFte", Int64.Type}
+					})
+				in
+					Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
