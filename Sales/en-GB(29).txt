@@ -1,0 +1,68 @@
+In this lesson, let's look at feature
+selection methods. Uh, feature
+selection is the process of identifying
+and retaining the most important,
+informative, and relevant and
+non-redundant features while
+eliminating irrelevant or noisy
+variable. There are 3 types of feature
+selection techniques we will study in
+this, uh, lesson filter methods, which
+include Pearson's correlation, Parman's
+correlation, Chi square test,
+information theoretic measures, and
+Fisher's score. And how to choose these
+filter methods. Wrapper methods, which
+includes sequential forward selection
+and sequential backward selection, and
+embedded methods, which includes
+regularization techniques like lasso
+and decision tree-based methods. Let's
+start with filter methods, and in
+particular. Uh, Pearson's correlation.
+Filter methods are a family of feature
+selection techniques that evaluate the
+relationship between each feature and
+the target variable independently
+without involving any specific machine
+learning model. Pearson's correlation
+coefficient is a measure of linear
+relationship between two continuous
+variables. It tells us how strongly two
+variables move together. Whether the
+relationship is positive or negative,
+how close the relationship is to a
+perfect straight line, the coefficient,
+usually written as r, ranges from -1 to
++1.
+Plus one means perfect positive linear
+correlation. Which means, as one
+variable increases, the other increases
+proportionally. -1 means perfect
+negative linear correlation, which
+means as one variable increases, the
+other decreases proportionally, and 0
+means there is no linear correlation,
+and changes in one variable does not
+affect the other variable at all.
+Why is this useful for feature
+selection? In supervised learning, our
+goal is to predict the target variable.
+Features that have strong correlation
+with the target are likely to be useful
+predictors. So as a filter method,
+Pearson's correlation lets us score
+each feature independently by
+calculating its correlation with the
+target. Highly correlated features are
+candidates to keep. features with. Near
+zero correlation may be uninformative
+or noisy.
+For example, imagine we are predicting
+house prices. Our data set may include
+features like number of bedrooms,
+square feet, distance to city center,
+and house age. We can compute Pearson's
+correlation between each feature and
+the target price. For example, square
+fe
