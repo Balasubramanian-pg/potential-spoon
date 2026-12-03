@@ -54,3 +54,32 @@ of features. We looked at wrapper
 methods which, unlike filter methods,
 evaluate feature subsets by actually
 training and testing a model. We
+explored sequential forward selection,
+SFS, which is starting with nothing and
+adding features one at a time. And SBS
+sequential backward selection, which is
+starting with all features and removing
+the least useful ones. These are more
+accurate but computationally expensive
+as they involve fitting multiple models.
+And then we looked at embedded methods
+where feature selection happens
+naturally during model training. Two
+key examples we saw are L1
+regularization, which is lasso
+regularization, which shrinks less
+important feature weights to zero,
+effectively removing them. And then
+tree-based models like decision trees
+and random forests, which naturally
+assign important scores to features
+based on how often and how effectively
+they split the data. These methods
+strike a balance between performance
+and interpretability, and they are
+often preferred in practice. Each of
+these steps contributes to building
+simpler, faster and more accurate
+models while also improving
+interpretability and reducing
+overfitting.
