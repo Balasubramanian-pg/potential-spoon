@@ -1,0 +1,16 @@
+In this module, we covered a
+comprehensive range of automatic
+feature engineering and feature
+selection techniques tailored to time
+series and complex data sets. We began
+by exploring deep feature synthesis or
+DFS with feature tools, a powerful
+automated method that creates new
+features by stacking and combining
+existing ones across related tables.
+DFS enables us to efficiently generate
+deep, meaningful features from
+relational data without manual coding.
+Next, we focused on TS Fresh, a library
+specialised in extracting hundreds of
+statistic
