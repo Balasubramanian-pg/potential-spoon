@@ -38,4 +38,28 @@ def split_pdf_to_images(
     width = len(str(total_pages))
 
     try:
-        for page_num in range
+        for page_num in range(total_pages):
+            page = doc.load_page(page_num)
+            pix = page.get_pixmap(matrix=matrix, alpha=False)
+
+            seq = str(page_num + 1).zfill(width)
+            filename = f"{prefix}_{seq}.{fmt}"
+            out_path = dest_dir / filename
+
+            pix.save(str(out_path))
+            generated.append(out_path)
+    finally:
+        doc.close()
+
+    return generated
+
+
+if __name__ == "__main__":
+    results = split_pdf_to_images(
+        pdf_path=r"C:\Users\ASUS\Downloads\document.pdf",
+        dpi=200,
+        prefix="page",
+        fmt="png"
+    )
+    for p in results:
+        print(p)
