@@ -151,4 +151,79 @@ the size of this data set, the shape of
 this data set is 1797.64. Now, we, this
 is a visualisation of the data set.
 This is the visualisation of the 1st 5
-label
+labels of the data set. We're going to
+apply PCE on this data set. Like I said
+before, before PCA, it is 11797.64.
+This is how we apply PCA by calling the
+PCA API and we're setting the N
+components to 2, which means that we
+need, we're creating a PCA object which
+keeps only the two, only the top two
+principal components, and this line PCA
+fit transform
+reduces the original 64 dimensional
+feature space. At 8 by 8 pixels into 2D.
+It finds the two directions or linear
+combinations of pixels that explain the
+most variants. The original shape of X
+was 1797.64, 1797 images, each with 64
+pixel features, but after PCA, the tape
+will be 1797.2, which is 1797 rows and
+just features. Two principal components
+and these two numbers capture the
+maximum variance possible in just 2D
+space. We can now use these for 2D
+plotting or clustering, the natural
+groupings of digits, and then this is a
+visualisation for what we've done. This
+is the visualisation for PC1 versus PC2
+on the x axis versus Y axis, and each
+colour here represents one digit. The
+next thing that we're going to do is to
+fit the PCA using all 64 components.
+There's no dimensionality reduction yet.
+And then we're saying, and then we're
+looking at what is the explained
+variance ratio. The explained variance
+ratio tells us how much variance each
+principal component explains
+individually. For example, 0.4, 0.3,
+0.2, 0.1 means that the first principal
+component explains 40% of variance. The
+second. Component explains 30% of
+variance and so on. Now what we're
+doing here is explained variance ratio.
+cumulative sum. That tells us how much
+is the total variance, how much is the
+total variance explained if we use the
+first k components. So again, 0.4, 0.3,
+0.2, 0.0.1 means that the first
+component explains 40% of the variance.
+The top two components explains 70% of
+the variance, and the top 3 components
+explains 90% of the variance, and so on.
+So that helps us to decide how many
+components to keep. And this is a graph
+that shows the cumulative variants
+explained versus the number of
+components, right? So if we want to
+keep about 95%, then we need to keep,
+if you want to be at about 95%, then we
+need to keep about 2020 components here.
+Or if we want to retain 95% of the
+variance, then we can look at the
+cumulative sum and see how many
+components we need to get there. This
+curve shows how quickly the PCA
+captures information as we increase.
+The components in this case, the 95%
+variance comes at about 30 components,
+and then we can reduce 64 dimensions to
+30 dimensions with minimal information
+loss. To summarise, principal component
+analysis is a dimensionality reduction
+technique that transforms correlated
+features into a smaller set of
+unrelated components. It helps to
+simplify data while preserving as much
+variance as possible.
