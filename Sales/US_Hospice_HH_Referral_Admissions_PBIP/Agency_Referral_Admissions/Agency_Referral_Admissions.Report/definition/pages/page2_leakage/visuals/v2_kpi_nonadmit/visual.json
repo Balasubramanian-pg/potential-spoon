@@ -45,4 +45,34 @@
                 }
               }
             },
-            "
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Non-Admitted Referrals'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "cd4b1850a8681cac9a33",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Non-Admit Count"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
