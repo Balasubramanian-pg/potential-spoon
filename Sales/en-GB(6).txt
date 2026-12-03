@@ -69,4 +69,40 @@ powerful for certain segmentation tasks.
 Then there's textual descriptors which
 capture patterns like smoothness,
 roughness, or repeating structures, and
-the
+there's also scale invariant features
+like sift which extracts features
+robust to scale and rotation changes.
+We will not go into the details of each
+of these right now, but let's
+understand that they all share the same
+common goal, which is to transform raw
+pixels into more meaningful, compact,
+and discriminative features. In this
+module, we will focus. On edge
+detection, corner detection, and
+histograms of oriented gradients. So to
+sum up, image data is complex because
+of high dimensionality, spatial
+relationships, and variation. Feature
+engineering helps us tame that
+complexity, making images
+understandable to our models. Some of
+the libraries we will be using in this
+module are OpenCV and SK Image. OpenCV,
+which is Open Source Computer Vision
+Library, is a Versatile open source
+library focused on real-time computer
+vision and image processing. It
+provides tools for tasks like image and
+video analysis and object detection.
+Psyki Image SK Image is a Python
+library designed for image processing
+and analysis. It's built on top of
+Nampai and SciPyi, and it offers easy
+to use algorithms for tasks such as
+filtering, segmentation, and feature
+extraction, and it is quite popular for
+scientific and research applications.
+In the next lessons, we will dive
+deeper into specific techniques and see
+how to implement them.
