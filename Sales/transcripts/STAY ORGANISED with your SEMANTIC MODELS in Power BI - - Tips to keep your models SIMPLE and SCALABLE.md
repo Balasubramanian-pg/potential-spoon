@@ -309,4 +309,164 @@ Source: https://www.youtube.com/watch?v=uVFa8yQ1Ir0
 
 **[5:58]** created another folder in this measures
 
-**[6:01]** table which lets u
+**[6:01]** table which lets us organize our
+
+**[6:03]** measures a lot easier the only thing
+
+**[6:05]** that I found annoying with the display
+
+**[6:08]** folders is that when I want to create
+
+**[6:10]** new measures if you right click on the
+
+**[6:13]** calculations table or calculations
+
+**[6:16]** measure table and you have to create a
+
+**[6:18]** new measure here it doesn't give you the
+
+**[6:20]** option to automatically create it in
+
+**[6:22]** that folder so the best way that I found
+
+**[6:26]** is that if you right click on a folder
+
+**[6:28]** create a new
+
+**[6:31]** measure
+
+**[6:33]** and that way when the measure gets
+
+**[6:36]** created it gets automatically organized
+
+**[6:38]** in that display folder it's just an easy
+
+**[6:41]** or faster way for you to create and
+
+**[6:43]** organize your measures accordingly
+
+**[6:45]** another tip that I can give you when it
+
+**[6:47]** comes to organizing your measures is to
+
+**[6:49]** have a system with your naming
+
+**[6:52]** conventions so for example what I do
+
+**[6:54]** with my measures is that I prefix the
+
+**[6:57]** measures based on what they are actually
+
+**[7:00]** returning so for example we have a few
+
+**[7:03]** measures here already so I have the
+
+**[7:05]** number of gross sales the number of net
+
+**[7:08]** sold net net sales uh which is basically
+
+**[7:11]** unit sold and uh maybe for the
+
+**[7:14]** percentage ones I've just created fake
+
+**[7:17]** values here but since these ones are
+
+**[7:19]** returning percentage maybe I'll prefix
+
+**[7:21]** them with a percentage value at the
+
+**[7:23]** beginning or maybe this one as well net
+
+**[7:26]** sales I'll convert this into or just add
+
+**[7:29]** percentage
+
+**[7:30]** here in that prefix at the front and
+
+**[7:33]** this simple naming convention does two
+
+**[7:36]** things first thing is that it sorts your
+
+**[7:38]** columns or your measures in alphabetical
+
+**[7:41]** order and unfortunately in the table
+
+**[7:43]** view in your data model there's no way
+
+**[7:46]** for you to sort these measures they're
+
+**[7:48]** always s sorted alphabetically so if you
+
+**[7:51]** have your measures prefixed with these
+
+**[7:54]** characters they'll always be sorted with
+
+**[7:57]** those characters in mind so they're
+
+**[7:59]** grouped in an easy to see manner the
+
+**[8:01]** second thing is that it makes it easy
+
+**[8:03]** for you to use the search function
+
+**[8:05]** because now if you want to search for
+
+**[8:07]** any measures that are to do with let's
+
+**[8:10]** say calculating percentages all you have
+
+**[8:12]** to do is type that character so if you
+
+**[8:14]** type the character there as you can see
+
+**[8:16]** it just brings up all of the measures
+
+**[8:17]** that are returning a percentage value
+
+**[8:20]** now you don't need to really follow in
+
+**[8:23]** using characters like I do as long as
+
+**[8:25]** you have a system with your naming
+
+**[8:26]** convention and that you keep that
+
+**[8:28]** consistent across Ross all of your
+
+**[8:30]** different measures it will make this
+
+**[8:32]** finding your measures or sorting them a
+
+**[8:34]** lot easier and that's really it for this
+
+**[8:36]** video I hope some of these tips have
+
+**[8:38]** helped you or given you some idea in how
+
+**[8:41]** you can organize your data models in
+
+**[8:43]** powerbi thanks for watching as usual
+
+**[8:45]** give this video a like if you found it
+
+**[8:47]** useful give it a dislike if you didn't
+
+**[8:48]** so it to do better for next time ask
+
+**[8:50]** your questions in the comment section
+
+**[8:52]** box below so I can help you and you can
+
+**[8:54]** help others if you like this video we
+
+**[8:56]** have a patreon page where you can
+
+**[8:57]** support the channel and get exclusive
+
+**[8:58]** perks like Early Access demo files and
+
+**[9:01]** credits at the end of these videos
+
+**[9:03]** thanks again for watching and see you in
+
+**[9:04]** the next one bye-bye
