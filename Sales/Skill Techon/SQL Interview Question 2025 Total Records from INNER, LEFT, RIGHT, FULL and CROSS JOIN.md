@@ -399,4 +399,208 @@ Source: https://www.youtube.com/watch?v=b1Tw9Vm6luQ
 
 **[10:32]** joint select start from table one join
 
-**[10:35]** table two on table 1. ID equal table
+**[10:35]** table two on table 1. ID equal table 2.
+
+**[10:39]** ID now let's run this query now let's
+
+**[10:42]** check our output see we are getting 14
+
+**[10:45]** records in the output so manually also
+
+**[10:48]** we got 14 records now what we can do is
+
+**[10:51]** instead of star we can write select
+
+**[10:54]** count of star let's run this query see
+
+**[10:58]** we are getting 4 records when we are
+
+**[11:00]** performing inner joint so for inner
+
+**[11:03]** joint we are getting 14 records and it
+
+**[11:06]** matches with our previous calculation
+
+**[11:09]** now let's perform left joint let's copy
+
+**[11:12]** this query and paste it here first let's
+
+**[11:15]** check the records for we check the count
+
+**[11:17]** select start from table one here before
+
+**[11:20]** join we need to write left so left join
+
+**[11:23]** table two on table 1. ID equal table 2.
+
+**[11:27]** ID now let's run this query now in the
+
+**[11:31]** output we are getting 17 records see 17
+
+**[11:35]** records and manually also we got 17
+
+**[11:38]** records now let's count this query as
+
+**[11:42]** well so select count of
+
+**[11:45]** start from table one left join table two
+
+**[11:49]** on table 1. ID equal table 2. ID so we
+
+**[11:53]** are getting 17 records 17 records for
+
+**[11:56]** Live join now if we check see we we got
+
+**[11:59]** 17 when we performed it manually as well
+
+**[12:02]** now for right join let's copy this and
+
+**[12:06]** paste it here let's make it right we
+
+**[12:10]** just need to make it right wherever we
+
+**[12:12]** have left okay select start from table
+
+**[12:15]** one right join table two on table 1. ID
+
+**[12:18]** equal table 2. ID now run this
+
+**[12:22]** query see we are getting 15 records for
+
+**[12:27]** right join
+
+**[12:29]** now if we run this query count query as
+
+**[12:32]** well to count the number of Records
+
+**[12:35]** let's run this we are getting 15 so for
+
+**[12:41]** right join we are getting 15 records now
+
+**[12:44]** let's perform full joint full joint so
+
+**[12:48]** here instead of right we can write full
+
+**[12:51]** and we'll be getting the output for the
+
+**[12:54]** full joint select start from table one
+
+**[12:56]** full joint table two on table 1. ID
+
+**[13:01]** equal table 2. ID let's run this query
+
+**[13:04]** and check how many records we are
+
+**[13:07]** getting so we are getting 18 records for
+
+**[13:10]** full
+
+**[13:12]** join now if we perform count as well
+
+**[13:16]** select count star from table one full
+
+**[13:19]** join table two on table 1. ID well table
+
+**[13:22]** 2. ID and if we run
+
+**[13:24]** this we are getting 18 as the output so
+
+**[13:28]** full R joint we are getting 18 and
+
+**[13:32]** manually also we got 18 as the output
+
+**[13:35]** now let's perform cross joint cross
+
+**[13:38]** join select start from table
+
+**[13:44]** one cross
+
+**[13:46]** join table
+
+**[13:49]** two now in cross joint we don't have to
+
+**[13:52]** mention the condition on which we are
+
+**[13:55]** joining like we did in full join left
+
+**[13:57]** join inner join
+
+**[13:59]** okay we simply need to write cross joint
+
+**[14:02]** and mention the table with which we want
+
+**[14:04]** the cross joint now let's run this
+
+**[14:06]** query so how many records we are getting
+
+**[14:09]** we are getting 63 records for cross
+
+**[14:12]** joint manually also we got 63 records
+
+**[14:17]** okay now let's count the values as well
+
+**[14:21]** select count to start from table one
+
+**[14:25]** cross join table two now we are getting
+
+**[14:28]** 63 records here as well for frost joint
+
+**[14:32]** so here it is
+
+**[14:34]** 63 now manually also we got
+
+**[14:38]** 63 so this is how we can do it to sum up
+
+**[14:43]** for inner joint we want all the matching
+
+**[14:46]** records and this should be non null
+
+**[14:51]** values okay for inner joint we want all
+
+**[14:54]** the matching records which should be non
+
+**[14:57]** null values for left left joint the
+
+**[15:00]** number of Records will be inner joint
+
+**[15:02]** plus unmatched rows from table one for
+
+**[15:05]** right joint it will be inner joint plus
+
+**[15:09]** unmatch rows from table two for full
+
+**[15:13]** joint it will be inner joint plus
+
+**[15:15]** unmatch rows from table one for left
+
+**[15:18]** joint plus unmatch rows from table two
+
+**[15:21]** for right joint now for cross joint it
+
+**[15:24]** will be a cartisian product of the
+
+**[15:27]** number of Records in table one into
+
+**[15:30]** table two so table one we have nine
+
+**[15:33]** records so nine in table two we have
+
+**[15:36]** seven records so 9 * by 7 we are getting
+
+**[15:39]** 63 this is how we can manually get the
+
+**[15:43]** number of Records in inner join left
+
+**[15:45]** join right join full joint and cross
+
+**[15:48]** joint I hope you got the idea how we can
+
+**[15:50]** perform it if you have any queries you
+
+**[15:53]** can write it in the comment section
+
+**[15:55]** we'll look into it and answer it
+
+**[15:58]** accordingly thank you we'll see you in
+
+**[16:00]** the next video
