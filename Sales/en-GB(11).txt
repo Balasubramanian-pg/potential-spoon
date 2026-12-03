@@ -83,4 +83,92 @@ features which is moving average. RSI
 and Bollinger band. Let's look at
 moving average, which is the first
 domain-based feature we are extracting.
-A moving average is a smooth ve
+A moving average is a smooth version of
+time series calculated by averaging
+values over a rolling window of time.
+For example, a 10 day moving average of
+stock prices takes the average of the
+last 10 days at each point in time.
+Moving average computation is the same
+as calculating the mean rolling
+statistics, but it's just that moving
+average is a term widely used in
+finance and trading. Here we are
+extracting a 14 day moving average, and
+this is the line that helps us do it
+very similar to the way we extract the
+mean in rolling statistics. There we
+did a 7 day. Our window size was 7.
+Right, mean here, but here we're using
+a 14 day moving average which is
+similar to the mean rolling mean that
+we did earlier. The second domain
+feature, domain based feature we're
+extracting is RSI. RSI stands for Re
+Strength Index. It's a technical
+indicator used in financial markets to
+measure the momentum of price movements.
+RSI is a bounded oscillator that
+typically ranges from 0 to 100. It
+shows how strong recent gains are
+compared to recent losses over a
+specified period. If a stock has had a
+lot of recent gains with few losses,
+RSI goes higher. If losses outweigh
+gains, RSI goes lower. So typical RSI
+levels are above 70 is often seen as
+overbought, which is indicating a
+possible price pullback. If the RSI
+levels are below 30, it's often seen as
+oversold, which is a possible price
+rebound. A rising RSI indicates
+increasing bullish momentum, while a
+falling RSI shows bearish momentum.
+These thresholds help traders spot
+potential turning points in price. Here
+is how we are extracting RSI from the
+simulated data, from the synthetic data
+that we generated. This function,
+compute RSI is the one that does it. So
+first we calculate the difference
+between consecutive prices. The gain
+keeps only the positive changes, so the
+lower is clipped at 0. The loss keeps
+only the negative changes, and because
+the upper is kept to 0, and we also do
+a sign-inversion, so it makes makes it
+positive. Then we compute the rolling
+averages of gains and losses over a
+specified window. The window that we
+are specifying is 14. Typically for RSI
+calculation, 14 is a commonly used
+window value. The relative strength is
+calculated as a ratio between average
+gain and average loss, and RSI is
+scaled between 0 and 100, right? So
+this is how the. Function our custom
+function computes the RSI, and what
+we're doing is compute the RSI for our
+data set. So that's about RSI. We look
+at a third domain specific feature
+which is Bollinger Bands. Bollinger
+bands are a popular technical analysis
+tool used in financial markets to
+visualise price volatility and identify
+potential trading opportunities. They
+consist of three lines plotted on a
+price chart. The bands contract when
+volatility decreases. The distance
+between the upper and the lower bands
+reflects recent market volatility, so
+it provides visual cues for market
+behaviour. In time series feature
+engineering, we can extract some
+numerical features from Bollinger bands
+for machine learning models, which is
+the distance from the upper or the
+lower band. The bandwidth, which is the
+upper minus lower bands capturing
+recent volatility, and signals like
+price crossing the upper band, these
+features give 
