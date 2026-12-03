@@ -54,4 +54,62 @@ demonstrating unigrams and n-grams.
 This unveizer by default creates
 unigram features, and if you do afield
 transform of that on the clean text,
-then it w
+then it will give us the unigrams and
+its stores in this x_uni variable. This
+shape of the unigram feature metrics is
+2000.
+25,307. That means 2000 records and
+25,307 unigram features have been
+generated.
+We're printing the 1st 10 unigram
+features, and that's like AA. A A A AI
+and so on. There's really no meaning
+that we can interpret from this, but
+this is a way in which the documents
+have been converted into unigram
+features. The next thing is n grammes.
+We're gonna see is n grammes, which is
+unigrams plus bigrams plus trigrams,
+and we're using the same count
+vectorizer here, but a different range.
+We're specifically saying extract the
+up n grammes or +13 words, using the
+count vectorizer. And when we do a feed
+and transform on the pretext, what we
+will get is the As and grammes with the
+particular geometric shape with 2000
+records and 30 features. And then we
+are displaying the top 30 grammes
+feature, which is this also could even,
+if you look at this output, you see
+that some of them are unigrams, like
+also could even these are unigrams,
+whereas this one max max, that's a
+bigram, and then this one max max max
+is a trigram, right? So it's a
+combination of unigrams, bigrams, and
+trigrams that we're getting as output
+because we specified that we want all
+of them.
+Into the convectorizer API, the next
+thing we will see is that we talked
+about is one hot encoding that's used
+for converting categorical labels into
+binary vectors. We're not using the 2
+news groups data set, but for example,
+we have a list of three words, which is
+science, religion, and hockey, and we
+want to convert into one hot encoding
+mechanism. We want to apply a one hot
+encoding mechanism on this. We use this
+API, one hot encoder from SK Learn. And
+then we do a feed and transform of this
+word array. What the output that we
+will get is the one hot encoded output,
+which is like this. There are 3 words
+that we had one word, so we have of 3
+dimensions, right? And one of them will
+be set 1. So the last one being 1
+stands for science, the middle one
+being 1 stands for religion, and the
+first. And being 1 
