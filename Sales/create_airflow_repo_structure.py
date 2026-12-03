@@ -126,4 +126,114 @@ def build_notebook(topic_folder: str, bullets: list) -> dict:
         "cells": [
             {
                 "cell_type": "markdown",
-                "metada
+                "metadata": {},
+                "source": [f"# {title}\n", "\n", bullet_md],
+            },
+            {
+                "cell_type": "code",
+                "execution_count": None,
+                "metadata": {},
+                "outputs": [],
+                "source": [],
+            },
+        ],
+        "metadata": {
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            },
+            "language_info": {"name": "python", "version": "3.x"},
+        },
+        "nbformat": 4,
+        "nbformat_minor": 5,
+    }
+
+
+def put_file(session: requests.Session, path: str, content_bytes: bytes, branch: str, message: str):
+    url = f"{API_ROOT}/{path}"
+    # Check if it already exists (need sha to update)
+    sha = None
+    resp = session.get(url, params={"ref": branch})
+    if resp.status_code == 200:
+        sha = resp.json().get("sha")
+    elif resp.status_code not in (404,):
+        print(f"  ! Unexpected GET status {resp.status_code} for {path}: {resp.text[:200]}")
+
+    payload = {
+        "message": message,
+        "content": base64.b64encode(content_bytes).decode("utf-8"),
+        "branch": branch,
+    }
+    if sha:
+        payload["sha"] = sha
+
+    put_resp = session.put(url, json=payload)
+    if put_resp.status_code in (200, 201):
+        action = "Updated" if sha else "Created"
+        print(f"  ✓ {action}: {path}")
+    else:
+        print(f"  ✗ Failed ({put_resp.status_code}): {path}\n    {put_resp.text[:300]}")
+
+    # Basic rate-limit courtesy
+    time.sleep(0.3)
+
+
+def main():
+    print(f"Target repo: https://github.com/{OWNER}/{REPO}")
+    token = getpass.getpass("GitHub Personal Access Token (input hidden): ").strip()
+    if not token:
+        print("No token entered. Aborting.")
+        sys.exit(1)
+
+    branch = input("Branch to commit to [main]: ").strip() or "main"
+
+    session = requests.Session()
+    session.headers.update(
+        {
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+    )
+
+    # Sanity check: confirm repo is reachable with this token
+    check = session.get(f"https://api.github.com/repos/{OWNER}/{REPO}")
+    if check.status_code != 200:
+        print(f"Cannot access repo (status {check.status_code}): {check.text[:300]}")
+        sys.exit(1)
+
+    print(f"\nCreating {len(STRUCTURE)} topic folders with notebooks + READMEs...\n")
+
+    for folder, bullets in STRUCTURE.items():
+        print(f"[{folder}]")
+
+        # 1. notebook.ipynb
+        nb = build_notebook(folder, bullets)
+        import json as _json
+
+        nb_bytes = _json.dumps(nb, indent=1).encode("utf-8")
+        put_file(
+            session,
+            f"{folder}/notebook.ipynb",
+            nb_bytes,
+            branch,
+            f"Add scaffold notebook for {folder}",
+        )
+
+        # 2. README.md so the folder has context even before the notebook is opened
+        title = folder.split("/")[-1]
+        readme_md = f"# {title}\n\n" + "\n".join(f"- {b}" for b in bullets) + "\n"
+        put_file(
+            session,
+            f"{folder}/README.md",
+            readme_md.encode("utf-8"),
+            branch,
+            f"Add README for {folder}",
+        )
+
+    print("\nDone.")
+
+
+if __name__ == "__main__":
+    main()
