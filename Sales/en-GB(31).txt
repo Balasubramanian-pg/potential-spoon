@@ -38,4 +38,43 @@ That makes these measures extremely
 versatile, especially with real world
 messy data. In practice, using
 information theoretic measures for
-feature selection
+feature selection is simple. For each
+feature, we compute the mutual
+information with the target, rank the
+features by their mutual information
+scores, select the top features, which
+are those that give us the most
+information about the target, and
+features with low scores are likely to
+be irrelevant or redundant. Here's an
+example. Imagine we're working with a
+data set to predict loan approval. The
+first feature, annual income, likely
+has high mutual information with loan
+approval. The second feature, which is
+the astrological sign for a customer,
+likely has near zero mutual information
+with the target variable. By scoring
+features this way, we keep those that
+are actually helping us make better
+predictions. So mutual information is a
+technique for information theoretic
+measure. It measures uncertainty using
+a concept called entropy. High entropy
+implies a lot of randomness and hard to
+predict. Low entropy implies it's more
+predictable. Take each feature and
+compute mutual information for that
+feature. This quantifies how much the
+uncertainty about the target is reduced
+when you know the feature. You end up
+with a score for every feature
+reflecting how informative it is about
+the target. We can rank the features
+based on these scores, and finally we
+choose the top features with the
+highest mutual information scores.
+These are the features that are most
+likely to improve our model's
+predictions. Let's look at a piece of
+code that demonstrat
