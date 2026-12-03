@@ -58,4 +58,46 @@
       "title": "Hospice_Demographics_18-23_Dataset"
     },
     {
-      "forma
+      "format": "XLSX",
+      "hash": "13420243f955f9cb9dd8ee2af78ab0e6",
+      "name": "data-dictionary-hospice-utilization-patient-demographics",
+      "path": "data-dictionary-hospice-utilization-patient-demographics.xlsx",
+      "schema": {
+        "fields": [
+          {
+            "name": "Field Title",
+            "type": "string"
+          },
+          {
+            "name": "Field Name",
+            "type": "string"
+          },
+          {
+            "name": "Data Type",
+            "type": "string"
+          },
+          {
+            "name": "Description",
+            "type": "string"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "path": "https://data.chhs.ca.gov/dataset/b6d71a43-e8eb-4347-97f5-11d4be4586fb/resource/feece040-63ff-47ad-aaa7-2e196204ef2e/download/data-dictionary-hospice-demographics-18-23.xlsx",
+          "title": "Data Dictionary: Hospice Utilization - Patient Demographics"
+        }
+      ],
+      "title": "Data Dictionary: Hospice Utilization - Patient Demographics"
+    }
+  ],
+  "secondary_sources": "https://hcai.ca.gov/visualizations/",
+  "sources": [
+    {
+      "name": "Department of Health Care Access and Information, Healthcare Analytics Branch",
+      "web": "https://hcai.ca.gov/data-and-reports/healthcare-utilization/"
+    }
+  ],
+  "temporal_coverage": "Updated on an annual basis.",
+  "title": "Hospice Utilization - Patient Demographics"
+}
