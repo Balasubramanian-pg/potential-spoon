@@ -428,4 +428,235 @@
             valid = df[col].between(lower, upper) | df[col].isnull()
             valid_count += valid.sum()
             total_checks += len(df)
-        metrics['validity'] = (valid_count / total_checks) * 100 if total_checks > 0
+        metrics['validity'] = (valid_count / total_checks) * 100 if total_checks > 0 else 100
+
+        # Consistency (example: cross-column)
+        if 'start_date' in df.columns and 'end_date' in df.columns:
+            consistent = (df['end_date'] > df['start_date']) | df['end_date'].isnull()
+            metrics['consistency'] = consistent.mean() * 100
+
+        # Overall score (weighted average)
+        weights = {'completeness': 0.3, 'uniqueness': 0.2, 
+                'validity': 0.25, 'consistency': 0.25}
+        overall = sum(metrics[k] * weights[k] for k in weights if k in metrics)
+        metrics['overall_score'] = overall
+
+        return metrics
+
+    # Usage
+    metrics = compute_quality_metrics(df)
+    print(f"Data Quality Score: {metrics['overall_score']:.2f}%")
+    ```
+
+    ### Mermaid: Quality Metrics Dashboard Architecture
+
+    ```mermaid
+    flowchart TB
+        subgraph Input["Data Sources"]
+            A1[CSV Files]
+            A2[SQL Database]
+            A3[API Endpoints]
+        end
+
+        subgraph Pipeline["Quality Pipeline"]
+            B1[Schema Validation]
+            B2[Statistical Profiling]
+            B3[Anomaly Detection]
+            B4[Rule Engine]
+        end
+
+        subgraph Metrics["Quality Metrics"]
+            C1[Completeness: 94%]
+            C2[Uniqueness: 99%]
+            C3[Validity: 87%]
+            C4[Consistency: 91%]
+            C5[Overall: 92.8%]
+        end
+
+        subgraph Actions["Remediation Actions"]
+            D1[Auto-fix: 45%]
+            D2[Flag for Review: 35%]
+            D3[Reject: 20%]
+        end
+
+        Input --> Pipeline
+        Pipeline --> Metrics
+        Metrics --> Actions
+
+        style C5 fill:#90EE90
+        style C3 fill:#FFB6C1
+    ```
+
+    ---
+
+    ## Section 7: Data Cleaning Pipeline Architecture
+
+    ### ETL Quality Pipeline
+    ```python
+    from sklearn.pipeline import Pipeline
+    from sklearn.compose import ColumnTransformer
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.impute import KNNImputer
+    from sklearn.ensemble import IsolationForest
+    import pandas as pd
+
+    # Define cleaning pipeline
+    class OutlierRemover:
+        def __init__(self, contamination=0.05):
+            self.detector = IsolationForest(contamination=contamination)
+
+        def fit_transform(self, X, y=None):
+            mask = self.detector.fit_predict(X) == 1
+            return X[mask]
+
+    class DuplicateRemover:
+        def fit_transform(self, X, y=None):
+            df = pd.DataFrame(X)
+            return df.drop_duplicates().values
+
+    # Full preprocessing pipeline
+    preprocessing_pipeline = Pipeline([
+        ('deduplicate', DuplicateRemover()),
+        ('outlier_removal', OutlierRemover(contamination=0.05)),
+        ('impute', KNNImputer(n_neighbors=5)),
+        ('scale', StandardScaler())
+    ])
+
+    # Execute
+    X_clean = preprocessing_pipeline.fit_transform(X_raw)
+    ```
+
+    ### Mermaid: Complete Data Quality Pipeline
+
+    ```mermaid
+    flowchart LR
+        subgraph Ingestion["1. Ingestion"]
+            I1[Extract]
+            I2[Load Raw]
+        end
+
+        subgraph Assessment["2. Assessment"]
+            A1[Profile]
+            A2[Score Dimensions]
+            A3[Flag Issues]
+        end
+
+        subgraph Cleaning["3. Cleaning"]
+            C1[Deduplicate]
+            C2[Handle Missing]
+            C3[Treat Outliers]
+            C4[Standardize]
+        end
+
+        subgraph Validation["4. Validation"]
+            V1[Constraint Check]
+            V2[Re-score]
+            V3{Pass?}
+        end
+
+        subgraph Delivery["5. Delivery"]
+            D1[Clean Dataset]
+            D2[Quality Report]
+            D3[Audit Log]
+        end
+
+        I1 --> I2 --> A1 --> A2 --> A3 --> C1 --> C2 --> C3 --> C4 --> V1 --> V2 --> V3
+        V3 -->|Yes| D1
+        V3 -->|No| C1
+        D1 --> D2
+        D1 --> D3
+
+        style V3 fill:#FFD700
+        style D1 fill:#90EE90
+    ```
+
+    ---
+
+    ## Section 8: Week 03 Summary & Assessment
+
+    ### Key Formulas Reference
+
+    | Concept | Formula | When to Use |
+    |---------|---------|-------------|
+    | **Missing Rate** | $\gamma = \frac{n_{\text{missing}}}{n_{\text{total}}}$ | Assess severity |
+    | **Imputation Bias** | $\text{Bias}(\hat{\mu}) = \mu_{\text{imputed}} - \mu_{\text{true}}$ | Evaluate method |
+    | **Outlier Score (Z)** | $z_i = \frac{x_i - \bar{x}}{s}$ | Univariate normal data |
+    | **LOF Score** | $\text{LOF}_k(p) = \frac{\sum_{o \in N_k(p)} \text{lrd}_k(o)}{|N_k(p)| \cdot \text{lrd}_k(p)}$ | Multivariate, density-based |
+    | **Record Linkage Weight** | $w = \log_2(\frac{m}{\nu})$ | Fuzzy matching |
+    | **Overall DQ** | $\text{DQ} = \sum w_i Q_i$ | Executive reporting |
+
+    ### Assessment Checklist
+
+    ```markdown
+    ## Lab 3.1: Explore Data Quality Issues
+
+    ### Task 1: Missing Value Analysis
+    - [ ] Compute missing value percentages per column
+    - [ ] Identify MCAR/MAR/MNAR patterns
+    - [ ] Apply and compare 3 imputation methods
+    - [ ] Calculate imputation RMSE: RMSE = √(Σ(x_true - x_imp)²/n)
+
+    ### Task 2: Duplicate Detection
+    - [ ] Find exact duplicates using pandas
+    - [ ] Implement fuzzy matching on name/address fields
+    - [ ] Compute precision/recall of deduplication
+    - [ ] Document false positive/negative rates
+
+    ### Task 3: Outlier Investigation
+    - [ ] Apply Z-score, IQR, Isolation Forest, LOF
+    - [ ] Compare outlier overlap across methods
+    - [ ] Determine if outliers are noise or signal
+    - [ ] Apply appropriate treatment (remove/winsorize/keep)
+
+    ### Task 4: Validation Rules
+    - [ ] Define 10+ business rules for dataset
+    - [ ] Implement using Great Expectations or Pandera
+    - [ ] Generate validation report
+    - [ ] Calculate rule pass/fail percentages
+
+    ### Task 5: Quality Dashboard
+    - [ ] Compute 6-dimension quality score
+    - [ ] Build visual dashboard (matplotlib/plotly)
+    - [ ] Export HTML report
+    - [ ] Present actionable recommendations
+    ```
+
+    ### Mermaid: Week 03 Knowledge Map
+
+    ```mermaid
+    mindmap
+    root((Week 03<br/>Data Quality))
+        Completeness
+        Missing Value Patterns
+        Imputation Methods
+        MCAR/MAR/MNAR
+        Uniqueness
+        Exact Duplicates
+        Fuzzy Matching
+        Record Linkage
+        Validity
+        Range Checks
+        Pattern Matching
+        Referential Integrity
+        Accuracy
+        Ground Truth Comparison
+        Error Rate Calculation
+        Consistency
+        Cross-Field Rules
+        Cross-System Sync
+        Timeliness
+        Freshness Metrics
+        Update Frequency
+        Noise vs Outliers
+        Detection Algorithms
+        Treatment Strategies
+        Validation
+        Rule Engines
+        Automated Checks
+    ```
+
+    ---
+
+    > **End of Week 03 — Data Quality and Issues**
+    >
+    > *Next: Week 04 — Data Integration and Transformation*
