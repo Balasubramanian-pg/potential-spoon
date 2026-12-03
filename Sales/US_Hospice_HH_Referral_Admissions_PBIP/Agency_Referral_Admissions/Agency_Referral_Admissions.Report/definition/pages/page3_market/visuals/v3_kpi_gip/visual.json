@@ -20,4 +20,29 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactReferrals
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Hospice GIP Mix %"
+                }
+              },
+              "queryRef": "FactReferrals.Hospice GIP Mix %",
+              "nativeQueryRef": "Hospice GIP Mix %",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+          
