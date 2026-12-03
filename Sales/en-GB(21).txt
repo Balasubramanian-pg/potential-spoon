@@ -1,0 +1,79 @@
+Hello to all of you. We are in the
+course data preprocessing. We are in
+the module 8 Data Explainability, and
+we're on the 4th video, which is
+looking into feature importance Part 2.
+So the learning objective of this video
+is we are going to look into what are
+global. explainable features and how we
+can differentiate between local and
+global explanations. And then we are
+going to look into two methods. One is
+feature importance and then aggregated
+shaft values for global explanations.
+So let's start right away. So in the
+last video, we looked into local
+explanations. So local explanation
+means given one sample, right, one data
+point, can I identify that why a
+certain prediction was done for that
+particular point? So we are talking
+about one data point. So why? For a
+single prediction was looked into local
+explanation. But if I have 50,000 data
+points on which I have trained the
+model on the entire data set, if I want
+to find about the details of
+explanation of model, then it is called
+global explanation. For one point.
+For one point, we are talking about
+local explanations. For the entire data
+set, we are talking about global
+explanations, right? It's not about why
+this particular loan was denied, right?
+So this was a local explanation case.
+Global explanation will talk about
+which feature is most important in
+overall. Falls in between all the
+features or how income affect the model
+prediction. So overall, how income
+attribute is influencing the prediction,
+how loan approvals overall loan
+approvals are affected by some
+attribute, right? So global exploration.
+Talks about the entire data set, global
+explanability of the entire data set.
+On the other hand, local will talk
+about only one point. So global
+explanation gives us a high level
+understanding of models logic and key
+drivers of prediction. So in this
+entire data set. Which feature was
+actually?
+Out of these three features, A, B, and
+C, which feature actually
+handles or which determines the final
+prediction? So if I have three features,
+let's suppose age, salary, and income,
+and I want to predict loan and no loan,
+right? It's a classification system,
+loan and no loan.
+So which of these features actually
+determines this in a very high fashion,
+right? So whether income was actually
+determining in a heavy way for loan, no
+loan, or salary or age, this is what we
+want to look into global explanation.
+So overall the picture will be shown by
+global explanation. One for one sample,
+it is shown by local explanation.
+So a very simple example of local
+explanation can be like this, right,
+which is finding feature importance. So
+what is feature importance, right? So
+feature importance is calculated, right?
+So let's suppose I have 3 features.
+A, B, and C, right? I have 3 features.
+I want to find out which feature is
+most important for predicting D, which
+is most important fo
