@@ -44,4 +44,50 @@ constructing BMI as a new feature, we
 give our model a variable that aligns
 better with medical knowledge. This is
 a simple and classic example of using
-domain expertise t
+domain expertise to construct features
+that improve predictive power. What are
+the common strategies feature
+construction, or how can we create or
+construct new features from the data?
+One is mathematical combinations. One
+technique is mathematical combinations
+where we create new features by
+applying arithmetic operations on
+existing variables, for example, ratios,
+price per square feet in housing data,
+or differences, time between events,
+products or interactions, age times
+income. These combinations can reveal
+relationships that single features
+don't capture alone. Another technique
+is aggregations for grouped or
+time-based data. We can compute summary
+statistics such as mean, sum, count,
+min, or max. For example, average
+transaction amount per customer, or
+rolling averages over time for time
+series forecasting. Aggregations help
+summarize important behaviors over
+groups or periods. Another technique is
+binning or categorization. Continuous
+variables can sometimes be transformed
+into categorical bins. For example, age
+groups 0 to 1819 to 35, 36 to 60, 60
+plus, and so on. We can use
+quantile-based bins to manage skewed
+distributions, and this can make
+patterns easier for certain models to
+learn and improve interpretability. 1/4
+technique of feature construction is
+encoding categorical features, not
+always called a construction technique.
+Transforming categorical data into
+numerical form is a crucial part of
+feature engineering, and this includes,
+uh, one hot encoding. Ordinal encoding
+and target encoding techniques, and
+these are like 3 different variants of
+feature encoding, selecting the right
+encoding strategy can have a big impact
+on model performance. There's also
+domain-specific features, which is
