@@ -301,4 +301,154 @@ synthesis, DFS, right? And how do we do
 that? Again, the libraries feature
 tools. There is an API called DFS. We
 use this API to generate features at
-the cust
+the customer level, right? So what are
+we doing? We're passing some arguments
+to this DFS API. The first one is the
+entity set we created just above, the
+target data frame. Name is customers,
+which means we want the features at the
+customer's table level. And then there
+is another argument, aggregate
+primitives. This argument in the DFS
+API of feature tools specifies which
+aggregation operations we want to use
+to automatically create new features.
+Aggregation primitives are functions
+that summarise data from one table to
+another in a relational data set. For
+example, if we have an orders table
+linked to a customer's table.
+Aggregation primitives can compute
+values like sum, mean, count, or max
+sum for the total spent per customer,
+mean for average order amount, count,
+which is number of orders per customer,
+and max, which is the single largest
+order, largest single order value. So
+when we call DFS, we can pass a list of
+these primitives to aggregate
+primitives to control which types of
+aggregated features get generated. For
+example, in In this particular line, we
+are saying that we need to generate the
+mean, sum, mode, and count as the
+features. So it tells feature tools to
+automatically create new customer level
+features using some, mean, mode, and
+count aggregations across related data.
+If we leave this line blank and leave
+it to the default values to be taken,
+then feature tools will use a standard
+set of built-in aggregation primitives.
+But by specifying it ourselves, what we
+We are doing is customising this
+feature engineering process to match
+our domain knowledge and reduce
+irrelevant features. When we specify
+these features explicitly in as
+arguments to the API, it tries to
+create those aggregation features, not
+in every case, but only wherever they
+make sense. So it doesn't do this
+blindly for every column, and that's
+because several things matter in the
+generation of these features. One thing
+is the data type matters sum and mean.
+Apply only to numeric columns. For
+example, we can some order amounts or
+other numeric features, but not
+customer names. Count is more general.
+It counts related rows like how many
+orders a customer has. The relationship
+matters. Aggregations are applied
+across relationships between tables. So
+if we have customers and orders linked,
+feature tools will try to create
+features like total order amount,
+average order amount, and number of
+orders. But it won't try to aggregate
+features that have no valid
+relationship path to the target table.
+And there's also column level filtering
+where feature tools automatically
+excludes columns that cannot logically
+use the primitives. So because data
+type matters and because relationship
+matters and because column level
+filtering happens, even when we specify
+these particular features to be.
+Aggregate primitives, it is not
+necessary that all of them will be
+generated for all the features, right?
+So feature tools are smart that way. It
+only creates those features for valid
+numeric columns across defined
+relationships. So once we do that, the
+resulting feature metrics is a data
+frame where each row represents a
+unique customer from the customer's
+table, and each column is a new feature
+either original or derived by a DFS. So
+if you look at the shape of the feature
+metrics after we apply DFS, it looks
+like this, so checking status, duration,
+purpose, age, etc. are there in the
+original data set, but then new
+features have been generated, so
+there's a count of credits, there's a
+mean of credit amount, the mean of
+instalment commitment, mode of credits
+class. Right, so sum of credit amount.
+So several new features have been
+generated after we did DFS. These are
+examples of auto-generated features,
+and these features are computed by
+looking at the one to many relationship
+from customers to credits, where each
+customer may have multiple credit
+records. This feature metrics is now
+ready for training a machine learning
+model, and this can be used as input
+into a machine learning algorithm like
+logistic regression classifier or SVM.
+So the model can be trained using those
+features. Here, we're listing all the
+generated feature names, and this is
+what all the features look like. Some
+of these are from the original um data
+set, and these are generated after DFS.
+So instead of doing this manually on
+each column, what we've done is created
+entity sets, created relationships
+between entity sets, and fed that into
+the DFS. So that by specifying what are
+the features that we want to create,
+and that's the one that has created all
+these features automatically for us. So
+if we look at customer ID 5, a random
+customer, we're taking customer ID 5,
+this is how the customer's record looks
+like instead of just having these input
+values from the original data set. The
+customer ID 5 also has these features
+added to his record. So that's what DFS
+helps us do. Feature tools help us do.
+There are some limitations, however, it
+works best with structured and
+relational data, so feature tools
+shines when we have multiple tables
+with clear relationships. It's not so
+useful for unstructured data like text,
+images, or raw time series which do not
+have clear entities or for streaming
+data. Feature tools is intended to be
+run on data sets that can fit in memory
+on one machine. However, it's
+computationally expensive. The output
+features may contain nulls that we will
+need to strip out before running a
+model. So what we have seen in this
+video is how to use deep feature
+synthesis to create new features
+automatically and help save some manual
+effort in the process.
