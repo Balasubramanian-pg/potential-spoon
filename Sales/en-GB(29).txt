@@ -132,4 +132,71 @@ relationships and should be combined
 with other methods or domain knowledge
 for best results. Let's look at some
 code.
-Here's a
+Here's an example that plots Pearson
+correlation for 5 numeric variables as
+a heat map. We are using the same data
+set as before, the customer churn telco
+customer churn data set, and the
+numeric features here are senior
+citizen, your monthly charges, and the
+charges. We're taking the, we select
+the numeric features to analyze because
+Pearson correlation only works with
+continuous numeric features. Also
+creating an engineered numeric feature
+here, which is average charges per
+price as a function of monthly charges
+and pure.
+And we're adding it to the list for
+correlation analysis, right? And um
+we're plotting the heat map here, which
+is using the Seborne library, and
+here's a Pearson's correlation heat map
+for the same. It plots the correlation
+between senior citizen in your monthly
+charges, total charges, and average
+charges per service. This example plots
+Pearson's correlation of 5 numeric
+variables as a heat map. The other
+variable, if you notice, is not
+included in this. There is also an
+interpretation for this. When you
+compute the correlation metrics only
+between features, that is without the
+target variable, you are measuring how
+the features relate to each other, not
+the outcome of what you want to predict.
+Why is this useful? When we look at
+correlations between features without
+the target variable, redundancy, and
+multicolinearity, right? So if two
+features are highly correlated, then
+they carry similar information,
+including both in a model. Doesn't add
+much predictive power.
+And secondly, highly correlated
+features can make linear models
+unstable. The model can have difficulty
+deciding how much weight give each
+correlated variable.
+This is a heat map. If you look at the
+heat map, you'll see that there is a
+high correlation between near and the
+charges. We may want to drop one of
+this, if we have to drop a feature, we
+may want to drop one of these features
+because there is a high correlation
+between tenure and total. Charges.
+Similarly, a positive correlation
+between this. Similarly, the
+correlation between tenure and average
+charges per server is also not bad.
+There is a relatively high negative
+correlation between these two features.
+Looking at the heat map, we will be
+able to predict which features to keep
+and which features to drop. So in this
+video, we introduced the filter methods
+of feature selection, and we saw in
+particular how Pearson's correlation
+works.
