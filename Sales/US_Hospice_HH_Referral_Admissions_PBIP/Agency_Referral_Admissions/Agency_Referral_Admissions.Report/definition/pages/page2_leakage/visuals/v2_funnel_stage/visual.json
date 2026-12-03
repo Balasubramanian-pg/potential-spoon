@@ -41,4 +41,54 @@
                     "SourceRef": {
                       "Entity": "FactReferrals"
                     }
-               
+                  },
+                  "Property": "Total Referrals"
+                }
+              },
+              "queryRef": "FactReferrals.Total Referrals",
+              "nativeQueryRef": "Total Referrals",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactReferrals"
+                  }
+                },
+                "Property": "funnelStageReached"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'5-Stage Referral-to-Admission Funnel'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subT
