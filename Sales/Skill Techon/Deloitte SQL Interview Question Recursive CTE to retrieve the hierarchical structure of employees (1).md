@@ -127,4 +127,160 @@ Source: https://www.youtube.com/watch?v=y972b2GHcOA
 
 **[3:04]** recursively references itself and
 
-**[3
+**[3:07]** terminates when it has returned all the
+
+**[3:09]** results.
+
+**[3:12]** Now for this query
+
+**[3:14]** let's write the solution step by step.
+
+**[3:17]** So first we are going to find out the
+
+**[3:19]** employees who have null manager ids. So
+
+**[3:23]** in order to find out the top level
+
+**[3:27]** employees.
+
+**[3:29]** So for that we'll write select. We want
+
+**[3:32]** employee ID, manager ID and employee
+
+**[3:34]** name. So let's copy this and paste it
+
+**[3:36]** here.
+
+**[3:38]** So we want employee ID, manager ID,
+
+**[3:41]** employee name, comm, one as level. So
+
+**[3:46]** one is level because the employees who
+
+**[3:50]** will have null manager ids, they will
+
+**[3:53]** have the highest level. So we want to
+
+**[3:56]** select from employees table
+
+**[4:02]** where
+
+**[4:05]** manager ID is null. So manager ID
+
+**[4:10]** let's paste it here is null. Now let's
+
+**[4:14]** run this query and check.
+
+**[4:18]** So here we are getting Alice who has
+
+**[4:20]** null manager ID and the level is now
+
+**[4:23]** one. So this is our top level employee.
+
+**[4:27]** The employee which is at the top of the
+
+**[4:30]** hierarchy.
+
+**[4:32]** Now this whole query will put it under a
+
+**[4:35]** city. So which will be a recursive city.
+
+**[4:39]** So
+
+**[4:41]** recursive.
+
+**[4:43]** Let's give the table name as employees
+
+**[4:48]** city
+
+**[4:50]** as. Let's put the bracket.
+
+**[4:54]** So this whole thing will be inside the
+
+**[4:56]** bracket. So this is our recursive CTE.
+
+**[5:00]** Now let's write the query for the
+
+**[5:03]** employees who have a valid manager ids
+
+**[5:06]** who or we can say that who doesn't have
+
+**[5:08]** a null manager ID.
+
+**[5:11]** So for that we are going to write
+
+**[5:16]** select. So here we are going to use two
+
+**[5:20]** tables. We are going to use inner join
+
+**[5:23]** for the employees table and we are going
+
+**[5:25]** to join the table on this table which we
+
+**[5:28]** have created employees city. So let's
+
+**[5:30]** write storm
+
+**[5:33]** employees
+
+**[5:35]** as
+
+**[5:37]** P
+
+**[5:39]** energy
+
+**[5:43]** this employee city table
+
+**[5:47]** as
+
+**[5:50]** C.
+
+**[5:52]** Now let's write our select statement. So
+
+**[5:55]** we want E dot employee ID
+
+**[6:01]** comma
+
+**[6:03]** we want all this actually. So let's copy
+
+**[6:05]** this.
+
+**[6:07]** Let's copy. Let's paste it here. So we
+
+**[6:11]** want E dot employee ID, E dot manager
+
+**[6:14]** ID, E dot employee name
+
+**[6:18]** and C dot level. So let's remove this C
+
+**[6:23]** do.
+
+**[6:25]** plus 1 from employee S. Then we'll be
+
+**[6:31]** inner joining the tables with employees
+
+**[6:33]** city SC
+
+**[6:36]** on. Now we'll be writing the condition
+
+**[6:38]** on which we want to inner join the two
+
+**[6:41]** tables. So we want to join them on E dot
+
+**[6:46]** manager ID.
+
+**[6:50]** Let's paste it here. equal to
+
+**[6:53]** P dot employee id.
+
+**[6:57]** Now employee id. So here we need to put
+
+**[7:00]** a bracket.
+
+**[7:02]** Now we are going to write the select
+
+**[7:03]** statement. Select
+
+**[7:05]** start from
+
+**[7:08]** the employees city table. Le
