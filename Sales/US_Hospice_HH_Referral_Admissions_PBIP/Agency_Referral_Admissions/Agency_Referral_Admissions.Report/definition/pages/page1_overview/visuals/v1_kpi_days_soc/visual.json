@@ -45,4 +45,34 @@
                 }
               }
             },
-         
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Median Days to SOC'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1b9a6ef97df47b5b6041",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Median Days to SOC"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
