@@ -1,0 +1,104 @@
+% Format 3: Deep Teal Sidebar Editorial Resume (Angled Photo Cut + Rounded Sidebar)
+% Self-contained LaTeX resume using the built-in Noto Sans font family.
+% Replace [Add phone number] before sharing.
+
+\documentclass[10pt,a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper,top=13mm,bottom=10mm,left=13mm,right=12mm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+% --- LAYOUT & STYLING PACKAGES ---
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\urlstyle{same}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% --- PALETTE (Matches Lorna Deep Teal + Crisp Editorial Ink) ---
+\definecolor{sidebar}{HTML}{24525B}     % Deep ocean teal
+\definecolor{sidebarsoft}{HTML}{D9E7EA} % Soft mint-white for sidebar secondary text
+\definecolor{ink}{HTML}{1E292E}         % Main dark slate ink
+\definecolor{muted}{HTML}{54646B}       % Muted metadata gray
+\definecolor{photobg}{HTML}{EEF1F2}     % Clean photo placeholder backdrop
+
+% --- SIDEBAR SECTION HEADING (Short Crisp White Underline) ---
+\newcommand{\sidesection}[1]{%
+  \vspace{8pt}%
+  {\bfseries\fontsize{10.2}{12}\selectfont\color{white}#1}\par
+  \vspace{2.5pt}
+  {\color{white}\rule{14mm}{0.7pt}}\par
+  \vspace{4.5pt}
+}
+
+% --- MAIN COLUMN SECTION HEADING (Full-Width Dark Rule) ---
+\newcommand{\mainsection}[1]{%
+  \vspace{8.5pt}%
+  {\bfseries\fontsize{11.5}{13.5}\selectfont\color{ink}#1}\par
+  \vspace{2.5pt}
+  {\color{ink}\hrule height 0.75pt}
+  \vspace{5.5pt}
+}
+
+% --- MINIMALIST VECTOR ICON BADGE FOR SIDEBAR CONTACT ---
+\newcommand{\sideicon}[1]{%
+  \tikz[baseline=-0.5ex]{
+    \fill[white] (0,0) circle (2.1mm);
+    \node[font=\bfseries\fontsize{6}{6}\selectfont,text=sidebar] at (0,0) {#1};
+  }\hspace{4pt}%
+}
+
+\setlist[itemize]{
+  leftmargin=1.15em,
+  itemsep=2pt,
+  topsep=2.5pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+\begin{document}
+
+% =========================================================================
+% BACKGROUND LAYER: PHOTO FRAME + DIAGONAL-CUT ROUNDED TEAL SIDEBAR
+% =========================================================================
+\begin{tikzpicture}[remember picture, overlay]
+  % 1. Top Portrait Photo Placeholder Frame
+  \fill[photobg] ($(current page.north west)+(7mm,-7mm)$) rectangle ($(current page.north west)+(76mm,-69mm)$);
+  \node[align=center,font=\fontsize{8.5}{11}\selectfont,text=muted]
+    at ($(current page.north west)+(41.5mm,-34mm)$) {\textbf{Photo Placeholder}\\\scriptsize Headshot Area};
+
+  % 2. Deep Teal Sidebar with Diagonal Top Cut & Rounded Bottom Corners
+  \fill[sidebar]
+    ($(current page.north west)+(7mm,-56mm)$) --
+    ($(current page.north west)+(76mm,-68.5mm)$) --
+    ($(current page.north west)+(76mm,-280mm)$)
+    [rounded corners=10pt] --
+    ($(current page.north west)+(76mm,-290mm)$) --
+    ($(current page.north west)+(7mm,-290mm)$)
+    [sharp corners] --
+    ($(current page.north west)+(7mm,-280mm)$) --
+    cycle;
+\end{tikzpicture}
+
+% =========================================================================
+% FOREGROUND CONTENT: LEFT SIDEBAR (57mm) | GAP (12mm) | MAIN COLUMN (116mm)
+% =========================================================================
+\noindent
+\begin{minipage}[t]{57mm}
+  \vspace*{0pt}
+  \color{white}
+  \fontsize{7.9}{10.2}\selectfont
+  \vspace{56mm} % Drops text cleanly below the diagonal photo cut
+
+  % --- ABOUT ME ---
+  \sidesection{About Me}
+  {\color{sidebarsoft}%
+  Data Engineer with nea
