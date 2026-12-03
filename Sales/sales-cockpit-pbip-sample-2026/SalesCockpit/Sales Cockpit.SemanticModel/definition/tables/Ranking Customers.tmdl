@@ -11,4 +11,13 @@ table 'Ranking Customers'
 		sortByColumn: Sort
 
 	column Sort
-		dataType: i
+		dataType: int64
+		isHidden
+		lineageTag: 3a8259e0-0baa-44f7-9405-c00df9b617f0
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+	partition 'Ranking Customers' = calculated
+		mode: import
+		source = DATATABLE ( "Direction", STRING, "Sort", INTEGER, { { "Bottom", 1 }, { "Top", 2 } } )
+
