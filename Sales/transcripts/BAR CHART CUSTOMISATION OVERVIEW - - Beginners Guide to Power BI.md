@@ -247,4 +247,126 @@ Source: https://www.youtube.com/watch?v=Vi5Tf8vpBgg
 
 **[4:48]** how big of a space there are in between
 
-**[
+**[4:50]** the series the bars themselves stay the
+
+**[4:53]** same size so that it's always
+
+**[4:56]** proportionate to you know that stacked
+
+**[4:58]** bar itself the only thing that it will
+
+**[5:00]** do is it will just disable the Y AIS
+
+**[5:03]** just because now it doesn't make sense
+
+**[5:05]** because you have now the the explosion
+
+**[5:07]** Parts in your bar chart so there's more
+
+**[5:10]** changes not just on the bar chart
+
+**[5:12]** available to you but also to the ribbon
+
+**[5:15]** charts so um we're going to just adjust
+
+**[5:17]** and change this to a ribbon chart so I
+
+**[5:19]** can show you what I mean let's change
+
+**[5:23]** like let's
+
+**[5:24]** say it's not very obvious here okay
+
+**[5:26]** let's just stick to beverages then so
+
+**[5:28]** let's just focus on this part here
+
+**[5:30]** doesn't make any sense because the
+
+**[5:32]** ribbon chart is meant to show a flow
+
+**[5:35]** from left to right but for now um what I
+
+**[5:37]** want you to focus on is the actual
+
+**[5:38]** ribbon itself which is this part here
+
+**[5:41]** so this field that connects one series
+
+**[5:45]** to another so some more options for you
+
+**[5:48]** to be able to customize that connection
+
+**[5:51]** is here in the ribbon part so you can
+
+**[5:54]** see here you can adjust by Series so if
+
+**[5:57]** you wanted to adjust individually per
+
+**[5:59]** per series you can do that you can match
+
+**[6:02]** the color of the ribbon to the color of
+
+**[6:05]** that category or you can change it you
+
+**[6:07]** know and have a color of its own you can
+
+**[6:10]** adjust the transparency like the other
+
+**[6:12]** ones and you can also add borders uh
+
+**[6:15]** which the Border can also the same thing
+
+**[6:17]** as before match the color of that series
+
+**[6:20]** adjust the transparency the width as
+
+**[6:24]** well as the layout so if you wanted to
+
+**[6:26]** have spacing in between your categories
+
+**[6:28]** so not if that's visible but as you can
+
+**[6:31]** see it adds that spacing like you have
+
+**[6:33]** on the explosion chart here you can add
+
+**[6:36]** that using this option and that pretty
+
+**[6:38]** much covers the new formatting options
+
+**[6:40]** available for you with the bar charts
+
+**[6:43]** the column charts and the ribbon charts
+
+**[6:45]** in powerbi I hope I didn't miss anything
+
+**[6:47]** but if I did I will link the full blog
+
+**[6:50]** post in the description box below so you
+
+**[6:52]** can check it out yourself thanks for
+
+**[6:54]** watching as usual give this video a like
+
+**[6:56]** if you found it useful give it a dislike
+
+**[6:58]** if you didn't so not to do better for
+
+**[7:00]** next time ask your questions in the
+
+**[7:01]** comment section box below so I can help
+
+**[7:03]** you and you can help others if you like
+
+**[7:06]** this video we have a patreon page where
+
+**[7:07]** you can support the channel and get
+
+**[7:09]** exclusive perks like Early Access Theo
+
+**[7:11]** files and credits at the end of these
+
+**[7:13]** videos thanks again for watching and see
+
+**[7:15]** you in the next one bye-bye
