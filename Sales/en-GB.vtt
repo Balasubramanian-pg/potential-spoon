@@ -175,4 +175,179 @@ convert the image into a floor 32,
 
 36
 00:02:51.789 --> 00:02:57.660
-because that's what is
+because that's what is required by open
+CV Harris function. And this is the
+
+37
+00:02:57.660 --> 00:03:01.789
+function, Connor Harris, uh, from this
+open CV library is the function that we
+
+38
+00:03:01.789 --> 00:03:08.389
+call to, uh, to apply Harris corner
+detection to the input. So there's grey
+
+39
+00:03:08.389 --> 00:03:12.429
+float variable, that is what is given
+as input, and we're using two other
+
+40
+00:03:12.429 --> 00:03:17.130
+parameters, block size as 2 and case
+size as 3. The
+
+41
+00:03:18.520 --> 00:03:22.240
+the corner Harris function takes an
+image, computes gradients, and builds
+
+42
+00:03:22.240 --> 00:03:26.600
+the structure tensor and calculates a
+corner response for each pixel. The
+
+43
+00:03:26.600 --> 00:03:31.029
+output is a corner response map, a grey
+scale image, which is a grey scale
+
+44
+00:03:31.029 --> 00:03:35.559
+image where higher values indicate
+stronger corner conditions. These two
+
+45
+00:03:35.559 --> 00:03:40.360
+variables, block size 2 and K size 3,
+block size is the size of the
+
+46
+00:03:40.360 --> 00:03:45.360
+neighbourhood on the image considered
+for corner. Detection and case size is
+
+47
+00:03:45.360 --> 00:03:49.600
+the size of the Sobel kernel used to
+get gradients of the image. A larger
+
+48
+00:03:49.600 --> 00:03:53.369
+block size means the algorithm
+considers a wider area, potentially
+
+49
+00:03:53.369 --> 00:03:57.880
+leading to smoother corner detection,
+but could miss smaller values or more
+
+50
+00:03:57.880 --> 00:04:03.080
+localised corners. A smaller block size
+is more sensitive to smaller features
+
+51
+00:04:03.080 --> 00:04:07.759
+and noise. A larger casesize value will
+produce smoother gradients, while a
+
+52
+00:04:07.759 --> 00:04:13.699
+smaller k size value is more sensitive
+to fine details. Right, so, so after we
+
+53
+00:04:13.699 --> 00:04:19.619
+do this step, after getting the corner
+response map, we dilate it. What does
+
+54
+00:04:19.619 --> 00:04:24.940
+this mean? This dilate is an image
+morphology operation that goes by
+
+55
+00:04:24.940 --> 00:04:29.890
+bright regions. In the context of
+Harris corners, it makes the corner
+
+56
+00:04:29.890 --> 00:04:33.540
+responses more prominent, and it helps
+with visualisation by making the
+
+57
+00:04:33.540 --> 00:04:38.459
+detected corners thicker and easier to
+see. So after dilation, we can
+
+58
+00:04:38.459 --> 00:04:44.100
+threshold the response map to select
+and mark strong corners on the original
+
+59
+00:04:44.100 --> 00:04:48.459
+image. That's what this does. What are
+we doing in this piece of code? We are
+
+60
+00:04:48.459 --> 00:04:52.179
+again using the MNIS data set. We're
+taking the 1st 5 images.
+
+61
+00:04:53.350 --> 00:04:57.540
+Right? And then running Harris corner
+detection algorithm through it and
+
+62
+00:04:57.540 --> 00:05:02.739
+plotting the, um, output, right? So
+this is the output of running Harris
+
+63
+00:05:02.739 --> 00:05:07.470
+corner detection on the 1st 5 records
+of the MNIS data set. Look at this.
+
+64
+00:05:07.549 --> 00:05:11.739
+These corners are, it, it looks
+different from Canny Edge because the
+
+65
+00:05:11.739 --> 00:05:15.950
+focus of Canny Edge is highlighting
+edges, whereas the focus of Harris
+
+66
+00:05:15.950 --> 00:05:20.100
+Corner is to highlight corners and in
+this particular. Uh, visualisation, we
+
+67
+00:05:20.100 --> 00:05:24.850
+can see that some corners are, are
+corners in these images are, uh,
+
+68
+00:05:24.859 --> 00:05:29.059
+highlighted well. The classic Harris
+corner detector measures how much the
+
+69
+00:05:29.059 --> 00:05:33.619
+image changes when a small window is
+shifted in different directions. It
+
+70
+00:05:33.619 --> 00:05:37.309
+produces a corner response. Score and
+we threshold that to find strong
+
+71
+00:05:37.309 --> 00:05:41.790
+corners. There is
