@@ -134,4 +134,71 @@ this is how the SBS works, right? We
 are fitting the SBS selector on the
 data set and then displaying these
 selected features. The top 5 features
-selected by SBS are tenu
+selected by SBS are tenure, phone
+service, tech support, paperless
+billing, and monthly charges. So if we
+compare these two, we saw the quotes.
+Snippet for SFS and we also saw the
+code snippet for SBS. We compare these
+two and how the model performance is.
+Again, the model is logistic regression,
+right? We have the features selected by
+SFS in here. We have the features
+selected by SBS in here. What we're
+doing is evaluating the model accuracy
+on the selected features using cross
+validation score. This API Cross
+validation score, evaluates how well
+our model performs on a selected subset
+of features. So we have this selected
+subset of features as SFS features and
+SBS features. And using fivefold cross
+validation. So here we have SFS score,
+which is the cross validation score of
+the model using the SFS features with a
+cross validation of 5 with fivefold
+cross validation. And this one is SBS
+score, which is cross validation score
+of the model, logistic regression model
+on the SBS features using fivefold
+cross validation, right? And if you're
+displaying the, the accuracy after that
+cross validation accuracy, SFS is
+giving 79.61 and SBS is giving 79.72
+comparable accuracy. and you'll see
+some of these features that they've
+selected is different. They're not
+exactly the same features because the
+way they work is different, right? One
+starts by adding features one after the
+other and the other works by removing
+features from after selecting all of it
+for model training this, right? So the,
+the features that they select naturally
+could be different, uh, in many cases.
+This particular code snippet here that
+is just visualizing the, the model
+accuracies using bar chart. It just
+shows that SFS is giving 79.61 and SPS
+is giving 79.72, a score of accuracy.
+So wrapper methods include SFS and SBS.
+Sequential forward selection is a
+stepwise feature selection technique
+that starts with no features and adds
+one feature at a time. At each step it
+chooses the feature that improves the
+model performance. Most until a desired
+number of features is reached or no
+further improvement is possible.
+Sequential backward selection SBS, on
+the other hand, works in the opposite
+way. It starts with all available
+features and removes one at a time,
+eliminating the least important feature
+at each step. This continues until a
+stopping criterion is met, like
+reaching a target number of features.
+Both methods help reduce dimensionality
+and improve model efficiency by
+selecting the most relevant features
+based on model performance.
