@@ -39,4 +39,41 @@
               "field": {
                 "Measure": {
                   "Expression": {
-                    "Source
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue Actual"
+                }
+              },
+              "queryRef": "Sales.Revenue Actual",
+              "nativeQueryRef": "Revenue Actual",
+              "displayName": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Comparison Value"
+                }
+              },
+              "queryRef": "Sales.Comparison Value",
+              "nativeQueryRef": "Comparison Value",
+              "displayName": "Plan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Target Achievement"
+                }
+              },
+       
