@@ -33,4 +33,21 @@
       ]
     },
     {
-      "name": "Reg
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "McKinsey_Navy_Cyan_Theme.json",
+          "path": "McKinsey_Navy_Cyan_Theme.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "useEnhancedTooltips": false
+  }
+}
