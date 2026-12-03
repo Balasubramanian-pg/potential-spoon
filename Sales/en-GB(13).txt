@@ -1,0 +1,12 @@
+In this module we explored the unique
+characteristics that make time series
+data distinct from other data types,
+most notably its temporal dependency
+and inherent order. These traits demand
+specialised approaches to feature
+engineering which, when applied
+effectively, can significantly enhance
+model performance and interpretability.
+We introduced foundational techniques
+like lag features which help capture
+autocorrelation and rolling statisti
