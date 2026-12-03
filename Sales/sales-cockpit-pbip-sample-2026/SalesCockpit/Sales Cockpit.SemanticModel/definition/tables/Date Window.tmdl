@@ -1,3 +1,10 @@
 /// Disconnected copy of the date column for the from-to slicer.
 /// Deliberately disconnected: a slicer on it does NOT filter the fact tables directly, only through
-/// [Window Start] / [Window End] inside the measures. That keeps the
+/// [Window Start] / [Window End] inside the measures. That keeps the month axis complete and the
+/// forecast months after today visible - a slicer directly on Date would filter them away.
+table 'Date Window'
+	lineageTag: 1e3e2f34-f179-48ab-89c9-6ef22c19371b
+
+	column Date
+		dataType: dateTime
+		for
