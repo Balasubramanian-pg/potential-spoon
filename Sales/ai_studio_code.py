@@ -89,4 +89,67 @@ def main():
             "Sizing and Scaling.md", "Auto Suspend and Workloads.md"
         ],
         "Domain 1.0 Snowflake AI Data Cloud Features and Architecture/1.5 Snowflake Storage Concepts": [],
-        "Domain 1.0 Snowflake AI Data Cloud Features and Ar
+        "Domain 1.0 Snowflake AI Data Cloud Features and Architecture/1.5 Snowflake Storage Concepts/Storage Fundamentals": [
+            "Micro Partitions.md", "Data Clustering.md"
+        ],
+        "Domain 1.0 Snowflake AI Data Cloud Features and Architecture/1.5 Snowflake Storage Concepts/Table Types": [
+            "Permanent Temporary and Transient Tables.md", "Apache Iceberg and External Tables.md", "Dynamic Tables.md"
+        ],
+        "Domain 1.0 Snowflake AI Data Cloud Features and Architecture/1.5 Snowflake Storage Concepts/View Types": [
+            "Standard Materialized and Secure Views.md"
+        ],
+        "Domain 1.0 Snowflake AI Data Cloud Features and Architecture/1.6 AI ML and Application Development Features": [],
+        "Domain 1.0 Snowflake AI Data Cloud Features and Architecture/1.6 AI ML and Application Development Features/App Development": [
+            "Snowflake Notebooks.md", "Streamlit in Snowflake.md", "Snowpark.md"
+        ],
+        "Domain 1.0 Snowflake AI Data Cloud Features and Architecture/1.6 AI ML and Application Development Features/AI and ML Services": [
+            "Snowflake Cortex.md", "Snowflake ML.md"
+        ],
+        
+        "Domain 2.0 Account Management and Data Governance": [],
+        "Domain 2.0 Account Management and Data Governance/2.1 Snowflake Security Model and Principles": [],
+        "Domain 2.0 Account Management and Data Governance/2.1 Snowflake Security Model and Principles/Access Control": [
+            "Role Based Access Control RBAC.md", "Discretionary Access Control DAC.md", "Securable Object Hierarchy.md"
+        ],
+        "Domain 2.0 Account Management and Data Governance/2.1 Snowflake Security Model and Principles/Authentication": [
+            "Network Policies.md", "Authentication Methods MFA SSO OAuth.md"
+        ],
+        "Domain 2.0 Account Management and Data Governance/2.1 Snowflake Security Model and Principles/Roles and Identifiers": [
+            "System Defined and Functional Roles.md", "Account Identifiers and Logging.md"
+        ],
+        "Domain 2.0 Account Management and Data Governance/2.2 Data Governance Features": [],
+        "Domain 2.0 Account Management and Data Governance/2.2 Data Governance Features/Security and Privacy": [
+            "Data Masking and Row Column Security.md", "Object Tagging and Privacy Policies.md"
+        ],
+        "Domain 2.0 Account Management and Data Governance/2.2 Data Governance Features/Management and Protection": [
+            "Trust Center and Encryption Management.md", "Alerts and Notifications.md", "Data Replication Failover and Lineage.md"
+        ],
+        "Domain 2.0 Account Management and Data Governance/2.3 Monitoring and Cost Management": [],
+        "Domain 2.0 Account Management and Data Governance/2.3 Monitoring and Cost Management/Resource Monitoring": [
+            "Resource Monitors.md", "Calculating Virtual Warehouse Credit Usage.md"
+        ],
+        "Domain 2.0 Account Management and Data Governance/2.3 Monitoring and Cost Management/Usage Tracking": [
+            "Account Usage Schema.md"
+        ],
+
+        "Domain 3.0 Data Loading Unloading and Connectivity": [],
+        "Domain 3.0 Data Loading Unloading and Connectivity/3.1 Data Loading and Unloading": [],
+        "Domain 3.0 Data Loading Unloading and Connectivity/3.1 Data Loading and Unloading/Stage Management": [
+            "File Formats.md", "Internal and External Stages.md"
+        ],
+        "Domain 3.0 Data Loading Unloading and Connectivity/3.1 Data Loading and Unloading/Operations": [
+            "Copy Into Command.md", "Error Handling Options.md"
+        ],
+        "Domain 3.0 Data Loading Unloading and Connectivity/3.2 Automated Data Ingestion": [],
+        "Domain 3.0 Data Loading Unloading and Connectivity/3.2 Automated Data Ingestion/Ingestion Tools": [
+            "Snowpipe and Snowpipe Streaming.md", "Streams and Tasks.md"
+        ],
+        "Domain 3.0 Data Loading Unloading and Connectivity/3.2 Automated Data Ingestion/Modern Pipelines": [
+            "Dynamic Tables and Openflow.md"
+        ],
+        "Domain 3.0 Data Loading Unloading and Connectivity/3.3 Connectors and Integrations": [],
+        "Domain 3.0 Data Loading Unloading and Connectivity/3.3 Connectors and Integrations/Connectivity": [
+            "Snowflake Drivers and Connectors.md"
+        ],
+        "Domain 3.0 Data Loading Unloading and Connectivity/3.3 Connectors and Integrations/Integrations": [
+            "Storage API and Git Integ
