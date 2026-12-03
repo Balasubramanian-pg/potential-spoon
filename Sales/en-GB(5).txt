@@ -24,4 +24,17 @@ own, but together they encode things
 like semantic similarity, synthetic
 relationships, and contextual usage.
 Contextual embeddings such as those in
-BET and GPT. Generates 
+BET and GPT. Generates context aware
+embeddings, which means the same word
+can have different vectors depending on
+the context, and they use the
+transformer architecture. For example,
+I went to the bank to withdraw money.
+In this sentence, bank stands for a
+financial institution, whereas if we
+say I sat by the river bank, in that
+sentence, bank refers to riverside, but
+would give different vectors for bank
+in both cases. All this and more will
+be waiting for you in a course that is
+focused only on NLP.
