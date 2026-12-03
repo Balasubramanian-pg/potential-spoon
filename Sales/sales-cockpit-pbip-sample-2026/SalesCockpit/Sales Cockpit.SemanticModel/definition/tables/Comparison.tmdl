@@ -13,4 +13,11 @@ table Comparison
 	column Sort
 		dataType: int64
 		isHidden
-		lineage
+		lineageTag: 75074961-d8e3-4d74-892b-b485a71d7b09
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+	partition Comparison = calculated
+		mode: import
+		source = DATATABLE ( "Compare", STRING, "Sort", INTEGER, { { "Plan", 1 }, { "Prior year", 2 } } )
+
