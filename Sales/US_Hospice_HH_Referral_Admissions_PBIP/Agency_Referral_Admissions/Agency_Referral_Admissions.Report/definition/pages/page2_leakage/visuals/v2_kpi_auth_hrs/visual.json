@@ -45,4 +45,34 @@
                 }
               }
             },
-           
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avg Auth Turnaround (Hrs)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "109c2ab0a199a5d1dcda",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Avg Auth Turnaround (Hrs)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
