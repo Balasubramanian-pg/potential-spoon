@@ -149,4 +149,79 @@ Now let's do an end to end pipeline.
 Let's evaluate the effectiveness of
 feature selection. Uh, what we will do
 is first select the subset of features
-that are ob
+that are obtained from SBS, and then we
+will use the full data set also. What
+we're doing in these steps is scale the
+full data set using standard scaler and
+then scale the reduced data set, which
+are the selected features from the SBS,
+right? So these two are our scaled data
+set. And we are training our model on
+these two, so we first we have this
+logistic regression is our model that
+we're going to use, and what is the
+cross validation score for the logistic
+regression on the full data set. With a
+5-fold cross validation, and what is
+the cross validation score for the
+logistic regression model on the
+selected data set, which is the SBS
+with a cross validation with a 5-fold
+cross validation. So there are two
+things we're comparing. One is on the
+full data set, and the second one is on
+the SBS, right? And the model that
+we're using is logistic regression. So
+we see that the original feature set
+accuracy is 80.11, and the reduced
+feature set accuracy is 79.72.
+There's not much difference between the
+reduced feature set and the original
+feature set. There could be multiple
+reasons for that. The logistic
+regression model is a linear model, so
+it relies on the right combination of
+features to separate the classes. Also,
+SBS is a greedy algorithm. It removes
+one feature at a time and assumes local
+optimality. It might also discard the
+complementary features very early,
+which may. Reduce model performance, so
+SBS will retain strong continuous
+predictors but may miss out the binary
+features, right? So if you look at the
+features that SBS has selected and the
+original feature SBS is selected, we
+might get some insights into why the
+SBS score is slightly lesser than the
+original features set accuracy. To
+summarize, why do we use embedded
+methods,
+we've seen that it's efficient. They
+don't require separate steps for
+selection. They do it during the model
+training. And they model aware, which
+means that they consider interactions
+between features and the target
+variable while learning. They're also
+scalable because they're suitable for
+large data sets and complex models.
+However, there are limitations. The
+selected features may depend on the
+specific model used. If the model is
+changed, the selected features might
+change too. So if we are changing the
+logistic regression here, the model
+here from logistic regression to
+something else, we may get different
+results. And they may not generalize
+across all model types.
+To summarize, embedded methods select
+features by training the model, making
+them both efficient and smart, and they
+rely on the model's internal logic like
+coefficient shrinkage in lasso or
+split-based importance in trees. They
+are a great choice when we want feature
+selection built into the modeling
+pipeline.
