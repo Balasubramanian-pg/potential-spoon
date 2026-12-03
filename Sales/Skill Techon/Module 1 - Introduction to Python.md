@@ -265,4 +265,138 @@ Source: https://www.youtube.com/watch?v=uvc_yhGLTBM
 
 **[6:23]** while printing 12, I have not used
 
-**[6:25]*
+**[6:25]** double quotation. This means that the
+
+**[6:28]** difference is that hello world is a
+
+**[6:31]** string and we write a string within
+
+**[6:33]** double quotations and 12 is a numeric
+
+**[6:36]** data type. So, we don't need to write it
+
+**[6:40]** in double quotes. So, we'll be learning
+
+**[6:42]** more about strings and data types in our
+
+**[6:44]** next class. So, now let's go to
+
+**[6:47]** comments. So, if you want to write
+
+**[6:50]** comment, right? So the comment right we
+
+**[6:54]** use in programming right the comments
+
+**[6:57]** are used so that
+
+**[7:00]** suppose you have written one code right
+
+**[7:02]** one pro one code for something and other
+
+**[7:05]** guy is viewing it viewing the code so
+
+**[7:08]** what happens if you don't write the code
+
+**[7:10]** right
+
+**[7:12]** that guy might not be able to understand
+
+**[7:14]** what you have written in some cases so
+
+**[7:17]** it's better to write comments so that
+
+**[7:18]** it's understandable to everyone one like
+
+**[7:22]** in print hello world all right we uh we
+
+**[7:25]** can write a first
+
+**[7:30]** code so that is visible that this is
+
+**[7:34]** your first code everyone can see this
+
+**[7:36]** code and know this is your first code so
+
+**[7:38]** the comments starts with has so we
+
+**[7:41]** should always use hashtag to write a
+
+**[7:44]** comment like in here 12 also we can
+
+**[7:47]** write
+
+**[7:49]** number
+
+**[7:53]** as easy as it
+
+**[7:55]** so now like so Python can be also be
+
+**[7:58]** used as a calculator I'll give you some
+
+**[8:01]** examples of that we were doing this so
+
+**[8:04]** in other programming languages right to
+
+**[8:06]** make addition and subtraction or all
+
+**[8:09]** those mathematical calculations you need
+
+**[8:11]** to write some codes but in Python you
+
+**[8:14]** don't need to write anything so suppose
+
+**[8:17]** you want to add two numbers 2 + 3. Just
+
+**[8:20]** write 2 + 3 and run the code.
+
+**[8:24]** Now suppose you want to subtract some
+
+**[8:26]** numbers. Uh let it be 7 - 2.
+
+**[8:31]** Run the code. The answer is five. It's
+
+**[8:33]** as it is there.
+
+**[8:35]** Now let's try multiplication. 3 into 3
+
+**[8:41]** 9.
+
+**[8:43]** So we are going to look into this
+
+**[8:45]** mathematical calculations again when we
+
+**[8:47]** learning more about arithmetic
+
+**[8:49]** operations in Python. This is all for
+
+**[8:52]** module one. We are going to share
+
+**[8:55]** modules every day with you at 7 p.m. So
+
+**[9:00]** on before coming before checking the
+
+**[9:02]** next module I will request you to try
+
+**[9:04]** these things on your own. So try
+
+**[9:07]** printing welcome then print any number
+
+**[9:09]** of your choice and do addition
+
+**[9:11]** subtraction and multiplication of five
+
+**[9:13]** and seven.
+
+**[9:16]** So in your ne next module in module two
+
+**[9:18]** we are going to create cover is creating
+
+**[9:21]** variables. We'll be looking into casting
+
+**[9:24]** then getting the type of the variable
+
+**[9:26]** can sensitivity of the variables and
+
+**[9:28]** we'll be also looking into some
+
+**[9:30]** examples.
