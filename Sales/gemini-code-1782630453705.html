@@ -233,4 +233,107 @@
     }
 
     // Comprehensive error handling method for API communication
-    function handleApiError
+    function handleApiError(error) {
+        console.error('API Error:', error);
+        
+        const startBtn = document.getElementById('startBtn');
+        startBtn.disabled = false;
+        startBtn.innerText = "[ START AUTOMATION ]";
+
+        let errorMsg = 'An unexpected error occurred.';
+        
+        if (error.name === 'AbortError') {
+            errorMsg = 'Processing request timed out.';
+        } else if (error.message) {
+            // Error messages thrown directly by our logic
+            errorMsg = `Automation stopped: ${error.message}`;
+        } else {
+            errorMsg = 'Fatal Communication Error. Check backend connectivity.';
+        }
+
+        appendLog(`<span class="log-error">${errorMsg}</span>`);
+    }
+
+    // Function validation of the Repo URL format
+    function isValidGitHubFolderUrl(url) {
+        const githubRegex = /^https?:\/\/github\.com\/[^\/]+\/[^\/]+\/(tree|blob)\/[^\/]+\/.+/;
+        return githubRegex.test(url);
+    }
+
+    // The Main Execution Function triggered by the button
+    async function startProcessing() {
+        const startBtn = document.getElementById('startBtn');
+        const logArea = document.getElementById('logArea');
+
+        // Clear previous logs
+        logArea.innerHTML = '';
+
+        // Collect inputs
+        const data = {
+            token: document.getElementById('githubToken').value,
+            groq: document.getElementById('groqKey').value,
+            url: document.getElementById('repoUrl').value,
+            prompt: document.getElementById('systemPrompt').value
+        };
+
+        // 1. Validate Inputs (Client-side)
+        if (!data.token || !data.groq || !data.url || !data.prompt) {
+            appendLog(`<span class="log-error">Validation Failed: All fields are required.</span>`);
+            return;
+        }
+
+        if (!isValidGitHubFolderUrl(data.url)) {
+            appendLog(`<span class="log-error">Validation Failed: Invalid GitHub Folder URL structure.</span>`);
+            appendLog(`Expected format: https://github.com/owner/repo/tree/branch/folder_path`);
+            return;
+        }
+
+        // 2. UI Update (Loading State)
+        startBtn.disabled = true;
+        startBtn.innerText = "[ PROCESSING... ]";
+        appendLog(`<span class="log-highlight">[INIT] Connecting to processing backend...</span>`);
+
+        try {
+            // 3. Communicating with Backend (Python/Flask)
+            // Use a standard non-blocking POST request
+            const response = await fetch(BACKEND_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+                // Note: Standard fetch won't support true real-time streaming easily 
+                // in this setup. For true streaming, look into Server-Sent Events (SSE)
+            });
+
+            // Handle non-200 responses
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.message || `Backend returned ${response.status}: ${response.statusText}`);
+            }
+
+            // 4. Handle Final Response (STATLESS BACKEND SETUP)
+            // Assuming the backend performs all tasks (traverse, Groq, Commit) and returns a summary.
+            const result = await response.json();
+            
+            if (result.status === 'success') {
+                appendLog(`<span class="log-success">SUCCESS: Found ${result.files_processed} Markdown files.</span>`);
+                appendLog(`<span class="log-highlight">${result.message}</span>`);
+            } else {
+                appendLog(`<span class="log-error">BACKEND ERROR: ${result.message}</span>`);
+            }
+
+        } catch (error) {
+            // Catch connection issues or logic errors from the 'try' block
+            handleApiError(error);
+        } finally {
+            // 5. Always reset UI state
+            startBtn.disabled = false;
+            startBtn.innerText = "[ START AUTOMATION ]";
+            appendLog(`<span class="log-info">[COMPLETE] Job finished.</span>`);
+        }
+    }
+</script>
+
+</body>
+</html>
