@@ -32,4 +32,32 @@
                 "textRuns": [
                   {
                     "value": "End-to-End Intake Funnel Drop-Off, Non-Admit Root Causes & Turnaround SLA Bottlenecks",
-                    
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#64748b"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
