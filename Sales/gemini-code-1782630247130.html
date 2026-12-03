@@ -11,4 +11,15 @@
 <body>
     <h1>GitHub Interview Automator</h1>
     <input type="text" id="token" placeholder="GitHub Personal Access Token">
-    <input type="text" id="groq" placeholder="Gr
+    <input type="text" id="groq" placeholder="Groq API Key">
+    <input type="text" id="repo_url" placeholder="Repo URL (e.g. https://github.com/user/repo/tree/main/folder)">
+    <textarea id="prompt" placeholder="System Prompt for answering..."></textarea>
+    <button onclick="startProcess()">Start Processing</button>
+    <div id="status"></div>
+
+    <script>
+        async function startProcess() {
+            const status = document.getElementById('status');
+            status.innerText = "Processing... do not close.";
+            const data = {
+                token: document.getElementById('token').value,
