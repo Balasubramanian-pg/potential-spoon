@@ -127,4 +127,142 @@ Source: https://www.youtube.com/watch?v=uvc_yhGLTBM
 
 **[2:53]** as well.
 
-**[2:54]** So these are some of the many availa
+**[2:54]** So these are some of the many available
+
+**[2:57]** libraries and Python what what's
+
+**[3:00]** happening is right Python is
+
+**[3:01]** continuously adding new libraries to its
+
+**[3:04]** collection.
+
+**[3:07]** The next one is graphics and
+
+**[3:09]** visualization. So Python comes with many
+
+**[3:12]** visualization options. Metplot provides
+
+**[3:15]** the solid foundation around which other
+
+**[3:18]** libraries like seabone, pandas plotting
+
+**[3:21]** and ggplot have been built and all these
+
+**[3:24]** plots we'll be looking into during our
+
+**[3:27]** course in our next modules.
+
+**[3:31]** So the visualization packages help make
+
+**[3:33]** sense of data. It also creates charts,
+
+**[3:36]** graphical plots and web ready
+
+**[3:38]** interactive plots. And the most
+
+**[3:40]** important one is Python community. So
+
+**[3:43]** this community is a tight-knit one and
+
+**[3:46]** finding a solution to a challenging
+
+**[3:48]** problem has never been easier.
+
+**[3:52]** We can do a quick internet search and is
+
+**[3:55]** all you need is you can easily find
+
+**[3:57]** answer to any questions or connect with
+
+**[3:59]** others who may be able to help. So pro
+
+**[4:02]** nowadays programmers can also connect
+
+**[4:04]** with their peers on stack overflow.
+
+**[4:10]** Now let's get started with installing
+
+**[4:12]** Anaconda.
+
+**[4:14]** So I guess most of you know about
+
+**[4:17]** Anaconda. If some of you doesn't know
+
+**[4:20]** then I'll be showing you how to download
+
+**[4:22]** Anaconda.
+
+**[4:24]** You can do a Google search of Anaconda
+
+**[4:26]** and you'll get the link here. So you
+
+**[4:28]** need to go to Anaconda.
+
+**[4:32]** You can go to this link.
+
+**[4:43]** And here is it. You can download.
+
+**[4:47]** You can download Anaconda for Mac as
+
+**[4:49]** well for
+
+**[4:51]** Windows as well. So I'll be sharing the
+
+**[4:53]** link to download Anaconda
+
+**[4:56]** below. So you can directly go through
+
+**[4:58]** that as well. So once Anaconda is
+
+**[5:01]** downloaded
+
+**[5:05]** just open the Anaconda Navigator,
+
+**[5:08]** go to Jupyter notebook, click on launch
+
+**[5:11]** and you are ready to go. So this is the
+
+**[5:13]** Jupyter notebook.
+
+**[5:16]** Now let's start with our first code. So
+
+**[5:20]** in every programming languages, right,
+
+**[5:22]** we start with hello world. So let's
+
+**[5:24]** print hello world.
+
+**[5:38]** You can do control + enter if you're
+
+**[5:41]** using Windows or shift + enter if you're
+
+**[5:44]** using Mac to run the code or you can
+
+**[5:47]** also run the code here. There is a run
+
+**[5:50]** button here. You can click on the run
+
+**[5:51]** button and the code will see you printed
+
+**[5:54]** hello world. So I'll ask you to do with
+
+**[5:58]** me side by side so that you gain
+
+**[6:00]** practical knowledge as well. Now let's
+
+**[6:04]** print a number
+
+**[6:11]** 12.
+
+**[6:13]** So the difference between these two
+
+**[6:15]** codes right see I printed 12 then
+
+**[6:17]** printed hello world. See in hello world
+
+**[6:20]** I have used double quotation. However,
+
+**[6:23]** while printing 12, I have not used
+
+**[6:25]*
