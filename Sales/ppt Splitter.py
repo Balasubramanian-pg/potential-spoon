@@ -87,4 +87,42 @@ def split_presentation_robust(source_path: str):
             # Clone source to temp
             shutil.copy2(source, temp_file)
             
-            # Op
+            # Open temp, delete all slides except target
+            try:
+                prs = Presentation(temp_file)
+                # Iterate backwards to avoid index shifting issues
+                for slide_idx in range(len(prs.slides) - 1, -1, -1):
+                    if slide_idx != i:
+                        rId = prs.slides._sldIdLst[slide_idx].rId
+                        prs.part.drop_rel(rId)
+                        del prs.slides._sldIdLst[slide_idx]
+                
+                prs.save(str(output_file))
+                logger.info(f"Processed slide {i+1}/{slide_count}")
+            except Exception as e:
+                logger.error(f"Failed processing slide {i+1}: {e}")
+                raise
+
+        logger.info(f"Successfully split {slide_count} slides to {target_dir}")
+        
+    except Exception as e:
+        logger.error(f"Critical failure during processing: {e}")
+        if target_dir.exists():
+            shutil.rmtree(target_dir)
+        raise
+    finally:
+        # Cleanup temp directory
+        if os.path.exists(temp_dir):
+            shutil.rmtree(temp_dir)
+
+if __name__ == "__main__":
+    # Default path for testing, override via command line
+    default_path = r"C:\Users\ASUS\Downloads\Gsuite Shared With Me Data\drive-download-20240816T104542Z-003\Inleather Competitive Benchmarking Deck (28-04-24).pptx"
+    
+    if len(sys.argv) > 1:
+        input_path = sys.argv[1]
+    else:
+        logger.info(f"No argument provided. Using default path: {default_path}")
+        input_path = default_path
+
+    split_presentation_robust(input_path)
