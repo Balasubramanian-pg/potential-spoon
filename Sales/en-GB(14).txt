@@ -1,0 +1,33 @@
+In this module we will explore
+automated feature engineering, which is
+a powerful approach that helps data
+scientists and machine learning
+practitioners save time, improve model
+performance, and even discover insights
+they might otherwise miss.
+First, let's quickly recap what feature
+engineering is. Any machine learning
+workflow features are the variables or
+attributes that we use to train machine
+learning models. Feature engineering is
+the process of creating, transforming,
+or selecting the most useful features
+from raw data.
+Traditionally this is a manual process
+requiring domain expertise, creativity,
+and a lot of time. For example, in
+finance domain you might manually
+compute ratios from raw balance sheet
+entries, or in time series you might
+generate rolling averages. But doing
+all this by hand doesn't scale well.
+This is where automated feature
+engineering comes in. The idea is to
+use algorithms and tools to
+systematically and automatically create
+features, create meaningful features
+from raw data, without requiring a
+human to think of every single
+transformation. One of the most well
+known techniques in the space is deep
+feature 
