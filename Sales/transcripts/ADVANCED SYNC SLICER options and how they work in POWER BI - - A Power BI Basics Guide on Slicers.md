@@ -169,4 +169,178 @@ Source: https://www.youtube.com/watch?v=_SLtLfk0OME
 
 **[3:20]** so we have something new here that we
 
-**[3:23]** can look at so there
+**[3:23]** can look at so there are a few things
+
+**[3:25]** here but the main thing are the tables
+
+**[3:27]** here with the pages so we have both of
+
+**[3:30]** the pages that we have at the moment
+
+**[3:31]** page one and page two then you have a
+
+**[3:34]** few tick boxes here so the first one is
+
+**[3:38]** for the syncing of the slicer so the one
+
+**[3:40]** that lets you preserve from going from
+
+**[3:43]** one page to another there's also another
+
+**[3:45]** toggle here for the visibility so if the
+
+**[3:48]** slicer is visible from one page or not
+
+**[3:51]** so let's test out how this works right
+
+**[3:53]** so let's uh so we are in page two and if
+
+**[3:56]** I deselect this syncing slicer here and
+
+**[3:59]** I make another selection on the on this
+
+**[4:02]** one so let's say cwood if I go back to
+
+**[4:05]** the first page you'll see that the
+
+**[4:06]** syncing has now disappeared so it
+
+**[4:08]** doesn't sync anymore so that toggle is
+
+**[4:11]** what gets enabled automatically when we
+
+**[4:13]** click that sync button when we copy
+
+**[4:16]** pasted it from page two so just enabling
+
+**[4:18]** that just make sure that you are able to
+
+**[4:21]** sync across
+
+**[4:22]** pages so you see it doesn't it's not
+
+**[4:25]** synced anymore but if you select or sync
+
+**[4:28]** that make a selection it's back to
+
+**[4:31]** normal so the other toggle the
+
+**[4:34]** visibility just simply hides or shows
+
+**[4:37]** the Slicer in those pages so for example
+
+**[4:40]** from here if we hide this slicer from
+
+**[4:43]** page one it will make the slicer kind of
+
+**[4:46]** disappear you can still enable it from
+
+**[4:48]** the selection pane here as you can see
+
+**[4:50]** here it's just hidden but it's still
+
+**[4:52]** there so you can have that or choose to
+
+**[4:56]** hide the one in page two the important
+
+**[4:58]** thing to know here is that the
+
+**[5:00]** selections or the slicer selections that
+
+**[5:02]** you've created will still apply even
+
+**[5:05]** though that visual is hidden so for
+
+**[5:08]** example if we hide the one in page two
+
+**[5:11]** and we make another selection here like
+
+**[5:13]** seafood for example and then let's go to
+
+**[5:15]** page two as you can see it's still
+
+**[5:17]** syncing what you've selected across
+
+**[5:20]** those two different slicers except the
+
+**[5:22]** only difference is that in page two that
+
+**[5:24]** slicer has sort of disappeared if you
+
+**[5:26]** don't want that you just simply go back
+
+**[5:28]** to the slicer that you have or if you
+
+**[5:31]** can't select it just enable it manually
+
+**[5:33]** from the selection Pane and just
+
+**[5:36]** customize your sync slicers
+
+**[5:40]** accordingly the next one is this button
+
+**[5:42]** the ADD and sync with all pages now we
+
+**[5:45]** have the same slicer across all of our
+
+**[5:48]** Pages anyway so we don't really need
+
+**[5:49]** that but this is really helpful if you
+
+**[5:52]** have let's say a lot of pages so I'm
+
+**[5:54]** going to create some fake Pages here and
+
+**[5:57]** um if I click on this slicer and I click
+
+**[5:59]** this selection here it will just add all
+
+**[6:01]** of those slicers across all of those
+
+**[6:03]** pages so if we go to page three you'll
+
+**[6:05]** see there is there and it's synced vice
+
+**[6:07]** versa vice versa so it just saves you a
+
+**[6:09]** lot of time kind of you know recreating
+
+**[6:12]** or managing these slicers across pages
+
+**[6:15]** so now let's move on to the more
+
+**[6:17]** advanced settings so let's select this
+
+**[6:20]** slicer for now and let's expand Advanced
+
+**[6:22]** options so there are a few things here
+
+**[6:24]** that you can use so syn slicers when you
+
+**[6:27]** create them for the first time
+
+**[6:29]** automatically creates a group name for
+
+**[6:32]** these slicers so at the moment all of
+
+**[6:34]** our slicers are synced because they
+
+**[6:36]** belong to the same group now they will
+
+**[6:39]** break so that means that they won't sync
+
+**[6:41]** to each other if they belong to a
+
+**[6:43]** different group name so for example here
+
+**[6:46]** from page one if I make a selection you
+
+**[6:48]** can see that it syncs across these
+
+**[6:50]** different pages now if I go to the
+
+**[6:52]** slicer now and change the group name
+
+**[6:56]** here for this first slicer and I make a
+
+**[6:
