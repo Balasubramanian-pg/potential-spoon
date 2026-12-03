@@ -96,4 +96,61 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                 
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Admitted Episode Revenue"
+                }
+              },
+              "queryRef": "FactReferrals.Admitted Episode Revenue",
+              "nativeQueryRef": "Admitted Episode Revenue",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Referral Partner Quadrant: Volume vs. Conversion %'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bubble size = Admitted Episode Revenue · Legend = Channel'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
