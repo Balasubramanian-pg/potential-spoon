@@ -217,4 +217,116 @@ Source: https://www.youtube.com/watch?v=JnZeVcS__Bw
 
 **[5:24]** converts the full into an array of
 
-**[5:27]** words okay now we are ch
+**[5:27]** words okay now we are checking the array
+
+**[5:33]** length of this array of words so this
+
+**[5:37]** array of wordss what will happen string
+
+**[5:39]** to array it will convert into array of
+
+**[5:41]** words so John do will have two words
+
+**[5:44]** John and do then Emily Ros Patrick
+
+**[5:47]** you'll have three words Emily Ros
+
+**[5:49]** Patrick like that then it is going to
+
+**[5:53]** count the length of the are so for joho
+
+**[5:55]** the length will be two for Emma Watson
+
+**[5:58]** it will be two for em r a trick the
+
+**[6:01]** length will be
+
+**[6:02]** three now this one here we have written
+
+**[6:06]** it's because of the one dimensional
+
+**[6:08]** array that we are going converting it
+
+**[6:10]** into so this method what it does is it
+
+**[6:14]** ensures that the last name is correctly
+
+**[6:16]** assigned even if there are multiple
+
+**[6:19]** middle names this is how we are
+
+**[6:22]** extracting the first name and last name
+
+**[6:25]** irrespective of the full name having
+
+**[6:27]** middle name or not I hope you got it so
+
+**[6:32]** if you want to understand it more better
+
+**[6:34]** way let's do one thing let's copy this
+
+**[6:39]** then let's paste it here what we can do
+
+**[6:43]** is let's remove
+
+**[6:45]** this
+
+**[6:47]** okay
+
+**[6:50]** now
+
+**[6:52]** let's remove this as
+
+**[6:55]** well copy this now let's remove this so
+
+**[6:59]** will get an idea what's happening
+
+**[7:03]** here okay now let's run
+
+**[7:06]** this see this is how it's working so for
+
+**[7:09]** joho we are getting ARR L array length
+
+**[7:12]** two Emma Watson error length 2 Emy Emily
+
+**[7:16]** Ros Patrick we are getting the array
+
+**[7:18]** length three so this is how it's getting
+
+**[7:21]** the array length now in this split part
+
+**[7:26]** right let me show you
+
+**[7:29]** how it is
+
+**[7:30]** working
+
+**[7:33]** okay so once we are getting the arror
+
+**[7:36]** length here it will
+
+**[7:38]** be for the First full name joho it will
+
+**[7:42]** be two for Emma Watson it will be two so
+
+**[7:46]** we are getting the second part of the
+
+**[7:48]** full name then for Emily Ros Patrick
+
+**[7:51]** this will be three so it will be three
+
+**[7:55]** so we'll be getting the petrick this is
+
+**[7:58]** how it's working I hope you got the idea
+
+**[8:01]** how we are using split part for the
+
+**[8:03]** first name then split part along with
+
+**[8:06]** array length and string to array to
+
+**[8:09]** extract the last
+
+**[8:13]** name thank you we'll see you in the next
+
+**[8:15]** video
