@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "v1_loc_mix",
+  "position": {
+    "x": 771.306990881459,
+    "y": 204.25531914893617,
+    "z": 1060,
+    "height": 255.80547112462008,
+    "width": 484.37689969604867,
+    "tabOrder": 1060
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "levelOfCare"
+                }
+              },
+              "queryRef": "FactReferrals.levelOfCare",
+              "nativeQueryRef": "Level of Care",
+              "active": true,
+              "displayName": "Level of Care"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Enti
