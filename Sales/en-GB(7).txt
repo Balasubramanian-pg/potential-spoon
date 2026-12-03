@@ -61,4 +61,68 @@ the actual edges in the image. In this
 step, the algorithm examines each
 pixel's gradient magnitude and
 orientation and compares it with the
-neighbouring 
+neighbouring pixels along the gradient
+direction. If the central pixel's
+gradient magnitude is the largest among
+its neighbours, it means that this
+pixel is likely part of an edge, and we
+keep it. If not, we suppress it by
+setting its intensity to zero and
+removing it from consideration as an
+edge pixel. This way we end up keeping
+only the pixels that are local maxima
+in the gradient direction. This ensures
+that our edges are thin and precise.
+The fourth step is double thresholding.
+This step involves double thresholding
+to categorise edges into three
+categories strong edges, weak edges,
+and non-edges. We apply two
+thresholdings, high and low. Strong
+edges are those above the high
+threshold, and weak edges fall between
+the high and low threshold. Anything
+below the low threshold is discarded,
+and the 5th step is hysteresis
+thresholding. This step helps decide
+which weak edges to keep and which to
+discard. Hysteresis means remembering
+the past. In this context to make our
+edges more accurate. This step links
+weak edges that are likely part of real
+edges to the strong edges. Weak edges
+that are not connected to strong edges
+are typically dropped. This step helps
+keep continuous edges while suppressing
+noise. So why do we go through all
+these 5 steps? The reason is that we
+want to get edges that are clean and
+connected. We want to reduce noise and
+we want to avoid detecting false edges.
+This multi-step approach gives us
+results that are often much better than
+simpler methods like single threshold
+gradient philtres. In practise, we'll
+find canny edge detection in many
+computer vision libraries.
+Let's see how we can use this uh
+candidate detection in a piece of code.
+Here's a code that will demonstrate how
+we can apply detection detection
+algorithm. We are using the MNest data
+set here. If you recall, Mnest is a
+data set that consists of 70,000
+grayscale images of handwritten digits
+from 0 to 9. Each image is a 28 by 28
+metric of pixel intensities, and each
+label is a single digit number. The
+data set is split into 60,000 screening
+samples and 10,000.
+Samples, right, so what we're doing
+here is loading the data set and then
+trying to figure out what it looks like.
+So we're printing the shape of the
+training set of the testing set, and
+then visualising the 1st 5 training
+images along with the corresponding
+labels, right? This is what it loo
