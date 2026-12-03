@@ -775,4 +775,392 @@
     background: rgba(255,255,255,0.04);
     border: 1px solid var(--border-subtle);
     display: flex;
-    align-items: cent
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stack-icon svg {
+    width: 13px;
+    height: 13px;
+    fill: var(--text-muted);
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--crimson), #ff4d63);
+    border-radius: 4px;
+  }
+
+  .progress-pct {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    width: 34px;
+    text-align: right;
+  }
+
+  /* 7. EXECUTION SPLIT: TODAY QUEUE + WEEKLY CALENDAR STRIP */
+  .bottom-split {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 20px;
+  }
+
+  .exec-panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 12.5px;
+  }
+
+  .task-item:last-child {
+    border-bottom: none;
+  }
+
+  .task-check {
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--text-dim);
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .task-tag {
+    margin-left: auto;
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(177, 18, 38, 0.14);
+    color: #ff8090;
+    border: 1px solid rgba(177, 18, 38, 0.3);
+  }
+
+  /* Weekly Calendar Strip (Second Brain Bottom Section) */
+  .week-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .day-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px;
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .day-col.today {
+    border-color: var(--crimson);
+    background: linear-gradient(180deg, rgba(177,18,38,0.12) 0%, var(--bg-card) 50%);
+  }
+
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .day-col.today .day-header strong {
+    color: var(--crimson);
+  }
+
+  .cal-pill {
+    background: rgba(255,255,255,0.04);
+    border-left: 2px solid var(--crimson);
+    padding: 5px 6px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    color: #d4d4dc;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 1150px) {
+    .workspace-layout { grid-template-columns: 1fr; }
+    .bases-card-grid { grid-template-columns: repeat(2, 1fr); }
+    .quick-actions-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. HERO BANNER WITH ABSTRACT WAVE & ROTATING QUOTE ENGINE -->
+  <header class="hero-banner">
+    <svg class="hero-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#ffffff" d="M0,96L60,112C120,128,240,160,360,154.7C480,149,600,107,720,106.7C840,107,960,149,1080,165.3C1200,181,1320,171,1380,165.3L1440,160L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
+    </svg>
+
+    <div class="hero-content">
+      <div class="brand-cluster">
+        <!-- Obsidian Simple Icon -->
+        <div class="brand-logo">
+          <svg role="img" viewBox="0 0 24 24"><path d="M17.584 14.373l-3.32 7.515a.652.652 0 01-.915.308l-6.649-3.95a.652.652 0 01-.28-.763l2.25-6.938 8.914 3.828zm1.391-1.353L15.42 4.195a.652.652 0 00-.43-.384L9.28 2.022a.652.652 0 00-.73.284L4.773 8.39a.652.652 0 00.017.717l3.295 4.864 10.89-.951z"/></svg>
+        </div>
+        <div class="brand-titles">
+          <h1>Second Brain 6.0 Minimal</h1>
+          <p>Executive Vault &bull; MDM &amp; Data Engineering Cockpit</p>
+        </div>
+      </div>
+
+      <!-- Rotating Quote Box (5 Curated Quotes) -->
+      <div class="quote-widget">
+        <div class="quote-text-wrap">
+          <div class="quote-text" id="quoteText">"Without data, you're just another person with an opinion."</div>
+          <div class="quote-meta">
+            <span class="quote-author" id="quoteAuthor">— W. Edwards Deming</span>
+            <button class="quote-refresh" onclick="cycleQuote()">
+              <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+              Cycle Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="cockpit-container">
+
+    <!-- 2. NOTION-STYLE QUICK ACTIONS (2 ROWS x 5 BUTTONS, ZERO EMOJIS) -->
+    <div class="section-header">
+      <div class="section-title">Quick Actions <span class="section-count">(Automations &amp; Templater Triggers)</span></div>
+    </div>
+
+    <div class="quick-actions-grid">
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        New Task
+        <span class="qa-shortcut">⌘T</span>
+      </button>
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+        New Vault Note
+        <span class="qa-shortcut">⌘N</span>
+      </button>
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>
+        Pipeline Incident / ADR
+        <span class="qa-shortcut">⌘I</span>
+      </button>
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+        BITS MSc Lecture Note
+        <span class="qa-shortcut">⌘B</span>
+      </button>
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+        SQL / PySpark Snippet
+        <span class="qa-shortcut">⌘S</span>
+      </button>
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg>
+        Log PPL Session
+        <span class="qa-shortcut">⌘W</span>
+      </button>
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        Log SIP / Expense
+        <span class="qa-shortcut">⌘E</span>
+      </button>
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        New Power BI SOP
+        <span class="qa-shortcut">⌘P</span>
+      </button>
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg>
+        Open Today's Daily Note
+        <span class="qa-shortcut">⌘D</span>
+      </button>
+      <button class="qa-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        Sync Vault to GitHub
+        <span class="qa-shortcut">⌘G</span>
+      </button>
+    </div>
+
+    <!-- 3. TWO-COLUMN EXECUTIVE LAYOUT -->
+    <div class="workspace-layout">
+
+      <!-- LEFT SIDEBAR (Navigation + Vault Telemetry Gauge + Focus Audio) -->
+      <aside class="sidebar">
+        <div>
+          <div class="nav-group-label">Dashboards</div>
+          <ul class="nav-list">
+            <li class="nav-item active">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                Command Center
+              </span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5l-6-3 6-3 6 3-6 3zm0 2.5l-10-5v2l10 5 10-5v-2l-10 5zm0 5l-10-5v2l10 5 10-5v-2l-10 5z"/></svg>
+                Career Flagships
+              </span>
+              <span class="nav-badge alert">6</span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                MSc. Data Science
+              </span>
+              <span class="nav-badge">214</span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                SOPs of Power BI
+              </span>
+              <span class="nav-badge">136</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-group-label">System &amp; Trackers</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>
+                Habits &amp; PPL Split
+              </span>
+              <span class="nav-badge">7</span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                DVS &amp; HTML Imports
+              </span>
+              <span class="nav-badge">33</span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 24 24"><path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5z"/></svg>
+                09. Archives
+              </span>
+              <span class="nav-badge">23</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Seventeen-UI Inspired Vault Telemetry Gauge -->
+        <div class="vault-gauge-card">
+          <svg class="gauge-svg" viewBox="0 0 100 55">
+            <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 10 50 A 40 40 0 0 1 82 24" fill="none" stroke="#B11226" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <div class="gauge-number">13,480</div>
+          <div class="gauge-sub">Total Indexed Vault Notes</div>
+          <button class="gauge-btn">Learning Velocity: +18 wk</button>
+        </div>
+
+        <!-- Ambient Focus Station (Second Brain Reference) -->
+        <div class="audio-widget">
+          <div class="nav-group-label" style="margin-bottom:0;">Focus Audio</div>
+          <div class="audio-top">
+            <div class="audio-art">
+              <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            </div>
+            <div class="audio-meta">
+              <h4>Low-Tempo Jazz</h4>
+              <p>Debugging &amp; Architecture</p>
+            </div>
+            <div class="audio-bars">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN CANVAS -->
+      <div class="main-canvas">
+
+        <!-- SECTION A: VAULT BASES (Seventeen Integrations Card Style) -->
+        <section>
+          <div class="section-header">
+            <div class="section-title">Vault Bases <span class="section-count">(9 Core Pillars)</span></div>
+          </div>
+
+          <div class="filter-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="baseSearch" placeholder="Filter bases by name or domain..." oninput="filterCards()">
+            </div>
+            <div class="filter-tabs">
+              <button class="filter-tab active" onclick="setTab('all', this)">All Bases</button>
+              <button class="filter-tab" onclick="setTab('knowledge', this)">Knowledge &amp; MSc</button>
+              <button class="filter-tab" onclick="setTab('engineering', this)">Work &amp; Engineering</button>
+              <button class="filter-tab" onclick="setTab('ops', this)">Life &amp; SOPs</button>
+            </div>
+          </div>
+
+          <!-- SEVENTEEN-STYLE GLOWING CARDS -->
+          <div class="bases-card-grid" id="basesGrid">
+
+            <!-- 04. Learning -->
+            <div class="seventeen-card" data-category="knowledge" style="--card-glow: rgba(177, 18, 38, 0.35); --card-accent: #ff4d63;">
+              <!-- Giant Clipped Watermark Icon -->
+              <svg class="watermark-svg" viewBox="0 0 24 24"><path d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm-1.065 18.21v-4.74L4.2 9.585v4.74l6.735 3.885zm2.13 0l6.735-3.885v-4.74l-6.735 3.885v4.74zM12 11.655L5.265 7.77 12 3.885 18.735 7.77 12 11.655z"/></svg>
+              <div class="card-top">
+                <div class="icon-tile">
+                  <svg viewBox="0 0 24 24"><path d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm-1.065 18.21v-4.74L4.2 9.585v4.74l6.735 3.885z"/></svg>
+                </div>
+                <span class="category-pill">Knowledge Engine</span>
+              </div>
+              <div class="card-body">
+                <h3>04. Learning</h3>
+                <p>40+ module pharmaceutical commercial learning ecosystem, DP-600/750 notes, and deep technical foundations.</p>
+              </div>
+              <div class="card-footer">
+                <span class="view-link">Explore Base</span>
+                <span class="status-toggle">7,060 Notes <span class="toggle-pill"></span></span>
+              </div>
+            </div>
+
+            <!-- 01. Personal -->
+            <div class="seventeen-card" data-category="ops" style="--card-glow: rgba(59, 130, 246, 0.28); --card-accent: #60a5fa;">
+              <svg class="watermark-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+              <div class="card-top">
+                <div class="icon-tile">
+                  <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+                <span class="category-pill">Life Operations</span>
+              </div>
+              <div class="card-body">
+                <h3>01. Personal</h3>
+                <p>Daily journals, SIP &amp; tax-gain harvesting models, Rent vs. Buy analysis, fitness logs, and travel plans.</p>
+              </div>
+              <div class="card-footer">
+                <span class="view-link">Explore Base</span>
+                <span class="status-toggle">2,838
