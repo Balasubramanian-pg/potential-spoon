@@ -110,4 +110,120 @@
 
   .footer{
     margin-top:16px;
-    fon
+    font-family:var(--font-body);
+    font-size:.75rem;color:#5b6478;line-height:1.5;font-weight:500;
+  }
+  .footer strong{font-family:var(--font-head);font-weight:600;color:#8f9aad}
+  kbd{background:#1e2430;border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:.72rem}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <h1>Speech → Text</h1>
+  <p class="sub">Runs entirely in your browser. No accounts, no API keys, no server.</p>
+
+  <div class="row">
+    <button id="recordBtn" class="btn btn-record">● Record</button>
+    <button id="stopBtn" class="btn btn-stop" disabled>■ Stop</button>
+    <select id="lang" title="Recognition language">
+      <option value="en-US">English (US)</option>
+      <option value="en-GB">English (UK)</option>
+      <option value="en-IN">English (India)</option>
+      <option value="es-ES">Español</option>
+      <option value="fr-FR">Français</option>
+      <option value="de-DE">Deutsch</option>
+      <option value="it-IT">Italiano</option>
+      <option value="pt-BR">Português (BR)</option>
+      <option value="nl-NL">Nederlands</option>
+      <option value="ru-RU">Русский</option>
+      <option value="hi-IN">हिन्दी</option>
+      <option value="ja-JP">日本語</option>
+      <option value="ko-KR">한국어</option>
+      <option value="zh-CN">中文 (简体)</option>
+    </select>
+  </div>
+
+  <div class="status" id="status">
+    <span class="dot"></span><span id="statusText">Idle</span>
+  </div>
+
+  <div class="output" id="output" data-placeholder="Press Record and start speaking…"></div>
+
+  <div class="row">
+    <button id="copyBtn" class="btn">Copy</button>
+    <button id="clearBtn" class="btn">Clear</button>
+    <button id="downloadBtn" class="btn">Download .txt</button>
+  </div>
+
+  <p class="footer">
+    Best in <strong>Chrome</strong>, <strong>Edge</strong> or <strong>Safari</strong> (Firefox has limited support).
+    Your browser may send audio to its speech provider for recognition — nothing is stored by this page.
+  </p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  const outputEl    = document.getElementById('output');
+  const statusEl    = document.getElementById('status');
+  const statusText  = document.getElementById('statusText');
+  const recordBtn   = document.getElementById('recordBtn');
+  const stopBtn     = document.getElementById('stopBtn');
+  const copyBtn     = document.getElementById('copyBtn');
+  const clearBtn    = document.getElementById('clearBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const langSel     = document.getElementById('lang');
+
+  let recognition = null;
+  let recording   = false;
+  let manualStop  = false;
+  let finalText   = '';
+  let interimText = '';
+
+  if (!SR) {
+    setStatus('Speech recognition is not supported in this browser. Try Chrome, Edge or Safari.', 'error');
+    recordBtn.disabled = true;
+    stopBtn.disabled = true;
+    return;
+  }
+
+  function setStatus(msg, kind) {
+    statusText.textContent = msg;
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function updateButtons() {
+    recordBtn.disabled = recording;
+    stopBtn.disabled   = !recording;
+  }
+
+  function render() {
+    outputEl.textContent = '';
+    if (finalText) outputEl.appendChild(document.createTextNode(finalText));
+    if (interimText) {
+      const span = document.createElement('span');
+      span.className = 'interim';
+      span.textContent = interimText;
+      outputEl.appendChild(span);
+    }
+    outputEl.scrollTop = outputEl.scrollHeight;
+  }
+
+  function flash(btn, msg) {
+    const original = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = original; }, 1200);
+  }
+
+  function buildRecognition() {
+    const r = new SR();
+    r.continuous      = true;
+    r.interimResults  = true;
+    r.maxAlternatives = 1;
+    r.lang            = langSel.value;
+
+    r.ons
