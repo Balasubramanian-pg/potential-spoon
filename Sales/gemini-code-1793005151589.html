@@ -103,4 +103,105 @@
 
   /* Grid Layout for Panels */
   .cockpit-grid {
-   
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  .panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+
+  .panel h3 {
+    font-size: 15px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+  }
+
+  /* Bases Grid inside Panel */
+  .bases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .base-card {
+    background: #202024;
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .base-card strong {
+    color: var(--accent-red);
+  }
+
+  /* Task List */
+  .task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .task-list li {
+    font-size: 13px;
+    padding: 6px 0;
+    border-bottom: 1px solid #202024;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .task-list li::before {
+    content: "◻";
+    color: var(--text-secondary);
+  }
+
+  /* Project Progress Bars */
+  .project-item {
+    margin-bottom: 12px;
+  }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .bar-bg {
+    background: #202024;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    background: var(--accent-red);
+    height: 100%;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="cockpit-root">
+
+  <!-- Header -->
+  <div class="cockpit-hero">
+    <h1>Command Center</h1>
+    <p>Personal Operating System & Executive Dashboard</p>
+  </div>
+
+  <!-- Quick Actions (Notion Buttons Simulation) -->
+  <div class="section-label">- Quick Actions</div>
+  <div class="quick-actions">
+    <button class="q-btn">⚡ New Task</button>
+    <button class="q-btn">📝 New Note</button>
+    <button class="q-btn">🎯 New Project</button>
+    <button class="q-btn">💡 New Idea</button>
+    <button class="q-btn">💰 New Transaction</button>
+  </div>
