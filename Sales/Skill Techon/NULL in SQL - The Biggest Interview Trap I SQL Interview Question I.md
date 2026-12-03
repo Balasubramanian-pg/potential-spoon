@@ -179,4 +179,184 @@ Source: https://www.youtube.com/watch?v=sBZEu_egauc
 
 **[4:37]** So this is the three valued logic. So
 
-**[4:40]** SQL conditions can result i
+**[4:40]** SQL conditions can result in three types
+
+**[4:44]** of output only true, false and unknown.
+
+**[4:47]** [clears throat] We can check it out.
+
+**[4:49]** Select five, greater than null. The
+
+**[4:52]** output will be let's run this query.
+
+**[4:54]** null. Now let's change this to less
+
+**[4:58]** than. So select five less than null. Now
+
+**[5:02]** let's run this query. The output is
+
+**[5:05]** again null. Now let's check for one more
+
+**[5:08]** condition. Select five equal to null.
+
+**[5:12]** Now let's run this query. The output is
+
+**[5:14]** again null. So five is neither greater
+
+**[5:17]** than null nor less than null or equal to
+
+**[5:21]** null. It's an unknown. So any comparison
+
+**[5:26]** with null. The output is unknown which
+
+**[5:29]** is null. Now let's look into the
+
+**[5:32]** employees table and solve questions
+
+**[5:34]** related to that. So I have already
+
+**[5:36]** written the query to create the table
+
+**[5:39]** employees table where we have employee
+
+**[5:40]** ID, name, salary, bonus and manager ID
+
+**[5:44]** and we have four values. I'll be putting
+
+**[5:46]** this query in the description as well so
+
+**[5:48]** that you can create this table and
+
+**[5:51]** practice the questions on your own as
+
+**[5:52]** well. So selects from employees. Now
+
+**[5:56]** let's check this table. So we have four
+
+**[5:59]** values. Okay. Employee ID, name, salary,
+
+**[6:02]** bonus, manager ID. Now for employee ID 1
+
+**[6:05]** AIT 50,000 bonus is 5,000 and manager ID
+
+**[6:09]** is null. For NA salary is 60,000 bonus
+
+**[6:12]** is null manager ID is one. For Raj
+
+**[6:16]** salary is null bonus is 3,000 manager ID
+
+**[6:20]** is 1. Now fourth employee puja salary is
+
+**[6:24]** 45,000 bonus is null and manager ID is
+
+**[6:27]** two. Now the first question is we need
+
+**[6:30]** to find out the employees where bonus is
+
+**[6:33]** null. Okay. So now let's write the
+
+**[6:36]** query. So the question is find employees
+
+**[6:39]** where bonus equal to null. Now select
+
+**[6:44]** star from employees where the bonus
+
+**[6:48]** column this column bonus equal to null.
+
+**[6:52]** Now let's run this query. So I'm not
+
+**[6:55]** getting any output here. So it's zero
+
+**[6:57]** rows right because when we are using
+
+**[7:00]** where close right so most of the time
+
+**[7:03]** what people do is to check the null
+
+**[7:05]** values right in the wear close they put
+
+**[7:07]** equal to value equal condition so this
+
+**[7:10]** condition is incorrect so bonus equal to
+
+**[7:13]** null it will be an unknown value however
+
+**[7:16]** what close does is it only keeps rows
+
+**[7:19]** where condition is true so unknown rows
+
+**[7:22]** are discarded that's why we are getting
+
+**[7:25]** zero rows in the output. Now what is the
+
+**[7:28]** correct way to write it? What we can do
+
+**[7:30]** is let me copy this and write the
+
+**[7:32]** correct way. So select start from
+
+**[7:35]** employees where bonus we need to use is
+
+**[7:40]** now if we run this query we'll get the
+
+**[7:42]** correct output. Let's see na bonus is
+
+**[7:46]** null puja bonus is null. Now suppose we
+
+**[7:50]** want to check where the bonus is not
+
+**[7:54]** null. Right? So we can directly put is
+
+**[7:56]** not. It's simple English statement where
+
+**[7:59]** bonus is not null. Now let's run this
+
+**[8:02]** query. So Amit is getting a bonus of
+
+**[8:06]** 5,000. Raj is getting bonus of 3,000.
+
+**[8:09]** Now the golden rule is never use equal
+
+**[8:13]** or any conditional statements with null
+
+**[8:17]** in where clause. Always use is is not.
+
+**[8:22]** Okay. Now let's move to the next part.
+
+**[8:26]** Now the next question is we want to find
+
+**[8:28]** the total income which is sum of salary
+
+**[8:33]** plus bonus. Now let's write this query.
+
+**[8:35]** Select star,
+
+**[8:38]** salary plus bonus as total income from
+
+**[8:44]** employees table. Now let's run this
+
+**[8:47]** query. Now if we see the output is total
+
+**[8:50]** income for Amit salary is 50,000 bonus
+
+**[8:54]** is 5,000 so total income is 55,000
+
+**[8:57]** for NHA salary is 60,000 bonus is null
+
+**[9:02]** but total income here is coming as null
+
+**[9:04]** only now for Raz salary is null bonus is
+
+**[9:08]** 3,000 but total income is null which
+
+**[9:10]** should be 3,000 for puja salary is
+
+**[9:14]** 45,000
+
+**[9:16]** bonus is null but total toal income here
+
+**[9:18]** it's showing null whereas it should be
+
+**[9:22]** 45,000.
+
+**[9:24]** Now this is also one of
