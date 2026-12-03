@@ -89,4 +89,70 @@ def load_staging_data(hospice_df, surveillance_df=None, fda_events_df=None, fda_
     initialize_schema(conn)
     
     # 1. Hospice Data
-    cl
+    clean_hospice = hospice_df.copy()
+    clean_hospice.columns = [c.lower() for c in clean_hospice.columns]
+    conn.register('temp_hospice_df', clean_hospice)
+    conn.execute('TRUNCATE TABLE stg_hospice_demographics;')
+    conn.execute('''
+        INSERT INTO stg_hospice_demographics
+        SELECT 
+            hospice_type,
+            demographics,
+            COALESCE(subgroup, 'Unknown') as subgroup,
+            TRY_CAST(year AS INTEGER) as year,
+            TRY_CAST(count AS INTEGER) as count
+        FROM temp_hospice_df;
+    ''')
+    
+    # 2. Surveillance
+    if surveillance_df is not None and not surveillance_df.empty:
+        conn.register('temp_surveillance_df', surveillance_df)
+        conn.execute('TRUNCATE TABLE stg_public_health_surveillance;')
+        conn.execute('''
+            INSERT INTO stg_public_health_surveillance
+            SELECT date, cases, deaths, source, fetched_at
+            FROM temp_surveillance_df;
+        ''')
+
+    # 3. openFDA Adverse Events
+    if fda_events_df is not None and not fda_events_df.empty:
+        conn.register('temp_fda_events_df', fda_events_df)
+        conn.execute('TRUNCATE TABLE stg_fda_adverse_events;')
+        conn.execute('''
+            INSERT INTO stg_fda_adverse_events
+            SELECT * FROM temp_fda_events_df;
+        ''')
+
+    # 4. openFDA Recalls
+    if fda_recalls_df is not None and not fda_recalls_df.empty:
+        conn.register('temp_fda_recalls_df', fda_recalls_df)
+        conn.execute('TRUNCATE TABLE stg_fda_recalls;')
+        conn.execute('''
+            INSERT INTO stg_fda_recalls
+            SELECT * FROM temp_fda_recalls_df;
+        ''')
+
+    # 5. CDC Chronic Disease Indicators
+    if cdc_chronic_df is not None and not cdc_chronic_df.empty:
+        conn.register('temp_cdc_chronic_df', cdc_chronic_df)
+        conn.execute('TRUNCATE TABLE stg_cdc_chronic_disease;')
+        conn.execute('''
+            INSERT INTO stg_cdc_chronic_disease
+            SELECT * FROM temp_cdc_chronic_df;
+        ''')
+        
+    print('All multi-source staging healthcare datasets loaded successfully into DuckDB.')
+    if close_after:
+        conn.close()
+
+def execute_transformations(conn=None):
+    close_after = False
+    if conn is None:
+        conn = get_duckdb_connection()
+        close_after = True
+
+    # Hospice Dimensional Models
+    conn.execute('''
+    CREATE OR REPLACE TABLE fct_hospice_discharges AS
+    SELECT
+     
