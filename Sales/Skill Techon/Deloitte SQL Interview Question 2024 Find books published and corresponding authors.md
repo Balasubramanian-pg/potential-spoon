@@ -289,4 +289,156 @@ Source: https://www.youtube.com/watch?v=yVmCMPFlv-U
 
 **[6:56]** book comma we want author name a do
 
-**
+**[7:02]** author
+
+**[7:03]** name see find the books published in the
+
+**[7:06]** last year and corresponding authors here
+
+**[7:08]** from here we can understand that we want
+
+**[7:10]** the book title and the author
+
+**[7:15]** name now from books B we are going to
+
+**[7:19]** join authors a on the condition now the
+
+**[7:23]** condition is where B
+
+**[7:27]** do should be equal to a do
+
+**[7:33]** now we are going to use we close to
+
+**[7:35]** filter out the data and we are going to
+
+**[7:38]** use the function extract to extract the
+
+**[7:41]** year so we want the records from last
+
+**[7:44]** year so
+
+**[7:49]** exct
+
+**[7:51]** here B do publication
+
+**[7:54]** here publication
+
+**[7:57]** yeah and this year should be equal to we
+
+**[8:02]** going to use the extract function here
+
+**[8:03]** again
+
+**[8:05]** extract
+
+**[8:07]** here
+
+**[8:09]** from
+
+**[8:11]** underscore B then we are going to use
+
+**[8:15]** minus
+
+**[8:16]** one now let's run this query to check
+
+**[8:19]** our
+
+**[8:20]** output so we got that author book title
+
+**[8:25]** and author name we have six records so
+
+**[8:28]** six books will published in the last
+
+**[8:30]** year by authors a so authors author a
+
+**[8:34]** published two books book one book two
+
+**[8:37]** then author B published book two author
+
+**[8:40]** C published book one then author D
+
+**[8:43]** published book two and author e
+
+**[8:45]** published book one so these are the six
+
+**[8:49]** books published in the last
+
+**[8:51]** year now let me explain this query again
+
+**[8:55]** so first we are using the select close
+
+**[8:58]** to select
+
+**[9:00]** B do book title so we are selecting the
+
+**[9:02]** title of the book from books table which
+
+**[9:04]** is lest as
+
+**[9:07]** B then we are selecting the author name
+
+**[9:10]** from the author's table and we are using
+
+**[9:13]** a do author name because the author's
+
+**[9:16]** table we have given it as LSS
+
+**[9:20]** a now from Clause we are specifying the
+
+**[9:24]** books table and we are giving it as lssb
+
+**[9:28]** then we are join the author's table
+
+**[9:33]** a on the B do author ID equal to a do
+
+**[9:37]** author ID so we are performing an inner
+
+**[9:39]** joint between the book's table and the
+
+**[9:42]** author's table on the author ID field
+
+**[9:45]** and this ensures that only books with
+
+**[9:48]** corresponding authors are included in
+
+**[9:51]** the
+
+**[9:51]** result now we are using the work close
+
+**[9:55]** to filter out our data so this function
+
+**[9:58]** extract Year from B do publication year
+
+**[10:02]** this extracts the year part from the
+
+**[10:04]** publication year field in the books
+
+**[10:09]** table now this extract Year from current
+
+**[10:12]** de function so here we are extracting
+
+**[10:15]** the year part from the current date
+
+**[10:18]** what's the current date when we are
+
+**[10:20]** looking into the
+
+**[10:23]** result and this minus one is because we
+
+**[10:26]** substracts one from the current year to
+
+**[10:29]** get the previous year now overall this
+
+**[10:32]** we close filters the result to include
+
+**[10:35]** only those books that we published in
+
+**[10:37]** the previous year so that's how we are
+
+**[10:40]** solving this
+
+**[10:42]** queries I hope you got an idea how to
+
+**[10:44]** solve these two queries thank you we'll
+
+**[10:47]** see you in the next video
