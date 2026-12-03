@@ -169,4 +169,132 @@
         position: relative;
         padding-left: 12px;
     }
-    .node-lis
+    .node-list li::before {
+        content: '■';
+        color: #B11226;
+        font-size: 6px;
+        position: absolute;
+        left: 0;
+        top: 5px;
+    }
+    .math-formula {
+        background: #F4F4F4;
+        padding: 8px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 10px;
+        color: #333;
+        margin-top: auto;
+        text-align: center;
+        border-radius: 2px;
+    }
+
+    /* KPI OUTPUT CARDS (RIGHT) */
+    .kpi-card {
+        background: #FFFFFF;
+        border: 1px solid #E0E0E0;
+        padding: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 30%;
+    }
+    .kpi-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1A1A1A;
+    }
+    .kpi-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #888888;
+        font-weight: 600;
+        margin-top: 4px;
+        letter-spacing: 1px;
+    }
+
+    /* STRICT FOOTER SYSTEM */
+    .slide-footer {
+        position: absolute;
+        bottom: 30px;
+        left: 50px;
+        right: 50px;
+        border-top: 1px solid #B11226; /* Absolute separator rule */
+        padding-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .footer-metadata {
+        font-size: 10px;
+        color: #666666;
+        font-weight: 500;
+        display: flex;
+        gap: 15px;
+    }
+    .metadata-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .slide-number {
+        font-size: 12px;
+        font-weight: 700;
+        color: #B11226;
+    }
+    .homework-note {
+        font-size: 10px;
+        color: #888;
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+
+<div class="slide-wrapper">
+    <!-- Header -->
+    <div class="slide-header">
+        <h1 class="slide-title">Architecting High-Fidelity Data: The Preprocessing Transformation Model</h1>
+        <p class="slide-subtitle">Unprocessed operational data inherently degrades analytical integrity. Applying a systematic 4-phase transformation engine mitigates dimensionality noise and structural inconsistencies.</p>
+    </div>
+
+    <!-- Main Grid System -->
+    <div class="consulting-grid">
+        
+        <!-- Background SVG Connections -->
+        <svg class="flow-lines">
+            <!-- Connectors from Input to Engine -->
+            <path d="M 280 100 C 310 100, 310 180, 340 180" stroke="#E0E0E0" stroke-width="2" fill="none" />
+            <path d="M 280 200 C 310 200, 310 180, 340 180" stroke="#E0E0E0" stroke-width="2" fill="none" />
+            
+            <!-- Connectors from Engine to Output -->
+            <path d="M 940 180 C 970 180, 970 100, 1000 100" stroke="#B11226" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+            <path d="M 940 180 C 970 180, 970 250, 1000 250" stroke="#B11226" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+        </svg>
+
+        <!-- COLUMN 1: Inputs (Raw Data Risks) -->
+        <div class="grid-column">
+            <div class="column-title">1. Operational Risk Vectors (Inputs)</div>
+            
+            <div class="risk-card critical">
+                <div class="card-title">Incomplete (Missing Values)</div>
+                <div class="card-desc">Sparsity caused by system faults or untracked attributes (e.g., NaN).</div>
+            </div>
+            
+            <div class="risk-card">
+                <div class="card-title">Noisy Data (Variance)</div>
+                <div class="card-desc">Random errors, outliers, or technological measurement distortions.</div>
+            </div>
+
+            <div class="risk-card">
+                <div class="card-title">Inconsistent Formats</div>
+                <div class="card-desc">Discrepancies in naming conventions or duplicate tuple records.</div>
+            </div>
+
+            <div class="exam-keyword">Exam Recall: Garbage In, Garbage Out</div>
+        </div>
+
+        <!-- COLUMN 2: Transformation Engine (Process) -->
+        <div class="grid-column">
+            <div class="column-title">2. Preprocessing Architecture Engine</d
