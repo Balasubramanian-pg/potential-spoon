@@ -39,4 +39,46 @@ also removing stop words. And finally,
 we had done the FIDF factorization with
 maximum features set to 3000. After
 that, we had trained a logistic
-regressio
+regression classifier on that
+particular data set, right? The same
+classifier is what we're using for
+predicting what is the category or the
+label for the 7th row in the 20 news
+group data set, right? And this is our
+predicted label and this particular.
+label gives us the actual label that is
+given in the data set. Some things
+we're doing, what is the, uh, we
+printing the original text versus the
+clean text, right? And then we are
+classifying the document, finding out
+whether the classification is correct
+or not, right? Whether our model
+prediction is correct or not. And see
+what is happening behind the scenes.
+We're also showing the top 20 TFIDF
+words in the document, right? This is
+the logic for printing the top 10 TFIDF
+words in the document. Let's just take
+a look at what are the outputs. This is
+our original text.
+Right? And this is categorised as a
+hockey. The label for this particular
+document is hockey, so this belongs to
+the hockey category.
+Our clean text after pre-processing
+looks like this. If you look at it
+again, the, uh, full stops and
+apostrophes are gone. The all words
+have been converted to small case,
+lowercase, articles, propositions, all
+those are gone. So stop words have been
+removed. So this is a clean text after
+preprocessing. And when we do the
+classification, the actual category is
+hockey, and the predicted category is
+also hockey. If you look at what is
+happening on the 7th row of the 7th
+document, but if you choose a different
+document, it's likely that we get a
+differ
