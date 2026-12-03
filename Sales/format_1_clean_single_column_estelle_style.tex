@@ -1,0 +1,80 @@
+% Format 1: Clean Single-Column Resume (Double-Rule Section Headers)
+% Self-contained LaTeX resume using the built-in Noto Sans font family.
+% Replace [Add phone number] before sharing.
+
+\documentclass[10pt,a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper,top=12mm,bottom=11mm,left=14mm,right=14mm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+% --- LAYOUT & STYLING PACKAGES ---
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\urlstyle{same}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% --- PALETTE ---
+\definecolor{accent}{HTML}{2B6CB0}     % Crisp editorial steel blue
+\definecolor{ink}{HTML}{1F2933}        % Deep charcoal body text
+\definecolor{muted}{HTML}{52606D}      % Secondary slate gray
+\definecolor{ruleblue}{HTML}{7BA7D7}   % Refined double-rule blue
+
+% Optional: uncomment the next line for the subtle cool-gray page tint from the reference
+% \pagecolor[HTML]{F4F6F9}
+
+% --- DOUBLE-RULE SECTION HEADING (Signature Estelle Style) ---
+\newcommand{\cvsection}[1]{%
+  \vspace{7.5pt}%
+  {\color{ruleblue}\hrule height 0.75pt}%
+  \vspace{2.8pt}%
+  {\bfseries\fontsize{9.8}{11.5}\selectfont\color{accent}\hspace{4pt}\MakeUppercase{#1}}\par%
+  \vspace{2.5pt}%
+  {\color{ruleblue}\hrule height 0.75pt}%
+  \vspace{5pt}%
+}
+
+\setlist[itemize]{
+  leftmargin=1.25em,
+  itemsep=2pt,
+  topsep=2.5pt,
+  parsep=0pt,
+  partopsep=0pt,
+  label={\textcolor{accent}{\tiny$\bullet$}}
+}
+
+\newcommand{\roleheader}[4]{%
+  {\bfseries\fontsize{9.4}{11.2}\selectfont\color{ink}#1} \hfill {\bfseries\fontsize{8.6}{10.8}\selectfont\color{ink}#2}\par
+  \vspace{1pt}
+  {\fontsize{8.6}{10.4}\selectfont\color{muted}\textit{#3}} \hfill {\fontsize{8.3}{10.4}\selectfont\color{muted}#4}\par
+}
+
+\begin{document}
+\color{ink}
+\fontsize{8.85}{11}\selectfont
+
+% --- HEADER ---
+{\bfseries\fontsize{20}{22}\selectfont\color{accent} BALASUBRAMANIAN P. G.}\par
+\vspace{2pt}
+{\bfseries\fontsize{10}{12}\selectfont\color{ink} DATA ENGINEER \textcolor{ruleblue}{\textbar} DATABRICKS \textcolor{ruleblue}{\textbar} HEALTHCARE MDM}\par
+\vspace{3.5pt}
+{\fontsize{8.4}{10.4}\selectfont\color{muted}
+Pune, India \textcolor{ruleblue}{\textbar}
+\href{mailto:balupg51@gmail.com}{balupg51@gmail.com} \textcolor{ruleblue}{\textbar}
+[Add phone number] \textcolor{ruleblue}{\textbar}
+\href{https://www.linkedin.com/in/balasubramanianpg2022/}{LinkedIn} \textcolor{ruleblue}{\textbar}
+\href{https://github.com/Balasubramanian-pg}{GitHub} \textcolor{ruleblue}{\textbar}
+\href{https://balasubramanian-pg.github.io/Portfolio-Website/}{Portfolio}}
+
+% --- SUMMARY ---
+\cvsection{Summary}
+Data Engineer with nearly
