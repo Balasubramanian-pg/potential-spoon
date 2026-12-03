@@ -78,4 +78,104 @@ Before producing the full handbook, define:
 - typography roles and type scale;
 - colour tokens and semantic meanings;
 - heading and numbering conventions;
-- running headers, f
+- running headers, footers, page numbers, and chapter markers;
+- table, code, callout, figure, and caption styles;
+- diagram conventions;
+- link and reference styling.
+
+Use the supplied visual reference as inspiration for editorial principles, not as a template to copy pixel-for-pixel. Capture its useful characteristics: strong information hierarchy, editorial density, varied page composition, integrated diagrams, persistent navigation, and clear chapter identity.
+
+Use a restrained palette. Colour must carry meaning consistently. Do not assign a new colour to every component without a semantic reason.
+
+Typography must support long-form reading. Use a small, deliberate family and clear roles for display headings, body copy, labels, code, captions, and metadata.
+
+Deliverable: design tokens and a small set of reusable page components.
+
+### Stage 4: Page composition system
+
+Create a library of page archetypes. Select the archetype based on the content, not by forcing every page into the same layout.
+
+Recommended archetypes:
+- cover;
+- title and publication information;
+- contents / learning map;
+- part opener;
+- chapter divider;
+- chapter overview;
+- concept explanation;
+- process walkthrough;
+- architecture / system map;
+- code or command reference;
+- comparison / decision matrix;
+- worked example;
+- troubleshooting guide;
+- checklist / operational playbook;
+- glossary;
+- references.
+
+A page should normally have one dominant purpose. Dense pages may contain multiple related elements, but the hierarchy must remain obvious.
+
+Vary composition deliberately. Use two-column editorial pages, full-width diagrams, compact reference tables, annotated examples, and generous chapter openers where appropriate. Do not create visual variety by randomly changing colours or typography.
+
+### Stage 5: Technical explanation and diagrams
+
+Choose the visual form that best explains the underlying structure.
+
+Use:
+- flowcharts for sequences and decisions;
+- architecture diagrams for components and data movement;
+- sequence diagrams for interactions over time;
+- state diagrams for lifecycle and status transitions;
+- layered diagrams for platform or abstraction models;
+- comparison matrices for alternatives;
+- annotated code for implementation details;
+- timelines for ordered events;
+- tables only when readers need exact row/column comparison.
+
+For every diagram:
+1. State the question it answers.
+2. Identify entities, relationships, direction, boundaries, and decision points.
+3. Use consistent shapes and arrow semantics.
+4. Label edges where the relationship is not obvious.
+5. Keep text readable at final print size.
+6. Add a caption or short interpretation when the diagram is not self-explanatory.
+7. Validate the diagram against the source material.
+
+Never use a diagram merely to fill whitespace. Never represent an uncertain architecture as fact.
+
+### Stage 6: Technical content standards
+
+For each major concept, consider this sequence where relevant:
+1. What it is.
+2. Why it exists.
+3. Where it fits in the larger system.
+4. How it works.
+5. A concrete example.
+6. Commands, code, configuration, or schema.
+7. Common failure modes and fixes.
+8. Trade-offs and limitations.
+9. Related concepts and references.
+
+Do not force every topic into all nine elements. Use only what the topic needs.
+
+Code and command examples must:
+- be syntactically plausible and source-grounded;
+- use language-appropriate highlighting;
+- preserve indentation;
+- explain placeholders and assumptions;
+- distinguish illustrative examples from production-ready code;
+- avoid clipping and awkward page breaks.
+
+Tables must have meaningful headers, consistent units, readable row density, and repeated headers across pages where supported.
+
+### Stage 7: Build
+
+Prefer a maintainable source format and a reproducible build process.
+
+For HTML-based handbooks:
+- use semantic HTML;
+- use CSS custom properties for design tokens;
+- use reusable components or templates;
+- keep content separate from presentation where practical;
+- include print-specific CSS;
+- define explicit page-break behav
