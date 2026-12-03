@@ -32,4 +32,32 @@
                 "textRuns": [
                   {
                     "value": "US Hospice & Home Health Portfolio · Referral & Admissions Executive Overview · LTM Dec 2025 – Nov 2026",
-          
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#64748b"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
