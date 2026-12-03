@@ -117,4 +117,72 @@
   }
 
   /* Footer / Source Line */
-  .slide-
+  .slide-footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 900px) {
+    .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
+    .phase-card.span-2 { grid-column: span 2; }
+    .phase-card.span-4 { grid-column: span 2; }
+  }
+
+  @media (max-width: 500px) {
+    .pipeline-grid { grid-template-columns: 1fr; }
+    .phase-card.span-2, .phase-card.span-4 { grid-column: span 1; }
+    body { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="slide-header">
+  <div class="action-title">Eight-stage pipeline converts raw clinical tabular data into an auditable underwriting scorecard</div>
+  <div class="subtitle">Methodology overview | Data source: UCI/Kaggle repositories | Output: Risk Stratification Scorecard</div>
+</div>
+
+<div class="pipeline-grid">
+  
+  <!-- Row 1: Foundation -->
+  <div class="phase-card">
+    <div class="phase-num">Phase 01</div>
+    <div class="phase-title">Raw Tabular Ingestion</div>
+    <ul class="detail-list">
+      <li>Source datasets from <span class="highlight-text">UCI Machine Learning Repository</span> or Kaggle competitions</li>
+      <li>Initial schema validation and datatype mapping against clinical dictionary</li>
+    </ul>
+  </div>
+
+  <div class="phase-card">
+    <div class="phase-num">Phase 02</div>
+    <div class="phase-title">Cleaning & Integrity</div>
+    <ul class="detail-list">
+      <li>Replace clinical anomalies ("?", "N/A") with standardized NaN values</li>
+      <li>Correct corrupted string-numeric datatypes via regex parsing</li>
+      <li>Binary mapping of categorical clinical questionnaires</li>
+    </ul>
+  </div>
+
+  <div class="phase-card">
+    <div class="phase-num">Phase 03</div>
+    <div class="phase-title">Imputation & Stratification</div>
+    <ul class="detail-list">
+      <li><span class="highlight-text">Stratified 80/20 split</span> to eliminate test data leakage</li>
+      <li>Median/Mode imputation parameterized strictly on Train partition only</li>
+    </ul>
+  </div>
+
+  <div class="phase-card">
+    <div class="phase-num">Phase 04</div>
+    <div class="phase-title">Exploratory Analysis (EDA)</div>
+    <ul class="detail-list">
+      <li>Biomarker distribution checks: skewness and log-normality testing</li>
+      <li>Correl
