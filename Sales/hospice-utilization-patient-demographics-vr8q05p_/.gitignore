@@ -11,4 +11,18 @@ include/data/*.duckdb.wal
 include/data/*.parquet
 
 # MinIO data storage
-minio_data/
+minio_data/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Temporary / OS
+.DS_Store
+Thumbs.db
+update_pipeline.py
+apply_update.py
+build_files.py
