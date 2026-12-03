@@ -121,4 +121,130 @@ Source: https://www.youtube.com/watch?v=Vi5Tf8vpBgg
 
 **[2:12]** customize how your columns look like uh
 
-**[2:15]** you can use t
+**[2:15]** you can use the transparency to do so
+
+**[2:17]** another thing you can do is add a border
+
+**[2:21]** to your column so here for example we
+
+**[2:24]** just added a a border it's not very
+
+**[2:26]** visible until I change the transparency
+
+**[2:29]** of
+
+**[2:30]** The Fill itself so now it's a lot more
+
+**[2:33]** noticeable you for the borders
+
+**[2:35]** themselves you can adjust the color or
+
+**[2:37]** you can match the color of the border of
+
+**[2:40]** the fill itself so as you change the
+
+**[2:43]** color so does the Border changes the
+
+**[2:46]** only difference that it has is the
+
+**[2:48]** obviously the
+
+**[2:49]** transparency so uh as you can see there
+
+**[2:52]** quite easily so at the bottom here you
+
+**[2:55]** have another option which is a layout
+
+**[2:57]** here is disabled uh because we don't
+
+**[2:59]** have any categories or series here but
+
+**[3:02]** if we had one so let's say for the
+
+**[3:05]** products themselves let's say we want to
+
+**[3:08]** see by region so we're just going to add
+
+**[3:12]** a region here just to show you know for
+
+**[3:14]** example like where those CES are
+
+**[3:15]** happening for those products we're going
+
+**[3:17]** to adjust this into a stacked column
+
+**[3:20]** chart so that we can visualize it better
+
+**[3:24]** so here as you can see now the layout is
+
+**[3:27]** now enabled so you can start customizing
+
+**[3:29]** it so there are a few things available
+
+**[3:30]** to you here reverse order is just
+
+**[3:33]** sorting the the legend or the series
+
+**[3:35]** themselves so if you have the sort by
+
+**[3:38]** value it essentially just sorts so if I
+
+**[3:40]** just deselect here maybe it's no not
+
+**[3:44]** sure what is the easiest view okay let's
+
+**[3:45]** just keep it to beverages here I'm just
+
+**[3:47]** going to select this and let's go back
+
+**[3:49]** to there so sort by value basically just
+
+**[3:51]** make sure that the highest value is at
+
+**[3:54]** the top which just makes it easier for
+
+**[3:56]** you to see which values or which
+
+**[3:58]** categories have the highest impacts in
+
+**[4:01]** that category in this product for
+
+**[4:03]** example and reverse order just simply
+
+**[4:05]** reverses that ordering you have some
+
+**[4:07]** sliders here that you can adjust you can
+
+**[4:09]** adjust the spacing in between the
+
+**[4:12]** categories as well as the spacing in
+
+**[4:14]** between the series themselves so as you
+
+**[4:16]** can see as I make that bigger you can
+
+**[4:19]** see that uh the spacing in between gets
+
+**[4:22]** added now the only thing that I would
+
+**[4:24]** say here is just be careful because
+
+**[4:26]** adding the spacing actually erods parts
+
+**[4:29]** of your bar so that means that your bar
+
+**[4:32]** or your section of the bar might look a
+
+**[4:33]** little bit smaller than what you would
+
+**[4:36]** anticipate so if you're worried about
+
+**[4:38]** the erosion part of this spacing instead
+
+**[4:42]** you can enable serious explosion so what
+
+**[4:45]** it does is it makes sure that no matter
+
+**[4:48]** how big of a space there are in between
+
+**[
