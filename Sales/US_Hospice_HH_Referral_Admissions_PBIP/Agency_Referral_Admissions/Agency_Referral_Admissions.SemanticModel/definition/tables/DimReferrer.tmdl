@@ -24,4 +24,29 @@ table DimReferrer
 		dataType: string
 		lineageTag: 47d38cd8-d490-4ced-9e2d-f9f664c4025e
 		summarizeBy: none
-		sourceColumn
+		sourceColumn: region
+
+	column tier
+		dataType: string
+		lineageTag: 73a93c41-6802-4870-a1d8-0ff38f9f33b5
+		summarizeBy: none
+		sourceColumn: tier
+
+	column accountExecutive
+		dataType: string
+		lineageTag: b1649488-3c2c-492f-8473-46ab95283a51
+		summarizeBy: none
+		sourceColumn: accountExecutive
+
+	column bedsOrPanelSize
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1871a067-f265-461f-b1f7-3e6e5ba703be
+		summarizeBy: sum
+		sourceColumn: bedsOrPanelSize
+
+	partition DimReferrer-CSV = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\ASUS\Downloads\US_Hospice_HH_Referral_A
