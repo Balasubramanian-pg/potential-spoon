@@ -13,4 +13,11 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table FactReferrals
-ref table DimBra
+ref table DimBranch
+ref table DimReferrer
+ref table DimDate
+ref table DateTableTemplate_f471c3fc-52df-403b-8173-fe7dd2e77646
+ref table LocalDateTable_e0f17c67-3dbd-4d4a-8747-aeda0a8d145b
+
+ref cultureInfo en-US
+
