@@ -25,4 +25,32 @@ creating new features by combining or
 transforming existing ones. We saw how
 this can involve mathematical
 combinations like ratios, products,
-differences, logica
+differences, logical groupings, or
+domain specific transformations. The
+constructed features can capture
+complex relationships that are
+otherwise hidden from the model, often
+leading to performance boosts. From
+there we move to feature selection,
+which is a process of identifying which
+features actually contribute to the
+learning task. We covered three major
+categories. Filter methods which
+evaluate each feature individually
+based on statistical test independent
+of the learning algorithm and we used
+Pearson's correlation for linear
+relationships, Spearman's correlation
+for monotonic but nonlinear
+relationships, chi square test for
+categorical target association,
+information theoretic measures like
+mutual information to quantify shared
+information. And Fisher score, which
+measures how well a feature separates
+different classes. These are fast and
+scalable and good for initial screening
+of features. We looked at wrapper
+methods which, unlike filter methods,
+evaluate feature subsets by actually
+training and testing a model. We
