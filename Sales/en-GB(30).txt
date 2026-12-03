@@ -1,0 +1,44 @@
+In this video, we're going to look at
+Spearman's correlation. As the next
+technique of feature selection.
+Spearman's correlation is a rank-based
+measure of association between two
+variables. Unlike Pearson's correlation,
+which measures linear relationships
+between variables, Spearman's
+correlation measures monotonic
+relationships. Monotonic means as one
+variable increases, the other
+consistently increases or decreases,
+but not necessarily in a straight line
+or not necessarily in a linear manner.
+Spearman's correlation ranges from +1
+to -1, +1 for perfect positive
+monotonic relationship, and -1 for
+perfect negative monotonic relationship.
+Zero value for the Spearman's
+correlation indicates no consistent
+trend in the ranks. So how do we use
+Spearman's correlation for feature
+selection? We are including the target
+variable when calculating the
+Spearman's correlation coefficient. It
+is basically the correlation
+coefficient between features and the
+target, and we're asking how strongly
+does this feature move with the target
+in a consistent direction. Features
+with high positive or negative
+Spearman's correlation. With a target
+are considered good candidates. They
+have predictive power even if the
+relationship isn't linear. For example,
+predicting income might have a
+nonlinear but monotonic relationship
+with years of experience. Spearman's
+correlation will capture that even if
+Pearson's correlation is low. So in
+feature selection, we can rank features
+by their absolute spearmin's
+correlation with the target and keep
+features above a certain thresh
