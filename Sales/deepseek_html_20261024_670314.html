@@ -593,4 +593,213 @@
         </div>
         <div class="face back">
           <p class="bk"><i>02 ·</i> Discrete by Design</p>
-          <p>Results arrive coded and numeric — LOINC concept, value, unit, reference range and abnormal flag. That
+          <p>Results arrive coded and numeric — LOINC concept, value, unit, reference range and abnormal flag. That structure makes the lab the most analytically reliable signal at the point of care. It only holds if units and ranges are normalised; otherwise the same analyte is two different variables.</p>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ SOURCE 3 : PACS ============ -->
+    <article class="card c3 s3" tabindex="0" role="button" aria-pressed="false" aria-label="Radiology and PACS — flip for theory">
+      <div class="flip">
+        <div class="face front">
+          <span class="num">03</span>
+          <div class="viz">
+            <svg viewBox="0 0 200 72" role="img" aria-label="Image slices resolve into a structured narrative report">
+              <rect x="4" y="12" width="46" height="46" rx="3" fill="#ECEEF8" stroke="#4B5FA5" stroke-width="1" opacity=".45"/>
+              <rect x="10" y="8" width="46" height="46" rx="3" fill="#ECEEF8" stroke="#4B5FA5" stroke-width="1" opacity=".7"/>
+              <rect x="16" y="4" width="46" height="46" rx="3" fill="#fff" stroke="#4B5FA5" stroke-width="1.4"/>
+              <circle cx="39" cy="27" r="14" fill="none" stroke="#4B5FA5" stroke-width="1" opacity=".4"/>
+              <path d="M39 13v28M25 27h28" stroke="#4B5FA5" stroke-width=".9" opacity=".28"/>
+              <ellipse cx="45" cy="21" rx="6" ry="4" fill="#4B5FA5" opacity=".22" stroke="#4B5FA5" stroke-width=".8" stroke-opacity=".45"/>
+              <path d="M68 27h14" stroke="#4B5FA5" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 3"/>
+              <path d="M86 27l-5-2.6v5.2z" fill="#4B5FA5"/>
+              <rect x="90" y="6" width="104" height="60" rx="3" fill="#fff" stroke="#4B5FA5" stroke-width="1.2"/>
+              <g fill="#D9DFF0">
+                <rect x="98" y="14" width="80" height="3.5" rx="1.75"/>
+                <rect x="98" y="23" width="88" height="3.5" rx="1.75"/>
+                <rect x="98" y="32" width="70" height="3.5" rx="1.75"/>
+                <rect x="98" y="41" width="54" height="3.5" rx="1.75"/>
+              </g>
+              <path d="M98 53c4-4 7 3 11 0s6-3 9 1 6-2 8-1" fill="none" stroke="#4B5FA5" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Radiology / PACS</h3>
+            <div class="chips"><span>DICOM Pixels</span><span>Narrative Reads</span></div>
+          </div>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        </div>
+        <div class="face back">
+          <p class="bk"><i>03 ·</i> Pixels and Prose</p>
+          <p>PACS stores the image as DICOM — large, binary, and not queryable in any meaningful sense. The analytic value sits in the structured report and the narrative read: modality, body part, impression, findings. Those must be parsed or NLP-extracted before they can be counted.</p>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ MERGE (realigned viewBox 1104) ============ -->
+    <div class="merge" aria-hidden="true">
+      <svg viewBox="0 0 1104 80" preserveAspectRatio="none">
+        <path class="base" d="M170 0C170 30 380 34 552 50" stroke="#2F6FB0"/>
+        <path class="base" d="M552 0V50" stroke="#17858A"/>
+        <path class="base" d="M934 0C934 30 724 34 552 50" stroke="#4B5FA5"/>
+        <path class="base" d="M552 50V72" stroke="#B4762B"/>
+
+        <path class="pkt src-a" d="M170 0C170 30 380 34 552 50" pathLength="100"/>
+        <path class="pkt src-b" d="M552 0V50" pathLength="100"/>
+        <path class="pkt src-c" d="M934 0C934 30 724 34 552 50" pathLength="100"/>
+
+        <path class="pkt trunk" d="M552 50V72" pathLength="100"/>
+
+        <circle class="junction-ripple" cx="552" cy="50" r="8"/>
+        <circle class="junction-ring" cx="552" cy="50" r="8"/>
+        <circle class="junction-dot" cx="552" cy="50" r="3"/>
+
+        <path class="head trunk-head" d="M546 72l6 8 6-8z"/>
+      </svg>
+    </div>
+
+    <!-- ============ ETL ============ -->
+    <article class="card c4 wide etl" tabindex="0" role="button" aria-pressed="false" aria-label="Nightly ETL and streaming pipelines — flip for theory">
+      <div class="flip">
+        <div class="face front">
+          <span class="num">04</span>
+          <div class="viz">
+            <svg viewBox="0 0 200 72" role="img" aria-label="Three heterogeneous sources normalised into one schema">
+              <circle cx="14" cy="14" r="7" fill="#EAF1F9" stroke="#2F6FB0" stroke-width="1.3"/>
+              <rect x="7" y="30" width="14" height="14" rx="3" fill="#E5F3F3" stroke="#17858A" stroke-width="1.3"/>
+              <path d="M14 49l7 12H7z" fill="#ECEEF8" stroke="#4B5FA5" stroke-width="1.3" stroke-linejoin="round"/>
+              <g fill="none" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3">
+                <path d="M22 14C40 14 44 28 56 32" stroke="#2F6FB0"/>
+                <path d="M22 37C40 37 46 37 56 37" stroke="#17858A"/>
+                <path d="M22 55C40 55 46 46 56 42" stroke="#4B5FA5"/>
+              </g>
+              <rect x="56" y="18" width="64" height="40" rx="4" fill="#FAF1E4" stroke="#B4762B" stroke-width="1.4"/>
+              <g fill="none" stroke="#B4762B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M66 27c8 0 8 11 14 11"/>
+                <path d="M66 49c8 0 8-11 14-11"/>
+                <path d="M66 38h14"/>
+                <path d="M80 38h12"/>
+              </g>
+              <path d="M94 38l-4-2v4z" fill="#B4762B"/>
+              <path d="M120 38h14" stroke="#B4762B" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M136 38l-4-2v4z" fill="#B4762B"/>
+              <rect x="140" y="26" width="56" height="24" rx="3" fill="#EAF4EE" stroke="#3E8A5F" stroke-width="1.3"/>
+              <path d="M158 27v22M177 27v22" stroke="#3E8A5F" stroke-width="1" opacity=".38"/>
+              <path d="M141 36h54" stroke="#3E8A5F" stroke-width="1" opacity=".28"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Nightly ETL / Streaming Pipelines</h3>
+            <div class="chips"><span>Clarity</span><span>Caboodle</span><span>OMOP CDM</span><span>Batch + Stream</span></div>
+          </div>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        </div>
+        <div class="face back">
+          <p class="bk"><i>04 ·</i> Harmonisation</p>
+          <p>Clarity and Caboodle take the operational dump; OMOP CDM harmonises it to a common vocabulary so that a lab result, a diagnosis and an order become comparable concepts. Batch handles volume and reconciliation, streaming handles latency-sensitive signals. Both must preserve source lineage — if you cannot trace a value back to its origin, the model is not defensible.</p>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ DROP ============ -->
+    <div class="drop" aria-hidden="true">
+      <svg viewBox="0 0 24 36">
+        <path class="base" d="M12 2v21" stroke="#B4762B"/>
+        <path class="pkt drop" d="M12 2v21" pathLength="100"/>
+        <path class="head drop-head" d="M6 23l6 10 6-10z"/>
+      </svg>
+    </div>
+
+    <!-- ============ SINK ============ -->
+    <article class="card dark wide sink" tabindex="0" role="button" aria-pressed="false" aria-label="Downstream analytics and AI models — flip for theory">
+      <div class="flip">
+        <div class="face front">
+          <span class="num">05</span>
+          <div class="viz">
+            <svg viewBox="0 0 200 72" role="img" aria-label="Trend line extending into a forecast">
+              <path d="M16 14v46h176" fill="none" stroke="#9FD3D6" stroke-width="1.1" opacity=".4" stroke-linecap="round"/>
+              <path d="M30 60V34l29-8 22-6 22 4 25-8v44z" fill="#9FD3D6" opacity=".12"/>
+              <path d="M30 34l29-8 22-6 22 4 25-8" fill="none" stroke="#9FD3D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#9FD3D6">
+                <circle cx="30" cy="34" r="2.2"/><circle cx="59" cy="26" r="2.2"/>
+                <circle cx="81" cy="20" r="2.2"/><circle cx="103" cy="24" r="2.2"/>
+                <circle cx="128" cy="16" r="2.2"/>
+              </g>
+              <path d="M128 16l26-5 24-5" fill="none" stroke="#9FD3D6" stroke-width="1.5" stroke-dasharray="4 4" opacity=".75"/>
+              <circle cx="178" cy="6" r="4.5" fill="none" stroke="#9FD3D6" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Downstream Analytics &amp; AI Models</h3>
+            <div class="chips"><span>Cost</span><span>Utilisation</span><span>Outcomes</span><span>Risk</span></div>
+          </div>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        </div>
+        <div class="face back">
+          <p class="bk"><i>05 ·</i> The Sink</p>
+          <p>Only once the three streams share a common key — patient, encounter, timestamp — can cost, outcome and utilisation be joined. Analytics answers what happened; models predict what happens next. Both inherit whatever gaps, delays and coding inconsistencies exist upstream, which is why data quality is an outcome of the pipeline rather than a step in it.</p>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+  </div>
+
+  <footer class="ft">
+    <div class="legend">
+      <span><i style="background:#2F6FB0"></i> EHR stream</span>
+      <span><i style="background:#17858A"></i> Lab stream</span>
+      <span><i style="background:#4B5FA5"></i> Imaging stream</span>
+      <span><i style="background:#B4762B"></i> Harmonised pipeline</span>
+    </div>
+    <div class="note">Straw model · illustrative only</div>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.card').forEach(function (card) {
+    const front = card.querySelector('.face.front');
+
+    function toggle() {
+      const on = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        // reset tilt so it doesn't persist on the invisible front
+        front.style.setProperty('--rx', '0deg');
+        front.style.setProperty('--ry', '0deg');
+      }
+    }
+
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+
+    // Magnetic tilt + specular highlight cursor tracking
+    const TILT_MAX = 2.4;
+    card.addEventListener('mousemove', function (e) {
+      if (card.classList.contains('flipped')) return;
+      const rect = card.getBoundingClientRect();
+      const dx = (e.clientX - rect.left) / rect.width - 0.5;
+      const dy = (e.clientY - rect.top) / rect.height - 0.5;
+      front.style.setProperty('--rx', (-dy * TILT_MAX).toFixed(2) + 'deg');
+      front.style.setProperty('--ry', ( dx * TILT_MAX).toFixed(2) + 'deg');
+      front.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      front.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+    card.addEventListener('mouseleave', function () {
+      front.style.setProperty('--rx', '0deg');
+      front.style.setProperty('--ry', '0deg');
+    });
+  });
+</script>
+</body>
+</html>
