@@ -16,4 +16,17 @@ table Date
 	column Year
 		dataType: int64
 		formatString: 0
-		lineageTag: 45a4a3
+		lineageTag: 45a4a310-d66f-44da-96ec-ceb38ac5ab41
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Month Start' = DATE ( YEAR ( 'Date'[Date] ), MONTH ( 'Date'[Date] ), 1 )
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 0be86946-2055-48d9-9db1-8471a4624452
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\calendar.csv"), [Deli
