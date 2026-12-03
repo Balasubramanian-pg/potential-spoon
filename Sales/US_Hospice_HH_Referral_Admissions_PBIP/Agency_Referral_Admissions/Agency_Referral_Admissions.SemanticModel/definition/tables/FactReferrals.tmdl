@@ -97,4 +97,122 @@ table FactReferrals
 		displayFolder: 02. Funnel & Conversion
 		lineageTag: 27936aed-eb06-4b7f-bf2f-e5f8db0d6e4f
 
-	/// Total referrals that did not convert into a Start-
+	/// Total referrals that did not convert into a Start-of-Care admission.
+	measure 'Non-Admit Count' = CALCULATE(COUNTROWS(FactReferrals), FactReferrals[isAdmitted] = FALSE())
+		formatString: #,##0
+		displayFolder: 03. Leakage & Root Cause
+		lineageTag: 2e71779c-1120-43a5-b0e0-55820b800a9f
+
+	/// Percentage of total referrals lost prior to admission.
+	measure 'Non-Admit Rate %' = DIVIDE([Non-Admit Count], [Total Referrals], 0)
+		formatString: 0.0%
+		displayFolder: 03. Leakage & Root Cause
+		lineageTag: c5376fd0-1958-4957-a568-57779d5107d5
+
+	/// Non-admits driven by addressable operational or auth factors.
+	measure 'Preventable Leakage Count' = CALCULATE([Non-Admit Count], FactReferrals[isPreventableLeakage] = TRUE())
+		formatString: #,##0
+		displayFolder: 03. Leakage & Root Cause
+		lineageTag: 8fb582ca-e0a6-496d-ae92-309bbf0063b9
+
+	/// Estimated episode revenue lost to preventable operational leakage.
+	measure 'Preventable Revenue at Risk' = ```
+				CALCULATE(
+					SUM(FactReferrals[estimatedEpisodeValue]),
+					FactReferrals[isAdmitted] = FALSE(),
+					FactReferrals[isPreventableLeakage] = TRUE()
+				)
+			```
+		formatString: $#,##0
+		displayFolder: 03. Leakage & Root Cause
+		lineageTag: 9f97291a-a430-44bf-a7ea-1d5b5b5b586f
+
+	/// Median calendar days from referral receipt to Start-of-Care visit.
+	measure 'Median Days to SOC' = ```
+				MEDIANX(
+					FILTER(FactReferrals, FactReferrals[isAdmitted] = TRUE()),
+					FactReferrals[daysToSOC]
+				)
+			```
+		formatString: 0.0
+		displayFolder: 04. Speed & Intake SLA
+		lineageTag: f76e6f07-7d95-4552-a774-62f3ac217b70
+
+	/// Share of referrals contacted by intake within 4 hours of receipt.
+	measure '24h Intake Response SLA %' = ```
+				DIVIDE(
+					CALCULATE(COUNTROWS(FactReferrals), FactReferrals[hoursToFirstContact] <= 4),
+					[Total Referrals],
+					0
+				)
+			```
+		formatString: 0.0%
+		displayFolder: 04. Speed & Intake SLA
+		lineageTag: 693b7ad2-677e-4d24-8b96-2c29c480be74
+
+	/// Mean hours spent waiting on payer prior authorization clearance.
+	measure 'Avg Auth Turnaround (Hrs)' = AVERAGE(FactReferrals[authTurnaroundHours])
+		formatString: 0.0
+		displayFolder: 04. Speed & Intake SLA
+		lineageTag: 5a7aa3d1-0286-48ef-94bb-daed5f4bf177
+
+	/// Estimated gross episode value of completed admissions.
+	measure 'Admitted Episode Revenue' = ```
+				CALCULATE(
+					SUM(FactReferrals[estimatedEpisodeValue]),
+					FactReferrals[isAdmitted] = TRUE()
+				)
+			```
+		formatString: $#,##0
+		displayFolder: 05. Financial & Market
+		lineageTag: 3cc52132-2a71-4351-be4b-0d920dabffcc
+
+	/// Distinct referral partners sending at least one referral in period.
+	measure 'Active Referral Accounts' = DISTINCTCOUNT(FactReferrals[referrerId])
+		formatString: #,##0
+		displayFolder: 05. Financial & Market
+		lineageTag: a607d554-f2d6-464a-b6bc-deb1287c5f4d
+
+	/// General Inpatient (GIP) share of total Hospice admissions.
+	measure 'Hospice GIP Mix %' = ```
+				DIVIDE(
+					CALCULATE([Total Admissions], FactReferrals[levelOfCare] = "Hospice GIP"),
+					CALCULATE([Total Admissions], FactReferrals[serviceLine] = "Hospice"),
+					0
+				)
+			```
+		formatString: 0.0%
+		displayFolder: 05. Financial & Market
+		lineageTag: b0e8aadf-6164-49e9-ba8f-284f07e9f521
+
+	column referralId
+		dataType: string
+		isKey
+		lineageTag: 00692eaa-becf-4267-92e7-1ff5771dfc25
+		summarizeBy: none
+		sourceColumn: referralId
+
+	column referralDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 10987522-d7e7-4222-b6dc-64f77e115d1b
+		summarizeBy: none
+		sourceColumn: referralDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column socDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5311740d-ee25-4b53-b20a-cdac2e855be8
+		summarizeBy: none
+		sourceColumn: socDate
+
+		variation Variation
+			isDefault
+			relationship: 8f82132f-a59b-49da-82ab-0fd802940e8f
+			defaultHierarchy: LocalDateTable_e0f17c67-3dbd-4d4a-8747-aeda0a8d145b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column br
