@@ -99,4 +99,122 @@ Source: https://www.youtube.com/watch?v=JnZeVcS__Bw
 
 **[2:15]** these two names first name and last name
 
-**[2:17]** John space do so we are going to sp
+**[2:17]** John space do so we are going to split
+
+**[2:19]** it based on a
+
+**[2:22]** space now comma we are going to write it
+
+**[2:25]** as
+
+**[2:26]** one now this we are going to give it as
+
+**[2:30]** as a LS called
+
+**[2:32]** first underscore
+
+**[2:34]** name comma now for the next
+
+**[2:38]** part let's copy this now paste it now
+
+**[2:43]** here instead of one we going to write it
+
+**[2:45]** as two and this will be as last
+
+**[2:53]** name from the person St
+
+**[2:58]** persons now let's let's run this
+
+**[3:04]** query so if we look into the output
+
+**[3:06]** table we got it full name first name and
+
+**[3:08]** last name now John do we are getting
+
+**[3:11]** John do Emma Watson Emma Watson but for
+
+**[3:16]** Emma Rose Patrick we are getting Emma
+
+**[3:19]** Rose so what's happening is in this part
+
+**[3:23]** split part full name space one as first
+
+**[3:27]** name it extracts the first part of the
+
+**[3:31]** full name now here here it extracts the
+
+**[3:36]** second part of the full
+
+**[3:38]** name that's why from Emily Rose Patrick
+
+**[3:41]** we're getting Rose now if we write it as
+
+**[3:44]** three then run
+
+**[3:48]** it see for Emily Rose Patrick they're
+
+**[3:50]** getting the third part Patrick but as
+
+**[3:53]** joho and all other names doesn't have a
+
+**[3:56]** third part we're not getting the third
+
+**[3:58]** part here
+
+**[4:00]** so what we can do is let's remove this
+
+**[4:03]** so there is one more method we can use
+
+**[4:07]** here what we can do is along with split
+
+**[4:11]** part we need to use array length and
+
+**[4:15]** string to array methods so how we can
+
+**[4:18]** write it is okay let's split full name
+
+**[4:26]** comma this space will be there
+
+**[4:30]** after that we need to write array
+
+**[4:32]** underscore
+
+**[4:34]** length in the
+
+**[4:36]** bracket we need to write string
+
+**[4:41]** underscore
+
+**[4:42]** 2core
+
+**[4:45]** array in the bracket we'll have full
+
+**[4:48]** name column full
+
+**[4:52]** name
+
+**[4:53]** comma
+
+**[4:55]** space after this we need to write it as
+
+**[4:58]** one
+
+**[4:59]** now let's run this
+
+**[5:03]** query okay so JN do JN do J is first
+
+**[5:07]** name do for Emily R Patrick Emily then
+
+**[5:11]** Patrick is the last name this is how we
+
+**[5:13]** can get the first name and last name
+
+**[5:15]** excluding the middle name from here so
+
+**[5:18]** how it's working is this string to array
+
+**[5:20]** full name comma space what it does it it
+
+**[5:24]** converts the full into an array of
+
+**[5:27]** words okay now we are ch
