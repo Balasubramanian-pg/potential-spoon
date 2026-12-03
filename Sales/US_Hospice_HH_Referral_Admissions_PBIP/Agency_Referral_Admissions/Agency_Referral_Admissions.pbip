@@ -5,4 +5,9 @@
       "report": {
         "path": "Agency_Referral_Admissions.Report"
       }
-  
+    }
+  ],
+  "settings": {
+    "enableAutoRecovery": true
+  }
+}
