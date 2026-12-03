@@ -79,3 +79,74 @@ def check_disk_space(path: Path, required_mb: float) -> bool:
 
 def get_presentation_info(source: Path) -> Tuple[int, float]:
     """Extract slide count and file size without full processing."""
+    source_size_mb = source.stat().st_size / (1024 * 1024)
+    prs = Presentation(source)
+    slide_count = len(prs.slides)
+    return slide_count, source_size_mb
+
+def split_single_presentation(source: Path, stats: BatchStats) -> bool:
+    """Process a single presentation file with isolated error handling."""
+    temp_dir = None
+    try:
+        slide_count, source_size_mb = get_presentation_info(source)
+        
+        if slide_count == 0:
+            stats.record_skip(source.name, "Empty presentation (0 slides)")
+            return True
+
+        estimated_space_mb = source_size_mb * slide_count
+        target_dir = source.parent / sanitize_folder_name(source.stem)
+
+        # Check for naming collision
+        if target_dir.exists() and target_dir != source.parent:
+            logger.warning(f"Target directory exists, will overwrite: {target_dir}")
+
+        # Create target directory
+        target_dir.mkdir(parents=True, exist_ok=True)
+
+        # Create temp directory for atomic writes
+        temp_dir = tempfile.mkdtemp(prefix=f"pptx_split_{source.stem}_")
+
+        for i in range(slide_count):
+            temp_file = Path(temp_dir) / f"temp_{i}.pptx"
+            output_file = target_dir / f"slide_{i+1:03d}.pptx"
+
+            # Clone source to temp
+            shutil.copy2(source, temp_file)
+
+            # Open temp, delete all slides except target
+            prs = Presentation(temp_file)
+            for slide_idx in range(len(prs.slides) - 1, -1, -1):
+                if slide_idx != i:
+                    rId = prs.slides._sldIdLst[slide_idx].rId
+                    prs.part.drop_rel(rId)
+                    del prs.slides._sldIdLst[slide_idx]
+
+            prs.save(str(output_file))
+
+        logger.info(f"Processed {source.name}: {slide_count} slides -> {target_dir}")
+        stats.record_success(source.name, slide_count)
+        return True
+
+    except Exception as e:
+        stats.record_failure(source.name, str(e))
+        return False
+
+    finally:
+        # Guarantee temp directory cleanup
+        if temp_dir and os.path.exists(temp_dir):
+            try:
+                shutil.rmtree(temp_dir)
+            except Exception as cleanup_err:
+                logger.warning(f"Temp cleanup failed for {source.name}: {cleanup_err}")
+
+def scan_directory(source_dir: Path) -> List[Path]:
+    """Scan directory for valid presentation files."""
+    valid_extensions = {'.pptx', '.pptm'}
+    files = []
+
+    for item in source_dir.iterdir():
+        if item.is_file():
+            if item.suffix.lower() in valid_extensions:
+                # Skip hidden files and editor backups
+                if item.name.startswith('.') or ite
