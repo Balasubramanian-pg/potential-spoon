@@ -81,4 +81,44 @@ also hockey. If you look at what is
 happening on the 7th row of the 7th
 document, but if you choose a different
 document, it's likely that we get a
-differ
+different classification and the model
+prediction may turn out to be incorrect.
+What are the top 10 PFIDF words? These
+are the top 10 words. These are the,
+this is hockey, so naturally, they'll
+be related to hockey that you'll find,
+but which is more relevant in the
+document. Team has a high TFIDF score,
+hockey has a high TFIDF score, and so
+on, right? This visualisation that
+helps us to see what is the FIDF score
+or the important score of each word for
+the top 10 words in the selected
+document.
+To summarise what we've done in this
+example is initially we started with
+raw text, which is messy content, a lot
+of noise, punctuations, stop words, etc.
+Then we cleaned the text, which we, in
+which we lowercased, uh, the text, the
+words, stop, removed the stop words,
+remove punctuations, and only relevant
+tokens were kept. Then we apply TFIDF
+vectorization, where the document was
+converted into a 300 length vector of
+word importance scores. And then we
+trained a logistic regression
+classifier on it, which is to classify
+the document into one of 20 topics or
+labels. And then we printed the top 10
+IDF words, which helps us to understand
+what the model focused on when deciding
+the category, when the hockey document
+was getting classified, what are the
+words that the model focused on when it
+was deciding that this document
+actually belongs to the hockey class.
+And then we printed the actual label
+versus the predicted label, and we saw
+for that particular document, the
+prediction turned out to be correct.
