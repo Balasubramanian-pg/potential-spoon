@@ -9,4 +9,15 @@ What should the handbook help the reader understand or do?
 Who will use it? What do they already know?
 
 ## Source material
-List sup
+List supplied Markdown, PDFs, code repositories, notes, links, or existing documentation.
+
+## Scope
+What topics must be included? What is explicitly out of scope?
+
+## Output
+Preferred source format:
+Preferred final format:
+Page size / orientation, if known:
+
+## Visual direction
+Reference publications or scr
