@@ -33,4 +33,30 @@ def extract_and_stage_hospice_records():
         print(f"MinIO upload skipped (local fallback active): {e}")
 
 def extract_and_stage_fda_events():
-    from include.scripts.api_fetcher import fetch_openfda_adver
+    from include.scripts.api_fetcher import fetch_openfda_adverse_events
+    df = fetch_openfda_adverse_events(limit=100)
+    os.makedirs('include/data', exist_ok=True)
+    df.to_parquet('include/data/staged_fda_events.parquet', index=False)
+    print(f"openFDA adverse events staged: {len(df)} records.")
+
+def extract_and_stage_fda_recalls():
+    from include.scripts.api_fetcher import fetch_openfda_recalls
+    df = fetch_openfda_recalls(limit=50)
+    os.makedirs('include/data', exist_ok=True)
+    df.to_parquet('include/data/staged_fda_recalls.parquet', index=False)
+    print(f"openFDA recalls staged: {len(df)} records.")
+
+def extract_and_stage_cdc_indicators():
+    from include.scripts.api_fetcher import fetch_cdc_chronic_disease_indicators
+    df = fetch_cdc_chronic_disease_indicators(limit=100)
+    os.makedirs('include/data', exist_ok=True)
+    df.to_parquet('include/data/staged_cdc_chronic.parquet', index=False)
+    print(f"CDC chronic disease indicators staged: {len(df)} records.")
+
+def extract_and_stage_surveillance():
+    from include.scripts.api_fetcher import fetch_disease_surveillance_data
+    df = fetch_disease_surveillance_data()
+    os.makedirs('include/data', exist_ok=True)
+    staged_path = 'include/data/staged_surveillance.parquet'
+    df.to_parquet(staged_path, index=False)
+    print(f"Fetched public health survei
