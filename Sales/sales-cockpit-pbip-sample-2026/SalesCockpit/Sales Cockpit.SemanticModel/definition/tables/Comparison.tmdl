@@ -1,0 +1,5 @@
+/// Disconnected - switch for the comparison base. No relationship. The selection drives deviation, target achievement and every title on the page.
+table Comparison
+	lineageTag: a646b6cd-0326-40be-834a-56e4d4e9680b
+
+	/// Plan or Prior year.
