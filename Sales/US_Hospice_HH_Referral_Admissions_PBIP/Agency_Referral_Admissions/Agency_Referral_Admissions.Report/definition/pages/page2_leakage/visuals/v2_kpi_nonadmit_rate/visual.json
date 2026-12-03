@@ -20,4 +20,29 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRefe
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Non-Admit Rate %"
+                }
+              },
+              "queryRef": "FactReferrals.Non-Admit Rate %",
+              "nativeQueryRef": "Non-Admit Rate %",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            
