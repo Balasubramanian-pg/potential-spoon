@@ -1,0 +1,4 @@
+branchId,branchName,city,state,region,monthlyAdmitTarget,clinicalCapacityPct,nursingFte
+BR-TX1,Houston Metro Care,Houston,TX,Texas Gulf,22,86,38
+BR-TX2,Austin Hill Country,Austin,TX,Texas Gulf,15,81,26
+BR-SE1,Atlanta 
