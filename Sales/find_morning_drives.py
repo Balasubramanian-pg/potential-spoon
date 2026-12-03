@@ -26,4 +26,18 @@ with DDGS() as ddgs:
                 href = r.get("href", "")
                 match = POST_REGEX.search(href)
                 if match:
-                    clean_url = match.gro
+                    clean_url = match.group(0)
+                    if clean_url not in found_urls:
+                        found_urls.add(clean_url)
+                        print(f"  [+] {clean_url} | {r.get('title', '')[:60]}")
+        except Exception as e:
+            print(f"  [!] Error: {e}")
+
+        time.sleep(2)
+
+output_file = "morning_drives_2015.txt"
+with open(output_file, "w", encoding="utf-8") as f:
+    for url in sorted(found_urls):
+        f.write(url + "\n")
+
+print(f"\nSaved {len(found_urls)} candidate URLs to {output_file}.")
