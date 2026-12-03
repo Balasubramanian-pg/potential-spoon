@@ -20,4 +20,29 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactReferral
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Median Days to SOC"
+                }
+              },
+              "queryRef": "FactReferrals.Median Days to SOC",
+              "nativeQueryRef": "Median Days to SOC",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+         
