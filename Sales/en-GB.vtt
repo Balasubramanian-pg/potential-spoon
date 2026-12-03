@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:10.270 --> 00:00:15.170
+In this video, we will look at two
+techniques for corner detection, which
+
+2
+00:00:15.170 --> 00:00:20.409
+is Harris corner detection and
+Shitomasi corner detection. Corners are
+
+3
+00:00:20.409 --> 00:00:24.450
+distinctive points in an image where
+edges intersect, so there will be
+
+4
+00:00:24.450 --> 00:00:28.709
+significant intensity variations at
+these corners in multiple directions.
+
+5
+00:00:29.010 --> 00:00:32.990
+For example, if there's a change in
+colour in both the X and Y directions,
+
+6
+00:00:33.290 --> 00:00:38.009
+it's assumed to be a corner. If the
+change in colour is only in X or Y
+
+7
+00:00:38.009 --> 00:00:42.849
+direction, it's an edge. So a corner is
+a two dimensional variation and an edge
+
+8
+00:00:42.849 --> 00:00:47.479
+is a one dimensional variation. First,
+let's explore Harris corner detection,
+
+9
+00:00:47.750 --> 00:00:52.840
+a classic technique in computer vision
+for finding corners in images. Corners
+
+10
+00:00:52.840 --> 00:00:56.979
+are important features because they
+often represent areas of high
+
+11
+00:00:56.979 --> 00:01:00.360
+information like the intersection of
+edges, and they're useful for tasks
+
+12
+00:01:00.360 --> 00:01:03.959
+such as object tracking, 3D
+reconstruction, and image stitching.
+
+13
+00:01:04.638 --> 00:01:09.478
+The Harris corner detector works by
+analysing how much the image changes
+
+14
+00:01:09.478 --> 00:01:13.558
+when we shift a small window in
+different directions. The entire image
+
+15
+00:01:13.558 --> 00:01:18.278
+is divided into several equal sized
+windows. The algorithm determines which
+
+16
+00:01:18.278 --> 00:01:22.999
+windows produce big difference in
+intensities when moved in both X and Y
+
+17
+00:01:22.999 --> 00:01:27.679
+directions, and this difference in
+intensities are scored. If shifting in
+
+18
+00:01:27.679 --> 00:01:32.418
+any direction results in a big change,
+that window likely contains a corner.
+
+19
+00:01:33.129 --> 00:01:38.220
+If the change is large in only one
+direction, it's probably an edge. If
+
+20
+00:01:38.220 --> 00:01:42.660
+the change is small in all directions,
+it's a flat region. The method
+
+21
+00:01:42.660 --> 00:01:46.919
+mathematically measures this change
+using what is called a structure tensor
+
+22
+00:01:47.099 --> 00:01:48.860
+or autocorrelation matrix.
+
+23
+00:01:49.900 --> 00:01:53.459
+So steps, there are 5 steps that Harris
+corner detection generally involves.
+
+24
+00:01:53.699 --> 00:01:57.699
+The first one is a gradient calculation
+that computes the image gradients in
+
+25
+00:01:57.699 --> 00:02:02.459
+the X and Y directions to capture
+intensity changes. The second one is a
+
+26
+00:02:02.459 --> 00:02:07.339
+structure tensor computation, which is
+to build a matrix summarising gradient
+
+27
+00:02:07.339 --> 00:02:11.619
+products in a local window. The third
+step is corner response calculation,
+
+28
+00:02:11.899 --> 00:02:16.940
+which is to use a mathematical formula
+to get what is called a corner score
+
+29
+00:02:16.940 --> 00:02:22.300
+for each pixel. The 4th step is
+thresholding where we keep only points
+
+30
+00:02:22.300 --> 00:02:27.139
+with a response above a certain value,
+and the 5th 1 is non-maximum
+
+31
+00:02:27.139 --> 00:02:31.720
+suppression, which is finding local
+maxima to get well-defined corners.
+
+32
+00:02:32.139 --> 00:02:35.240
+Let's look at a piece of code that
+demonstrates Harris corner detection.
+
+33
+00:02:36.529 --> 00:02:41.169
+We are defining this function as a
+custom function, detect Harris corners
+
+34
+00:02:41.169 --> 00:02:44.550
+by which takes an image as a parameter.
+
+35
+00:02:45.570 --> 00:02:51.419
+Right, the first thing we do is to
+convert the image into a floor 32,
+
+36
+00:02:51.789 --> 00:02:57.660
+because that's what is
