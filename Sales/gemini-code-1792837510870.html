@@ -427,4 +427,243 @@
             "slide_type": "content",
             "module": "MODULE 11: INDUSTRY TRENDS",
             "topic": "Serverless & Containers",
-            "title": "Serverless computing and Ku
+            "title": "Serverless computing and Kubernetes containerization drive modern cloud development velocity.",
+            "visible_content": [
+              "Serverless (Lambda/Functions): Event-driven execution where providers handle scaling and users pay per millisecond.",
+              "Kubernetes & Containers: Industry-standard orchestration providing self-healing resilience and cross-environment consistency."
+            ],
+            "instructor_notes": "Serverless Analogy: Like a professional chef who appears instantly when hungry, cooks the dish, and disappears immediately, charging only for the food consumed.",
+            "citations": ["Current Industry Trends in Cloud Adoption Transcript.pdf"]
+          },
+          {
+            "slide_number": 28,
+            "slide_type": "content",
+            "module": "MODULE 11: INDUSTRY TRENDS",
+            "topic": "Edge & Sustainability",
+            "title": "Edge computing and green cloud sustainability represent the next frontier of enterprise architecture.",
+            "visible_content": [
+              "Edge Computing: Processing real-time telemetry near devices (autonomous cars, smart factories) to reduce latency.",
+              "Green Cloud: Maximizing energy efficiency and reducing enterprise carbon footprints through hyperscale data center optimization."
+            ],
+            "instructor_notes": "Trend Convergence: Edge computing reduces latency for real-time AI while green cloud addresses corporate environmental governance mandates.",
+            "citations": ["Current Industry Trends in Cloud Adoption Transcript.pdf"]
+          },
+          {
+            "slide_number": 29,
+            "slide_type": "separator",
+            "module": "MODULE 12: CERTIFICATIONS",
+            "topic": "Module Introduction",
+            "title": "Module 12: Cloud Certification Paths",
+            "subtitle": "Navigating structured learning paths across AWS, Azure, and Google Cloud.",
+            "visible_content": [
+              "Structuring professional development from foundational tiers to expert levels.",
+              "Aligning certifications with real-world engineering roles and career growth."
+            ],
+            "instructor_notes": "Module Focus: Introduces certification frameworks across major hyperscalers, complementing academic foundations with structured professional validation.",
+            "citations": ["AWS Certifications Path Overview .pdf"]
+          },
+          {
+            "slide_number": 30,
+            "slide_type": "content",
+            "module": "MODULE 12: CERTIFICATIONS",
+            "topic": "AWS Tiers",
+            "title": "AWS certifications are structured into four progressive levels mapping depth and responsibility.",
+            "visible_content": [
+              "Foundation & Associate: Cloud Practitioner up to Solutions Architect, Developer, Data & ML Engineering.",
+              "Professional & Specialty: Advanced system architecture, DevOps CI/CD automation, security, and machine learning expertise."
+            ],
+            "instructor_notes": "Pedagogical Guidance: Certifications are structured learning paths, not just exams to clear. They reinforce understanding and prepare students for meaningful work in cloud technology.",
+            "citations": ["AWS Certifications Path Overview .pdf"]
+          },
+          {
+            "slide_number": 31,
+            "slide_type": "content",
+            "module": "MODULE 12: CERTIFICATIONS",
+            "topic": "Azure & GCP Paths",
+            "title": "Azure and Google Cloud offer role-based certification pathways tailored to industry demands.",
+            "visible_content": [
+              "Azure Path: Progresses from Fundamentals through role-based Associate tiers to Expert Solutions Architect and DevOps.",
+              "Google Cloud Path: Spans Cloud Digital Leader to Associate Cloud Engineer and Professional Cloud Architect/Data Engineer."
+            ],
+            "instructor_notes": "Core Objective: The ultimate goal is not collecting badges, but understanding cloud concepts deeply and applying them to personal projects and real-world problems.",
+            "citations": ["Azure and GCP certification paths .pdf"]
+          },
+          {
+            "slide_number": 32,
+            "slide_type": "separator",
+            "module": "MODULE 13: CAREER ROLES",
+            "topic": "Module Introduction",
+            "title": "Module 13: Cloud Career Roles & Progression",
+            "subtitle": "Translating cloud education into real-world technical careers and organizational responsibilities.",
+            "visible_content": [
+              "Decomposing core cloud career tracks: Cloud Engineer, DevOps Engineer, and Cloud Architect.",
+              "Understanding day-to-day engineering responsibilities and collaborative team dynamics."
+            ],
+            "instructor_notes": "Module Focus: Bridges technical skills to job market realities, clarifying what different cloud professionals actually do day-to-day.",
+            "citations": ["Cloud Career Roles .pdf"]
+          },
+          {
+            "slide_number": 33,
+            "slide_type": "content",
+            "module": "MODULE 13: CAREER ROLES",
+            "topic": "Engineering Tracks",
+            "title": "Cloud engineers build underlying infrastructure while DevOps engineers automate deployment pipelines.",
+            "visible_content": [
+              "Cloud Engineer: Focuses on VMs, storage, networking, and security (City utilities engineer analogy).",
+              "DevOps Engineer: Focuses on CI/CD automation, container management, and system reliability (Automated factory builder analogy)."
+            ],
+            "instructor_notes": "Role Synergy: Cloud engineers ensure the foundational city utilities exist and function properly; DevOps engineers build automated factories inside the city for speed and consistency.",
+            "citations": ["Cloud Career Roles .pdf"]
+          },
+          {
+            "slide_number": 34,
+            "slide_type": "content",
+            "module": "MODULE 13: CAREER ROLES",
+            "topic": "Architecture & Growth",
+            "title": "Cloud architects design overall system behavior, guiding multi-disciplinary engineering collaboration.",
+            "visible_content": [
+              "Cloud Architect: Designs system scalability, security, and reliability under load (Urban planner analogy).",
+              "Career Progression: Professionals typically grow from building systems to automation/reliability, and eventually to architecture design."
+            ],
+            "instructor_notes": "Professional Growth: Architects focus on how the entire system behaves over time rather than individual servers. Understanding these roles provides clear career direction.",
+            "citations": ["Cloud Career Roles .pdf"]
+          },
+          {
+            "slide_number": 35,
+            "slide_type": "separator",
+            "module": "COURSE CONCLUSION",
+            "topic": "Summary & Q&A",
+            "title": "Course Review and Discussion",
+            "subtitle": "Final synthesis of cloud architecture principles, evaluation criteria, certifications, and open floor inquiry.",
+            "visible_content": [
+              "Comprehensive review of core concepts from history to career roles.",
+              "Open floor for architectural design questions and professional strategy review."
+            ],
+            "instructor_notes": "Session Wrap-up: Summarize that cloud computing bridges technical execution with strategic business decisions and career growth. Open the floor for final student inquiries.",
+            "citations": ["Module Summary Transcript.pdf"]
+          }
+        ];
+
+        function generatePPTX() {
+            const statusEl = document.getElementById("status");
+            statusEl.innerText = "Compiling 35-slide presentation with dual-pane layout...";
+
+            let pptx = new PptxGenJS();
+            // 16:9 Widescreen layout
+            pptx.defineLayout({ name: 'CUSTOM_16_9', width: 13.333, height: 7.5 });
+            pptx.layout = 'CUSTOM_16_9';
+
+            const BG_BLUE = "002B49";
+            const BG_WHITE = "FFFFFF";
+            const TEXT_DARK = "1A1A1A";
+            const TEXT_WHITE = "FFFFFF";
+            const LINE_COLOR = "DAE0E9";
+            const ACCENT_MAROON = "800020";
+            const FONT_FAMILY = "Avenir Next Cyr";
+
+            slidesData.forEach((data, index) => {
+                let slide = pptx.addSlide();
+
+                if (data.slide_type === "separator") {
+                    // Separator Slide: Dark Blue Canvas (Left 9.8 inches) + White Instructor Notes Panel (Right 3.5 inches)
+                    slide.background = { color: BG_BLUE };
+
+                    // Left Canvas Content
+                    slide.addText(data.title, {
+                        x: 1.0, y: 2.2, w: 8.0, h: 1.5,
+                        fontFace: FONT_FAMILY, fontSize: 32, bold: true, color: TEXT_WHITE,
+                        wrap: true
+                    });
+
+                    slide.addText(data.subtitle, {
+                        x: 1.0, y: 3.8, w: 8.0, h: 1.5,
+                        fontFace: FONT_FAMILY, fontSize: 18, color: "C8D7EB",
+                        wrap: true
+                    });
+
+                } else {
+                    // Content Slide: White Canvas (Left 9.8 inches) + White Instructor Notes Panel (Right 3.5 inches)
+                    slide.background = { color: BG_WHITE };
+
+                    // Action Title
+                    slide.addText(data.title, {
+                        x: 0.8, y: 0.8, w: 8.4, h: 1.4,
+                        fontFace: FONT_FAMILY, fontSize: 24, bold: true, color: TEXT_DARK,
+                        wrap: true
+                    });
+
+                    // Visible Bullets Content
+                    let bulletTexts = data.visible_content.map(text => ({
+                        text: text,
+                        options: {
+                            fontFace: FONT_FAMILY, fontSize: 15, color: TEXT_DARK,
+                            paraSpaceAfter: 12, bullet: { code: "25AA" }
+                        }
+                    }));
+
+                    slide.addText(bulletTexts, {
+                        x: 0.8, y: 2.4, w: 8.4, h: 3.8,
+                        wrap: true
+                    });
+
+                    // Footer Line
+                    slide.addShape(pptx.shapes.RECTANGLE, {
+                        x: 0.8, y: 6.5, w: 8.4, h: 0.02,
+                        fill: { color: LINE_COLOR }, line: { color: LINE_COLOR }
+                    });
+
+                    // Footer Text
+                    let topicStr = data.topic ? data.topic.toUpperCase() : "GENERAL";
+                    let footerText = `SLIDE ${index + 1} | ${data.module} | ${topicStr}`;
+                    slide.addText(footerText, {
+                        x: 0.8, y: 6.6, w: 8.4, h: 0.4,
+                        fontFace: FONT_FAMILY, fontSize: 9, color: "787D87"
+                    });
+                }
+
+                // --- PHYSICAL RIGHT-HAND INSTRUCTOR NOTES PANEL (On Every Slide) ---
+                const panelX = 9.8;
+                // White background panel for notes
+                slide.addShape(pptx.shapes.RECTANGLE, {
+                    x: panelX, y: 0, w: 3.533, h: 7.5,
+                    fill: { color: "FAFAFA" }, line: { color: LINE_COLOR, width: 1 }
+                });
+
+                // Instructor Notes Header
+                slide.addText("INSTRUCTOR NOTES", {
+                    x: panelX + 0.3, y: 0.6, w: 2.933, h: 0.3,
+                    fontFace: FONT_FAMILY, fontSize: 11, bold: true, color: ACCENT_MAROON
+                });
+
+                // Maroon Underline
+                slide.addShape(pptx.shapes.RECTANGLE, {
+                    x: panelX + 0.3, y: 0.95, w: 2.933, h: 0.02,
+                    fill: { color: ACCENT_MAROON }, line: { color: ACCENT_MAROON }
+                });
+
+                // Instructor Notes Body
+                slide.addText(data.instructor_notes, {
+                    x: panelX + 0.3, y: 1.2, w: 2.933, h: 5.0,
+                    fontFace: FONT_FAMILY, fontSize: 11, color: "4A4A4A", wrap: true, lineSpacing: 16
+                });
+
+                // Citation / Reference at bottom of notes panel
+                if (data.citations && data.citations.length > 0) {
+                    slide.addText(`Ref: ${data.citations[0]}`, {
+                        x: panelX + 0.3, y: 6.8, w: 2.933, h: 0.4,
+                        fontFace: FONT_FAMILY, fontSize: 9, color: "888888"
+                    });
+                }
+            });
+
+            pptx.writeFile({ fileName: "Cloud_Computing_Master_Deck_35.pptx" })
+                .then(() => {
+                    statusEl.innerText = "Success! Your PowerPoint deck has been downloaded.";
+                })
+                .catch(err => {
+                    statusEl.innerText = "Error generating presentation: " + err;
+                });
+        }
+    </script>
+</body>
+</html>
