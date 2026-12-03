@@ -81,4 +81,89 @@ patterns or conditional effects that a
 single feature cannot explain on its
 own. It's especially useful when we
 suspect that relationships between
-variables aren't strictl
+variables aren't strictly additive,
+which is often the case in real world
+data sets. So with Feature engineering
+set to interactions, we are telling
+feature is go ahead and explore
+meaningful combinations of features
+that might improve model accuracy. The
+next. Argument category encoders, we
+are setting it to ordinal. This
+particular parameter controls how
+categorical variables are handled. When
+we set the value to ordinal, Future Wiz
+uses ordinary encoding, which means
+that it converts each category into an
+integer label. Recall we looked at one
+hot encoding earlier in some examples,
+but here it's ordinary encoding. So
+what it does is if we have, say, 3
+values low, medium, high. Low is set to
+0, medium is set to 1, and high is set
+to 2.
+So this method is fast and memory
+efficient. It works well with
+tree-based models and a good default
+for many problems, especially when one
+hot encoding would explode the number
+of features. So with that, we are
+calling the feature wiz API, and then
+we are printing the final selected
+features and displaying the top rows of
+the selected features. So what does the
+output look like? This is a selected
+top features by Feature wiz.
+These are the ones that are selected,
+and this is the
+1st 5 rows of the data set showing only
+the selected features that are selected
+by feature risk, but we saw earlier, by
+the time we got to this particular
+result, we saw a lot of print
+statements have been there. What are
+these are the logs that are printed by
+Feature Wisk because we've set verbos
+as two, so it gives rich details while
+it's running the algorithm, right? One
+thing to see here is a term called Sulo.
+What is the Sulo? Sulo stands for
+select uncorrelated lowest variance.
+It's a smart filtering step built right
+into feature wis, and there's a
+sequence of steps which Sulo uses to
+function. First one is it calculates
+correlations between all the features,
+so it looks for pairs of features that
+are highly correlated. That means which
+carry similar information. Then it
+removes one feature from each
+correlated pair, but it doesn't do this
+randomly. Instead, it chooses the
+feature with a lower correlation to the
+target variable to be removed, and then
+finally, it keeps only the most
+informative, least redundant features.
+This results in a set of features that
+are not strongly correlated with each
+other but are still useful for
+predicting the target. This step is
+especially useful for wide data sets
+with many overlapping variables like
+those that you may find in finance,
+marketing, or IoT data.
+So love is important because without it,
+our dataset might contain dozens of
+features that are just slightly
+different versions of each other. So
+that kind of redundancy can introduce
+overfitting risk, slows down model
+training, and make interpretation
+harder. And by applying the Sulo method,
+Feature Wiz ensures that we are feeding
+our model the most compact and high
+signal feature set with no extra noise.
+So to summarise, Sulov is the
+intelligent philtre that cleans up our
+feature space before deeper
+model-drive
