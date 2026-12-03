@@ -1,0 +1,87 @@
+One technique that we do in time series
+data is to extract seasonality
+information. When we model time series
+data, we often want our model to
+capture patterns that repeat over time.
+This is what we call seasonality or
+calendar effects. Calendar-based
+features like day, weekday, month, and
+week number help us do exactly that.
+Each of these features is important.
+Day of the month. If you consider day
+of the month, retail sales may rise at
+month end due to salary payouts. By
+including day as a feature, the model
+can learn these recurring monthly
+behaviours. What is the significance of
+weekdays? Traffic volumes can drop on
+Sundays. Adding the weekday as a
+feature helps the model learn these
+weekly cycles automatically. Similarly,
+month retail demand surges in December
+for holidays, including month as a
+feature. Lets the model account for
+broad repeating annual trends. The
+calendar week number splits the year
+into numbered weeks. This is useful for
+activities that focus on weekly
+planning or targets like sales cycles
+may be analysed on a weekly basis.
+Having week number enables the model to
+recognise weekly planning or reporting
+cycles which might differ from monthly
+or daily patterns. So these time-based
+features make. Hidden calendar patterns
+explicit. Without them, a model would
+just see dates or time stamps as raw
+numbers, missing important repeating
+cycles. By extracting day, weekday,
+month, week number, and such features,
+we help the model understand when
+things happened and not just what
+happens. Let's look at a demonstration
+of how to extract time-based features.
+In this example, we are using simple
+synthetic data set. What we're doing is
+generating a date range of 100
+consecutive days, and frequency D means
+daily data points. And for each of
+these days, we are. Rating some
+synthetic value, which could be a
+random uh value, it could be mimicking
+time series behaviour for stock prices
+or temperature fat patterns. We're
+starting with 50 as the base level and
+then we are adding a random number. So
+that's and and then doing a cumulative
+sum. These are the values for each uh
+date that we generated earlier, and so
+this is our data set looking like syn
+data set looking like the first five
+rows. Now from this, let's try to
+extract some time-based features. It's
+set df.index.day. Right, so this is
+stored in this variable called DF and
+DF.index.day extracts the day of the
+month from the daytime index.
+DF.index.weekday extracts the weekday
+from the daytime index.
+Right, so Monday is set to 0, and
+Sunday is set to 6. DF.index.month
+extracts the month from the daytime
+index, and with that we can capture
+monthly seasonal effects, uh, business
+cycle patterns, etc. This particular
+line here, that's the one that helps us
+extract the ISO calendar week number 1
+to 52, and we're also creating a binary
+feature to say whether a particular day
+is a weekday or not. So this is the
+logic that helps us do that. A weekday,
+if it is 5 or 6, it's that is a week
+weekend. If it is not in 5 or 6, then
+it's a weekday, Monday through Friday,
+right? Now, we've extracted uh. We've
+extracted five time-based features from
+this, and this is what it looks like,
+day,
