@@ -13,4 +13,19 @@ categorical, and we can directly apply
 techniques like normalisation, binning,
 or encoding, but text is messy. It's
 unstructured, highly variable, and
-context dependen
+context dependent. Words carry meaning,
+tone, and relationships, but none of
+this is obvious to a machine. Raw text
+in its original form cannot be
+processed directly by most algorithms.
+That's where feature engineering comes
+in. We need to convert text into a form
+that models can understand, typically
+numeric vectors, while preserving as
+much meaning as possible, and that's
+not a trivial task. Let's take an
+example. The sentences I love this
+movie and this movie is great are very
+similar in meaning. But a computer does
+not know that unless we represent them
+in a
