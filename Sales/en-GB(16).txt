@@ -164,4 +164,88 @@ been generated, right? and this is how
 the top five customers feature metrics
 uh looks like credit usage has
 duplicate credit usage some values,
-credit usage mea
+credit usage means absolute change. So
+many features have been generated, it
+looks quite powerful, but the catch is
+that not all of them may be useful.
+Some of them may be redundant. Some of
+them may be irrelevant to the target
+we're trying to predict, or some of
+them may be just noise which adds no
+real value to our model. And that's why
+feature selection is critical. Without
+doing feature selection, we risk
+feeding our model a bloated feature set
+that slows down training, increases
+overfitting, and reduces
+interpretability. More features do not
+always mean better performance,
+especially when many of them don't
+contribute to predictive power. So in
+this piece of code, we are doing
+feature selection based on relevance to
+target, and that is also from the TS
+Fresh library using the select Features
+utility. The first step is to convert
+target labels to binary format. And
+then we are imputing the missing values
+in the extracted features, and finally
+we are doing select features by using
+just one API select Features with the
+extracted features as the input. So
+this API Select Features, creates a
+bunch of filtered features when it is
+given the extracted features as the
+input. We are also trying to see what
+is the relevance table for all the
+features, and this table helps us
+diagnose which features were selected
+and why. So that's given by the
+calculate relevance table, which shows
+the relevance using P values and the
+relevance flag whether the feature was
+selected or discarded, right? But
+before that, it's important to know
+what is actually happening. Behind the
+scenes when we call select features.
+The magic behind select features is
+statistical hypothesis testing.
+TS Fresh treats each extracted feature
+as a candidate and then asks a simple
+question Is this feature significantly
+related to the target variable? To
+answer that, it applies different
+statistical tests depending on the type
+of target we have. It could use a chi
+squared test for binary or categorical
+variables. If we have continuous
+variables, it could use some
+nonparametric correlation measures. It
+could use anova for numerical features
+or Mann-Whitney U test for non-normal
+distributions. Each of these tests
+return what is called a P value, which
+tells us how likely it is that the
+observed relationship is due to chance.
+Then comes the thresholding. If a
+feature's p value is below a certain
+cutoff, it is considered statistically
+significant, and CS Fre keeps it,
+otherwise it's dropped. So in summary,
+it tests. Every feature independently,
+it selects only the ones that are
+statistically linked to a target, and
+this works fast. It's automated and
+helps prevent overfitting by reducing
+noise. So in this example, the relevant
+summary table looks like this. It
+prints the feature name, the p value,
+and whether the feature was selected or
+not by TS Fresh, right? So this is how
+TS Fresh works.
+To summarise, extract features API
+gives us everything, and select
+features helps us keep only what
+matters. This two-step process ensures
+that our final feature metrics is not
+just comprehensive, but also clean.
