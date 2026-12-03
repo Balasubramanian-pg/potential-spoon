@@ -1,2 +1,3 @@
 database
-	compatibilityLe
+	compatibilityLevel: 1702
+
