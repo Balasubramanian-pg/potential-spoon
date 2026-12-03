@@ -1,0 +1,31 @@
+table DimDate
+	lineageTag: 11dfe43b-23f2-41f4-b682-6664c6c87f0d
+	dataCategory: Time
+
+	column dateKey
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: d13ccfa0-9719-46bb-be55-83d3da4ca184
+		summarizeBy: none
+		sourceColumn: dateKey
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b5467f9-c2b4-45ef-911e-da9d4205e026
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: string
+		lineageTag: abd9e231-9e0f-44ff-b1c4-ae634a76add2
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column quarterLabel
+		dataType: string
+		lineageTag: 7053fec0-c63d-4d7a-abc2-f96cb7a9a0cd
+		summarizeBy: none
