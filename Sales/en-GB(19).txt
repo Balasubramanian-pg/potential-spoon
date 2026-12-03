@@ -310,4 +310,158 @@ distribution. The first one is called
 normal distribution, also known as
 Gaussian distribution, also known as
 bell curve, right? So normal
-di
+distribution, bell curve, Gaussian
+distribution all are the same,
+right? Now, what is Gaussian
+distribution or bell curve, right? So
+if you see,
+This is an example of normal
+distribution. Now, if you just see the
+shape, it is a shape of a bell, right?
+Bell in a temple, if you go, bell is
+there, right? So if you see this plot.
+It is in the shape of a bell. Right? So
+that is why it is called bell curve.
+So what is the property of bell curve
+or normal distribution? It is perfectly
+symmetrical around mean, right? So this
+is my data distribution, right?
+It is symmetrical, and this is my mean.
+So it is symmetrical around me. The
+mean, median, and mode are all equal,
+are almost all equal. Its shape is
+defined by mean.
+And the standard deviation. So here you
+can see, right, this is standard
+deviation. On the left, right, on left
+in the negative direction. Again, on
+the positive direction, 2 times, 2
+times, and in the negative time. So
+majority of the points are actually
+lying in this zone. In normal
+distribution, majority of the point,
+98% of the point, will come into this
+zone, right, will be marked in this
+zone, right? So a bell curve is a
+symmetric type of distribution where
+mean, median, and mode are almost the
+same, and the height, right, is defined
+by mean and it is and the width is
+defined by standard deviation.
+So many natural phenomena actually
+follows the normal distribution. For
+example, human height is a great
+example of normal distribution. Why I'm
+saying that? Majority of the people
+would be of mean height. Very less
+number of people would have height as 9
+ft, right? This would be an anomaly,
+and very less number of people would
+have height as maybe 1 ft or 2 ft.
+Right, it is normal distribution, right?
+So blood pressure, measuring error, IQ
+score, all are a great example of
+normal distribution. The other type of
+distribution which is possible or which
+common type of distribution which is
+there, right, is called uniform
+distribution. There are many other
+types of distribution. I'm not
+discussing that. I'm discussing two
+distributions which are very common
+normal distribution. Where you can say
+that mean median, and more values are
+almost the same and shape is defined
+with the help of mean and standard
+deviation, it looks like a bell.
+Majority of the points will lie into
+this zone, right, and a very small
+number of points will lie in this zone.
+98% and above points will lie in this
+zone.
+Right. On the other hand, in uniform
+distribution, all outcome or values in
+a given range is likely equally likely
+to occur. For example, Right, height of
+this is 5 ft. Average height is, let's
+assume, mean height is 5 ft 5.5 ft,
+right? So majority of the people would
+be 5 ft. So if I take a random person
+out, there is a very high chance, or
+roughly 34% chance that it would be, he
+would be 5.5 ft, right? Very less
+number of people would be of 6.5 ft,
+further 7.5 ft, and so on, right? So as
+we move away from the centre, the
+probability of a person
+having a different height from the mean
+decreases. On the other hand, in
+uniform. Distribution, all the values
+are equally likely to happen. For
+example, your birth date in a year,
+right? So it might be 1st January.
+There is an equal probability it would
+be. So take a random person, take a
+random person in the world and ask his
+date of birth. What is the probability
+that it would be 1 Jan.
+What is the probability it would be 2nd
+gen. What would be the probability it
+would be 3rd gen, 4th gen, 10th
+December, and so on? It would be the
+same probability. It would be equal
+probability. So that is why we are
+calling it a uniform distribution. Any
+value has the same probability of
+occurring. Any value is having the same
+probability of occurring, and it looks
+like a rectangle, right? You can see
+this is a rectangle on the. On the
+other hand, bell curve looks like a
+bell, right? So in uniform distribution,
+right, it is completely random. An
+example can be date of birth, and all
+dates are likely to be there, right? So
+you can visualise that date of birth,
+or a person picking a person and asking
+for the date of birth will meet for a
+graph with a uniform distribution.
+So these are some common type of
+distribution, not an exhaustive list,
+but I'll give you some pointers. So
+this is normal distribution.
+Right, Majority of the points near the
+centre, very less number of points on
+the left hand.
+All right
+Skewed distribution, positively skewed
+distribution, right? Majority of the
+point on the left, right, less number
+of points on the right.
+Negatively skewed distribution, right?
+Majority of the points on the right,
+very less point number of points on the
+left, right? Drift skewed towards the
+left, this is skewed towards the right.
+Uniform distribution, equal number of
+probability that any point. Would be
+there, right? So, this is 1st January,
+the 2nd January, you pick a person, it
+would have the same probability
+throughout the year. So this is uniform
+distribution equally spread with no
+peaks, right? Bimodal distribution
+means there are two peaks.
+Here the two peaks are symmetrical, so
+we are calling it a symmetrical bimodal
+distribution, right? It might be.
+Not symmetrical, like this, so that
+might be also a case.
+In summary, in this video we discussed
+about box plot and histogram to
+visualise the data. We also looked into
+two types of data distribution, a
+common data distribution, normal
+distribution, and uniform distribution.
+We are going to continue in the next
+video. Thank you for attending. Bye.
