@@ -73,4 +73,80 @@ importance score of about 0.16, and
 then total charges has the similar
 feature importance score. Monthly
 charges has a score of about 0.14, and
-so on. So it's very 
+so on. So it's very simple to do
+because of the APIs that are given by
+SK Learn, but there's a lot happening
+behind, and this particular example
+that we've seen is using the random
+forest classifier, which is a
+tree-based method for, uh, for
+understanding feature importance, right?
+And here we are
+plotting the top 10. We're visualizing
+the top 10 most important features. The
+next method, which is lasso
+regularization. So lasso stands for
+least absolute shrinkage and selection
+operator, and it performs feature
+selection by applying an L1 penalty
+that shrinks less useful features or
+less useful coefficients to zero, and
+that is what helps in eliminating
+unimportant features automatically. So
+here we're using a logistic regression
+classifier. We're setting the penalty
+to L1. This is the one that sets the
+lasso regression. And uh we are looking
+at accuracy as the scoring metric, and
+we are fitting that particular logistic
+regression classifier on the data set,
+right, on the x_ encoded data set, and
+we're telling the lasso. fit.
+This particular line trains our lasso
+regression model, and after fitting
+lasso. coefficient holds the
+coefficients of the model assigned to
+each feature. So this holds the
+coefficients of the model model
+assigned to each feature. The zero is
+used here because some scalon
+regression models store the
+coefficients as a 2D array with. One
+row and we're also using the absolute
+value because we want to take the
+absolute value of each coefficient.
+We're also using the absolute value
+because in feature selection we care
+about the strength of the relationship,
+not its direction. It doesn't matter
+whether it's positive or positive or
+negative. What is the absolute value is
+what we're bothered about. And then we
+are creating a labeled series that maps
+each feature to its lasso importance
+score. The next piece of code, it helps
+us to visualize the top 10 most
+important features. We're choosing the
+largest 10, the top 10 most important
+features, and this is what is given by
+the lasso, uh, feature importance. So
+in this, it says that phone service,
+contract, paperless billing, all these
+are the important features for, uh,
+feature selection. The results the
+results of what we get when we apply
+different methods will be different,
+but which one to use depends on several
+things like we talked about earlier,
+depends on the data set, depends on the
+goals of what we're doing and the
+problem or the domain. Uh, specifics,
+so we have to be careful about which
+one to use, but all of these help us to
+get an idea of how the data set is and
+what its intricacies are.
+Now let's do an end to end pipeline.
+Let's evaluate the effectiveness of
+feature selection. Uh, what we will do
+is first select the subset of features
+that are ob
