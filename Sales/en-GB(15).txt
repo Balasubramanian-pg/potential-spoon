@@ -150,4 +150,155 @@ So next thing that we will do. I try to
 apply this feature tools on the data
 set, but before we apply feature tools,
 there are some steps that we have to do
-to make
+to make it ready to be given as input
+into the feature tools library. First
+thing, what we are doing is to extract
+gender from personal status, because if
+you look back at the personal status,
+the print, right, if you look back at
+this personal status column, it's male,
+single. Female divorced, male single,
+and so on. So it contains the gender
+and the marital status together in one,
+field. So we are separating it, and
+what we're doing is if the word female
+exists, then we are adding a column for
+gender and marking it as female. If the
+word female is not there, then the
+person is person is labelled as male
+and the value for the gender column is
+set as male. Right, so that's one step
+that we are doing, extracting gender
+from personal status. Another step that
+we're doing is
+creating a table for customers' data.
+So customers' data contain these
+particular features checking status,
+duration, purpose, age, personal status,
+gender, housing, and job. These 8
+features constitute this particular
+customer's data frame, and then we're
+also adding the customer ID as a unique
+index for this data frame.
+Then we are creating a credits table,
+and that data frame contains
+information about the credit details.
+So that's credit amount, instalment
+commitment, savings status, and class,
+and index. What is the identifier for
+that? We are adding a customer ID as
+we're adding an index as a customer ID
+to link with the customer's data frame.
+So what we've done is taken the data
+set and created two different sub-data
+frames, one for customers and one for
+credits, right? So this is how it looks
+like this is the customer entity. And
+this is the credit entity. The next
+thing that we're doing is create entity
+set and define relationships. Feature
+tools helps us set up entities and
+relationships in our data, and then we
+can automatically generate tens to
+hundreds of new features. Each entity
+set is a data structure that contains a
+set of entities or tables and the
+relationship between these entities.
+This makes it possible to model complex
+data where several entities are linked
+to each other. So let's see how it is
+done. So we've seen until this part
+where we created the customer's data
+frame, and then we created the credits
+data frame, and we also had this unique
+index for each row in the credits table
+and customer ID as a foreign key in the
+customer's table, and then we also have
+this unique index for each row in the
+credits table, and then we add a
+customer ID as a foreign key to map
+back to the customer's table. How do we
+create the feature tools entity set?
+Use this entity set API from the
+feature tools library, so we have to
+import this feature tools library
+before we do that. OK, so here is where
+we are creating the feature tools
+entity set. The next step we're doing
+is to add the customer's table to the
+entity set, so the data frame is
+customers_DF and the index is a
+customer ID which is the primary key
+for this table. Then we add the credits
+table to the entity set. The data frame
+is credit_DF and the index is credit
+index, so we've added these two tables
+to the entity set, and the third step
+that is remaining is to define and add
+the relationship between these two
+tables. So each customer may have one
+or more credit entries, so it's like a
+one too many relationship, right? So
+this is how we add the relationship.
+The parent data frame is customers.
+That's the one side of the one too many
+relationship. The parent column name is
+customer ID, which is a joint key in
+the parent. The child's data frame name
+is credits, which is the many part of
+the one to many relationship, and the
+child column name is the customer ID,
+which is a foreign key in the child. So
+this is how we create the entity set
+using feature tools. If we print out
+what it looks like, these are the
+tables. This is what we've just created,
+right? There is a credit data, that's
+the name of the entity set. And the
+data, there are two data frames in it,
+customers 1000. Rows and 8 columns.
+Credits 1000 rows and 6 columns, and
+the relationship is that the credits,
+the customer ID in the credits data
+frame is linked with the customer ID in
+the customer's data frame. To recap,
+entity set in feature tools is a
+structured way to organise and describe
+our data so the library can
+automatically generate features from it.
+Think of entity set as a container of
+all the tables or data frames in our
+project, plus the relationships between
+them. Each table we add is called an
+entity, and we tell feature tools how
+these entities connect, for example,
+how customers are connected to credits
+or how orders are related to customers.
+For example, if we are working with
+retail data, our entity set might
+include a customer's table with
+customer ID and demographic information,
+an orders table with order IDs and
+customer IDs as foreign key, and order
+details, and a products table with
+product ID and descriptions. By
+defining these tables and their
+relationships in an entity set, we are
+giving feature tools the knowledge it
+needs to trace connections between
+entities. This is what lets it
+automatically generate meaningful
+features like counting a customer's
+total order or calculating their
+average order value. In short, an
+entity set is feature tool's way of
+modelling our data as entities with
+relationships similar to relational
+databases. So the next step that we do
+after creating this entity set
+structure is apply deep feature
+synthesis, DFS, right? And how do we do
+that? Again, the libraries feature
+tools. There is an API called DFS. We
+use this API to generate features at
+the cust
