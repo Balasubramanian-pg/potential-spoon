@@ -137,4 +137,70 @@ def compare_all_pairs(files: List[MdFile]):
         for j in range(i + 1, n):
             f1, f2 = files[i], files[j]
             score = similarity(f1.content, f2.content)
-         
+            row = (f1.path, f2.path, round(score, 4))
+
+            if score > AUTO_MATCH_THRESHOLD:
+                auto_match.append(row)
+            elif score < AUTO_REJECT_THRESHOLD:
+                auto_reject.append(row)
+            else:
+                manual_review.append(row)
+
+            done += 1
+            if done % 2000 == 0:
+                print(f"[info] Compared {done}/{total_pairs} pairs...", file=sys.stderr)
+
+    return auto_match, manual_review, auto_reject
+
+
+def write_csv(auto_match, manual_review, auto_reject, path=OUTPUT_CSV):
+    import csv
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["file_a", "file_b", "similarity_score", "tier"])
+        for a, b, s in auto_match:
+            writer.writerow([a, b, s, "AUTO_MATCH"])
+        for a, b, s in manual_review:
+            writer.writerow([a, b, s, "MANUAL_REVIEW"])
+        for a, b, s in auto_reject:
+            writer.writerow([a, b, s, "AUTO_REJECT"])
+
+
+def main():
+    print(f"[info] Fetching file tree for {OWNER}/{REPO}@{BRANCH} ...")
+    files = list_all_md_files()
+    print(f"[info] Found {len(files)} markdown files (root + Solved/ + all nested dirs).")
+
+    if len(files) < 2:
+        print("[info] Not enough files to compare.")
+        return
+
+    print("[info] Downloading file contents...")
+    load_all_contents(files)
+
+    print("[info] Running pairwise similarity comparisons "
+          f"({len(files)*(len(files)-1)//2} pairs)...")
+    auto_match, manual_review, auto_reject = compare_all_pairs(files)
+
+    print("\n" + "=" * 70)
+    print(f"AUTO-MATCH  (> {AUTO_MATCH_THRESHOLD:.0%})  — likely duplicates: {len(auto_match)}")
+    print("=" * 70)
+    for a, b, s in sorted(auto_match, key=lambda r: -r[2]):
+        print(f"  [{s:.2%}]  {a}  <->  {b}")
+
+    print("\n" + "=" * 70)
+    print(f"MANUAL REVIEW ({AUTO_REJECT_THRESHOLD:.0%}–{AUTO_MATCH_THRESHOLD:.0%}): {len(manual_review)}")
+    print("=" * 70)
+    for a, b, s in sorted(manual_review, key=lambda r: -r[2]):
+        print(f"  [{s:.2%}]  {a}  <->  {b}")
+
+    print("\n" + "=" * 70)
+    print(f"AUTO-REJECT (< {AUTO_REJECT_THRESHOLD:.0%}) — not shown individually: {len(auto_reject)} pairs")
+    print("=" * 70)
+
+    write_csv(auto_match, manual_review, auto_reject)
+    print(f"\n[info] Full report (all tiers, all pairs) written to {OUTPUT_CSV}")
+
+
+if __name__ == "__main__":
+    main()
