@@ -28,4 +28,18 @@ example. The sentences I love this
 movie and this movie is great are very
 similar in meaning. But a computer does
 not know that unless we represent them
-in a
+in a way that captures the underlying
+semantics. We need sophisticated
+methods that capture context, word
+order, and even grammar. In this module,
+we will explore exactly how that's done.
+We will cover both classic techniques
+like bag of words and TFIDF and modern
+approaches like word embeddings and
+part of speech tagging. You will learn
+how to transform raw text into features
+that actually help your models learn
+better. So whether you're building a
+sentiment classifier or a chatbot, this
+foundation will help you prepare your
+text data the right way.
