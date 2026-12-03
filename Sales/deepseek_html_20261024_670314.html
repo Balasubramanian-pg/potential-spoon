@@ -339,4 +339,258 @@
 
   .pkt.drop{stroke:#B4762B;stroke-dasharray:15 200;
             filter:drop-shadow(0 0 3px #B4762B) drop-shadow(0 0 6px rgba(180,118,43,.5));
-            animat
+            animation:flow-fast 4s cubic-bezier(.4,0,.2,1) infinite 3s}
+
+  /* heads that flash on arrival — softened peak */
+  .head{fill:currentColor;animation:headFlash 4s ease-in-out infinite}
+  @keyframes headFlash{
+    0%,4%{opacity:.5;filter:none}
+    8%{opacity:.85;filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 6px currentColor)}
+    12%,100%{opacity:.5;filter:none}
+  }
+  .head.split-head-1{color:#2F6FB0;animation-delay:0s}
+  .head.split-head-2{color:#17858A;animation-delay:.15s}
+  .head.split-head-3{color:#4B5FA5;animation-delay:.3s}
+  .head.trunk-head{color:#B4762B;animation-delay:2.54s}
+  .head.drop-head{color:#B4762B;animation-delay:3s}
+
+  /* junction pulse — softened */
+  .junction-dot{
+    fill:#B4762B;
+    animation:junctionPulse 4s ease-in-out infinite;
+  }
+  @keyframes junctionPulse{
+    0%,44%{opacity:.32}
+    47.5%{opacity:.9}
+    50%{opacity:.5}
+    52%{opacity:.32}
+    55%{opacity:.9}
+    57.5%{opacity:.5}
+    59%{opacity:.32}
+    62.5%{opacity:.9}
+    65%{opacity:.5}
+    100%{opacity:.32}
+  }
+  .junction-ring{
+    fill:none;stroke:#B4762B;stroke-width:.8;
+    animation:junctionRing 4s ease-in-out infinite;
+  }
+  @keyframes junctionRing{
+    0%,100%{opacity:.16}
+    47.5%,55%,62.5%{opacity:.45}
+    50%,57.5%,65%{opacity:.22}
+  }
+
+  /* junction ripple — expanding ring on the handshake */
+  .junction-ripple{
+    fill:none;stroke:#B4762B;stroke-width:1;
+    animation:rippleR 4s ease-out infinite;
+    animation-delay:2.5s;
+  }
+  @keyframes rippleR{
+    0%,45%{r:8;opacity:0}
+    50%{r:8;opacity:.7}
+    75%{r:28;opacity:0}
+    100%{r:28;opacity:0}
+  }
+
+  /* merge + drop */
+  .merge{height:80px}
+  .merge svg{width:100%;height:100%;display:block}
+  .drop svg{width:24px;height:36px;display:block}
+
+  /* live status dot (replaces checkmark on EHR) */
+  .live-core{fill:#3E8A5F}
+  .live-ring{
+    fill:none;stroke:#3E8A5F;stroke-width:1.2;
+    animation:liveRing 2s ease-out infinite;
+    transform-origin:center;transform-box:fill-box;
+  }
+  @keyframes liveRing{
+    0%{r:4;opacity:.65}
+    100%{r:11;opacity:0}
+  }
+
+  /* pause packets while inspecting a card */
+  .flow:has(.card:hover) .pkt,
+  .flow:has(.card:hover) .head,
+  .flow:has(.card:hover) .junction-dot,
+  .flow:has(.card:hover) .junction-ring,
+  .flow:has(.card:hover) .junction-ripple,
+  .flow:has(.card:focus-visible) .pkt,
+  .flow:has(.card:focus-visible) .head,
+  .flow:has(.card:focus-visible) .junction-dot,
+  .flow:has(.card:focus-visible) .junction-ring,
+  .flow:has(.card:focus-visible) .junction-ripple{
+    animation-play-state:paused;
+  }
+
+  /* ============ FOOTER ============ */
+  .ft{
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+    margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+  }
+  .legend{display:flex;gap:24px;flex-wrap:wrap}
+  .legend span{
+    display:flex;align-items:center;gap:8px;
+    font-size:10.5px;letter-spacing:.07em;color:var(--ink2);
+    text-transform:uppercase;font-weight:600;
+  }
+  .legend i{width:22px;height:2px;border-radius:2px;display:block}
+  .note{font-size:10.5px;color:var(--ink3);letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+
+  @media (prefers-reduced-motion:reduce){
+    .pkt,.head,.junction-dot,.junction-ring,.junction-ripple,.base,
+    .card.dark.sink::after,.poc,.live-ring{animation:none!important}
+    .flip,.face.front{transition-duration:.01ms}
+  }
+  @media (max-width:640px){
+    .slide{padding:26px 20px 20px}
+    h1{font-size:26px}
+    .card.wide .face{flex-direction:column;align-items:flex-start;justify-content:center;padding:14px}
+    .card.wide .viz{width:110px;height:44px;margin-bottom:6px}
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="kicker">Clinical Data Foundations · Module 1</div>
+  <h1>Point-of-Care Workflow — Straw Model</h1>
+  <p class="sub">Click any card to flip it and read the <b>theory</b> behind the step</p>
+  <div class="rule"></div>
+
+  <div class="wrap">
+  <div class="flow">
+
+    <!-- ============ POC BAND ============ -->
+    <section class="poc">
+      <div class="poc-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="3" width="19" height="13.5" rx="2"/>
+          <path d="M6 10h1.8l1.7-3.4 2 7 1.8-3.6H17"/>
+          <path d="M12 16.5V21M8.5 21h7"/>
+        </svg>
+      </div>
+      <div class="poc-t">
+        <h2>Point-of-Care Workflow</h2>
+        <p>Where the data is born — four care settings, three source systems, no shared key</p>
+      </div>
+      <div class="poc-settings">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6h11a3 3 0 0 1 3 3v3"/><path d="M3 18h18"/><path d="M6 12V8h4v4"/></svg>Inpatient Bedside</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="5" r="2.2"/><path d="M13 8.5v4.5"/><path d="M13 13l-3 4.5"/><path d="M13 10.5l3.5 2.5"/><path d="M13 13l3 4.5"/></svg>Ambulatory Exam</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Emergency Dept</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-5 3 10 2.5-5H22"/></svg>ICU Telemetry</span>
+      </div>
+    </section>
+
+    <!-- ============ SPLITS ============ -->
+    <div class="splits" aria-hidden="true">
+      <div class="split">
+        <svg viewBox="0 0 24 32">
+          <path class="base" d="M12 2v17" stroke="#2F6FB0"/>
+          <path class="pkt split-1" d="M12 2v17" pathLength="100"/>
+          <path class="head split-head-1" d="M6.5 19l5.5 9 5.5-9z"/>
+        </svg>
+      </div>
+      <div></div>
+      <div class="split">
+        <svg viewBox="0 0 24 32">
+          <path class="base" d="M12 2v17" stroke="#17858A"/>
+          <path class="pkt split-2" d="M12 2v17" pathLength="100"/>
+          <path class="head split-head-2" d="M6.5 19l5.5 9 5.5-9z"/>
+        </svg>
+      </div>
+      <div></div>
+      <div class="split">
+        <svg viewBox="0 0 24 32">
+          <path class="base" d="M12 2v17" stroke="#4B5FA5"/>
+          <path class="pkt split-3" d="M12 2v17" pathLength="100"/>
+          <path class="head split-head-3" d="M6.5 19l5.5 9 5.5-9z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ============ SOURCE 1 : EHR ============ -->
+    <article class="card c1 s1" tabindex="0" role="button" aria-pressed="false" aria-label="EHR Core OLTP — flip for theory">
+      <div class="flip">
+        <div class="face front">
+          <span class="num">01</span>
+          <div class="viz">
+            <svg viewBox="0 0 200 72" role="img" aria-label="Transaction rows streaming into a live database">
+              <g stroke="#2F6FB0" stroke-width="1.2" fill="#EAF1F9">
+                <rect x="6" y="6" width="58" height="14" rx="3"/>
+                <rect x="6" y="28" width="58" height="14" rx="3"/>
+                <rect x="6" y="50" width="58" height="14" rx="3"/>
+              </g>
+              <g fill="#2F6FB0" opacity=".5">
+                <rect x="12" y="11" width="4" height="4" rx="1"/><rect x="20" y="12" width="34" height="2" rx="1"/>
+                <rect x="12" y="33" width="4" height="4" rx="1"/><rect x="20" y="34" width="24" height="2" rx="1"/>
+                <rect x="12" y="55" width="4" height="4" rx="1"/><rect x="20" y="56" width="38" height="2" rx="1"/>
+              </g>
+              <g stroke="#2F6FB0" stroke-width="1.2" fill="none" opacity=".5" stroke-linecap="round" stroke-dasharray="3 3">
+                <path d="M68 13h20"/><path d="M68 35h20"/><path d="M68 57h20"/>
+              </g>
+              <g fill="#2F6FB0" opacity=".65">
+                <path d="M94 13l-5-2.6v5.2z"/><path d="M94 35l-5-2.6v5.2z"/><path d="M94 57l-5-2.6v5.2z"/>
+              </g>
+              <path d="M100 16v36c0 4.4 12.5 8 28 8s28-3.6 28-8V16" fill="#fff" stroke="#2F6FB0" stroke-width="1.5"/>
+              <ellipse cx="128" cy="16" rx="28" ry="8" fill="#EAF1F9" stroke="#2F6FB0" stroke-width="1.5"/>
+              <path d="M104 34h48" stroke="#D9DFF0" stroke-width="1.2"/>
+              <g fill="#2F6FB0" opacity=".32">
+                <rect x="110" y="41" width="34" height="3" rx="1.5"/>
+                <rect x="110" y="48" width="22" height="3" rx="1.5"/>
+              </g>
+              <!-- live status dot: "streaming" -->
+              <circle class="live-ring" cx="154" cy="10" r="4"/>
+              <circle class="live-core" cx="154" cy="10" r="4"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>EHR Core OLTP</h3>
+            <div class="chips"><span>Meds</span><span>Vitals</span><span>Orders</span><span>Notes</span></div>
+          </div>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        </div>
+        <div class="face back">
+          <p class="bk"><i>01 ·</i> Operational Core</p>
+          <p>Built for write speed and single-patient reads, with referential integrity enforced at the row level. Every order, administration and note lands here in real time. It is deliberately not optimised for population queries — which is why nothing analytical runs against it directly.</p>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ SOURCE 2 : LIS ============ -->
+    <article class="card c2 s2" tabindex="0" role="button" aria-pressed="false" aria-label="Laboratory Information System — flip for theory">
+      <div class="flip">
+        <div class="face front">
+          <span class="num">02</span>
+          <div class="viz">
+            <svg viewBox="0 0 200 72" role="img" aria-label="Specimen becomes discrete value with reference range and flag">
+              <rect x="7" y="4" width="24" height="7" rx="2" fill="#17858A"/>
+              <rect x="10" y="10" width="18" height="46" rx="9" fill="#fff" stroke="#17858A" stroke-width="1.4"/>
+              <path d="M11.5 32V47A7.5 7.5 0 0 0 26.5 47V32Z" fill="#17858A" opacity=".22"/>
+              <path d="M11.5 32h15" stroke="#17858A" stroke-width="1.2"/>
+              <g fill="#fff" opacity=".85">
+                <circle cx="17" cy="38" r="1.6"/><circle cx="22" cy="44" r="1.2"/><circle cx="16" cy="48" r="1"/>
+              </g>
+              <path d="M36 34h14" stroke="#17858A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 3"/>
+              <path d="M54 34l-5-2.6v5.2z" fill="#17858A"/>
+              <text x="62" y="40" font-size="18" font-weight="600" fill="#0F6569" font-family="ui-monospace,Menlo,Consolas,monospace">7.2</text>
+              <text x="98" y="40" font-size="7" font-weight="500" fill="#93a1af" font-family="ui-monospace,Menlo,Consolas,monospace">mmol/L</text>
+              <rect x="62" y="48" width="98" height="8" rx="4" fill="#E5F3F3" stroke="#17858A" stroke-width=".9"/>
+              <rect x="80" y="48" width="56" height="8" fill="#17858A" opacity=".35"/>
+              <path d="M106 42h9l-4.5 6z" fill="#17858A"/>
+              <rect x="166" y="28" width="24" height="18" rx="3" fill="#FDF0F0" stroke="#C0574F" stroke-width="1"/>
+              <text x="178" y="41" font-size="10" font-weight="700" fill="#C0574F" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">H</text>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Laboratory (LIS)</h3>
+            <div class="chips"><span>Discrete Values</span><span>Ranges</span><span>Flags</span></div>
+          </div>
+          <div class="flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        </div>
+        <div class="face back">
+          <p class="bk"><i>02 ·</i> Discrete by Design</p>
+          <p>Results arrive coded and numeric — LOINC concept, value, unit, reference range and abnormal flag. That
