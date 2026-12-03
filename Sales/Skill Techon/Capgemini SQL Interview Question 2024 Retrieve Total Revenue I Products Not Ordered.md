@@ -187,4 +187,104 @@ Source: https://www.youtube.com/watch?v=osxYW3MIt84
 
 **[4:45]** multiplication sign because quantity
 
-**[4:49]** into product price and the sum
+**[4:49]** into product price and the summation of
+
+**[4:52]** all the quantity into product price will
+
+**[4:54]** be the total revenue not the plus sign
+
+**[4:56]** so let's run this again
+
+**[4:59]** so now we'll get the correct total
+
+**[5:02]** revenue from each product So Pro from
+
+**[5:05]** product J we have 110 B 75 H 135 like
+
+**[5:09]** that for i50 so we need to use the
+
+**[5:14]** multiplication multiplied quantity into
+
+**[5:17]** price then we sum up all these values to
+
+**[5:20]** get the total revenue then we used Group
+
+**[5:23]** by close to group the results by product
+
+**[5:26]** name to get the total revenue for each
+
+**[5:29]** product
+
+**[5:31]** now let's go to the next
+
+**[5:33]** query we need to find the products which
+
+**[5:36]** are not ordered at all so to find the
+
+**[5:39]** products that have not been ordered we
+
+**[5:41]** will use a left joint and check for null
+
+**[5:44]** values in the orders table we are going
+
+**[5:47]** to write
+
+**[5:48]** select P do
+
+**[5:52]** name
+
+**[5:56]** table P we'll give it as a list p
+
+**[6:00]** now we are going to use left
+
+**[6:05]** join left orders table or on the
+
+**[6:10]** condition to join the table sir P do
+
+**[6:16]** product ID should be equal to O do
+
+**[6:19]** product
+
+**[6:22]** ID and we are going to use where close
+
+**[6:26]** to filter out the items so where
+
+**[6:30]** o do ID is
+
+**[6:35]** null now let's run this
+
+**[6:39]** query uh let's check our
+
+**[6:41]** output so we have product D and G so
+
+**[6:46]** from these two products product D and G
+
+**[6:50]** there is not a single order from them
+
+**[6:52]** that's why we are getting
+
+**[6:55]** this so here we are going using left
+
+**[6:58]** joint so we use use a left joint to
+
+**[7:00]** include all the records from products
+
+**[7:02]** table and the matching records from the
+
+**[7:05]** orders
+
+**[7:07]** table if there is no match the result is
+
+**[7:10]** null on the side of the orders table
+
+**[7:13]** then we are using the work Clause we
+
+**[7:16]** filter the results where the order ID is
+
+**[7:18]** null which means those products have not
+
+**[7:20]** been
+
+**[7:23]** ordered I hope it's clear to you thank
+
+**[7:27]** you we'll see you in the next video
