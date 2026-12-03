@@ -1,0 +1,9 @@
+referrerId,referrerName,channel,region,tier,accountExecutive,bedsOrPanelSize
+REF-01,Memorial Hermann TMC,Acute Hospital,Texas Gulf,Strategic,M. Vance,1080
+REF-02,Houston Methodist West,Acute Hospital,Texas Gulf,Strategic,M. Vance,640
+REF-03,Ascension Seton Medical,Acute Hospital,Texas Gulf,Core,R. Delgado,510
+REF-04,Texas Oncology Partners,Physician Practice,Texas Gulf,Strategic,M. Vance,420
+REF-05,Belmont Village Senior,Assisted Living / ILF,Texas Gulf,Core,R. Delgado,190
+REF-06,Emory University Hospital,Acute Hospital,Southeast,Strategic,K. Thorne,750
+REF-07,Piedmont Atlanta Medical,Acute Hospital,Southeast,Strategic,K. Thorne,640
+REF-08,Tampa General
