@@ -45,4 +45,34 @@
                 }
               }
             },
-       
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Admissions (SOC)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c2fc3433b86f5fbd06ef",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Total Admissions"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
