@@ -459,4 +459,232 @@ Source: https://www.youtube.com/watch?v=jVC4D1WLhhs
 
 **[8:40]** so it's really I think it's one of the
 
-*
+**[8:43]** more key things that I think everyone
+
+**[8:45]** should set up as part of their templates
+
+**[8:47]** if you want to set one up just it just
+
+**[8:50]** saves you a lot of time having to
+
+**[8:52]** remember how to write certain things you
+
+**[8:54]** can just use the calculation groups
+
+**[8:56]** instead so the next thing that I
+
+**[8:58]** typically make sure I check are The
+
+**[9:01]** Styling options in the reports so what I
+
+**[9:03]** mean by these are the the fonts the
+
+**[9:05]** color schemes which you can actually
+
+**[9:08]** change from The View ribbon here on the
+
+**[9:10]** top as you can see you have a bunch of
+
+**[9:13]** pre-created themes that you can use
+
+**[9:16]** which you know has its own color schemes
+
+**[9:19]** fonts but you can also customize your
+
+**[9:21]** sort of current theme so you're able to
+
+**[9:23]** change different things like colors
+
+**[9:25]** different elements like text so what
+
+**[9:27]** should it how should it show col cards
+
+**[9:30]** how should it show visual should it show
+
+**[9:31]** borders headers there a bunch of things
+
+**[9:33]** that you can customize here what's super
+
+**[9:35]** important here is if you're building
+
+**[9:37]** reports for organizations where they're
+
+**[9:39]** using certain branding guidelines you
+
+**[9:42]** might want to make sure that you're
+
+**[9:43]** using the right font uh type or maybe
+
+**[9:46]** using the right color schemes so by
+
+**[9:49]** creating and setting up a theme it just
+
+**[9:51]** make sure that when you create new
+
+**[9:53]** visuals in the page it automatically
+
+**[9:55]** uses those certain settings when you
+
+**[9:58]** bring up the color wheel it will start
+
+**[10:00]** bringing up the color schemes of the
+
+**[10:02]** company first which makes it easy or at
+
+**[10:04]** least easier to build reports that
+
+**[10:07]** automatically looks like you know what
+
+**[10:09]** you want it to look like one trick that
+
+**[10:11]** I incorporate in a lot of my parb
+
+**[10:13]** reports is by using or incorporating
+
+**[10:16]** static elements as part of the report
+
+**[10:20]** background this way it saves powerbi
+
+**[10:22]** some loading time it also gives me a lot
+
+**[10:24]** more flexibility in what kind of shapes
+
+**[10:27]** or elements that I want to to use in the
+
+**[10:29]** page last year I was using PowerPoint
+
+**[10:32]** just because it was one of the free
+
+**[10:33]** tools that I like using but this year
+
+**[10:36]** I've started to move more and more to
+
+**[10:39]** towards like online services so I've
+
+**[10:41]** been creating my backgrounds in canva
+
+**[10:44]** just because it's really easy to use but
+
+**[10:46]** it also gives you a lot of different
+
+**[10:47]** features that PowerPoint doesn't so the
+
+**[10:49]** access to a lot more icons and other
+
+**[10:52]** tools like you know background erasers
+
+**[10:55]** or you know adding borders and it just
+
+**[10:57]** gives me a lot more utility and I also
+
+**[10:59]** use it to edit my thumbnails for my
+
+**[11:02]** YouTube videos so it's kind of a double
+
+**[11:05]** Advantage for me but if you're starting
+
+**[11:06]** out PowerPoint is definitely perfectly
+
+**[11:09]** okay to use there are also other tools
+
+**[11:11]** that I can see like a lot of other
+
+**[11:13]** report developers use so figma but the
+
+**[11:16]** overarching point is that you should be
+
+**[11:17]** thinking about using backgrounds if you
+
+**[11:20]** want to customize the look and feel of
+
+**[11:22]** your reports the last thing that I add
+
+**[11:24]** on my templates are the typical visual
+
+**[11:26]** elements that I add in my reports by
+
+**[11:29]** creating these at the beginning it just
+
+**[11:31]** lets me use the format painter to just
+
+**[11:34]** copy and paste those settings into my
+
+**[11:37]** different visual elements so here I've
+
+**[11:39]** created one as an example for a kpi card
+
+**[11:42]** it's just an example but this is like
+
+**[11:44]** maybe a styling choice that I chose for
+
+**[11:46]** my template so I wanted to always have
+
+**[11:49]** this B border with rounded Corners with
+
+**[11:51]** this header with this specific color and
+
+**[11:53]** what it does is if I create let's say a
+
+**[11:56]** new card in this report
+
+**[11:59]** as you can see it doesn't follow that
+
+**[12:01]** but if I click and select format
+
+**[12:04]** painter it will automatically apply all
+
+**[12:07]** of those settings from those visuals to
+
+**[12:10]** the one that I've just created saving me
+
+**[12:11]** a lot of time of going through the
+
+**[12:13]** format pane changing the colors adding
+
+**[12:16]** the borders which adds up over time I
+
+**[12:18]** don't try to overdo this though so I
+
+**[12:21]** just create the ones that I would
+
+**[12:23]** typically use so your cards your bar
+
+**[12:25]** charts your line charts your tables and
+
+**[12:28]** that way I can just pick and choose
+
+**[12:30]** which ones I want to use and that's
+
+**[12:32]** really it for this video I hope you now
+
+**[12:34]** know how easy it is to create your
+
+**[12:36]** powerbi templates to save you some time
+
+**[12:39]** when it comes to your report development
+
+**[12:41]** thanks for watching as usual give this
+
+**[12:43]** video a like if you found it useful give
+
+**[12:45]** it a dislike if you didn't so to do
+
+**[12:47]** better for next time ask your questions
+
+**[12:49]** in the comment section box below so I
+
+**[12:50]** can help you and you can help others if
+
+**[12:52]** you like this video we have a patron
+
+**[12:54]** page where you can support the channel
+
+**[12:56]** and get exclusive perks like Early
+
+**[12:58]** Access that Mo files and credits at the
+
+**[13:00]** end of these videos thanks again for
+
+**[13:01]** watching and see you in the next one
+
+**[13:03]** bye-bye
