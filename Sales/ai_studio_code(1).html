@@ -760,4 +760,352 @@
       display: flex;
       align-items: center;
       gap: 18px;
-      flex-wr
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink2);
+    }
+
+    .swatch {
+      width: 22px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .legend-note {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink3);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .packet, .junction-ripple {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="slide" aria-label="Z-Order Morton Curve Multi-Dimensional Clustering Straw Model">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="kicker">
+        <span>LAKEHOUSE STORAGE ENGINE · PROCESS STRAW MODEL</span>
+        <span class="kicker-hint">CLICK OR PRESS ENTER ON ANY STAGE TO FLIP FOR THEORY ↻</span>
+      </div>
+      <h1>Z-Order (Morton Curve) Multi-Dimensional Clustering</h1>
+      <p class="subtitle">How one multi-attribute record transforms from scattered, unindexed coordinates into bit-interleaved Morton keys, co-located Parquet files, and 2D/3D file skipping.</p>
+      <div class="title-rule"></div>
+    </header>
+
+    <!-- CONTEXT BAND: SCATTERED MULTI-ATTRIBUTE RECORD -->
+    <section class="context-band" aria-label="Origin Multi-Dimensional Record">
+      <div class="context-left">
+        <svg class="context-svg" viewBox="0 0 112 36" aria-hidden="true">
+          <!-- Scattered unclustered files on left -->
+          <rect x="4" y="6" width="12" height="11" rx="1.5" fill="rgba(47,111,176,0.12)" stroke="#16324f" stroke-width="1.4"/>
+          <circle cx="8" cy="10" r="1.4" fill="#2F6FB0"/>
+          <circle cx="12" cy="14" r="1.4" fill="#17858A"/>
+          <rect x="20" y="6" width="12" height="11" rx="1.5" fill="rgba(23,133,138,0.12)" stroke="#16324f" stroke-width="1.4"/>
+          <circle cx="24" cy="13" r="1.4" fill="#4B5FA5"/>
+          <rect x="12" y="20" width="12" height="11" rx="1.5" fill="rgba(75,95,165,0.12)" stroke="#16324f" stroke-width="1.4"/>
+          <circle cx="18" cy="25" r="1.6" fill="#B4762B"/>
+
+          <!-- Transformation arrow -->
+          <path d="M38 18 H56" stroke="#16324f" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M52 14 L57 18 L52 22" fill="none" stroke="#16324f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Extracted 3D Coordinate Tuple (X, Y, Z) -->
+          <rect x="63" y="7" width="44" height="22" rx="3" fill="#ffffff" stroke="#16324f" stroke-width="1.5"/>
+          <circle cx="71" cy="18" r="3" fill="#2F6FB0"/>
+          <circle cx="85" cy="18" r="3" fill="#17858A"/>
+          <circle cx="99" cy="18" r="3" fill="#4B5FA5"/>
+        </svg>
+        <div class="context-title-group">
+          <span class="context-step">ORIGIN PROTAGONIST · ONE MULTI-DIMENSIONAL RECORD (X, Y, Z)</span>
+          <span class="context-name">Unclustered Write Stream &amp; Coordinate Extraction (`OPTIMIZE ZORDER BY`)</span>
+        </div>
+      </div>
+      <div class="context-chips">
+        <span class="chip-filled c-blue">DIM X: EVENT_DATE</span>
+        <span class="chip-filled c-teal">DIM Y: CUSTOMER_ID</span>
+        <span class="chip-filled c-indigo">DIM Z: REGION_ID</span>
+        <span class="chip-filled c-amber">N-DIM TUPLE</span>
+      </div>
+    </section>
+
+    <!-- PROCESS GRID (1104px exact math: 340 + 42 + 340 + 42 + 340) -->
+    <!-- Card Centers: X = 170, 552, 934 -->
+    <div class="process-grid">
+
+      <!-- CONNECTOR 1: Fan-Out from Record Tuple (552) to 3 Dimension Quantizers (170, 552, 934) -->
+      <div class="conn-cell" aria-hidden="true">
+        <svg viewBox="0 0 1104 38" height="38">
+          <!-- Static breathing bases -->
+          <path class="base-line" stroke="#2F6FB0" d="M 552 0 L 552 10 Q 552 16 546 16 L 176 16 Q 170 16 170 22 L 170 33" />
+          <path class="base-line" stroke="#17858A" d="M 552 0 L 552 33" />
+          <path class="base-line" stroke="#4B5FA5" d="M 552 0 L 552 10 Q 552 16 558 16 L 928 16 Q 934 16 934 22 L 934 33" />
+
+          <!-- Causal Packets -->
+          <path class="packet pkt-blue split-1"   d="M 552 0 L 552 10 Q 552 16 546 16 L 176 16 Q 170 16 170 22 L 170 33" />
+          <path class="packet pkt-teal split-2"   d="M 552 0 L 552 33" />
+          <path class="packet pkt-indigo split-3" d="M 552 0 L 552 10 Q 552 16 558 16 L 928 16 Q 934 16 934 22 L 934 33" />
+
+          <!-- Arrowheads -->
+          <polygon class="head head-split-1" fill="#2F6FB0" points="166,31 174,31 170,37" />
+          <polygon class="head head-split-2" fill="#17858A" points="548,31 556,31 552,37" />
+          <polygon class="head head-split-3" fill="#4B5FA5" points="930,31 938,31 934,37" />
+        </svg>
+      </div>
+
+      <!-- STEP 01: DIMENSION X QUANTIZATION (X center = 170) -->
+      <article class="card narrow col-1" style="--c: #2F6FB0; --t: rgba(47,111,176,0.10);" tabindex="0" role="button" aria-pressed="false" aria-label="Step 01: Dimension X Quantization. Click to flip for theory.">
+        <div class="card-inner">
+          <div class="face front">
+            <span class="ghost-num" aria-hidden="true">01</span>
+            <div class="icon-wrap">
+              <!-- Icon 01: Raw Date/Time Value -> Quantile Range Ruler -> Binary Bit-Vector X (101) -->
+              <svg viewBox="0 0 200 72" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <!-- Input: Raw X Coordinate Token -->
+                <rect x="8" y="20" width="42" height="30" rx="3" fill="#ffffff" stroke="#16324f" stroke-width="1.5"/>
+                <text x="13" y="32" class="svg-mono" fill="#2F6FB0">DIM X</text>
+                <text x="13" y="43" class="svg-mono" fill="#16324f">x = 5</text>
+
+                <!-- Arrow -->
+                <path d="M54 35 H66" stroke="#7d8b98" stroke-width="1.5"/>
+                <path d="M63 32 L67 35 L63 38" stroke="#7d8b98" stroke-width="1.5"/>
+
+                <!-- Mechanism: Domain Quantile Partition Ruler [0..7] -->
+                <rect x="71" y="15" width="54" height="40" rx="3" fill="rgba(47,111,176,0.07)" stroke="#2F6FB0" stroke-width="1.5"/>
+                <line x1="77" y1="38" x2="119" y2="38" stroke="#16324f" stroke-width="1.5"/>
+                <line x1="77" y1="33" x2="77" y2="43" stroke="#16324f" stroke-width="1.4"/>
+                <line x1="91" y1="35" x2="91" y2="41" stroke="#7d8b98" stroke-width="1.2"/>
+                <line x1="105" y1="33" x2="105" y2="43" stroke="#2F6FB0" stroke-width="1.8"/>
+                <line x1="119" y1="33" x2="119" y2="43" stroke="#16324f" stroke-width="1.4"/>
+                <circle cx="105" cy="26" r="3.2" fill="#2F6FB0"/>
+                <text x="77" y="50" class="svg-mono" fill="#2F6FB0">BIN[5/8]</text>
+
+                <!-- Arrow -->
+                <path d="M129 35 H141" stroke="#7d8b98" stroke-width="1.5"/>
+                <path d="M138 32 L142 35 L138 38" stroke="#7d8b98" stroke-width="1.5"/>
+
+                <!-- Outcome: 3-Bit Vector X = 1 0 1 -->
+                <rect x="145" y="16" width="46" height="38" rx="3" fill="#ffffff" stroke="#2F6FB0" stroke-width="1.6"/>
+                <text x="150" y="27" class="svg-mono" fill="#7d8b98">x₂ x₁ x₀</text>
+                <rect x="149" y="31" width="11" height="16" rx="2" fill="#2F6FB0"/>
+                <text x="152" y="42" class="svg-mono" fill="#ffffff">1</text>
+                <rect x="162.5" y="31" width="11" height="16" rx="2" fill="rgba(47,111,176,0.15)"/>
+                <text x="165.5" y="42" class="svg-mono" fill="#2F6FB0">0</text>
+                <rect x="176" y="31" width="11" height="16" rx="2" fill="#2F6FB0"/>
+                <text x="179" y="42" class="svg-mono" fill="#ffffff">1</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Dimension X Quantization</h3>
+              <div class="chips">
+                <span class="chip">RANGE BUCKETING</span>
+                <span class="chip">UINT BIT-VECTOR</span>
+                <span class="chip">X = 101₂</span>
+              </div>
+            </div>
+            <svg class="flip-affordance" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4M13.5 8a5.5 5.5 0 0 1-9.3 4"/>
+              <polyline points="9.5 1.5 12 4 9.5 6.5"/>
+            </svg>
+          </div>
+          <div class="face back">
+            <div class="back-kicker"><i>01 ·</i> DIMENSION X QUANTIZATION</div>
+            <p class="back-prose">Maps the first column (such as `event_date` or `longitude`) onto a fixed-width unsigned integer grid via quantile range bucketing so that skewed distributions do not crowd a single binary prefix. If raw values are not normalized to uniform bit widths first, high-cardinality columns dominate the leading bits of the curve.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 02: DIMENSION Y QUANTIZATION (X center = 552) -->
+      <article class="card narrow col-2" style="--c: #17858A; --t: rgba(23,133,138,0.10);" tabindex="0" role="button" aria-pressed="false" aria-label="Step 02: Dimension Y Quantization. Click to flip for theory.">
+        <div class="card-inner">
+          <div class="face front">
+            <span class="ghost-num" aria-hidden="true">02</span>
+            <div class="icon-wrap">
+              <!-- Icon 02: High-Cardinality Key -> Monotonic Rank/Quantile -> Binary Bit-Vector Y (011) -->
+              <svg viewBox="0 0 200 72" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <!-- Input: Customer ID / High-Cardinality Key -->
+                <rect x="8" y="20" width="42" height="30" rx="3" fill="#ffffff" stroke="#16324f" stroke-width="1.5"/>
+                <text x="13" y="32" class="svg-mono" fill="#17858A">DIM Y</text>
+                <text x="13" y="43" class="svg-mono" fill="#16324f">y = 3</text>
+
+                <!-- Arrow -->
+                <path d="M54 35 H66" stroke="#7d8b98" stroke-width="1.5"/>
+                <path d="M63 32 L67 35 L63 38" stroke="#7d8b98" stroke-width="1.5"/>
+
+                <!-- Mechanism: Order-Preserving Quantile CDF Curve -->
+                <rect x="71" y="15" width="54" height="40" rx="3" fill="rgba(23,133,138,0.07)" stroke="#17858A" stroke-width="1.5"/>
+                <path d="M77 45 C88 45, 92 23, 118 23" stroke="#17858A" stroke-width="1.8"/>
+                <circle cx="96" cy="34" r="3.2" fill="#17858A"/>
+                <line x1="77" y1="34" x2="96" y2="34" stroke="#16324f" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <line x1="96" y1="34" x2="96" y2="48" stroke="#16324f" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <text x="101" y="47" class="svg-mono" fill="#17858A">CDF</text>
+
+                <!-- Arrow -->
+                <path d="M129 35 H141" stroke="#7d8b98" stroke-width="1.5"/>
+                <path d="M138 32 L142 35 L138 38" stroke="#7d8b98" stroke-width="1.5"/>
+
+                <!-- Outcome: 3-Bit Vector Y = 0 1 1 -->
+                <rect x="145" y="16" width="46" height="38" rx="3" fill="#ffffff" stroke="#17858A" stroke-width="1.6"/>
+                <text x="150" y="27" class="svg-mono" fill="#7d8b98">y₂ y₁ y₀</text>
+                <rect x="149" y="31" width="11" height="16" rx="2" fill="rgba(23,133,138,0.15)"/>
+                <text x="152" y="42" class="svg-mono" fill="#17858A">0</text>
+                <rect x="162.5" y="31" width="11" height="16" rx="2" fill="#17858A"/>
+                <text x="165.5" y="42" class="svg-mono" fill="#ffffff">1</text>
+                <rect x="176" y="31" width="11" height="16" rx="2" fill="#17858A"/>
+                <text x="179" y="42" class="svg-mono" fill="#ffffff">1</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Dimension Y Quantization</h3>
+              <div class="chips">
+                <span class="chip">CDF RANK BUCKET</span>
+                <span class="chip">EQUAL BIT-WIDTH</span>
+                <span class="chip">Y = 011₂</span>
+              </div>
+            </div>
+            <svg class="flip-affordance" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4M13.5 8a5.5 5.5 0 0 1-9.3 4"/>
+              <polyline points="9.5 1.5 12 4 9.5 6.5"/>
+            </svg>
+          </div>
+          <div class="face back">
+            <div class="back-kicker"><i>02 ·</i> DIMENSION Y QUANTIZATION</div>
+            <p class="back-prose">Transforms the second predicate column (such as `customer_id` or `latitude`) through an order-preserving cumulative distribution function into an identical $k$-bit binary register (`011₂`). Equalizing bit resolution across X and Y guarantees that both columns receive equal weight during bit interleaving.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 03: DIMENSION Z QUANTIZATION (X center = 934) -->
+      <article class="card narrow col-3" style="--c: #4B5FA5; --t: rgba(75,95,165,0.10);" tabindex="0" role="button" aria-pressed="false" aria-label="Step 03: Dimension Z Quantization. Click to flip for theory.">
+        <div class="card-inner">
+          <div class="face front">
+            <span class="ghost-num" aria-hidden="true">03</span>
+            <div class="icon-wrap">
+              <!-- Icon 03: Auxiliary Attribute -> Dictionary Ordinal Map -> Binary Bit-Vector Z (110) -->
+              <svg viewBox="0 0 200 72" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <!-- Input: Auxiliary Dimension Z -->
+                <rect x="8" y="20" width="42" height="30" rx="3" fill="#ffffff" stroke="#16324f" stroke-width="1.5"/>
+                <text x="13" y="32" class="svg-mono" fill="#4B5FA5">DIM Z</text>
+                <text x="13" y="43" class="svg-mono" fill="#16324f">z = 6</text>
+
+                <!-- Arrow -->
+                <path d="M54 35 H66" stroke="#7d8b98" stroke-width="1.5"/>
+                <path d="M63 32 L67 35 L63 38" stroke="#7d8b98" stroke-width="1.5"/>
+
+                <!-- Mechanism: Monotonic Dictionary / Tree Partition -->
+                <rect x="71" y="15" width="54" height="40" rx="3" fill="rgba(75,95,165,0.07)" stroke="#4B5FA5" stroke-width="1.5"/>
+                <circle cx="98" cy="23" r="3" fill="#16324f"/>
+                <line x1="98" y1="26" x2="84" y2="36" stroke="#7d8b98" stroke-width="1.3"/>
+                <line x1="98" y1="26" x2="112" y2="36" stroke="#4B5FA5" stroke-width="1.6"/>
+                <circle cx="84" cy="39" r="2.5" fill="#7d8b98"/>
+                <circle cx="112" cy="39" r="3.2" fill="#4B5FA5"/>
+                <text x="79" y="51" class="svg-mono" fill="#4B5FA5">OCT-NODE</text>
+
+                <!-- Arrow -->
+                <path d="M129 35 H141" stroke="#7d8b98" stroke-width="1.5"/>
+                <path d="M138 32 L142 35 L138 38" stroke="#7d8b98" stroke-width="1.5"/>
+
+                <!-- Outcome: 3-Bit Vector Z = 1 1 0 -->
+                <rect x="145" y="16" width="46" height="38" rx="3" fill="#ffffff" stroke="#4B5FA5" stroke-width="1.6"/>
+                <text x="150" y="27" class="svg-mono" fill="#7d8b98">z₂ z₁ z₀</text>
+                <rect x="149" y="31" width="11" height="16" rx="2" fill="#4B5FA5"/>
+                <text x="152" y="42" class="svg-mono" fill="#ffffff">1</text>
+                <rect x="162.5" y="31" width="11" height="16" rx="2" fill="#4B5FA5"/>
+                <text x="165.5" y="42" class="svg-mono" fill="#ffffff">1</text>
+                <rect x="176" y="31" width="11" height="16" rx="2" fill="rgba(75,95,165,0.15)"/>
+                <text x="179" y="42" class="svg-mono" fill="#4B5FA5">0</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Dimension Z Quantization</h3>
+              <div class="chips">
+                <span class="chip">ORDINAL ENCODING</span>
+                <span class="chip">CARDINALITY GUARD</span>
+                <span class="chip">Z = 110₂</span>
+              </div>
+            </div>
+            <svg class="flip-affordance" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4M13.5 8a5.5 5.5 0 0 1-9.3 4"/>
+              <polyline points="9.5 1.5 12 4 9.5 6.5"/>
+            </svg>
+          </div>
+          <div class="face back">
+            <div class="back-kicker"><i>03 ·</i> DIMENSION Z QUANTIZATION</div>
+            <p class="back-prose">Encodes a third filtering dimension (`region_id` or `service_tier`) into its aligned binary vector (`110₂`). However, adding more than 3–4 dimensions to a Z-Order key dilutes bit locality—a phenomenon known as the curse of dimensionality where each column gets fewer high-order bits.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONNECTOR 2: Fan-In Merge (Tight 22px source->junction, wide 52px junction->stage) -->
+      <div class="conn-cell" aria-hidden="true">
+        <svg viewBox="0 0 1104 76" height="76">
+          <!-- Static breathing bases from X = 170, 552, 934 converging at (552, 22) -->
+          <path class="base-line" stroke="#2F6FB0" d="M 170 0 L 170 14 Q 170 22 178 22 L 552 22" />
+          <path class="base-line" stroke="#17858A" d="M 552 0 L 552 22" />
+          <path class="base-line" stroke="#4B5FA5" d="M 934 0 L 934 14 Q 934 22 926 22 L 552 22" />
+          <!-- Trunk from (552, 22) to (552, 70) -->
+          <path class="base-line" stroke="#B4762B" d="M 552 22 L 552 70" />
+
+          <!-- Staggered Causal Source Packets -->
+          <path class="packet pkt-blue src-a"   d="M 170 0 L 170 14 Q 170 22 178 22 L 552 22" />
+          <path class="packet pkt-teal src-b"   d="M 552 0 L 552 22" />
+          <path class="packet pkt-indigo src-c" d="M 934 0 L 934 14 Q 934 22 926 22 L 552 22" />
+
+          <!-- Snap Trunk Packet (fires ONLY after all 3 bitstreams arrive) -->
+          <path class="packet pkt-amber trunk-pkt" d="M 552 22 L 552 70" />
+
+          <!-- Expanding Junction Ripple + Handshake Core -->
+          <circle class="junction-ripple" cx="552" cy="22" r="8" />
+          <circle class="junction-dot" cx="552" cy="22" r="4.5" fill="#B4762B" stroke="#ffffff" stroke-width="1.5" />
+
+          <!-- Trunk Arrowhead -->
+          <polygon class="head head-trunk" fill="#B4762B" points="548,68 556,68 552,75" />
+        </svg>
+      </div>
+
+      <!-- STEP 04: BIT-INTERLEAVING & MORTON Z-CURVE MAPPING (Harmonising Wide Card) -->
+      <article class="card wide span-all" style="--c: #B4762B; --t: rgba(180,118,43,0.10);" tabindex="0" role="button" aria-pressed="false" aria-label="Step 04: Bit-Interleaving and Morton Z-Curve Mapping. Click to flip for theory.">
+        <div class="card-inner">
+          <div class="face front">
+            <span class="ghost-num" aria-hidden="true">04</span>
+            <div class="icon-wrap">
+              <!-- Icon 04: 1. Bit-Zipper Interleaving (X,Y,Z bits) -> 2. 1D Morton Scalar -> 3. Recursive 2D Z-Curve Traversal -->
+              <svg viewBox="0 0 210 76" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <!-- Stage 1: Input Bit-Streams X, Y, Z -->
+                <rect x="4" y="13" width="38" height="14" rx="2" fill="rgba(47,111,176,0.14)" stroke="#2F6FB0" stroke-width="1.3"/>
+                <text x="8" y="23" class="svg-mono" fill="#2F6FB0">X:101</text>
+
+                <rect x="4" y="31" width="38" height="14" rx="2" fill="rgba(23,133,138,0.14)" stroke="#17858A" stroke-width="1.3"/>
+                <text x="8" y="41" class="svg-mono" fill="#17858A">Y:011</text>
+
+                <rect x="4" y="49" width="38" height="14" rx="2" fill="rgba(75,95,165,0.14)" stroke="#4B5FA5" stroke-width="1.3"/>
+                <text x="8" y="59" class="svg-mono" fill="#4B5FA5">Z:110</text>
+
+                <!-- Zipper Lines converging into Interleaved Register -->
+                <path d="M44 20 L58 34 M44 38 L58 38 M44 56 L58 42" stroke="#B4762B" stroke-width="1.4"/>
+
+                <!-- Stage 2: Interleaved 1D Morton Code Register (x₂y₂z₂ x₁y₁z₁ x₀y₀z₀) -->
+                <rect x="60" y="15" width="74" height="46"
