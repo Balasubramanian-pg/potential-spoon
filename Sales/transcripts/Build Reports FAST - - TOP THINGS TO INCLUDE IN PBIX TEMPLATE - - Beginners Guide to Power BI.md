@@ -229,4 +229,234 @@ Source: https://www.youtube.com/watch?v=jVC4D1WLhhs
 
 **[4:20]** points so I prefer to always be using
 
-**[4:23]** cross f
+**[4:23]** cross filtering anyway so this basically
+
+**[4:25]** changes those default settings when you
+
+**[4:28]** create filters from visuals to always be
+
+**[4:31]** cross filtering now that's pretty much
+
+**[4:33]** the settings that I just make sure that
+
+**[4:34]** I do so that pretty much covers the
+
+**[4:36]** settings section so I'm going to hit
+
+**[4:38]** okay and let's move on to the data model
+
+**[4:40]** so let's go through some of the things
+
+**[4:42]** that I typically set up that helps me
+
+**[4:44]** out to make my life easier when it comes
+
+**[4:46]** to data modeling so as you can see here
+
+**[4:48]** on the right hand side we already have a
+
+**[4:50]** few things set up let's start with the
+
+**[4:52]** first one which is our calculations uh
+
+**[4:55]** measure table if you've been around the
+
+**[4:57]** channel for a long time you'll know that
+
+**[4:59]** I always set up a measures table here
+
+**[5:01]** typically the calculations measure table
+
+**[5:03]** and it's basically just a way for me to
+
+**[5:06]** organize my measures all in one place
+
+**[5:08]** you can put them into folders but this
+
+**[5:11]** way I'm able to kind of easily sort them
+
+**[5:13]** and manage them and not be stuck in
+
+**[5:15]** their individual tables as you can see
+
+**[5:18]** in this measure table I've already
+
+**[5:20]** created a few things that you can
+
+**[5:22]** potentially use and you might have
+
+**[5:24]** different measures here that you might
+
+**[5:26]** be using but these are some of the ones
+
+**[5:28]** that just pop in my head
+
+**[5:30]** so you have your Alpha for example so
+
+**[5:32]** this is the hex code for a transparent
+
+**[5:35]** color which is not available when you or
+
+**[5:38]** at least in most cases when you change
+
+**[5:40]** different settings in your report so
+
+**[5:43]** typically when there is conditional
+
+**[5:45]** formatting and I want to hide certain
+
+**[5:47]** elements I can change that into an alpha
+
+**[5:49]** or refer to this measure and it will
+
+**[5:52]** just hide that element it could be the
+
+**[5:53]** label it could be a bar and it gives you
+
+**[5:55]** a lot of ways to kind of customize the
+
+**[5:58]** look and feel of your report
+
+**[6:00]** the next thing is the timestamp which
+
+**[6:02]** basically is what it is so it just gives
+
+**[6:04]** me the current Tim stamp as of now so
+
+**[6:08]** it's useful if you are you know sending
+
+**[6:10]** or sharing reports around it just either
+
+**[6:12]** add it as part of your subtitle or part
+
+**[6:14]** of your title and it's a good way to
+
+**[6:16]** just Tim stamp your reports so that
+
+**[6:18]** people know how fresh or when that
+
+**[6:20]** report was last run next let's move on
+
+**[6:23]** to the calendar table now again the
+
+**[6:26]** calendar table is one of the kind of
+
+**[6:28]** best practices that I always tell people
+
+**[6:31]** to make sure that they have because it
+
+**[6:33]** gives you a lot of ways and dimensions
+
+**[6:36]** to play around with your dates or your
+
+**[6:38]** time intelligence calculations by just
+
+**[6:41]** having and setting up a calendar table
+
+**[6:43]** now I already created a bunch of videos
+
+**[6:46]** about how to create calendar tables in a
+
+**[6:48]** number of different ways so we're not
+
+**[6:49]** going to go through that today but the
+
+**[6:51]** important thing is that to have the
+
+**[6:53]** calendar table already set up the
+
+**[6:56]** calendar table will always stay the same
+
+**[6:58]** they will be static and it will always
+
+**[7:00]** have all of those different dimensions
+
+**[7:02]** so why have to recreate it every time
+
+**[7:05]** you have to create a new report just
+
+**[7:07]** simply create one ready for you so that
+
+**[7:09]** you can simply start working on your
+
+**[7:11]** time intelligence stuff straight away
+
+**[7:13]** the next thing here that is available is
+
+**[7:15]** the calculation groups I named this
+
+**[7:17]** onetime intelligence now calculation
+
+**[7:19]** groups it's not really a new feature but
+
+**[7:21]** it's a new feature that became more
+
+**[7:24]** visible in the front end as part of the
+
+**[7:26]** October 2023 updates and it's basically
+
+**[7:29]** a feature that lets you reuse measures
+
+**[7:31]** so instead of recreating measures a
+
+**[7:33]** billion different times you can simply
+
+**[7:35]** create a Time calculation group for it
+
+**[7:38]** so that your other measures can be used
+
+**[7:40]** in context with that calculation group
+
+**[7:42]** saving you some time for having to kind
+
+**[7:44]** of recreates or rewrites those measures
+
+**[7:47]** now I did Cover calculation groups in a
+
+**[7:49]** separate video if you want to learn more
+
+**[7:50]** about it but the point is take advantage
+
+**[7:53]** of the calculation groups the one thing
+
+**[7:55]** that you can already set up even before
+
+**[7:57]** you start any reports is any time
+
+**[7:59]** intelligence calculation groups that you
+
+**[8:01]** might want to use so at the moment if we
+
+**[8:04]** go to the model view under the model tab
+
+**[8:07]** here if you look at my calculation items
+
+**[8:10]** here I've only created a few but since
+
+**[8:13]** we already have the calendar table set
+
+**[8:15]** up you can immediately start creating a
+
+**[8:18]** set of your calculation groups typically
+
+**[8:20]** the ones that people might want to know
+
+**[8:22]** are you know values last month last
+
+**[8:24]** quarter last year year inear percentage
+
+**[8:28]** maybe or versus same period last year a
+
+**[8:31]** lot of these measures can be reusable
+
+**[8:33]** depending on the context and the beauty
+
+**[8:35]** with the calculation group is that if
+
+**[8:36]** and when you want to use them they're
+
+**[8:38]** already there for you to start utilizing
+
+**[8:40]** so it's really I think it's one of the
+
+*
