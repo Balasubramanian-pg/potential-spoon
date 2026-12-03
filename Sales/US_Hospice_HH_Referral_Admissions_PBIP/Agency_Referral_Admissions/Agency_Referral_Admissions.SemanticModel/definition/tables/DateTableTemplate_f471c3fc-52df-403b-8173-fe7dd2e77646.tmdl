@@ -77,4 +77,42 @@ table DateTableTemplate_f471c3fc-52df-403b-8173-fe7dd2e77646
 
 	column Day = DAY([Date])
 		dataType: int64
-		isHidde
+		isHidden
+		formatString: 0
+		lineageTag: c030a6d2-2d64-4764-bd8d-fe63fa5a0ab3
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 5bdd2bf9-7f5a-4cb4-999b-593bb7d43db7
+
+		level Year
+			lineageTag: f9119257-f2aa-4e6c-ab85-4ed268046488
+			column: Year
+
+		level Quarter
+			lineageTag: 5372da28-3f38-47dc-b030-ccf179e76f3b
+			column: Quarter
+
+		level Month
+			lineageTag: e80e55b3-ec1b-4761-ab3e-b486b3d55efc
+			column: Month
+
+		level Day
+			lineageTag: d51be996-0c4e-4dde-86cd-00e9d8534fdd
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition DateTableTemplate_f471c3fc-52df-403b-8173-fe7dd2e77646 = calculated
+		mode: import
+		source = Calendar(Date(2015,1,1), Date(2015,1,1))
+
+	annotation __PBI_TemplateDateTable = true
+
+	annotation DefaultItem = DateHierarchy
+
