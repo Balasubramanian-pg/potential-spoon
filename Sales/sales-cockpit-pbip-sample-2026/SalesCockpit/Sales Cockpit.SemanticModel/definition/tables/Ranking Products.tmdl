@@ -1,0 +1,5 @@
+/// Disconnected - Bottom or Top for the product ranking. A second, independent table: both rankings sit on one page and need their OWN switch, with a shared table both lists would flip together.
+table 'Ranking Products'
+	lineageTag: 41190229-4292-4db1-9ecd-77cb4b51b151
+
+	/// Bottom or Top. Sort
