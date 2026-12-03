@@ -45,4 +45,34 @@
                 }
               }
             },
-         
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Admitted Episode Value'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6b8c9a28290ee8691559",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Admitted Episode Revenue"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
