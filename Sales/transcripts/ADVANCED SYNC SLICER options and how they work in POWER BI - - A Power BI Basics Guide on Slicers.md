@@ -343,4 +343,180 @@ Source: https://www.youtube.com/watch?v=_SLtLfk0OME
 
 **[6:56]** here for this first slicer and I make a
 
-**[6:
+**[6:58]** selection
+
+**[7:00]** as you can see the sinking breaks and
+
+**[7:03]** that's because the grouping is not
+
+**[7:05]** really there anymore I don't really
+
+**[7:07]** typically touch this so I don't imagine
+
+**[7:10]** you would need to but it's there if you
+
+**[7:12]** want to make use of it so let's move on
+
+**[7:15]** to this next option here which is the
+
+**[7:17]** sync field changes to other slicers so
+
+**[7:20]** this means if the field changes here in
+
+**[7:24]** our slicer should it apply to the other
+
+**[7:26]** Pages slicers as well so leaving it on
+
+**[7:29]** by default what happens is at the moment
+
+**[7:32]** we have the category names but if we
+
+**[7:33]** change that to let's say the product
+
+**[7:36]** names from this page two if you go to
+
+**[7:39]** the different pages you'll see that they
+
+**[7:41]** all change accordingly so they all are
+
+**[7:43]** now like listing out the different
+
+**[7:45]** products and uh you know like that's
+
+**[7:49]** basically what it means now if I
+
+**[7:51]** deselect that and uh let's say let's
+
+**[7:54]** change this back to being a
+
+**[7:57]** category if you go back to the other
+
+**[8:00]** Pages it doesn't change back with it so
+
+**[8:04]** that's basically what that Tuggle does
+
+**[8:06]** so the last Tuggle that we have
+
+**[8:08]** available for us is this sync filter
+
+**[8:11]** changes to other slicers now this
+
+**[8:15]** basically means if you have a filter on
+
+**[8:18]** this slicer visual should that filter
+
+**[8:21]** also apply to the other visuals and uh
+
+**[8:25]** let me just show you exactly what it
+
+**[8:26]** does so we'll leave it on by default and
+
+**[8:29]** and uh what I'm going to do is I'm going
+
+**[8:30]** to just add filter here on this slicer
+
+**[8:33]** so let's just say I want to just be able
+
+**[8:35]** to
+
+**[8:37]** select beverages yeah actually let's
+
+**[8:39]** just say that the selection or the
+
+**[8:41]** option should just be beverages in this
+
+**[8:44]** slicer and if you have that on by
+
+**[8:46]** default you will see that on the
+
+**[8:48]** different
+
+**[8:50]** pages that filter that you've applied on
+
+**[8:53]** that slicer is also being applied to
+
+**[8:55]** those other slicers in those visuals so
+
+**[8:58]** although this is now using a different
+
+**[8:59]** field the filter is still being applied
+
+**[9:03]** but if you remove that so if you just
+
+**[9:07]** deselect that and make your changes so
+
+**[9:09]** let's say we just want to clear the
+
+**[9:10]** filters that won't now apply to well it
+
+**[9:14]** won't sync anymore so if you make any
+
+**[9:16]** changes to the filters on this slicer it
+
+**[9:18]** won't apply to other slicers in those
+
+**[9:20]** pages now we headed back to page one
+
+**[9:22]** here just because it still has the
+
+**[9:24]** slicer so just one thing to note if you
+
+**[9:26]** are kind of working with the syncing
+
+**[9:28]** enabling or disabling the syncing
+
+**[9:30]** basically just creates a link or deletes
+
+**[9:33]** the link across the different slicers so
+
+**[9:36]** if you deselect it it doesn't
+
+**[9:38]** automatically remove any filters or
+
+**[9:40]** selections that you've done it just
+
+**[9:42]** simply breaks the link so you'll have to
+
+**[9:45]** kind of manage those manually and that's
+
+**[9:48]** really it for this video so syncing
+
+**[9:50]** slicers is just one of the aspects of
+
+**[9:52]** you know what you can use to kind of
+
+**[9:54]** customize your slicers visuals if you
+
+**[9:57]** want to learn more about slicers and
+
+**[9:58]** some of the other tricks that you can
+
+**[10:00]** use did cover it in a separate video so
+
+**[10:03]** check it out if you haven't yet thanks
+
+**[10:05]** for watching as usual give this video a
+
+**[10:06]** like if you found it useful give it a
+
+**[10:08]** dislike if you didn't send it to do
+
+**[10:09]** better for next time ask your questions
+
+**[10:11]** in the comment section box below so I
+
+**[10:13]** can help you and you can help others if
+
+**[10:15]** you like this video we have a patron
+
+**[10:17]** page where you can support the channel
+
+**[10:18]** and get exclusive perks like Early
+
+**[10:20]** Access demo files and credits at the end
+
+**[10:22]** of these videos thanks again for
+
+**[10:23]** watching and see you in the next one
+
+**[10:25]** bye-bye
