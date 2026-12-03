@@ -1,1 +1,2 @@
-expression DataFolderPath = "C:\PowerBI\Agency_Referral_Admissions\SampleData" me
+expression DataFolderPath = "C:\PowerBI\Agency_Referral_Admissions\SampleData" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageT
