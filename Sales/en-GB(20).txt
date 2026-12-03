@@ -147,4 +147,155 @@ denied it, right? Sometimes it is also
 this sort of reasoning also helping
 recourse. So what is recourse? If some
 prediction goes wrong, right? If some
-prediction goes wrong, the
+prediction goes wrong, then I can fix
+them. That is one. The second one is
+that if the loan was denied, what all
+things I can do. So that the next
+application is approved, right? For
+example, for loan application.
+I'm talking about recourse. Right? So
+loan application you have applied, so,
+let's suppose your age is 35, your
+salary is 1000, and your loan
+application is denied. Now, this is not
+enough to a customer. You have to tell
+the customer, the AI system should tell
+the customer that if he increased his
+salary from 1 to 1.5, next time he will
+get the loan. So his age maybe remains
+the same, but next time, in the next
+two months, his salary became 1.5. And
+now the loan will be approved, so this
+is called recourse. So all these things
+essentially are part of explainability
+of data and some in some sense model as
+well. So we are talking about sample
+explainability, not model
+explainability, sample. So given a test
+point, can you explain it? So we can do
+that explanation with something called
+local explainability measures, and then
+there are some global as well that
+we'll talk about in a minute. So local
+explainability, talks about one sample
+only. Global explainability talks about
+the entire data set. In the entire data,
+so data distribution is a global
+explainability. If I give you one
+sample, a particular sample, and if you
+have to explain that, that is called
+local explainability. So local
+explainability is a process of
+explaining an individual data 0.1 data
+point that is called local
+explainability. Data distribution,
+which you were seeing earlier, is part
+of global explainability. So instead of
+asking how does the model work in
+general, we will ask why a particular
+application was denied, right? What
+factor leads the model to classify into
+a specific image into cancer or no
+cancer, right? Why is a particular
+customer highly likely to cheat to
+leave the platform. So the goal here is,
+given a data point or set of data
+points, can we understand them better?
+The goal is to provide clear,
+understandable, and justified outcome
+that are linked to features and that
+help us in accountability, debugging,
+and building user trust. So we are
+going to see a couple of methods in
+this. So the first method we are going
+to see here is given a point, can you
+explain which feature is most important
+in that data point for the final
+prediction? Right, that can be, so
+there are many methods to find in a
+given data point, which features are
+important. There are many methods. One
+of the methods is called lying.
+LIM stands for Local Interpretable
+Modal gnostic explanation, LIM, LIME.
+So LIM is very popular today, right?
+And it is intuitive data science
+technique for creating local
+explanation. So given one point, can
+you explain it? It gives us key
+insights, right? And sometimes it is
+also used key insights in a global
+complex model, right, and which can
+help us in understanding the local
+region and why it has made some sort of
+a prediction.
+Very good example, this graph.
+Right? So let's suppose this is my data
+set.
+This is my point. This is red 1 is my
+point.
+This is my point, this is my point, and
+so on. This is my point. Now I have to
+build a classification system.
+Classification system means there are
+two classes here, assuming two classes,
+positive class and negative class, or
+zero class. So I build a very complex
+classification model, and I suppose SVM
+or so, and it gives me a very complex
+or deep learning, so it give me a very
+complex classification boundary.
+Like this. So, all the blue zone is. Of
+o Class.
+All the red zone is of positive class.
+So if I have a test sample here, I'm
+classifying it as positive class. If a
+test sample is here, I'm positing it as
+a positive class. If a test sample is
+here, I'm classifying it as zero class.
+So prediction is fine. But on which
+feature it said that this particular
+point, positive class or a zero class,
+on which features, so we can find it
+using line. So how Lime works, Lime is
+a very simple, intuitive way, very
+popular these days. So what I'm going
+to do here is understand this part that
+this is a very complex nonlinear
+boundary. So understanding the weight
+of each feature for a classification in
+this sort of a scenario in a very
+complex nonlinear body is extremely
+hard to find. So what we do is we do
+local interpretation, right? We find
+local interpretation around net zone,
+right? So this, let's suppose there is
+a point. What I will do is I will
+generate a lot of artificial points
+around this area. Given a point, I will
+add delta to it, so another point.
+Another delta, another point, another
+point. So delta, delta, delta. So any
+number of points I will generate in its
+vicinity of the original point. So
+select the instance you want to explain,
+maybe a particular role in the
+application. Perturbed. A delta to it,
+a small delta to it. Perturb the
+instant. Create many new, slightly
+different samples around the original
+sample by randomly changing the small
+feature value or feature value by a
+small margin. Maybe increase the income
+by ₹1 change the credit score by -1,
+and so on. So generate a lot of
+artificial samples around it. Now once
+that is done, then build a linear model
+around it. So this is my linear bounder.
+On the left hand side, now I have
+positive class of this, for this
+particular number of test samples,
+these artificial samples I'm talking
+about, not the all the samples, and on
+the right hand side, I have all the.
+The 
