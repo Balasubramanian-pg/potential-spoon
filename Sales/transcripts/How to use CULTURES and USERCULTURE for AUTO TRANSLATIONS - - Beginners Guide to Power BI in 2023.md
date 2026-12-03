@@ -431,4 +431,226 @@ Source: https://www.youtube.com/watch?v=aW6YLAyes7Y
 
 **[8:40]** have been an interesting view to see
 
-**[8:42]** however when you go to the di
+**[8:42]** however when you go to the different
+
+**[8:43]** cultures or the languages available in
+
+**[8:46]** the powerbi service you don't have that
+
+**[8:48]** option available so there's not a lot
+
+**[8:51]** here available to you so if you are
+
+**[8:54]** creating translations just make sure
+
+**[8:56]** that whatever you're translating into
+
+**[8:57]** there is an option for it in in the
+
+**[8:59]** service so we talked a little bit about
+
+**[9:01]** the title and you know not updating it
+
+**[9:04]** so that powerbi can automatically change
+
+**[9:07]** and translate that for you however what
+
+**[9:09]** if you wanted a dynamic title but at the
+
+**[9:12]** same time to be able to kind of
+
+**[9:13]** customize it to your needs so one way
+
+**[9:16]** that you can use dynamic or autot
+
+**[9:18]** translating labels like this is by using
+
+**[9:21]** the user culture Dax function so the
+
+**[9:24]** user culture is pretty much just a
+
+**[9:26]** function or Dax function that returns
+
+**[9:29]** what is the current culture that this
+
+**[9:30]** report is using now it seems pretty
+
+**[9:33]** simple and it is but the only thing that
+
+**[9:35]** I noticed when I was reading the
+
+**[9:36]** documentation is that it's only for
+
+**[9:39]** premium or premium per user clients
+
+**[9:42]** which I am which means that I can use it
+
+**[9:44]** however I'm not sure if Pro users can
+
+**[9:46]** use it uh so just give it a try and see
+
+**[9:48]** if it will work for you but I'm not sure
+
+**[9:51]** this will work for just Pro users so
+
+**[9:53]** anyway let's let me show you how it
+
+**[9:55]** works anyway um just to show you kind of
+
+**[9:58]** how you can use this this in combination
+
+**[10:00]** with some clever Dax you know
+
+**[10:02]** calculations to change and translate
+
+**[10:05]** your titles or different labels for
+
+**[10:08]** you so here we go so let's go back here
+
+**[10:11]** to our Port let's create a new measure
+
+**[10:15]** here and I'm just going to call this one
+
+**[10:18]** test and we're going to use use user
+
+**[10:21]** culture here and we don't need to give
+
+**[10:24]** it anything because it's it should
+
+**[10:26]** return what is the current culture for
+
+**[10:28]** this report
+
+**[10:29]** so if I just drag it into a card here
+
+**[10:32]** you will see that it's using the the
+
+**[10:34]** English in my powerbi desktop so if we
+
+**[10:38]** just save and publish this into the
+
+**[10:43]** service and let's open that Port once
+
+**[10:46]** more in the service so what you will
+
+**[10:49]** notice is that because we have changed
+
+**[10:51]** the setting of our parbi service into
+
+**[10:55]** Spanish that's returning value in that
+
+**[10:58]** user code culture is now Spanish which
+
+**[11:00]** is different from our powerb desktop so
+
+**[11:03]** we can use the return value from this
+
+**[11:06]** user culture function to change or
+
+**[11:09]** update the labels accordingly so let me
+
+**[11:11]** show you how you can do that so let's go
+
+**[11:14]** back to
+
+**[11:16]** the powerbi desktop here and I'm just
+
+**[11:19]** going to create a new measure here I'm
+
+**[11:22]** just going to call this one title just
+
+**[11:23]** to keep it simple and I'm going to
+
+**[11:25]** create a simple switch statement if
+
+**[11:29]** if I can spell what I'm going to do is
+
+**[11:32]** I'm going to use user culture and what
+
+**[11:35]** I'm going to do is is just take the
+
+**[11:36]** first two characters from this user
+
+**[11:39]** culture so we'll use
+
+**[11:41]** left take the first two and we'll just
+
+**[11:44]** want to check if it's English en n or ES
+
+**[11:48]** so if it's en
+
+**[11:49]** n we want to name this one total sales
+
+**[11:54]** by
+
+**[11:55]** month if it's Spanish e s
+
+**[11:59]** we want to call it
+
+**[12:03]** ventas
+
+**[12:07]** toal so that will just update our title
+
+**[12:11]** or that label according to the user
+
+**[12:13]** culture that you've set so now instead
+
+**[12:15]** of relying on this title that powerbi
+
+**[12:18]** automatically creates for us we can
+
+**[12:20]** choose conditional formatting here
+
+**[12:22]** choose based on the field value set the
+
+**[12:25]** title to that title so it shows total
+
+**[12:28]** sales by month because the culture is in
+
+**[12:30]** English however if we publish now to the
+
+**[12:36]** service
+
+**[12:38]** replace and
+
+**[12:41]** open there you go because the culture is
+
+**[12:44]** set in Spanish it recognized the user
+
+**[12:47]** culture recognized that it's in Spanish
+
+**[12:49]** the switch happened and it used the
+
+**[12:51]** translated version in Spanish and that's
+
+**[12:54]** really it for this video I hope you now
+
+**[12:55]** know how easy it is to use translations
+
+**[12:58]** and cultures to create translations
+
+**[13:01]** within your parb air reports thanks for
+
+**[13:03]** watching as usual give this video a like
+
+**[13:05]** if you found it useful give it a dislike
+
+**[13:06]** if you didn't so to do better for next
+
+**[13:08]** time ask your questions in the comment
+
+**[13:10]** section box below so I can help you and
+
+**[13:11]** you can help others if you really like
+
+**[13:13]** this video we have a patron page where
+
+**[13:15]** you can support the channel and get
+
+**[13:16]** exclusive perks like Early Access demo
+
+**[13:19]** files and credits at the end of these
+
+**[13:20]** videos thanks again for watching and see
+
+**[13:22]** you in the next one bye-bye
