@@ -30,4 +30,35 @@ from raw data, without requiring a
 human to think of every single
 transformation. One of the most well
 known techniques in the space is deep
-feature 
+feature synthesis. Tools like feature
+tools can automatically stack and
+combine operations like sums, averages,
+counts, or even custom transformations
+across related tables. In a relational
+database, imagine a retail scenario
+with orders, customers, and products.
+Automated feature engineering can
+generate features like average order
+value per customer or number of
+products purchased in the last month
+automatically. Besides feature creation,
+there is also automation in feature
+selection, for example, using embedded
+methods like lasso, tree-based feature
+importance, or even AML systems that
+evaluate and select subsets of features
+during hyperparameter tuning. Modern
+AML frameworks often include automated
+feature engineering as a core step.
+They don't just pick algorithms and
+hyperparameterss, they also test
+transformations, encodings, binning,
+and interaction terms to see what
+improves predictive performance. The
+key benefits of automated feature
+engineering are 1, it saves time and
+effort, especially on large, complex
+data sets. 2, it helps discover
+non-obvious patterns and relationships.
+3, it can democratise machine learning
+by reducing depen
