@@ -1,0 +1,10 @@
+relationship 423db88c-3b4f-89a9-d09a-f21ee31e2f8a
+	fromColumn: 'Invoice Lines'.OrderKey
+	toColumn: Orders.OrderKey
+
+relationship 4800d9d1-f867-5a74-b651-9996f8b13033
+	fromColumn: 'Invoice Lines'.ManagerKey
+	toColumn: 'Account Manager'.ManagerKey
+
+relationship 7a5c5582-bce6-3dd2-d628-f308503dc3b0
+	fromColumn: 'Invoice Line
