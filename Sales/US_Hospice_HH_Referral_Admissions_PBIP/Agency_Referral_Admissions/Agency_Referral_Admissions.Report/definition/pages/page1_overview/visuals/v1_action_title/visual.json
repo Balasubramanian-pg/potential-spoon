@@ -19,4 +19,17 @@
               {
                 "textRuns": [
                   {
-                    "value": "Admissions g
+                    "value": "Admissions grew +11.4% YoY, though Home Health MA auth friction caps conversion at 66.8%",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#051c2c"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "US Hospice & Home Health Portfolio · Referral & Admissions Executive Overview · LTM Dec 2025 – Nov 2026",
+          
