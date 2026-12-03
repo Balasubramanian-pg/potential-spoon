@@ -71,3 +71,59 @@ STRUCTURE = {
         "Pushing and pulling small metadata or parameter payloads between tasks",
         "Automatic TaskFlow XCom handling versus explicit xcom_push/xcom_pull",
         "Best practices for keeping heavy data payloads in external storage rather than XComs",
+    ],
+    "2 Essential Operational Habits/2.4 UI Navigation and Debugging": [
+        "Inspecting and troubleshooting task execution logs",
+        "Clearing failed task states and managing downstream dependencies",
+        "Triggering manual DAG runs with custom configuration payloads (conf)",
+        "Monitoring run durations and graph states via the Grid/Graph views",
+    ],
+    "3 Advanced Production and Flow Control/3.1 Sensors and Deferrable Operators": [
+        "Using standard sensors (e.g., S3KeySensor, HttpSensor) to wait for external conditions",
+        "Poke mode versus reschedule mode for worker resource conservation",
+        "Leveraging asynchronous Deferrable Operators to reduce memory/CPU overhead",
+    ],
+    "3 Advanced Production and Flow Control/3.2 Branching and Dynamic Flow": [
+        "Implementing conditional logic using BranchPythonOperator or TaskFlow conditional returns",
+        "Configuring complex trigger_rules (all_done, one_failed, none_failed_min_one_success)",
+        "Generating tasks and DAGs dynamically at runtime based on external configs or data",
+    ],
+    "3 Advanced Production and Flow Control/3.3 Resource Management and Variables": [
+        "Using Airflow Pools to throttle concurrent tasks and protect downstream database limits",
+        "Managing global configurations securely with Airflow Variables or environment secrets",
+        "Leveraging Jinja templating macros for dynamic parameters inside operators",
+    ],
+    "3 Advanced Production and Flow Control/3.4 Production Architecture and Testing": [
+        "Role of core components (Scheduler, Metadata Database, Webserver, Workers/Executors)",
+        "Writing unit tests for DAG structure and task logic using pytest",
+        "Avoiding anti-patterns like heavy computation in top-level DAG parsing code",
+    ],
+    "4 Modern Ecosystem and Advanced Paradigms/4.1 Asset Driven Scheduling": [
+        "Triggering DAGs based on dataset/asset updates (@asset / datasets) rather than rigid cron",
+        "Using cross-DAG dependencies driven by external data changes instead of explicit sensors",
+    ],
+    "4 Modern Ecosystem and Advanced Paradigms/4.2 Human in the Loop": [
+        "Implementing deferral states and conditional pauses for manual validation/data steward approvals",
+        "Reviewing AI/LLM-generated task outputs before triggering downstream jobs",
+    ],
+    "4 Modern Ecosystem and Advanced Paradigms/4.3 DAG Versioning and Traceability": [
+        "Execution-time snapshots tied to immutable structural code definitions",
+        "Auditing, debugging, and reproducing historical runs safely against specific code versions",
+    ],
+    "4 Modern Ecosystem and Advanced Paradigms/4.4 CICD and Automated Pipeline Testing": [
+        "Automated unit tests for structural integrity using pytest and DAG validation tests",
+        "Integrating Git-based version control with CI for seamless deployment workflows",
+    ],
+}
+
+
+def build_notebook(topic_folder: str, bullets: list) -> dict:
+    """Return a minimal valid .ipynb JSON structure with a title + bullet list
+    markdown cell and one empty code cell to start working in."""
+    title = topic_folder.split("/")[-1]
+    bullet_md = "\n".join(f"- {b}" for b in bullets)
+    return {
+        "cells": [
+            {
+                "cell_type": "markdown",
+                "metada
