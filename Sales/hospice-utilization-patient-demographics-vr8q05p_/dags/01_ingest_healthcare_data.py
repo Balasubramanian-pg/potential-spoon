@@ -59,4 +59,46 @@ def extract_and_stage_surveillance():
     os.makedirs('include/data', exist_ok=True)
     staged_path = 'include/data/staged_surveillance.parquet'
     df.to_parquet(staged_path, index=False)
-    print(f"Fetched public health survei
+    print(f"Fetched public health surveillance data: {len(df)} records.")
+
+    try:
+        from include.scripts.minio_client import upload_dataframe_to_minio
+        upload_dataframe_to_minio(df, 'public_health_surveillance.csv')
+    except Exception as e:
+        print(f"MinIO upload skipped (local fallback active): {e}")
+
+with DAG(
+    dag_id='01_ingest_healthcare_data',
+    default_args=default_args,
+    schedule_interval='@daily',
+    catchup=False,
+    description='Extract healthcare datasets from CA HCAI, openFDA, CDC, and Disease.sh',
+    outlets=[HEALTHCARE_RAW_DATASET]
+) as dag:
+
+    t1 = PythonOperator(
+        task_id='extract_california_hospice_data',
+        python_callable=extract_and_stage_hospice_records
+    )
+
+    t2 = PythonOperator(
+        task_id='extract_openfda_adverse_events',
+        python_callable=extract_and_stage_fda_events
+    )
+
+    t3 = PythonOperator(
+        task_id='extract_openfda_recalls',
+        python_callable=extract_and_stage_fda_recalls
+    )
+
+    t4 = PythonOperator(
+        task_id='extract_cdc_chronic_indicators',
+        python_callable=extract_and_stage_cdc_indicators
+    )
+
+    t5 = PythonOperator(
+        task_id='extract_public_health_surveillance_api',
+        python_callable=extract_and_stage_surveillance
+    )
+
+    [t1, t2, t3, t4, t5]
