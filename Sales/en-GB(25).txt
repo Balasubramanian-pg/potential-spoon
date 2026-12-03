@@ -1,0 +1,26 @@
+In this module we'll discuss general
+techniques for feature engineering,
+specifically focusing on feature
+extraction, feature construction, and
+feature selection. Feature extraction
+is the process of deriving new features
+from existing data, often to reduce
+complexity or capture the most
+informative aspects. Think of
+converting text into numerical
+embeddings, extracting frequency
+components from signals, or reducing
+high dimensional data with. PCA or
+principal component analysis. Feature
+extraction helps make complex data
+usable while preserving the underlying
+patterns. Feature construction is where
+we design new features based on domain
+knowledge or data insights. Examples
+include combining existing variables to
+create ratios, polynomial terms, or
+domain specific indicators. Feature
+construction can reveal relationships
+not immediately obvious in the raw data
+and can significantly boost model
+performance. Feature selecti
