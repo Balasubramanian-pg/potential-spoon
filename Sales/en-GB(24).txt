@@ -1,0 +1,44 @@
+In this video we'll look at singular
+value decomposition SVD. SPD is a
+method that takes a large, complex data
+set which is often represented as a
+matrix and breaks it down into simpler,
+meaningful components. It's a bit like
+taking a complicated object apart to
+see how it works or reducing a song to
+its most recognisable notes. So let's
+look at how it works intuitively.
+Imagine your data set as a big
+spreadsheet with rows as data points
+and columns as features. This matrix
+may be messy, noisy, and difficult to
+interpret in its raw form. SVD helps by
+breaking it down into three smaller
+matrices which when multiplied together
+recreates the original. These three
+parts capture different aspects of the
+data. One part tells us about the
+relationship between data points.
+Another one captures how features are
+related. And the third one holds the
+strength or importance of each
+relationship like weights. What is?
+Remarkable about this is that we don't
+always need to keep all of these
+components. SVD ranks them by
+importance, so we can keep just the
+most useful ones and ignore the rest.
+This is quite helpful for reducing the
+size of the data without losing the
+essence of what it tells us. This is
+performed behind the scenes using
+metrics factorization techniques. In
+practical terms, SPD is widely used,
+from compressing images and reducing
+noise to building recommendation
+systems like the ones used by Netflix
+or Spotify. It allows us to work with
+large data sets more efficiently by
+focusing only on the parts that matter
+the most.
+Let's look at the code for SVD.
