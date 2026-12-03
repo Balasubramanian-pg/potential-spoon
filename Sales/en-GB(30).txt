@@ -85,4 +85,47 @@ considered, and we are doing a
 correlation method that is setting here
 is spearmint, right? And then we're
 plotting the heat map with the
-spearmin's corre
+spearmin's correlation, and this is
+what the heat map looks like, right? It
+shows the pers correlation coefficient
+between senior citizen in your monthly
+charges, total charges, and average
+charges per service. Again, the target
+variable is not included, so this is
+the correlation coefficient. Between
+the features, right, plus 1 indicates
+perfectly increasing rank relationship,
+that is both variables increase
+together, and -1, perfectly decreasing
+rank relationship, 0 means our value
+closer to 0 means there's no consistent
+trend. If you look at this, there is
+between tenure and average charges per
+service, there is a correlation
+Spearman's correlation of -0.83, which
+means, which is a strong negative
+Spearman's score. But it could mean
+that the longer the tenure, customer
+tends to pay less per unit time. So
+this is an interpretation of how
+Spearman's correlation can help get us
+insights into the data.
+What are the key advantages of
+Spearman's correlation? We've already
+seen, it captures nonlinear monotonic
+relationship.
+Uh, it is more robust to outliers than
+Pearson's and it's simple, fast, and
+interpretable filter method. So to
+summarize, Spearman's correlation can
+be used to rank features by their
+ability to predict the target in any
+consistent direction, that is when the
+target variable is included. Without
+the target variable, we use Spearman's
+correlation to find and handle
+redundancy among features themselves.
+Overall, Spearman's correlation is a
+flexible, reliable filter method that
+works well even when our data
+relationships aren't perfectly linear.
