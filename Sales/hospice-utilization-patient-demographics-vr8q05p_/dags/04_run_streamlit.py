@@ -20,3 +20,13 @@ def verify_and_ping_dashboard():
 
 with DAG(
     dag_id='04_run_streamlit_app',
+    default_args=default_args,
+    schedule=[HEALTHCARE_MART_DATASET],
+    catchup=False,
+    description='Verify and ping Streamlit Healthcare Analytics Dashboard'
+) as dag:
+
+    ping_ui_task = PythonOperator(
+        task_id='verify_streamlit_ready',
+        python_callable=verify_and_ping_dashboard
+    )
