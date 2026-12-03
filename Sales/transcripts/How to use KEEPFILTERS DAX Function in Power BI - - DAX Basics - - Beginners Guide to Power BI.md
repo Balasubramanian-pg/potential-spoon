@@ -353,4 +353,182 @@ Source: https://www.youtube.com/watch?v=M-a7sgpHaFE
 
 **[7:01]** totals are correct which is fine but the
 
-**[7:04]** only kind of unpredictable on
+**[7:04]** only kind of unpredictable one is the
+
+**[7:06]** sales beverages here with the calculate
+
+**[7:08]** function where it doesn't have the
+
+**[7:10]** filter the keepy filter filter context
+
+**[7:13]** so let's do something else here so let's
+
+**[7:15]** add the product name as another filter
+
+**[7:19]** uh external filter on this table here so
+
+**[7:22]** now you can see it's returning us
+
+**[7:24]** something a little bit interesting uh
+
+**[7:27]** with some interesting results is what I
+
+**[7:29]** meant to say
+
+**[7:30]** so first of all you will see that
+
+**[7:33]** obviously we have some sales here we
+
+**[7:35]** have some combinations here that doesn't
+
+**[7:38]** exist in our in our database so
+
+**[7:40]** condiments can't be chai but it's still
+
+**[7:43]** showing us value But Why Chai is is not
+
+**[7:45]** a condiments as far as I know and it
+
+**[7:49]** becomes a little bit more clear if you
+
+**[7:52]** sort this by just the ones that has
+
+**[7:54]** values in them so as you can see this is
+
+**[7:56]** what's happening so it's trying to
+
+**[7:58]** generate the value on each of the row of
+
+**[8:02]** that context that you've applied so
+
+**[8:04]** you've applied a a category in a product
+
+**[8:07]** but because it doesn't and know
+
+**[8:08]** overrides what that value is it doesn't
+
+**[8:11]** respect what the external filter is it
+
+**[8:14]** just gives you the value of the
+
+**[8:16]** beverages for that group even though
+
+**[8:18]** it's not appropriate it's not correct
+
+**[8:20]** value so in this sense it gives you the
+
+**[8:23]** same total but the road filter context
+
+**[8:27]** is completely ignored by just using the
+
+**[8:29]** calculate function whereas if you look
+
+**[8:31]** at the keep filters function you'll see
+
+**[8:34]** that it understands that it needs to
+
+**[8:36]** only apply the the total or the sum of
+
+**[8:39]** sales across all the products that are
+
+**[8:42]** in the beverages category it understands
+
+**[8:45]** the row filter context so it adds the
+
+**[8:48]** filter barriers on top of it and that's
+
+**[8:50]** the only value that it shows which is
+
+**[8:52]** what you would expect so if you use
+
+**[8:54]** calculate a lot this function or this
+
+**[8:57]** kind of pattern might look very very
+
+**[8:59]** familiar to you and if you use powerbi
+
+**[9:01]** and Dax for a little while now you might
+
+**[9:04]** find this pattern Vaguely Familiar and
+
+**[9:06]** that's because it works very similarly
+
+**[9:09]** with the filter function which
+
+**[9:11]** essentially does the same thing so you
+
+**[9:13]** add the filter function instead of just
+
+**[9:15]** saying the the filter that you want to
+
+**[9:17]** use in the calculate function and it
+
+**[9:19]** will basically do just this so you might
+
+**[9:24]** have a question of what is the
+
+**[9:26]** difference between keep filters and the
+
+**[9:28]** filter function
+
+**[9:29]** and after some research I don't think
+
+**[9:32]** that there is a difference in them at
+
+**[9:35]** least in a practical sense so sure I've
+
+**[9:37]** seen some blogs talking about maybe some
+
+**[9:41]** performance or some best practices
+
+**[9:42]** issues of using keep filters and how
+
+**[9:45]** it's better than the filter function but
+
+**[9:47]** at the end of the day if you are using
+
+**[9:49]** it for general practice and you don't
+
+**[9:51]** have such a large model where the
+
+**[9:53]** performance is you know is going to be
+
+**[9:55]** significant keep filters or the filter
+
+**[9:57]** function will always return return the
+
+**[9:59]** same result and that's really it for
+
+**[10:01]** this video I hope you now understand
+
+**[10:03]** what the key filters function is and how
+
+**[10:06]** you can use this to change the behavior
+
+**[10:08]** of your calculate functions in your
+
+**[10:10]** measures thanks for watching as usual
+
+**[10:13]** give this video a like if you found it
+
+**[10:14]** useful give it a dislike if you didn't
+
+**[10:16]** so not to do better for next time ask
+
+**[10:18]** your questions in the comment section
+
+**[10:19]** box below so I can help you and you can
+
+**[10:21]** help others if you like this video we
+
+**[10:23]** have a patreon page where you can
+
+**[10:24]** support the channel and get exclusive
+
+**[10:26]** perks like Early Access demo files andit
+
+**[10:29]** at the end of these videos thanks again
+
+**[10:30]** for watching and see you in the next one
+
+**[10:32]** bye-bye
