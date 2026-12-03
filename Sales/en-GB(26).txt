@@ -1,0 +1,42 @@
+In this lesson, we will talk about what
+feature extraction is and why it is
+important.
+So what is feature extraction? Feature
+extraction is the process of
+transforming raw data into a set of
+meaningful and informative features
+that can be used as input to a machine
+learning model. The goal is to simplify
+the data while preserving the important
+patterns or structures that help a
+model make accurate predictions. Think
+of it as distilling the most relevant
+information from your data, especially
+when dealing with complex or high
+dimensional sources like images, text,
+audio, or even sensor readings.
+So why do we need feature extraction?
+Raw data is not always in a form that
+models can use effectively. It might be
+too high dimensional, noisy, or simply
+not structured in a way that reveals
+the underlying relationships. By
+extracting better features, we can
+improve model accuracy, reduce
+computational cost, make your models
+more interpretable, and help prevent
+overfitting by reducing noise or
+irrelevant information. Let's consider
+an example. Imagine we have raw text
+data, say customer reviews. This raw
+text cannot be fed directly into most
+machine learning models. Feature
+extraction helps us transform that text
+into numerical representations. For
+example, we might use methods like bag
+of words or TFIDF to create features
+that capture the meaning or sentiment.
+In the text, similarly, if you're
+working with images, raw pixel values
+can be very high dimensional and hard
+to interpret. Feature ex
