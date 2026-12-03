@@ -21,4 +21,28 @@
                   "Expression": {
                     "SourceRef": {
                       "Entity": "FactReferrals"
-      
+                    }
+                  },
+                  "Property": "Active Referral Accounts"
+                }
+              },
+              "queryRef": "FactReferrals.Active Referral Accounts",
+              "nativeQueryRef": "Active Referral Accounts",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+           
