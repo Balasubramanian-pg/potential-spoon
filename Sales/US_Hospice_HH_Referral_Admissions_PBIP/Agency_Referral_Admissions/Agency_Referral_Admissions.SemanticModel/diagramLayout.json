@@ -25,4 +25,28 @@
           "location": {
             "x": 539.879328527659,
             "y": -50
-       
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "11dfe43b-23f2-41f4-b682-6664c6c87f0d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 617.56883093349438
+          },
+          "nodeIndex": "DimReferrer",
+          "nodeLineageTag": "f9087a8f-58f3-4b09-bb9f-52b10769c747",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+ 
