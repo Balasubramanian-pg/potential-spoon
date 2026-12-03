@@ -4,3 +4,8 @@
     "type": "Report",
     "displayName": "Sales Cockpit"
   },
+  "config": {
+    "version": "2.0",
+    "logicalId": "db1e041a-5172-4ca4-9535-16159a302e6c"
+  }
+}
