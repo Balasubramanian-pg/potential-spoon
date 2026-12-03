@@ -489,4 +489,250 @@ Source: https://www.youtube.com/watch?v=hQMy6ZlKDhQ
 
 **[12:42]** the interval is one day then we are
 
-**[1
+**[12:44]** converting this into dead data type as
+
+**[12:46]** well now in the workf CLA we gave the
+
+**[12:50]** condition that this dead value should be
+
+**[12:52]** less than 10th January
+
+**[12:54]** 2025 until then this condition should
+
+**[12:57]** met and the recursive queries should
+
+**[12:59]** iterate then we use the select Clause so
+
+**[13:03]** de value from the city de series then we
+
+**[13:06]** ordered it by descending order we can
+
+**[13:08]** order it by ascending as
+
+**[13:11]** well now if you want you can get the
+
+**[13:15]** alternate days as well just increase it
+
+**[13:18]** by two you'll get alternate days so
+
+**[13:22]** suppose we want the alternate days
+
+**[13:24]** between 15 December 2024 till 10 January
+
+**[13:28]** so we change the the interval to 2 day
+
+**[13:31]** now let's run this
+
+**[13:33]** query see we got the alternate disc 10th
+
+**[13:37]** January 8th January 6th January like
+
+**[13:40]** that so we can do like that as well so
+
+**[13:43]** we can do many modifications based on
+
+**[13:46]** our need however this is the query to
+
+**[13:49]** get
+
+**[13:50]** the list of dates between two given
+
+**[13:54]** dates okay now let's move to the next
+
+**[13:57]** question so the third question is
+
+**[14:01]** compute the factorial of a number five
+
+**[14:03]** using a recursive CT okay let's write
+
+**[14:07]** this so first we need to write the
+
+**[14:09]** recursive close with
+
+**[14:13]** recursive let's name it as
+
+**[14:16]** factorial
+
+**[14:18]** as the first we are going to write our
+
+**[14:21]** anchor
+
+**[14:22]** query select one as n Comm
+
+**[14:29]** one as
+
+**[14:31]** factorial okay then Union
+
+**[14:35]** all then we are going to write our
+
+**[14:38]** recursive
+
+**[14:40]** quy
+
+**[14:42]** select n + one comma
+
+**[14:48]** factorial so we are going to multiply it
+
+**[14:52]** with n + one okay there might be an
+
+**[14:57]** issue because we are naming it as one of
+
+**[14:59]** as factorial as well e as factorial as
+
+**[15:01]** well so let's change it to factorial
+
+**[15:04]** uncore C so it will be better
+
+**[15:09]** understandable we want the city
+
+**[15:11]** factorial
+
+**[15:14]** city where the condition is n less than
+
+**[15:18]** 5 because we want the factorial of a
+
+**[15:20]** number
+
+**[15:22]** five
+
+**[15:25]** okay now select
+
+**[15:29]** n
+
+**[15:31]** comma
+
+**[15:35]** factorial
+
+**[15:37]** from factorial underscore
+
+**[15:42]** City now let's run this
+
+**[15:48]** query now we got the factorial of five
+
+**[15:51]** is
+
+**[15:53]** 120 okay so how factorial is calculated
+
+**[15:56]** suppose the factorial of five will be 5
+
+**[15:59]** into 4 into 3 into 2 into
+
+**[16:01]** 1 right so 5 into 4 into 3 into 2 into 1
+
+**[16:06]** will be 120 or otherwise 1 into 2 into 3
+
+**[16:09]** into 4 to 5 so here we are getting see
+
+**[16:14]** factorial of 1 is 1 factorial of 2 is 2
+
+**[16:17]** factorial of 3 is 6 because 3 into 2
+
+**[16:20]** into 1 it's 6 factorial of 4 is 24 4
+
+**[16:23]** into 3 into 2 into 1 then factorial of 5
+
+**[16:27]** is 120
+
+**[16:31]** okay now let's understand this query so
+
+**[16:35]** this anchor query it provides the
+
+**[16:37]** initial value so the base for the
+
+**[16:39]** recursion which starts with one for n
+
+**[16:44]** then one for factorial as well okay now
+
+**[16:47]** in the recursive query part it
+
+**[16:49]** references the factorial City to
+
+**[16:52]** calculate the factorial for the next
+
+**[16:54]** value of n
+
+**[16:56]** iteratively now here we are increasing
+
+**[16:59]** the value of n by + one also we are
+
+**[17:02]** multiplying the
+
+**[17:05]** number factorial number with n +1 value
+
+**[17:08]** to compute the factorial of the next n
+
+**[17:12]** now this where close it stops whenever
+
+**[17:16]** the value of n reaches five now this
+
+**[17:19]** anchor query select one of N and one is
+
+**[17:23]** factorial this is the best case it
+
+**[17:25]** initializes the factorial computation
+
+**[17:28]** for n equal to 1 the first number in the
+
+**[17:30]** sequence and factorial equal to 1 for
+
+**[17:33]** the factorial of 1 is 1 as we know the
+
+**[17:37]** factorial of one is 1 after this in the
+
+**[17:39]** recursive query what happens is we are
+
+**[17:42]** writing select n + 1 n factorial into n
+
+**[17:46]** + 1 from the factorial City so n + 1 it
+
+**[17:50]** increments n by 1 to compute the
+
+**[17:52]** factorial for the next
+
+**[17:54]** number and factorial into n + 1 it
+
+**[17:58]** multipli the current factorial value by
+
+**[18:00]** n +1 to compute the factorial for the
+
+**[18:03]** next number and the recursion stops when
+
+**[18:07]** n equal to 5 because of the we Clause
+
+**[18:10]** where we have written n less than 5 so
+
+**[18:14]** this iteratively calculates the
+
+**[18:16]** factorial for each n until n is equal to
+
+**[18:20]** 5 now Union all it combines the results
+
+**[18:24]** of the anchor query and recursive query
+
+**[18:26]** and it returns all rows along ing each
+
+**[18:29]** step of the recursion to contribute to
+
+**[18:32]** the result
+
+**[18:33]** set now in this final query we are
+
+**[18:36]** retrieving all rows generated by the
+
+**[18:39]** recursive City and the final output
+
+**[18:42]** shows the factorial for each value of n
+
+**[18:45]** from 1 to
+
+**[18:48]** 5 okay this is how it's working thank
+
+**[18:51]** you this is all for today thank you for
+
+**[18:54]** watching we are going to look into few
+
+**[18:56]** more questions which we can solve using
+
+**[18:58]** cive City in the next video thank you
+
+**[19:01]** we'll see you in the next video
