@@ -47,4 +47,32 @@ Source: https://www.youtube.com/watch?v=y972b2GHcOA
 
 **[0:56]** ID. So let's go to SQL and check how we
 
-**[1:00]** can do it. Okay, I have already
+**[1:00]** can do it. Okay, I have already written
+
+**[1:03]** the query to create the table and insert
+
+**[1:05]** the value. So we are creating a table
+
+**[1:07]** employees with employee ID as the
+
+**[1:09]** primary key then manager ID then
+
+**[1:12]** employee name. Let's run this query.
+
+**[1:18]** Now let's insert the values into the
+
+**[1:21]** table.
+
+**[1:23]** Now let's check our table.
+
+**[1:26]** So we have created this table with seven
+
+**[1:29]** employees, seven employee ids with
+
+**[1:32]** different manager ids and the employee
+
+**[1:34]** names.
+
+**[1:36]** Now let's try to write the solution for
+
+**[1:39]** this query. Before writing the solution,
