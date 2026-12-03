@@ -405,4 +405,204 @@ Source: https://www.youtube.com/watch?v=e93gqYzO-fM
 
 **[8:03]** assign them to the right field Wells so
 
-**[8:05]** let'
+**[8:05]** let's just enable these three title
+
+**[8:07]** value and detail the title it's using
+
+**[8:10]** the series name which is the sales we
+
+**[8:11]** don't actually want that we want custom
+
+**[8:14]** and we want to set this value ourselves
+
+**[8:16]** so we want to set the sales there which
+
+**[8:19]** is fine it's doubling up with the value
+
+**[8:21]** it's fine because we're going to change
+
+**[8:22]** that anyway value we're going to change
+
+**[8:25]** that into the value here which is giving
+
+**[8:27]** us the number of orders in that in that
+
+**[8:30]** column which is great and then on the
+
+**[8:34]** detail add date data select detail here
+
+**[8:38]** so here we go so as you can see where it
+
+**[8:41]** has the product has sales on the
+
+**[8:43]** previous month it shows the percentage
+
+**[8:45]** when there's none it just keeps it empty
+
+**[8:47]** which is what we wanted now let's try to
+
+**[8:50]** use one of the conditional formatting
+
+**[8:52]** options that they provide to you to make
+
+**[8:54]** these changes and colors pop a bit more
+
+**[8:56]** so in the detail section here you will
+
+**[8:59]** will notice and not just in the detail
+
+**[9:01]** section but a few other places you can
+
+**[9:03]** conditionally format some of its
+
+**[9:05]** features so here we have one that
+
+**[9:08]** adjusts the color of our detail we're
+
+**[9:10]** going to simply just select that FX
+
+**[9:12]** choose the detail here not gradient but
+
+**[9:17]** let's change it based on uh
+
+**[9:20]** rules choose detail and since it's text
+
+**[9:24]** we can simply adjust the color of that
+
+**[9:27]** detail based on certain parameters now
+
+**[9:29]** to keep the logic simple I'm just going
+
+**[9:31]** to look for a text and say if that text
+
+**[9:34]** exists there if it that text
+
+**[9:36]** contains character use this color as its
+
+**[9:40]** font color otherwise use a different
+
+**[9:42]** color so in this case what I know is
+
+**[9:44]** that the detail measure that we've
+
+**[9:47]** created always has the up arrows or down
+
+**[9:49]** arrows so that's what we're going to be
+
+**[9:51]** looking for so if it has an up Arrow the
+
+**[9:53]** font color is green if it has a down
+
+**[9:56]** arrow it needs to be red pretty simple
+
+**[9:58]** hit okay there we go so as you can see
+
+**[10:01]** it just gives you the color which makes
+
+**[10:03]** it easy for users to see what change has
+
+**[10:07]** happened in that bar so lastly so there
+
+**[10:10]** are a few other options here the
+
+**[10:11]** background which for example is a good
+
+**[10:14]** thing to add if you have let's say
+
+**[10:16]** instances like this where you have your
+
+**[10:18]** labels going over the bars and the bars
+
+**[10:21]** being too dark or not contrasting in the
+
+**[10:23]** right way with the text color that
+
+**[10:25]** you're using it can be difficult to see
+
+**[10:28]** so so by adding a background color it
+
+**[10:30]** just makes it a little bit easier to
+
+**[10:32]** read your data labels so for example
+
+**[10:34]** here let's just if you adjust the colors
+
+**[10:37]** accordingly either white or whatever you
+
+**[10:39]** want to use it just makes your labels a
+
+**[10:42]** little bit more legible and then lastly
+
+**[10:44]** here we have a layouts which just
+
+**[10:46]** adjusts the layout of the data labels
+
+**[10:48]** from multi-line which is what it is now
+
+**[10:50]** to a single line which is basically just
+
+**[10:53]** having the title label and Detail in one
+
+**[10:57]** line now you might prefer prer to have a
+
+**[10:59]** multi-line um especially if you have a
+
+**[11:02]** lot of characters in your data labels
+
+**[11:05]** because for example here if you have too
+
+**[11:06]** many you know it will just it won't fit
+
+**[11:09]** and it will just not show it because
+
+**[11:12]** there's too many data labels in the
+
+**[11:14]** screen or you can adjust the labels
+
+**[11:16]** vertically which is also an option but
+
+**[11:18]** for now we're just going to keep it
+
+**[11:20]** multi-line like this and that pretty
+
+**[11:21]** much covers the extended data label
+
+**[11:24]** customization that you can do with
+
+**[11:27]** powerbi visuals like on bar charts and
+
+**[11:29]** on ribbon charts I'm pretty sure I
+
+**[11:31]** covered everything but if I didn't and I
+
+**[11:34]** missed something I will leave the full
+
+**[11:36]** blog post Link in the description box
+
+**[11:39]** below so you can check it out yourself
+
+**[11:40]** thanks for watching as usual give this
+
+**[11:42]** video a like if you found the EO give it
+
+**[11:44]** a dislike if you didn't want to do
+
+**[11:45]** better for next time ask your questions
+
+**[11:47]** in the comment section box below so I
+
+**[11:49]** can help you and you can help others if
+
+**[11:51]** you like this video we have a patreon
+
+**[11:52]** page where you can support the channel
+
+**[11:54]** and get exclusive perks like Early
+
+**[11:56]** Access demo files and credits at the end
+
+**[11:58]** of these videos thanks again for
+
+**[11:59]** watching and see you in the next one
+
+**[12:01]** byebye
