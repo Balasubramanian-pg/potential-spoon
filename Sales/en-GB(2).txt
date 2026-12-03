@@ -196,4 +196,103 @@ stop words, right? Like the
 prepositions, conjunctions, etc. is
 getting removed here. And finally, it's
 joining all these into the clean
-sentenc
+sentence. So this is the function that
+does the basic cleaning on the
+continuous groups data set. And once we
+do that, we are not using the entire
+20,000 samples. We'll use only the,
+only 2000 samples from the full sample,
+full data set to reduce processing time
+during running, right? So we're using a
+smaller sample of 2000 records from the
+entire data set, and on that 2000
+records, we are calling this clean text,
+right? Uh, we're calling this clean API
+or function that we just defined, which
+means this entire word tokenizing.
+Removing numbers and punctuations and
+removing stop words will be applied on
+the 2000 samples that we are choosing
+here. After that, we will do a little
+visualisation. So here is our original,
+uh, sample, right? Runner can leave his
+base at any time. If the ball is caught,
+he's got a tag up, and so on. This is
+one record, whereas the corresponding
+clean for that particular record is if
+you look at this, all the, uh, comma,
+full stops, all the underscores, all
+those are gone. The stop words are gone,
+and it's just the major words,
+important words that is left in the
+clean text. This is the output of doing
+the cleaning as we defined this
+function to be. Now, what do we do next,
+right? The next thing that we will do
+is do text classification on this with
+the TFIDF and logistic regression. We
+are invoking the TFIDF vectorizer, and
+we're saying we will retain the top
+3000 words or features for simplicity
+and performance, right? So the TFIDF
+vectorizer is coming again from SK
+Learn, and we're doing a feed and
+transform on the cleaned data set that
+we have, right? So what does the shape
+of TFIDF metrics, once we do that, look
+like? The TFIDF is the 1st 2000 rows
+and there are 3000 features. Right, uh,
+so that's the output of doing FIDF
+vectorization. Now what we will do is
+we will.
+Split that into split our data set,
+clean data set into training and
+testing set with a train ratio of
+180/20, and we're then training a
+logistic regression classifier on our
+data set, right? So now we have a
+logistic regression classifier that is
+trained on a cleaned data set on which
+TFIDF has been done. And we can use it
+to predict the classification and test
+data and evaluate what the report is
+like, right? So we're doing that and
+this is our report looking like, right?
+Our, our accuracy is coming out to be
+on an average 52%. So this is the
+output for, uh, what happens. I mean,
+this is how we do text processing in
+with, uh, text classification as an
+example. What we did was we first
+cleaned the data, then we applied TFIDF
+and then we trained the logistic
+regression classifier and used it to
+see how text classification works. Now,
+go deeper into slightly deeper into, uh,
+into the TFIDF factorization part. What
+we did was to keep the. Top 3000
+features and we applied TFIDF to clean
+text to generate a sparse feature
+metrics, right? So we got that tape to
+be 2000 records with 3000 features. Now
+what can we do with it? We can look at
+the most important features by the
+average TFIDF value. So this particular
+API helps you to list all the features.
+And this one helps us to compute the
+mean PFIDF score for each term across
+all the documents. And then line helps
+us to get the indexes of the top 10
+highest TFIDF features. When we print
+that, these are the words with the
+highest TFIDF. Uh, importances, right?
+Word would,
+uh, TFIDF feature. Then there is one
+get like no people. These are the words
+that are figuring highest, figuring is
+top 10 TFIDF features when we perform
+this particular, uh, operation on it.
+So what we saw in this video was the
+role of tokens and vectors in text
+processing, and we also saw how TFIDF
+is used in text processing.
