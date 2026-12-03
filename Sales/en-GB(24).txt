@@ -41,4 +41,47 @@ or Spotify. It allows us to work with
 large data sets more efficiently by
 focusing only on the parts that matter
 the most.
-Let's look at the code for SVD.
+Let's look at the code for SVD. This is
+the library that we are importing for
+performing SVD, and this API, truncated
+SVD API in Iit Learn, is a
+dimensionality reduction tool based on
+singular value decomposition. It is
+especially useful for sparse matrices
+like those from text data after
+vectorization and is often used as an
+alternative to PCA when working with
+non-centered or sparse data. Unlike
+regular SVD, which computes all the
+components, truncated SVD keeps only
+the top components, making it more
+efficient and practical for large data
+sets. We see a parameter here, N
+components. This n component is set to
+2, and this parameter tells trunk. SVD,
+how many singular vectors or features
+or components we want to keep from the
+decomposition. The n components we get
+from SVD are not the original features
+themselves. Instead, they are new
+combined features which are often
+called latent features or components.
+And what does that mean? Imagine again
+your data set. Original data set has
+columns like height, weight, age,
+income, and so on. The N components
+found by SVD might represent
+combinations like a mix of height and
+weight capturing body size, a blend of
+age and income reflecting lifestyle. Or
+some other complex combinations that
+don't correspond to any single original
+feature but summarise the data in a
+meaningful way. These latent features
+capture underlying relationships in the
+data that are not obvious if you look
+at each original feature alone. They
+reduce redundancy and highlight the key
+factors that explain most of the
+variation. A higher end components
+value retains more i
