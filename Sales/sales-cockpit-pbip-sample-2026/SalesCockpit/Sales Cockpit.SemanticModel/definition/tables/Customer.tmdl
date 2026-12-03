@@ -1,0 +1,20 @@
+/// Customers.
+table Customer
+	lineageTag: b65a9136-906d-4c13-952d-f2b76bb25c2e
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ef92737-3284-498c-b078-7bd50b70f9c2
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 19550d48-4d61-4c45-bbd8-4e8fa3076fe9
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+	column Country
+		dataType: string
+		lin
