@@ -289,4 +289,150 @@ Source: https://www.youtube.com/watch?v=X3MEEPu1HF8
 
 **[5:40]** going to right click here and just new
 
-**[5:43]** query
+**[5:43]** query just make sure so when you do the
+
+**[5:46]** nurse the new query it will
+
+**[5:47]** automatically use the target targeting
+
+**[5:50]** the database just make sure that it's
+
+**[5:52]** pointing to the same database and then
+
+**[5:54]** we'll just paste that rle file that we
+
+**[5:56]** have just copied and then we'll just hit
+
+**[5:58]** execute from here just just give it a
+
+**[5:59]** few seconds and it should be done so
+
+**[6:02]** let's hit refresh here so right click
+
+**[6:04]** refresh and now if we expand on this
+
+**[6:07]** database under tables hopefully there we
+
+**[6:10]** go so you should be able to see all of
+
+**[6:12]** the tables that you need for the north
+
+**[6:14]** wind sample data set so for example if
+
+**[6:17]** we go to the simple one like maybe the
+
+**[6:20]** customers if I select the top 1,000 rows
+
+**[6:22]** as you can see it just gives us a
+
+**[6:24]** preview of all of those different
+
+**[6:26]** customers that we have which we can now
+
+**[6:28]** use for hour reporting or for hour yeah
+
+**[6:31]** for parbi reporting purposes so how do
+
+**[6:34]** we use this in parbi so let's open up
+
+**[6:37]** parbi so here is parbi desktop and from
+
+**[6:42]** here what we need to do is get data and
+
+**[6:44]** get data from a SQL Server now from the
+
+**[6:47]** SQL Server we're just going to type
+
+**[6:49]** Local Host and the database uh we can
+
+**[6:52]** specify Northwind because we know that's
+
+**[6:54]** the database name but you don't need to
+
+**[6:55]** specify that you can just browse through
+
+**[6:57]** if you have more database in that server
+
+**[6:59]** so we'll leave everything as it is we'll
+
+**[7:01]** just hit okay
+
+**[7:02]** here and there you go so you now or we
+
+**[7:05]** now have access to all of those
+
+**[7:08]** different tables and columns in the
+
+**[7:10]** Northwind database for our reporting so
+
+**[7:13]** you have a few things here like
+
+**[7:14]** different views I don't really use these
+
+**[7:16]** but these are basically just pre-made
+
+**[7:19]** tables or pre-made views for reporting
+
+**[7:21]** if we needed to but since we want the
+
+**[7:24]** raw tables and create our relationships
+
+**[7:26]** within RBI we'll just select tables here
+
+**[7:30]** like so so I will click typical ones
+
+**[7:32]** that I import order
+
+**[7:35]** details categories
+
+**[7:38]** products and I typically adjust and
+
+**[7:41]** remove some of the columns that I don't
+
+**[7:43]** need but for now let's just keep them as
+
+**[7:44]** they are it
+
+**[7:46]** loads just give it a few few seconds and
+
+**[7:49]** there you go so you now have the
+
+**[7:52]** Northwind database at your fingertips to
+
+**[7:54]** create your own carier reports on it and
+
+**[7:57]** that's really it for this video hope
+
+**[7:59]** that that's helped you understand how
+
+**[8:01]** you can install the SQL server and
+
+**[8:03]** eventually the Northwind database so you
+
+**[8:05]** can utilize it when you're creating your
+
+**[8:08]** harb airports thanks for watching as
+
+**[8:09]** usual give this video a like if you
+
+**[8:11]** found it useful give a dislike if you
+
+**[8:13]** didn't so have to do better for next
+
+**[8:14]** time ask you questions in the comment
+
+**[8:16]** section box below so I can help you and
+
+**[8:18]** you can help others if you like this
+
+**[8:19]** video we have a patreon page where you
+
+**[8:21]** can support the channel and get
+
+**[8:22]** exclusive perks like Early Access demo
+
+**[8:25]** files and credits at the end of these
+
+**[8:26]** videos thanks again for watching and see
+
+**[8:28]** you in the next one bye-bye
