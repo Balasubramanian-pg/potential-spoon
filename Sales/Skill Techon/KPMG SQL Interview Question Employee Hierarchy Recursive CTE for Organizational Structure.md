@@ -365,4 +365,184 @@ Source: https://www.youtube.com/watch?v=acymS4qU5J8
 
 **[9:08]** don't have designation here. So we want
 
-**[9:10]** designation here as we
+**[9:10]** designation here as well. Designation.
+
+**[9:15]** Now let's run this query. It should
+
+**[9:17]** work.
+
+**[9:19]** Okay, it's working. We got the output.
+
+**[9:22]** So we got ID, name, designation, manager
+
+**[9:25]** ID, then level.
+
+**[9:28]** And if you look into this Ellis, she is
+
+**[9:31]** the CEO, manager ID is null. So her
+
+**[9:34]** level is one. Then Bob, CTO, manager ID
+
+**[9:39]** 1, her level is two because Bob's
+
+**[9:42]** manager is Ellis who is at level one.
+
+**[9:46]** Then Charlie CFO manager ID is null.
+
+**[9:49]** Then level is two because above Charlie
+
+**[9:52]** is only Ellis who is the CEO. Then we
+
+**[9:55]** have David engineering manager manager
+
+**[9:57]** ID two level is three because above
+
+**[10:01]** David we have Bob who is at level two.
+
+**[10:06]** Then if finance manager manager ID3 that
+
+**[10:10]** is Charlie and her level is also level
+
+**[10:13]** three because Charlie's level is two.
+
+**[10:16]** Then we have Frank software engineer
+
+**[10:19]** manager ID is four. His level is also
+
+**[10:22]** four because Frank's manager is David
+
+**[10:26]** who is at level three. Then Grace
+
+**[10:29]** software engineer manager ID four level
+
+**[10:33]** four because David is the manager who is
+
+**[10:35]** at level three. Then Hannah accountant
+
+**[10:39]** manager ID five. So five is if Eve is at
+
+**[10:43]** level three. So accountant is at level
+
+**[10:46]** four. So this is how we are getting the
+
+**[10:49]** output. Let me explain the query the
+
+**[10:53]** overall query once again so that it will
+
+**[10:55]** be better understandable. First what we
+
+**[10:57]** are doing is we are using with recursive
+
+**[10:59]** employee hierarchy as so this defines a
+
+**[11:02]** recursive city. City means comment table
+
+**[11:06]** expression. Recursive comment table
+
+**[11:07]** expression. And this city allows us to
+
+**[11:11]** traverse hierarchal relationship.
+
+**[11:15]** Okay. After that we have the base case
+
+**[11:18]** for the top level employee. So here we
+
+**[11:21]** are using select ID name designation
+
+**[11:25]** manager ID one as level from employees
+
+**[11:29]** where manager ID is null. One as level
+
+**[11:31]** is because this finds the topmost
+
+**[11:34]** employee. the level is equal to one
+
+**[11:36]** because it is the highest in the
+
+**[11:37]** hierarchy.
+
+**[11:40]** Then we have recursive case where we
+
+**[11:43]** find all the employees reporting to the
+
+**[11:45]** previous level. So first we are going to
+
+**[11:47]** find the employees who are at level two
+
+**[11:50]** and is reporting to level one. Then we
+
+**[11:53]** are going to find the employees who is
+
+**[11:55]** at level three and reporting to level
+
+**[11:58]** two. like that. This step what it does
+
+**[12:01]** is it joins employees with their
+
+**[12:04]** managers. Each new employee found is one
+
+**[12:08]** level deeper that is level + one and it
+
+**[12:12]** continues until no more subordinates are
+
+**[12:15]** formed and this union all is because we
+
+**[12:18]** are combining the values which we are
+
+**[12:20]** getting at level one. So this base case
+
+**[12:23]** and this recursive case whatever values
+
+**[12:26]** we are getting we are combining both the
+
+**[12:28]** tables that's why we are using union all
+
+**[12:31]** and in some cases there might be
+
+**[12:33]** duplicate values we will be getting
+
+**[12:35]** that's why we are using union all so
+
+**[12:37]** that we get the duplicate values as it
+
+**[12:40]** is as well and if we use union so the
+
+**[12:43]** duplicate values are removed that's why
+
+**[12:45]** we are using union all here now then
+
+**[12:48]** after that we are getting the values
+
+**[12:50]** select star from employee hierarchy the
+
+**[12:52]** city then we are ordering it by label
+
+**[12:55]** and manager ID to ensure that the
+
+**[12:58]** hierarchy is displayed correctly and
+
+**[13:01]** employees appear in the order of their
+
+**[13:03]** level in the company. This is how this
+
+**[13:06]** whole query is working. I hope you got
+
+**[13:09]** the idea how we can solve the hierarchy
+
+**[13:11]** employee hierarchy or any kind of
+
+**[13:13]** organizational hierarchy question using
+
+**[13:15]** recursive city in SQL. If you have any
+
+**[13:18]** questions regarding this or any other
+
+**[13:21]** SQL question which you want to solve us,
+
+**[13:24]** you can put it in the comment section.
+
+**[13:26]** We'll look into it and answer it
+
+**[13:28]** accordingly. Thank you for watching.
+
+**[13:30]** We'll see you in the next
