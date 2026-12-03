@@ -298,4 +298,161 @@ particular number of test samples,
 these artificial samples I'm talking
 about, not the all the samples, and on
 the right hand side, I have all the.
-The 
+The samples of 0 class, right? So, The
+artificial points I've generated, now
+I'm going to build a very simple linear
+interpretable model around it, right,
+this one.
+So it will, so that it can classify
+these artificial points and these
+artificial points properly, right? So I
+build a classification boundary around
+it and fit it.
+With a simple model, right, so train a
+simple linear model, interpretable
+model. Now the weights of this simple
+model will give me the weight of the
+feature which is contributing more.
+So the weight of the features in this.
+Linear model gives me weight of the
+important features in the sample, for
+example, loan.
+Application. So what is the age? What
+is the salary
+What is the number of members?
+In the family? Education, right? So you
+have perturbed and generated a lot of
+samples. Now, what you're trying to do
+here is trying to build a linear
+boundary, and the weight of each of
+these now will tell me, given a sample,
+which
+Feature is contributing more to my
+prediction and which feature is
+contributing less to my prediction? So
+lyme essentially, so see here, right,
+two classes, E and P, edible and uh
+poisonous, right? So for a particular
+sample, I'm my model is predicting
+poisonous class, but these were the
+features.
+Right, these are the features, right?
+Order.
+Stock Gill size, etc. etc. right now,
+this feature contributed positively to
+my prediction. This actually
+contributed positively for the
+particular class, and this one
+contributed to the other class, right?
+So here you can find that these are all
+the features and whether they
+contributed positively to my final
+prediction and negatively to my final
+prediction, right? How am I able to get
+these by looking at this, this
+classification boundary, this. And the
+corresponding weight will tell me,
+right, whether a particular feature is
+contributing to the positive class or a
+negative class, X class or a Y class, A
+class or a B class. So this is called
+line.
+So given a test sample, I can explain
+what are the important features in that
+sample for doing a particular
+prediction. So that is what we get it
+from line. On the other hand, we have
+another method. So Lime is very popular
+these days, and it can tell me which
+feature is important for a particular
+test sample. Now, there is another
+method called Sharp. Sharp is also
+doing the same thing, finding important
+features, given a test sample, find
+which are the most important features.
+So sharp full form is sharply additive.
+Explanations, right, is the full form
+of sharp. So Sharp is also a powerful
+model agnostic technique for local
+explanations, but it is coming from
+cooperative game theory, very simple.
+Right. So let's suppose the same loan
+application.
+What is my age?
+What is my salary?
+Number of members
+Now I want to find, right, given this
+test sample.
+Can you explain which is the most
+important feature in this particular
+test sample? Given this particular test
+sample, can you tell me out of age,
+salary, and number of members, which is
+the most important feature in which
+order? That can be determined with the
+help of Sharp Online. Sharp works on
+cooperative game theory. Very simple,
+very in simplistic terms, I'm
+explaining, not a complex method. If
+you want to read more about it, there
+is a research paper which you can go
+and read through it. But in very
+simplistic terms, what it will do is it
+will first use only age.
+For doing the prediction.
+Right, then it will use age and salary.
+To do the prediction Then it will use
+age, salary, and number of members to
+do the prediction. So all possible
+combinations it is going to use, right?
+All possible combs, and whichever is
+giving you the highest performance
+will be chosen, right? So let's suppose
+this pair was giving me the highest
+performance, that means these two
+features are most important. I'm
+explaining it in a very simplistic way.
+It does a lot of computation in the
+background. I'm not talking about this
+because you are a UG students,
+undergraduate students, and this is
+your first course, so I'm not going
+into details, but if you want to read
+more about it, there are a number of
+research papers, plus read the original
+paper. Or sharp, right? So sharp works
+on cooperative game theory. That means
+if I include a particular feature,
+whether it is contributing positively
+to my prediction or negatively to my
+prediction, it is contributing
+positively, then I can measure what is
+the weight of each feature for my final
+prediction. So imagine a group of
+players, right? And let's suppose there
+is equal distribution of payout. Now I
+want to understand which player is
+contributing most to my game, right? So
+I can calculate the sharply values,
+right? Very simple example, right? So
+here you can see, right, this is the
+mid-value. Now all these features are
+contributing.
+Right, positively and these ones are on
+the other side.
+Right, so in summary, you can read more
+about Sharpeli in the literature, but
+in summary in this video we talked
+about why black box models are actually
+a problem in building trust and
+accountability, and that is why one of
+the components of data explanation is.
+Look into data explanation methods like
+Lime and Sharp, which are local
+explanable methods which can help us in
+understanding one or maybe any number
+of data points in a very simplistic
+fashion. That means which feature is
+most important for them for doing the
+final prediction.
+Thank you for attending. Bye.
