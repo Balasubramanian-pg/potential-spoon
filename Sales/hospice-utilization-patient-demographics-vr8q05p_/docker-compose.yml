@@ -28,4 +28,25 @@ services:
       - MINIO_SECRET_KEY=minioadmin
     volumes:
       - ./dags:/opt/airflow/dags
-      - ./include:/opt/airflow/includ
+      - ./include:/opt/airflow/include
+      - ./hospice-demographics-18-23-dataset.xlsx:/opt/airflow/hospice-demographics-18-23-dataset.xlsx
+      - ./requirements.txt:/opt/airflow/requirements.txt
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "pip install -r requirements.txt &&
+               airflow db migrate &&
+               airflow users create --username admin --firstname Healthcare --lastname Admin --role Admin --email admin@healthcare.local --password admin &&
+               airflow webserver"
+
+  airflow-scheduler:
+    image: apache/airflow:2.8.1-python3.10
+    container_name: healthcare-airflow-scheduler
+    restart: always
+    depends_on:
+      - airflow-webserver
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRE
