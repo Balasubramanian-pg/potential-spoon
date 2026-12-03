@@ -136,4 +136,73 @@ image changes when a small window is
 shifted in different directions. It
 produces a corner response. Score and
 we threshold that to find strong
-corners. There is a l
+corners. There is a limitation though
+the response of Harris's corner
+detection algorithm depends on the
+tunable parameters which we saw the
+case size and the block size, and
+sometimes it's not robust enough to
+rank corners accurately. She Tomasi
+improves on this by offering a simpler,
+more reliable scoring method. She and
+Tomasi proposed that instead of using
+the Harris response formula we should
+just look at minimum eigenvalue of the
+local structure tensor. The structure
+tensor summarises local gradient
+changes. If both eigenvalues are large.
+Strong variation in both directions.
+That is, it's a corner for Shitomai
+algorithm, we just take the smaller of
+the two eigenvalues as the corner score.
+This approach is simpler and works
+better in practise. It produces more
+stable and repeatable corners. So what
+are the steps in Shitomai corner
+detection? The typical pipeline
+includes. First, converting the image
+to grey scale if it's not already in
+grey scale. Secondly, compute the image
+gradients. Third, form the local
+structure tensor for each window.
+Fourth, compute its gradients. 5th, use
+the minimum eigenvalue as the corner
+score. And 6th, select points where the
+score exceeds a certain threshold. What
+we get as output after doing these
+steps is a set of reliable, well
+localised corners. So here's an example
+of uh running Shitomasi corner
+detection algorithm. Again, what we're
+doing is taking the 1st 5 images of the
+MSIS data set and then running the
+sheettomai corner detection algorithm
+via a custom function, which is detect
+sheettomai corners by passing each
+image as argument, right? And this is a
+function definition. We have a
+parameter called max corners, which is
+set to 40, which is the maximum number
+of corners to return from the algorithm,
+and we're converting the image into an
+8-bit unsigned in as required by the
+library. The function that implements
+Sheetomasi is good features to track
+from the Open CV library. It takes the
+image as the input. The number of
+corners, maximum number of corners to
+detect the quality level, which is a
+fraction of the best corner score to
+use as a threshold, higher value of
+quality level would mean fewer,
+stronger corners. And there's also a
+minimum distance which is set to 2,
+which this parameter is the minimum
+distance between detected corners to
+avoid clustering, right? And then we
+are making a colour version of the
+image for plotting in, uh, plotting
+corners in, uh, colour. And this is our
+visualisation for phtomaiconic
+detection on the 1st 5 records of the
+Amnes set.
