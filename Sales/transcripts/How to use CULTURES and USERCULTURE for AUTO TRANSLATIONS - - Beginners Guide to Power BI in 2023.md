@@ -213,3 +213,222 @@ Source: https://www.youtube.com/watch?v=aW6YLAyes7Y
 
 **[4:09]** orders table you have your basic
 
+**[4:11]** information here the different basic
+
+**[4:13]** properties the metadata stuff all you'll
+
+**[4:16]** see at the bottom is the translations
+
+**[4:18]** perspectives and security and then under
+
+**[4:20]** translated names or translated
+
+**[4:23]** descriptions you will now have an option
+
+**[4:24]** to update the translation for both of
+
+**[4:28]** these so for English it will be the
+
+**[4:31]** default so we just kind of leave it
+
+**[4:32]** blank however when it's using the Spain
+
+**[4:35]** you can add a different value here so
+
+**[4:37]** that it translates the name of that
+
+**[4:40]** table into Spanish when the user that's
+
+**[4:43]** using it is using the Spanish culture so
+
+**[4:46]** if their settings are set to be using
+
+**[4:48]** the Spanish kind of settings it will use
+
+**[4:51]** that translated version now these
+
+**[4:54]** translations affect you know different
+
+**[4:56]** elements within your model already so it
+
+**[4:59]** affects as far as I've tested the tables
+
+**[5:02]** columns and measures that you've already
+
+**[5:05]** created you can update the translations
+
+**[5:07]** and then that will just change
+
+**[5:09]** accordingly so since our simple report
+
+**[5:13]** the line chart if you remember is
+
+**[5:14]** showing the sales by month I want to
+
+**[5:16]** just change a few things here just so
+
+**[5:18]** that we can preview how they would look
+
+**[5:19]** like so first of all we you want to
+
+**[5:21]** change the month so I'm going to go to
+
+**[5:23]** the calendar table here I'm going to
+
+**[5:25]** click the month calculated column here
+
+**[5:28]** and then under transl
+
+**[5:30]** displays we're going to go to the
+
+**[5:32]** Spanish version and we're going to call
+
+**[5:34]** this one mess which I I believe that is
+
+**[5:36]** the that is the Spanish version of the
+
+**[5:39]** month and then we're going to go to the
+
+**[5:41]** calculations and we're going to look for
+
+**[5:43]** the sales measure which I have created
+
+**[5:45]** and again here we're going to change the
+
+**[5:48]** Spanish translated name into ventas
+
+**[5:52]** which is again I believe is the right
+
+**[5:54]** term for it in Spanish so now that we're
+
+**[5:57]** done we're just going to make sure that
+
+**[5:58]** we save the the changes that we've made
+
+**[6:00]** into this model we'll click X for now so
+
+**[6:04]** just we'll go back to the powerbi
+
+**[6:06]** desktop here and as you can see nothing
+
+**[6:08]** is nothing will change here at the
+
+**[6:10]** moment because we are by default using
+
+**[6:13]** the English culture so what I'm going to
+
+**[6:16]** do is I'm going to publish this in
+
+**[6:17]** powerbi just so that we can preview how
+
+**[6:19]** that would look like so I'm going to hit
+
+**[6:21]** publish here I'm going to publish it in
+
+**[6:24]** one of these
+
+**[6:28]** workspaces Okay so now that that's
+
+**[6:30]** published let's go and have a look
+
+**[6:34]** at that reports now so here it is now in
+
+**[6:39]** the powerbi
+
+**[6:44]** service so again nothing has changed yet
+
+**[6:46]** because in our parb service the setting
+
+**[6:49]** is still using the English culture now
+
+**[6:52]** if we want to see how this would look
+
+**[6:54]** like in a culture where it's using the
+
+**[6:56]** Spanish setting we're going to go to
+
+**[6:58]** settings
+
+**[7:00]** hit General and then under select
+
+**[7:02]** displayed language you want to select
+
+**[7:05]** Spanish
+
+**[7:06]** so we'll select that one and hit
+
+**[7:09]** okay so now we're going to go back to
+
+**[7:12]** our reports and as you can see a few
+
+**[7:15]** things have changed so the labels on the
+
+**[7:18]** axis have changed but that's to be
+
+**[7:21]** expected because you know it's now kind
+
+**[7:23]** of using the culture but not just that
+
+**[7:26]** but as you can see like the titles for
+
+**[7:28]** the X and Y have changed to the
+
+**[7:30]** translated names that we've set along
+
+**[7:33]** with the title now the title changed or
+
+**[7:35]** translated automatically that's because
+
+**[7:37]** we didn't really customize the title um
+
+**[7:40]** when you create reports or visuals in
+
+**[7:42]** powerbi depending on what columns or
+
+**[7:45]** measures you put in that visual powerbi
+
+**[7:48]** automatically creates a title for you
+
+**[7:51]** now if you don't customize that title it
+
+**[7:53]** will automatically take in or it will
+
+**[7:55]** automatically fill that part for you so
+
+**[7:58]** that means that we got the added benefit
+
+**[8:01]** of the changing of the cultures because
+
+**[8:03]** it just automatically translated the
+
+**[8:05]** title for us into Spanish so just one
+
+**[8:08]** thing to be careful of which is that if
+
+**[8:11]** you are creating new translations in the
+
+**[8:15]** tabular editor you noticed and if I just
+
+**[8:17]** show it to you quickly that there are a
+
+**[8:19]** lot of options for you or available for
+
+**[8:22]** you when you add a new translation so
+
+**[8:25]** when I create a new translation here
+
+**[8:28]** this option gives you a ton of options
+
+**[8:31]** however when you go to the powerbi
+
+**[8:32]** service and you select a different
+
+**[8:34]** language not all of these are available
+
+**[8:36]** so for example I was testing out adding
+
+**[8:38]** Filipino which is going to be or would
+
+**[8:40]** have been an interesting view to see
+
+**[8:42]** however when you go to the di
