@@ -46,4 +46,61 @@ svg.ov{position:absolute;inset:0}
 <div id="bar"><button id="play">Play</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="tm">0:00</span><label>Load voiceover<input id="file" type="file" accept="audio/*"></label></div>
 <script>
 /* ===== STORYBOARD: d = seconds; t = optional absolute start; px = font size; pre = words kept from previous scene;
-   *word
+   *word* = emphasis, ~word~ = script accent, | = line break; at:[..] = per-word offsets from your voice; tr = iris|wipe|zoom ===== */
+const STORY=[
+ {type:'kinetic',theme:'dark', d:3.2,px:120,text:'Same report.'},
+ {type:'kinetic',theme:'light',d:3.8,px:120,pre:2,tr:'iris',text:'Same report.|Two *different* answers.'},
+ {type:'kinetic',theme:'dark', d:3.5,px:104,tr:'wipe',text:'Your *dimensions*|decide what|numbers ~mean~'},
+ {type:'kinetic',theme:'light',d:3.2,px:190,tr:'zoom',text:'*Role-playing*|dimensions'},
+ {type:'table',theme:'light',d:5.2,tr:'iris',title:'dim_date',cols:['date_key','full_date','month','quarter'],
+  rows:[[20260105,'2026-01-05','Jan','Q1'],[20260106,'2026-01-06','Jan','Q1'],[20260107,'2026-01-07','Jan','Q1'],[20260108,'2026-01-08','Jan','Q1']],
+  cap:'One calendar. *Every* date lives here.'},
+ {type:'flow',theme:'light',d:8.5,tr:'wipe'},
+ {type:'query',theme:'dark',d:5.5,tr:'iris'},
+ {type:'kinetic',theme:'dark',d:4,px:150,tr:'zoom',text:'One table.|*Three* roles.|Zero copies.'}
+];
+/* ===== ENGINE ===== */
+const $=s=>document.querySelector(s),AC='#2b3ae0',EASE='expo.out',SPR='back.out(1.5)';
+const stage=$('#stage'),tl=gsap.timeline({paused:true});
+const mk=(tag,cls,html,p)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;(p||stage).append(e);return e};
+function words(txt,pre){let n=0;return txt.split('|').map(l=>'<span class="line">'+l.split(/(\*[^*]+\*|~[^~]+~)/).filter(Boolean).map(p=>{const c=p[0]=='*'?' em':p[0]=='~'?' sc':'',q=c?p.slice(1,-1):p;return q.split(' ').filter(Boolean).map(w=>`<span class="w${c}${n++<pre?' pre':''}">${w}${c==' em'?'<s class="hl"></s>':''}</span>`).join(' ')}).join(' ')+'</span>').join('')}
+const idle=(c,t,d)=>tl.to(c,{yPercent:-1.6,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:Math.max(1,Math.round((d-1.2)/1.6)-1)},t+1.2);
+const TR={iris:[{clipPath:'circle(0% at 50% 52%)'},{clipPath:'circle(150% at 50% 52%)'}],
+ wipe:[{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)'}],
+ zoom:[{clipPath:'inset(50% 50% 50% 50% round 60px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)'}]};
+const SLOTS=[[70,60,0],[1560,50,1],[90,790,1],[1580,810,0],[760,25,2],[1100,905,2],[20,420,2],[1700,400,2],[420,905,1],[1250,40,2]];
+const AM=['<b style="font-size:24px">dim_date</b><u></u><u></u>','PK · date_key','<code>SELECT *</code>','JOIN ✓','FK → dim_date','<code>GROUP BY</code>'];
+function amb(el,s,t,i){const n=s.amb??(s.type=='kinetic'?8:4),L=mk('div','amb',null,el),o=s.type=='kinetic'?i*3:0;
+ for(let j=0;j<n;j++){const [x,y,dp]=SLOTS[(j+o)%SLOTS.length],nd=mk('div','am',AM[(j+i)%AM.length],L),r=(j%2?-1:1)*(5+j%4*2),sc=[1,.86,.72][dp];
+  nd.style.left=x+'px';nd.style.top=y+'px';
+  gsap.set(nd,{rotation:r,scale:sc,filter:`blur(${[0,2,5][dp]}px)`,opacity:[1,.85,.65][dp]});
+  tl.from(nd,{opacity:0,scale:sc*.5,duration:.8,ease:'back.out(1.6)'},t+.4+j*.1)
+    .fromTo(nd,{y:0,rotation:r},{y:(j%2?-1:1)*(36+dp*18),rotation:r+5,duration:s.d+1,ease:'none'},t)}}
+const SC={
+ kinetic(s,t,box,el){
+  const h=mk('h1','k',words(s.text,s.pre||0),box);h.style.fontSize=(s.px||80)+'px';
+  const W=[...h.querySelectorAll('.w:not(.pre)')],n=W.length,step=Math.min(.38,s.d*.55/n),cs=getComputedStyle(el),ink=cs.getPropertyValue('--ink').trim(),em=cs.getPropertyValue('--em').trim();
+  W.forEach((w,i)=>{const at=t+(s.at?s.at[i]:.2+i*step),E=w.classList.contains('em'),S=w.classList.contains('sc');
+   tl.fromTo(w,{opacity:0,y:36,filter:'blur(16px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.8,ease:EASE},at);
+   if(E){const hl=w.querySelector('.hl');
+    tl.fromTo(hl,{opacity:.9,scaleX:.15},{opacity:0,scaleX:1.1,duration:.8,ease:'power2.out'},at+.05)
+      .fromTo(w,{color:'#fff'},{color:em,duration:.6},at+.2)
+      .fromTo(w,{scale:1.2},{scale:1,duration:.7,ease:'back.out(2)'},at+.1)}
+   else if(S)tl.fromTo(w,{rotation:-6,scale:.8},{rotation:-3,scale:1,duration:.8,ease:'back.out(2)'},at);
+   else tl.fromTo(w,{color:cs.getPropertyValue('--mut').trim()},{color:ink,duration:.5,immediateRender:false},at+.3)});
+ },
+ table(s,t,box){
+  const c=mk('div','card',null,box);c.style.cssText+='left:360px;top:230px;width:1200px';
+  mk('h3',0,s.title,c);mk('div','r th',s.cols.map(x=>`<span>${x}</span>`).join(''),c);
+  const R=s.rows.map(r=>mk('div','r',r.map(x=>`<span>${x}</span>`).join(''),c));
+  tl.fromTo(c,{y:100,opacity:0,scale:.94},{y:0,opacity:1,scale:1,duration:.9,ease:SPR},t+.2);
+  tl.fromTo(R,{x:140,opacity:0},{x:0,opacity:1,duration:.7,ease:SPR,stagger:.2},t+.8);
+  R.forEach((r,i)=>tl.fromTo(r.firstElementChild,{color:'#12142b',fontWeight:500},{color:AC,fontWeight:700,duration:.35},t+2+i*.12));
+  idle(c,t,s.d);
+  const cap=mk('div','cap',s.cap.replace(/\*([^*]+)\*/g,'<span class="w em" style="color:var(--em)">$1</span>'),box);
+  tl.fromTo(cap,{opacity:0,y:40,filter:'blur(14px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.8,ease:EASE},t+2.9);
+ },
+ flow(s,t,box){
+  const cols=['linear-gradient(135deg,#6f7dff,#2b3ae0)','linear-gradient(135deg,#8f9bff,#4a58f0)','linear-gradient(135deg,#2b2f66,#12142b)'],sol=['#2b3ae0','#6f7dff','#12142b'],names=['Order date','Ship date','Delivery date'],fk=['order_date_key','ship_date_key','delivery_date_key'];
+  const f=mk('div','card',null,box);f.style.cssText+='left:170px;top:300px;width:620px';mk('h3',0,'fact_orders',f);
+  const FR=fk.map((k,i)=>mk('div','r',`<i style="background:${sol[i]}"></i
