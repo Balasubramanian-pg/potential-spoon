@@ -1,0 +1,150 @@
+Hello to all of you. We are in the
+course Data preprocessing. We are in
+the module 8, Data Explainability, and
+discussing Video 3, which is on feature
+importance, Part 1. So the learning
+objective of this video is we are going
+to look into the core concepts of local
+slash sample level explainability for
+building trust. We are going to look
+into why this is an important problem
+in today's world of complex black box
+models, and then we are going to look
+into two explainability techniques like
+LAAP, Lime, and Sharp. So let's start
+right away.
+What is this black box problem? So if
+you remember, right, we studied a KDD
+pipeline, right? So to solve a problem
+statement, you start with Some data?
+And some questions. And finally you get
+knowledge out of it.
+Right, so in the pipeline, you're doing
+various activities, like data
+preprocessing.
+Using machine learning algorithm to
+build a model, and then interpreting
+the or pattern.
+Interpretation, something of that sort,
+right? So this is data preprocessing,
+machine learning algorithm, and then
+pattern interpretation, and then
+finally you have knowledge, and then
+you go back if you are able to answer
+the questions, right, with the help of
+knowledge, this is a successful
+pipeline, otherwise it is not. Another
+problem in this sort of a pipeline is
+these machine learning models are
+becoming highly complex, right? So, The
+problem here is the knowledge which we
+are getting acquired, the knowledge or
+the predictions which we are getting.
+We are not able to explain or
+understand why a particular knowledge
+was extracted or was derived from the
+particular data set. Why this is
+relevant, think about it. Let's suppose
+in healthcare, I'm building a cancer
+detection system. Cancer detection
+system means that I will take a picture
+of a cancerous cell, right? So let's
+suppose I have a cancer. I want to
+check whether I have a cancer in this
+cell or not. I will take a picture and
+picture will be passed to an AI model.
+Now AI model can say, yes, it is
+cancerous or it is benign. Right, Is
+this just the prediction of cancerous
+or benign enough for us? Most likely no.
+Why a particular AI model is saying
+that this looks like a cancerous cell
+and this doesn't look like a cancerous
+cell is also really, really important
+to today. So that is why I'm saying
+this prediction is more of a black box,
+right? Why this sort of a prediction is
+arrived. Right, so you looked into the
+cell, the AI system looked into the
+cell and then predicted, but how does
+it arrive to that particular prediction
+of cancer or no cancer, cancer or
+benign is an important question. And
+current machine learning models, or
+most of the modern machine learning
+models are so powerful, but on the
+other hand, they are very, very black
+box. They're very, very less
+interpretable, they're very, very less
+explainable.
+And that is what we are trying to focus
+here is that whatever my machine
+learning model is predicting,
+irrespective of that, if I am given an
+input data, can I just look into the
+data and find basic statistics out of
+it, basic idea out of it, and that is
+what we are trying to see here, that
+given a data point. What are the most
+important features in that data point
+for a particular sort of prediction,
+right? So in a cancerous cell image,
+right, these pixels were seen and based
+on these pixels, this particular image
+was classified as cancer, right? So
+that is what we are trying to
+understand, right? So it is not around
+model building, we are not talking
+about model building, we're talking
+about given a data point. Can you
+understand what are the most important
+features in it for a particular type of
+a prediction? Right, so as I said, most
+modern machine learning algorithms are
+incredibly powerful and accurate models,
+right? However, right? They are very
+less interpretable, right? For example,
+right, nonlinear patterns from the
+linear irrigation model, right, cannot
+learn the complex cities, and then we
+move to the complex model, but they are
+very, very less interpretable or
+understandable. So the cost. Trade-off
+here is that with high amount of
+accuracy or prediction, we have lesser
+and lesser number of amount of
+interpretability. So we want to improve
+the interpretability on uh here, right,
+on the given data set. So given the
+data set, Given a sample, can I
+interpret it, right? So that whatever
+is the final prediction, I can
+correlate, I can associate each of them
+and try to understand better about it.
+So inner working of these complex
+models are so complex and nearly
+impossible for human to understand
+exactly how we have arrived to a
+particular decision, right? So my AI
+system will tell me cancer, benign,
+cancer, no cancer, but how did it
+arrive to a particular conclusion is
+not known today with any of these
+models properly, right?
+This is still a heavy area of research
+today. Right, so that is why we are
+calling them as black box models, right?
+So what we want to do here is we want
+to improve this opaqueness, right? So
+these models are opaque. Can we improve
+explainability so that these models or
+the data points are made more
+explainable. So, for example, right, if
+I have been denied a loan, right, I've
+applied for a loan in a bank and my
+bank has denied the loan, why it has
+denied it, right? Sometimes it is also
+this sort of reasoning also helping
+recourse. So what is recourse? If some
+prediction goes wrong, right? If some
+prediction goes wrong, the
