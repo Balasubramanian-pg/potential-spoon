@@ -1108,4 +1108,326 @@
                 <path d="M44 20 L58 34 M44 38 L58 38 M44 56 L58 42" stroke="#B4762B" stroke-width="1.4"/>
 
                 <!-- Stage 2: Interleaved 1D Morton Code Register (x₂y₂z₂ x₁y₁z₁ x₀y₀z₀) -->
-                <rect x="60" y="15" width="74" height="46"
+                <rect x="60" y="15" width="74" height="46" rx="3" fill="rgba(180,118,43,0.08)" stroke="#B4762B" stroke-width="1.5"/>
+                <text x="65" y="26" class="svg-mono" fill="#16324f">MORTON KEY</text>
+                <!-- Color-coded interleaved bit blocks -->
+                <rect x="65" y="31" width="6" height="12" rx="1" fill="#2F6FB0"/>
+                <rect x="72" y="31" width="6" height="12" rx="1" fill="#17858A"/>
+                <rect x="79" y="31" width="6" height="12" rx="1" fill="#4B5FA5"/>
+
+                <rect x="88" y="31" width="6" height="12" rx="1" fill="#2F6FB0" opacity="0.45"/>
+                <rect x="95" y="31" width="6" height="12" rx="1" fill="#17858A"/>
+                <rect x="102" y="31" width="6" height="12" rx="1" fill="#4B5FA5"/>
+
+                <rect x="111" y="31" width="6" height="12" rx="1" fill="#2F6FB0"/>
+                <rect x="118" y="31" width="6" height="12" rx="1" fill="#17858A"/>
+                <rect x="125" y="31" width="6" height="12" rx="1" fill="#4B5FA5" opacity="0.45"/>
+                <text x="65" y="55" class="svg-mono" fill="#B4762B">101·011·110₂</text>
+
+                <!-- Arrow 2->3 -->
+                <path d="M138 38 H148" stroke="#B4762B" stroke-width="1.5"/>
+                <path d="M145 35 L149 38 L145 41" stroke="#B4762B" stroke-width="1.5"/>
+
+                <!-- Stage 3: Recursive 4x4 Z-Order Space-Filling Curve Grid -->
+                <rect x="152" y="12" width="52" height="52" rx="3" fill="#ffffff" stroke="#16324f" stroke-width="1.5"/>
+                <!-- Quadrant dividers -->
+                <line x1="178" y1="12" x2="178" y2="64" stroke="#e2e8ee" stroke-width="1.2"/>
+                <line x1="152" y1="38" x2="204" y2="38" stroke="#e2e8ee" stroke-width="1.2"/>
+                <!-- 4 Sub-Z curves connected in overarching Z pattern -->
+                <polyline points="158,18 171,18 158,31 171,31 185,18 198,18 185,31 198,31 158,45 171,45 158,58 171,58 185,45 198,45 185,58 198,58"
+                          fill="none" stroke="#B4762B" stroke-width="1.6"/>
+                <!-- Highlighted protagonist point on curve -->
+                <circle cx="185" cy="45" r="3.2" fill="#3E8A5F" stroke="#ffffff" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Bit-Interleaving &amp; Morton Space-Filling Curve</h3>
+              <p class="sink-purpose" style="color: var(--ink2);">Shuffles bits from each dimension (`x₂y₂z₂ x₁y₁z₁ x₀y₀z₀`) into a 1D Morton integer that traces a recursive Z-curve through space.</p>
+              <div class="chips">
+                <span class="chip">1. BIT INTERLEAVING (MSB → LSB)</span>
+                <span class="chip">2. 1D MORTON CODE</span>
+                <span class="chip">3. RECURSIVE QUADRANT Z-CURVE</span>
+              </div>
+            </div>
+            <svg class="flip-affordance" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4M13.5 8a5.5 5.5 0 0 1-9.3 4"/>
+              <polyline points="9.5 1.5 12 4 9.5 6.5"/>
+            </svg>
+          </div>
+          <div class="face back">
+            <div class="back-kicker"><i>04 ·</i> BIT-INTERLEAVING &amp; MORTON SPACE-FILLING CURVE</div>
+            <p class="back-prose">Interleaves the binary representations of $X$, $Y$, and $Z$ one bit at a time from most-significant to least-significant bit ($x_2 y_2 z_2 \, x_1 y_1 z_1 \, x_0 y_0 z_0$) to produce a single scalar Morton code. Because the highest bits recursively subdivide all dimensions into quadrants/octants simultaneously, sorting by this 1D integer walks a fractal "Z" path that stays inside local multi-dimensional neighborhoods before stepping to the next quadrant.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONNECTOR 3: Drop Arrow from Morton Key to Physical Compaction (X = 552) -->
+      <div class="conn-cell" aria-hidden="true">
+        <svg viewBox="0 0 1104 34" height="34">
+          <path class="base-line" stroke="#8A4D86" d="M 552 0 L 552 28" />
+          <path class="packet pkt-plum drop-pkt" d="M 552 0 L 552 28" />
+          <polygon class="head head-drop" fill="#8A4D86" points="548,26 556,26 552,33" />
+        </svg>
+      </div>
+
+      <!-- STEP 05: PHYSICAL PARQUET COMPACTION & MIN/MAX BOUNDING BOXES (Wide Card) -->
+      <article class="card wide span-all" style="--c: #8A4D86; --t: rgba(138,77,134,0.10);" tabindex="0" role="button" aria-pressed="false" aria-label="Step 05: Physical Compaction and Bounding Box Metadata. Click to flip for theory.">
+        <div class="card-inner">
+          <div class="face front">
+            <span class="ghost-num" aria-hidden="true">05</span>
+            <div class="icon-wrap">
+              <!-- Icon 05: Sorted 1D Morton Stream -> Quadrant Partitioning -> Parquet Files with Tight 2D [Min,Max] Footers -->
+              <svg viewBox="0 0 210 76" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <!-- Input: Linearly Sorted Morton Stream Sliced into Contiguous Ranges -->
+                <rect x="6" y="18" width="48" height="40" rx="3" fill="#ffffff" stroke="#16324f" stroke-width="1.5"/>
+                <text x="11" y="29" class="svg-mono" fill="#8A4D86">Z-SORTED</text>
+                <line x1="11" y1="36" x2="48" y2="36" stroke="#2F6FB0" stroke-width="2.2"/>
+                <line x1="11" y1="43" x2="48" y2="43" stroke="#17858A" stroke-width="2.2"/>
+                <line x1="11" y1="50" x2="48" y2="50" stroke="#3E8A5F" stroke-width="2.2"/>
+
+                <!-- Arrow -->
+                <path d="M58 38 H70" stroke="#7d8b98" stroke-width="1.5"/>
+                <path d="M67 35 L71 38 L67 41" stroke="#7d8b98" stroke-width="1.5"/>
+
+                <!-- Mechanism: Co-located 2D Bounding Boxes (No Overlap!) -->
+                <rect x="75" y="13" width="52" height="50" rx="3" fill="rgba(138,77,134,0.06)" stroke="#8A4D86" stroke-width="1.5"/>
+                <rect x="80" y="18" width="19" height="18" rx="2" fill="rgba(47,111,176,0.18)" stroke="#2F6FB0" stroke-width="1.3"/>
+                <rect x="103" y="18" width="19" height="18" rx="2" fill="rgba(23,133,138,0.18)" stroke="#17858A" stroke-width="1.3"/>
+                <rect x="80" y="40" width="19" height="18" rx="2" fill="rgba(180,118,43,0.18)" stroke="#B4762B" stroke-width="1.3"/>
+                <rect x="103" y="40" width="19" height="18" rx="2" fill="rgba(62,138,95,0.22)" stroke="#3E8A5F" stroke-width="1.6"/>
+                <circle cx="112.5" cy="49" r="2.2" fill="#3E8A5F"/>
+
+                <!-- Arrow -->
+                <path d="M131 38 H143" stroke="#7d8b98" stroke-width="1.5"/>
+                <path d="M140 35 L144 38 L140 41" stroke="#7d8b98" stroke-width="1.5"/>
+
+                <!-- Outcome: Compacted Parquet Files + Tight [min,max] Metadata Footers -->
+                <rect x="148" y="14" width="56" height="48" rx="3" fill="#ffffff" stroke="#8A4D86" stroke-width="1.5"/>
+                <text x="153" y="25" class="svg-mono" fill="#8A4D86">PARQUET</text>
+                <rect x="153" y="30" width="46" height="12" rx="1.5" fill="rgba(47,111,176,0.12)"/>
+                <text x="156" y="39" class="svg-mono" fill="#2F6FB0">X:[4..7]</text>
+                <rect x="153" y="45" width="46" height="12" rx="1.5" fill="rgba(23,133,138,0.12)"/>
+                <text x="156" y="54" class="svg-mono" fill="#17858A">Y:[2..3]</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Physical File Compaction &amp; Zone-Map Metadata</h3>
+              <p class="sink-purpose" style="color: var(--ink2);">Sorts records by Morton key into target-sized Parquet files with tight multi-column `[min, max]` bounding-box statistics.</p>
+              <div class="chips">
+                <span class="chip">PARQUET ROW GROUPS</span>
+                <span class="chip">TIGHT [MIN, MAX] FOOTERS</span>
+                <span class="chip">DELTA LOG / ICEBERG MANIFEST</span>
+                <span class="chip">2D/3D BOUNDING BOXES</span>
+              </div>
+            </div>
+            <svg class="flip-affordance" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4M13.5 8a5.5 5.5 0 0 1-9.3 4"/>
+              <polyline points="9.5 1.5 12 4 9.5 6.5"/>
+            </svg>
+          </div>
+          <div class="face back">
+            <div class="back-kicker"><i>05 ·</i> PHYSICAL FILE COMPACTION &amp; ZONE-MAP METADATA</div>
+            <p class="back-prose">Rewrites small scattered files by sorting rows along the 1D Morton curve and slicing them into compact Parquet files (typically 128 MB–1 GB). Because contiguous segments of the Z-curve correspond to compact spatial cells, every file's transaction-log footer now records narrow, non-overlapping `[min, max]` ranges across X, Y, and Z simultaneously.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONNECTOR 4: Terminal Bifurcation from Center (552) to Dual Sinks (265.5 Pruned and 838.5 Scanned) -->
+      <div class="conn-cell" aria-hidden="true">
+        <svg viewBox="0 0 1104 42" height="42">
+          <!-- Static breathing bases -->
+          <path class="base-line" stroke="#C0574F" d="M 552 0 L 552 12 Q 552 18 546 18 L 271.5 18 Q 265.5 18 265.5 24 L 265.5 36" />
+          <path class="base-line" stroke="#3E8A5F" d="M 552 0 L 552 12 Q 552 18 558 18 L 832.5 18 Q 838.5 18 838.5 24 L 838.5 36" />
+
+          <!-- Bifurcating Causal Packets -->
+          <path class="packet pkt-red fork-left"    d="M 552 0 L 552 12 Q 552 18 546 18 L 271.5 18 Q 265.5 18 265.5 24 L 265.5 36" />
+          <path class="packet pkt-green fork-right" d="M 552 0 L 552 12 Q 552 18 558 18 L 832.5 18 Q 838.5 18 838.5 24 L 838.5 36" />
+
+          <!-- Arrowheads -->
+          <polygon class="head head-fork-l" fill="#C0574F" points="261.5,34 269.5,34 265.5,41" />
+          <polygon class="head head-fork-r" fill="#3E8A5F" points="834.5,34 842.5,34 838.5,41" />
+        </svg>
+      </div>
+
+      <!-- TERMINAL ROW: DUAL DARK NAVY SINKS (531px + 42px gap + 531px = 1104px) -->
+      <div class="sink-row">
+
+        <!-- STEP 06: DATA SKIPPING / QUADRANT PRUNING (Center X = 265.5) -->
+        <article class="card wide dark-sink sink-left" style="--c: #C0574F; --t: rgba(192,87,79,0.12);" tabindex="0" role="button" aria-pressed="false" aria-label="Step 06: Data Skipping and Quadrant Pruning. Click to flip for theory.">
+          <div class="card-inner">
+            <div class="face front">
+              <span class="ghost-num" aria-hidden="true">06</span>
+              <div class="icon-wrap" style="width: 176px;">
+                <!-- Icon 06: Query Predicate Window -> Metadata Gate -> Disjoint Quadrant Files Pruned (Zero I/O) -->
+                <svg viewBox="0 0 180 72" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <!-- Input: Query Filter Box -->
+                  <rect x="6" y="18" width="42" height="36" rx="3" fill="rgba(159,211,214,0.12)" stroke="#9FD3D6" stroke-width="1.5"/>
+                  <text x="11" y="32" class="svg-mono" fill="#9FD3D6">WHERE</text>
+                  <text x="11" y="44" class="svg-mono" fill="#ffffff">X=5,Y=3</text>
+
+                  <!-- Arrow -->
+                  <path d="M52 36 H64" stroke="#9FD3D6" stroke-width="1.5"/>
+                  <path d="M61 33 L65 36 L61 39" stroke="#9FD3D6" stroke-width="1.5"/>
+
+                  <!-- Mechanism: Bounding Box Disjoint Check -->
+                  <rect x="69" y="16" width="42" height="40" rx="3" fill="rgba(192,87,79,0.18)" stroke="#C0574F" stroke-width="1.5"/>
+                  <text x="74" y="30" class="svg-mono" fill="#ffffff">X:[0..3]</text>
+                  <line x1="79" y1="36" x2="101" y2="50" stroke="#C0574F" stroke-width="2"/>
+                  <line x1="101" y1="36" x2="79" y2="50" stroke="#C0574F" stroke-width="2"/>
+
+                  <!-- Arrow -->
+                  <path d="M115 36 H127" stroke="#9FD3D6" stroke-width="1.5"/>
+                  <path d="M124 33 L128 36 L124 39" stroke="#9FD3D6" stroke-width="1.5"/>
+
+                  <!-- Outcome: 3 of 4 Quadrant Files Skipped (0 Disk Reads) -->
+                  <rect x="132" y="14" width="42" height="44" rx="3" fill="#16263d" stroke="#C0574F" stroke-width="1.5"/>
+                  <circle cx="166" cy="21" r="3" fill="#C0574F"/>
+                  <text x="137" y="35" class="svg-mono" fill="#ffffff">PRUNED</text>
+                  <text x="137" y="48" class="svg-mono" fill="#9FD3D6">0 MB I/O</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Data Skipping &amp; Quadrant Pruning</h3>
+                <p class="sink-purpose">Eliminates non-overlapping Parquet files at planning time using transaction-log min/max footers.</p>
+                <div class="chips">
+                  <span class="chip">METADATA PRUNING</span>
+                  <span class="chip">90%+ FILES SKIPPED</span>
+                  <span class="chip">ZERO OBJECT-STORE I/O</span>
+                </div>
+              </div>
+              <svg class="flip-affordance" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4M13.5 8a5.5 5.5 0 0 1-9.3 4"/>
+                <polyline points="9.5 1.5 12 4 9.5 6.5"/>
+              </svg>
+            </div>
+            <div class="face back">
+              <div class="back-kicker"><i>06 ·</i> DATA SKIPPING &amp; QUADRANT PRUNING</div>
+              <p class="back-prose">Evaluates incoming SQL `WHERE` predicates against the `[min, max]` bounding boxes stored in the Delta Log or Iceberg Manifest before touching cloud object storage. Any Parquet file whose multi-dimensional Z-interval falls outside the query box is pruned immediately, avoiding expensive S3/ADLS network reads.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 07: CO-LOCATED SUB-LINEAR QUERY READ (Center X = 838.5) -->
+        <article class="card wide dark-sink sink-right" style="--c: #3E8A5F; --t: rgba(62,138,95,0.12);" tabindex="0" role="button" aria-pressed="false" aria-label="Step 07: Co-Located Sub-Linear Query Scan. Click to flip for theory.">
+          <div class="card-inner">
+            <div class="face front">
+              <span class="ghost-num" aria-hidden="true">07</span>
+              <div class="icon-wrap" style="width: 176px;">
+                <!-- Icon 07: Intersecting Z-Intervals -> Single Target Quadrant Read -> Sub-Second Result Set -->
+                <svg viewBox="0 0 180 72" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <!-- Input: 2D Grid with 1 Highlighted Quadrant Hit -->
+                  <rect x="8" y="16" width="38" height="38" rx="2.5" fill="#16263d" stroke="#9FD3D6" stroke-width="1.4"/>
+                  <line x1="27" y1="16" x2="27" y2="54" stroke="#9FD3D6" stroke-width="1" opacity="0.35"/>
+                  <line x1="8" y1="35" x2="46" y2="35" stroke="#9FD3D6" stroke-width="1" opacity="0.35"/>
+                  <rect x="28" y="36" width="16" height="16" rx="1.5" fill="rgba(62,138,95,0.45)" stroke="#3E8A5F" stroke-width="1.5"/>
+
+                  <!-- Arrow -->
+                  <path d="M50 36 H62" stroke="#9FD3D6" stroke-width="1.5"/>
+                  <path d="M59 33 L63 36 L59 39" stroke="#9FD3D6" stroke-width="1.5"/>
+
+                  <!-- Mechanism: Co-located Row-Group Fetch -->
+                  <rect x="67" y="16" width="42" height="40" rx="3" fill="rgba(62,138,95,0.22)" stroke="#3E8A5F" stroke-width="1.5"/>
+                  <text x="73" y="31" class="svg-mono" fill="#ffffff">1 FILE</text>
+                  <path d="M76 42 L84 48 L100 35" stroke="#3E8A5F" stroke-width="2"/>
+
+                  <!-- Arrow -->
+                  <path d="M113 36 H125" stroke="#9FD3D6" stroke-width="1.5"/>
+                  <path d="M122 33 L126 36 L122 39" stroke="#9FD3D6" stroke-width="1.5"/>
+
+                  <!-- Outcome: Fast Vectorized Result Stream + Live Green Dot -->
+                  <rect x="130" y="14" width="44" height="44" rx="3" fill="#16263d" stroke="#9FD3D6" stroke-width="1.5"/>
+                  <circle cx="166" cy="21" r="3" fill="#3E8A5F"/>
+                  <text x="135" y="35" class="svg-mono" fill="#ffffff">SCAN HIT</text>
+                  <text x="135" y="48" class="svg-mono" fill="#9FD3D6">O(k/N)</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Co-Located Sub-Linear Query Scan</h3>
+                <p class="sink-purpose">Reads only the intersecting Z-curve quadrant files to answer multi-column filter queries.</p>
+                <div class="chips">
+                  <span class="chip">LOCALITY-PRESERVING I/O</span>
+                  <span class="chip">VECTORIZED PARQUET READ</span>
+                  <span class="chip">HIGH CACHE HIT RATIO</span>
+                </div>
+              </div>
+              <svg class="flip-affordance" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4M13.5 8a5.5 5.5 0 0 1-9.3 4"/>
+                <polyline points="9.5 1.5 12 4 9.5 6.5"/>
+              </svg>
+            </div>
+            <div class="face back">
+              <div class="back-kicker"><i>07 ·</i> CO-LOCATED SUB-LINEAR QUERY SCAN</div>
+              <p class="back-prose">Fetches and decompresses only the physical Parquet files whose 2D/3D bounding boxes overlap the query predicate on `X`, `Y`, or `Z`. Because matching records are physically co-located inside a tiny fraction of files rather than smeared across the entire table, query latency drops from full-table scans to sub-linear reads.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- LEGEND -->
+    <footer class="legend" aria-label="Color Stream Legend">
+      <div class="legend-streams">
+        <span class="legend-item"><i class="swatch" style="background: var(--blue);"></i>DIM X BITSTREAM</span>
+        <span class="legend-item"><i class="swatch" style="background: var(--teal);"></i>DIM Y BITSTREAM</span>
+        <span class="legend-item"><i class="swatch" style="background: var(--indigo);"></i>DIM Z BITSTREAM</span>
+        <span class="legend-item"><i class="swatch" style="background: var(--amber);"></i>MORTON Z-INTERLEAVING</span>
+        <span class="legend-item"><i class="swatch" style="background: var(--plum);"></i>PARQUET COMPACTION</span>
+        <span class="legend-item"><i class="swatch" style="background: var(--red);"></i>PRUNED FILES</span>
+        <span class="legend-item"><i class="swatch" style="background: var(--green);"></i>CO-LOCATED SCAN HIT</span>
+      </div>
+      <div class="legend-note">HOVER ANY CARD TO ISOLATE &amp; PAUSE PACKETS · CLICK OR ENTER TO FLIP</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('.card');
+
+      function resetTilt(card) {
+        const front = card.querySelector('.face.front');
+        if (front) {
+          front.style.setProperty('--rx', '0deg');
+          front.style.setProperty('--ry', '0deg');
+        }
+      }
+
+      function toggleFlip(card) {
+        const isFlipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+        resetTilt(card);
+      }
+
+      cards.forEach((card) => {
+        const front = card.querySelector('.face.front');
+
+        card.addEventListener('mousemove', (e) => {
+          if (card.classList.contains('is-flipped')) return;
+          const rect = card.getBoundingClientRect();
+          const dx = (e.clientX - rect.left) / rect.width - 0.5;
+          const dy = (e.clientY - rect.top) / rect.height - 0.5;
+          front.style.setProperty('--rx', (-dy * 2.4).toFixed(2) + 'deg');
+          front.style.setProperty('--ry', (dx * 2.4).toFixed(2) + 'deg');
+          front.style.setProperty('--mx', (e.clientX - rect.left).toFixed(0) + 'px');
+          front.style.setProperty('--my', (e.clientY - rect.top).toFixed(0) + 'px');
+        });
+
+        card.addEventListener('mouseleave', () => {
+          resetTilt(card);
+        });
+
+        card.addEventListener('click', () => {
+          toggleFlip(card);
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip(card);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
