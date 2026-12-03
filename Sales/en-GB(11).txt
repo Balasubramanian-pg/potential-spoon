@@ -171,4 +171,92 @@ lower band. The bandwidth, which is the
 upper minus lower bands capturing
 recent volatility, and signals like
 price crossing the upper band, these
-features give 
+features give models richer context
+about market conditions and risk. So
+here's a code for Bollinger bands.
+We're calculating the upper Bollinger
+band as a 7 day rolling mean plus 2
+standard deviation. So this defines the
+upper limit for expected normal price
+variation. And we are then calculating
+lower Bollinger band, which is a 7 day
+rolling mean minus 2 standard
+deviations, and that's the lower limit
+for expected normal price variations.
+So we've seen three domain features
+being extracted moving averages, RSI,
+and Bollinger bands. Now let's
+consolidate these and look at the
+visualisations.
+This piece of code helps us plot the
+moving averages, the RSI. And Bollinger
+band separately, right? So RSI, if you
+look at it, RSI is plotted with
+threshold lines at 70 and 30. So this
+is a visualisation or graph for stock
+price with moving average. The blue
+line indicates the actual value, and
+the orange line indicates the moving
+average values.
+The next graph here shows the RSI,
+right? There is an upper band at 70 and
+a lower band at 30, and the blue lines
+indicate how our prices are moving,
+which ones are going above and below
+the bands, the upper or the lower bands.
+The 70 and 30 is coming from here. Is
+where we are setting the threshold
+lines at 70 and 30. Overbought
+thresholds, which is typically RSI
+above 70, suggests that the asset may
+be overbought, which means the price
+has risen quickly and strongly in the
+recent periods. It may indicate that
+the asset is overvalued or due for a
+price correction or pullback. So if RSI
+is at 75, traders might think buying
+pressure is too strong, and a reversal
+could happen. So we see that in some
+places, the RSI values are overshooting
+or undershooting the upper or the.
+Lower bounds. The lower line typically
+30, right? We have set it at 30, and
+typically it is at 30. RSI below 30
+suggests that the asset may be oversold.
+This means that the price has fallen
+sharply in recent periods. It may
+indicate that the asset is undervalued
+or due for a price rebound. For example,
+if RSI is at 25, traders might see it
+as a buying opportunity if they expect
+a bounce. The overbought and the
+oversold thresholds act as warning
+signals that price movements might be
+stretched and could reverse. The third
+visualisation is the upper and the
+lower Bollinger bands and daily values.
+When our daily price or value is within
+the Bollinger bands, it means that the
+value is within the expected range
+based on recent volatility, so it's
+normal market behaviour. It reflects
+market stability related to recent
+price history.
+So what we have seen in this video is
+we've applied some techniques that
+we've learned in the last few videos to
+the finance domain as a sample used um
+our own synthetic data set, but it,
+it's inspired from the Yahoo Finance
+data set and we have created uh or
+we've extracted some basic features
+like time uh features, lag features.
+Rolling window features, etc. and we've
+also extracted or created three finance
+domain specific features which are
+moving averages, RSI, and Bollinger
+Bands. We could do this on the entire
+uh Yahoo Finance data set and it'll
+help us visualise that better and get a
+grasp of how the prices for stocks may
+change over the next few days.
