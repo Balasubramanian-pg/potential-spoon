@@ -1,0 +1,6 @@
+relationship bb37d637-8746-4912-a6b6-ad214470c960
+	fromColumn: FactReferrals.branchId
+	toColumn: DimBranch.branchId
+
+relationship a9b9ea72-8a3e-4ac6-b505-fc5670f8cee8
+	fromColumn: Fa
