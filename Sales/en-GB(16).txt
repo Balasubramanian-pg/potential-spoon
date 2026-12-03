@@ -81,4 +81,87 @@ that does it for us is extract features
 from the TS Fresh library. And that API
 is a core function in TS Fresh. It's
 responsible for taking raw time series
-data and
+data and computing a large set of
+features automatically. So what's going
+on here? We are passing the time data
+frame that we created earlier. That's
+our input data frame. It contains the
+time series data. In this case,
+multiple time series grouped by
+customer. The second column, which is a
+customer ID, tells TS Fresh how to
+group the data. Each group identified
+by a unique customer ID represents
+separate time series. So TS Fresh will
+compute features separately for each
+customer.
+The next parameter is column sort and
+set to time. This column contains time
+stamps, so sorting by time ensures that
+features that rely on the order of data
+like auto correlation or number of
+peaks are calculated correctly. And
+then this parameter, which is column
+value, is set to credit usage. This is
+the actual numeric variable we're
+extracting features from. So we're
+focusing only on that one feature which
+is credit usage, and this example, it's
+a customer's credit usage over time.
+The output from this function is a new
+data frame, the extracted_refeatures
+data frame, where each row corresponds
+to a customer ID and each column is a
+different extracted feature like mean
+standard deviation or entropy of the
+credit usage series. This one line
+gives us a rich engineered feature set
+with almost no manual work. Now as we
+extract features using TS Fresh, we
+sometimes end up with a large set of
+statistical values, and not all of them
+may be complete. Some features may
+result in nan or missing values,
+especially if the underlying data
+doesn't meet the conditions needed to
+compute that feature. That's where the
+ute API comes in. The imput function
+from the TS Fresh library is used to
+fill in those missing values after
+feature extraction. It ensures that our
+feature matrix is clean and ready for
+modelling. There are several techniques
+for feature imputation, but by default,
+TS Fresh replaces all missing values
+with a constant value, typically zero,
+which allows us to avoid errors during
+training and maintain consistency in
+the feature set. So after we run,
+extract features TS Fresh and we do the
+imputation, TS Fresh gives us a massive
+set of features. Sometimes hundreds or
+even thousands describing each time
+series. What we are doing here is to
+print the feature metrics and the top 5
+customers' feature vectors. The amount
+of features it generates, it sounds
+quite powerful, but the catch is that
+not all of those features may be useful.
+Some of them may be irrelevant to the
+target we're trying to predict, or some
+of them may be just noise adding no
+real value to our model, and that's the
+reason why feature selection is
+critical. So after we extract features,
+TS Fresh gives us a massive set of
+features, often hundreds or even
+thousands of them, describing each time
+series. We're printing the shape here
+and the first, uh, the top 5 customers
+feature vectors, and it looks like this.
+1000 rows and 783 features that have
+been generated, right? and this is how
+the top five customers feature metrics
+uh looks like credit usage has
+duplicate credit usage some values,
+credit usage mea
