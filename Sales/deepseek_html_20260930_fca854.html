@@ -226,4 +226,145 @@
     r.maxAlternatives = 1;
     r.lang            = langSel.value;
 
-    r.ons
+    r.onstart = function () { setStatus('Listening…', 'live'); };
+
+    r.onresult = function (event) {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        const text   = result[0].transcript;
+        if (result.isFinal) {
+          finalText += text.trim() + ' ';
+        } else {
+          interim += text;
+        }
+      }
+      interimText = interim;
+      render();
+    };
+
+    r.onerror = function (event) {
+      if (event.error === 'no-speech' || event.error === 'aborted') return;
+
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        recording  = false;
+        manualStop = true;
+        updateButtons();
+        setStatus('Microphone blocked — allow access in your browser and reload.', 'error');
+        return;
+      }
+      setStatus('Error: ' + event.error, 'error');
+    };
+
+    r.onend = function () {
+      if (recording && !manualStop) {
+        setTimeout(function () {
+          if (recording && !manualStop) {
+            try { r.start(); } catch (e) {}
+          }
+        }, 200);
+      } else {
+        recording = false;
+        if (interimText) {
+          finalText += interimText.trim() + ' ';
+          interimText = '';
+        }
+        render();
+        updateButtons();
+        setStatus('Stopped');
+      }
+    };
+
+    return r;
+  }
+
+  function startRecording() {
+    if (recording) return;
+    manualStop  = false;
+    recognition = buildRecognition();
+    try {
+      recognition.start();
+      recording = true;
+      updateButtons();
+      setStatus('Starting…', 'live');
+    } catch (err) {
+      recording = false;
+      updateButtons();
+      setStatus('Could not start: ' + err.message, 'error');
+    }
+  }
+
+  function stopRecording() {
+    manualStop = true;
+    recording  = false;
+    if (recognition) { try { recognition.stop(); } catch (e) {} }
+    updateButtons();
+    setStatus('Stopped');
+  }
+
+  function copyTranscript() {
+    const text = finalText.trim();
+    if (!text) return;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { flash(copyBtn, 'Copied!'); },
+        function () { legacyCopy(text); }
+      );
+    } else {
+      legacyCopy(text);
+    }
+  }
+
+  function legacyCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash(copyBtn, 'Copied!'); }
+    catch (e) { flash(copyBtn, 'Failed'); }
+    document.body.removeChild(ta);
+  }
+
+  function clearTranscript() {
+    finalText   = '';
+    interimText = '';
+    render();
+    setStatus(recording ? 'Listening…' : 'Idle', recording ? 'live' : '');
+  }
+
+  function downloadTranscript() {
+    const text = finalText.trim();
+    if (!text) return;
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+    const blob  = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url   = URL.createObjectURL(blob);
+    const a     = document.createElement('a');
+    a.href = url;
+    a.download = 'transcript-' + stamp + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  recordBtn.addEventListener('click', startRecording);
+  stopBtn.addEventListener('click', stopRecording);
+  copyBtn.addEventListener('click', copyTranscript);
+  clearBtn.addEventListener('click', clearTranscript);
+  downloadBtn.addEventListener('click', downloadTranscript);
+
+  langSel.addEventListener('change', function () {
+    if (recognition) recognition.lang = langSel.value;
+  });
+
+  window.addEventListener('beforeunload', function () {
+    if (recognition) { try { recognition.abort(); } catch (e) {} }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
