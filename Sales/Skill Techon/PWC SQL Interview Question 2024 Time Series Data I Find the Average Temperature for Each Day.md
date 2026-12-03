@@ -75,4 +75,84 @@ Source: https://www.youtube.com/watch?v=MJlzqAgKVok
 
 **[1:30]** reading so let's check how we can find
 
-**[1:32]** th
+**[1:32]** this
+
+**[1:33]** solution for this question we are going
+
+**[1:36]** to use the date function to extract the
+
+**[1:39]** date from the reading uncore time column
+
+**[1:41]** so here we have date as well as the time
+
+**[1:44]** and we want only the date in the output
+
+**[1:47]** column so we will extract the date using
+
+**[1:49]** the date function so what we are going
+
+**[1:51]** to do is we are going to
+
+**[1:53]** select date inside date we are going to
+
+**[1:57]** pass the reading underscore time
+
+**[2:02]** column now we'll give it as a alas as
+
+**[2:05]** reading underscore time only so let's
+
+**[2:08]** give it as L reading underscore
+
+**[2:10]** time now what this function does is that
+
+**[2:13]** in the bracket reading underscore time
+
+**[2:16]** as reading time so this converts the
+
+**[2:18]** reading time column which is type of
+
+**[2:21]** time stem into a date type effectively
+
+**[2:24]** removing the time part and keeping only
+
+**[2:27]** the date and the result table is we are
+
+**[2:30]** labeling it as reading underscore time
+
+**[2:33]** now we'll write it for average so AGG
+
+**[2:36]** it's very simple we can use the
+
+**[2:38]** aggregation function average so AVG
+
+**[2:41]** inside AVG we are going to pass the
+
+**[2:43]** temperature
+
+**[2:46]** column and we'll give it as L as average
+
+**[2:51]** underscore temperature so AJ
+
+**[2:54]** underscore
+
+**[2:56]** temperature okay now what this function
+
+**[2:59]** does is
+
+**[3:00]** this calculates the average temperature
+
+**[3:03]** for each readings actually each group of
+
+**[3:07]** readings and the result is loaded into
+
+**[3:09]** average underscore temperature column
+
+**[3:12]** which we have given as a alas now we
+
+**[3:15]** need
+
+**[3:17]** from the table temperature underscore
+
+**[3:21]** readings okay let me remove this GI okay
+
+**[3:25]** now we are going to group our
