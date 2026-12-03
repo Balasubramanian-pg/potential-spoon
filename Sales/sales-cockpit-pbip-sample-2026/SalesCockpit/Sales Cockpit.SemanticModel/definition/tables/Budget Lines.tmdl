@@ -17,4 +17,23 @@ table 'Budget Lines'
 		sourceColumn: ProductKey
 
 	column 'Budget Date'
-		dataType: d
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bce77027-f0f0-4ea2-b71f-5e3a4b8dcff4
+		summarizeBy: none
+		sourceColumn: Budget Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Budget Amount'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: bb81e75e-8a5a-46fc-8170-d5b1bcf6ce68
+		summarizeBy: sum
+		sourceColumn: Budget Amount
+
+	partition 'Budget Lines' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\bu
