@@ -49,4 +49,24 @@ print("\n[Step 2/4] Loading Staged Data into DuckDB Warehouse...")
 from include.scripts.duckdb_client import load_staging_data, get_duckdb_connection, execute_transformations
 load_staging_data(df_hospice, df_surveillance, df_fda_events, df_fda_recalls, df_cdc)
 
-# Step 3: Run ELT Analyt
+# Step 3: Run ELT Analytical Transformations
+print("\n[Step 3/4] Transforming Data into Dimensional Models & Analytical Marts...")
+execute_transformations()
+
+# Step 4: Verification
+conn = get_duckdb_connection()
+hospice_discharges = conn.execute("SELECT SUM(total_discharges) FROM agg_annual_hospice_trends").fetchone()[0]
+fda_top_reactions = conn.execute("SELECT COUNT(*) FROM agg_fda_top_adverse_reactions").fetchone()[0]
+fda_recalls_count = conn.execute("SELECT SUM(total_recalls) FROM agg_fda_recalls_by_class").fetchone()[0]
+cdc_topics = conn.execute("SELECT COUNT(*) FROM agg_cdc_chronic_topic_summary").fetchone()[0]
+conn.close()
+
+print("\nPipeline Validation:")
+print(f"  [-] Hospice Discharges Tracked: {hospice_discharges:,}")
+print(f"  [-] openFDA Adverse Reactions Analyzed: {fda_top_reactions}")
+print(f"  [-] openFDA Drug Recalls Processed: {fda_recalls_count}")
+print(f"  [-] CDC Chronic Disease Categories: {cdc_topics}")
+
+print("\n[Step 4/4] Pipeline Complete! Launch the dashboard with:")
+print("    streamlit run streamlit_app/app.py")
+print("==========================================================")
