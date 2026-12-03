@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cloud Computing Master Presentation Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.min.js"></script>
+    <style>
+        body {
+            font-family: 'Avenir Next Cyr', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #002B49;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #ffffff;
+            color: #1A1A1A;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 650px;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #002B49;
+        }
+        p {
+            font-size: 15px;
+            color: #555555;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        button {
+            background-color: #800020;
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #600018;
+        }
+        #status {
+            margin-top: 20px;
+            font-weight: 500;
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Cloud Computing Master Presentation</h1>
+        <p>Click below to compile and download your fully formatted 35-slide academic master presentation (.pptx). Features Avenir Next Cyr typography, dual-pane layout, dark blue separator slides, and physical right-hand instructor notes panels on every slide.</p>
+        <button onclick="generatePPTX()">Download Master Presentation (.pptx)</button>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        const slidesData = [
+          {
+            "slide_number": 1,
+            "slide_type": "separator",
+            "module": "MODULE 1: FOUNDATIONS & ECOSYSTEM",
+            "topic": "Module Introduction",
+            "title": "Module 1: Cloud Computing Fundamentals",
+            "subtitle": "Mastering the foundational architecture powering modern digital services, data science, and enterprise software.",
+            "visible_content": [
+              "Introduction to cloud computing as the backbone of modern technology.",
+              "Comprehensive roadmap: evolution, core traits, service models, deployment architectures, real-world apps, and industry trends."
+            ],
+            "instructor_notes": "Context: Welcome students and introduce the module objectives. Emphasize that cloud computing is an essential skill for data science, software engineering, and IT. Reassure absolute beginners that concepts will be built from first principles.",
+            "citations": ["Module Introduction Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 2,
+            "slide_type": "content",
+            "module": "MODULE 1: FOUNDATIONS & ECOSYSTEM",
+            "topic": "History & Evolution",
+            "title": "Historical evolution reveals that resource pooling predates modern internet architecture by decades.",
+            "visible_content": [
+              "1960s Mainframes & Time-Sharing: Massive, expensive machines shared via discrete time windows.",
+              "1990s Virtualization: VMware enabled multiple virtual servers on a single physical host, slashing hardware sprawl."
+            ],
+            "instructor_notes": "Derivation & Context: Time-sharing introduced multi-tenant resource multiplexing. Virtualization introduced hypervisors, abstracting compute and memory from bare metal to lay the groundwork for cloud multi-tenancy.",
+            "citations": ["Cloud Evolution Overview Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 3,
+            "slide_type": "content",
+            "module": "MODULE 1: FOUNDATIONS & ECOSYSTEM",
+            "topic": "The 2006 Turning Point",
+            "title": "Amazon Web Services revolutionized IT economics in 2006 by commercializing utility computing over the web.",
+            "visible_content": [
+              "On-Demand Infrastructure: Renting virtual servers via API calls in seconds instead of procuring physical data centers.",
+              "Startup Catalyst: Converted prohibitive capital expenditures (CapEx) into nominal hourly operating expenditures (OpEx)."
+            ],
+            "instructor_notes": "Historical Context: AWS launched S3 and EC2 in 2006. This single moment shifted infrastructure risk to hyperscalers and transformed startup velocity and software economics.",
+            "citations": ["Cloud Evolution Overview Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 4,
+            "slide_type": "content",
+            "module": "MODULE 1: FOUNDATIONS & ECOSYSTEM",
+            "topic": "Definition & Analogy",
+            "title": "Cloud computing delivers network-accessible computing services governed by utility-based consumption metering.",
+            "visible_content": [
+              "Service Scope: Renting servers, storage, databases, networking, analytics, and AI toolsets over the internet.",
+              "The Uber Analogy: Renting access to capability on demand rather than owning, maintaining, and depreciating physical assets."
+            ],
+            "instructor_notes": "Analogy Breakdown: Owning a car means insurance, depreciation, and repair liabilities. Using ride-sharing or utility cloud transfers asset risk entirely to the provider.",
+            "citations": ["Cloud Evolution Overview Transcript_2.pdf", "What is Cloud & Key Traits Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 5,
+            "slide_type": "separator",
+            "module": "MODULE 2: CORE CHARACTERISTICS",
+            "topic": "Module Introduction",
+            "title": "Module 2: Core Characteristics of Cloud Computing",
+            "subtitle": "Defining scalability, elasticity, and on-demand self-service in modern elastic architectures.",
+            "visible_content": [
+              "Deconstructing the technical definition of cloud computing.",
+              "Evaluating the three non-negotiable pillars of hyperscale infrastructure."
+            ],
+            "instructor_notes": "Module Focus: Transitions from historical evolution to the precise technical traits that distinguish cloud computing from traditional on-premise IT infrastructure.",
+            "citations": ["What is Cloud & Key Traits Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 6,
+            "slide_type": "content",
+            "module": "MODULE 2: CORE CHARACTERISTICS",
+            "topic": "The Three Pillars",
+            "title": "Scalability, elasticity, and on-demand self-service form the technical core of cloud infrastructure.",
+            "visible_content": [
+              "Scalability: Capacity to handle growing workloads by provisioning additional resources (Restaurant seating analogy).",
+              "Elasticity: Automated horizontal scaling that expands and contracts based on live telemetry (Rubber band analogy).",
+              "On-Demand Self-Service: Instant provisioning in seconds via web portals or APIs without administrative latency."
+            ],
+            "instructor_notes": "Architectural Distinction: Scalability is structural growth; elasticity is dynamic, real-time adaptation; self-service provides immediate operational velocity without IT ticket bottlenecks.",
+            "citations": ["What is Cloud & Key Traits Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 7,
+            "slide_type": "separator",
+            "module": "MODULE 3: ENTERPRISE DRIVERS",
+            "topic": "Module Introduction",
+            "title": "Module 3: Why Cloud Matters Today",
+            "subtitle": "Analyzing the economic, technical, and strategic drivers forcing enterprise cloud adoption.",
+            "visible_content": [
+              "Breaking down the primary business drivers for cloud migration.",
+              "Evaluating cost savings, innovation speed, global reach, and risk mitigation."
+            ],
+            "instructor_notes": "Transition: Moves from theoretical traits to hard business drivers that force enterprises and startups alike to abandon on-premise data center models.",
+            "citations": ["Why Cloud Matters Today Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 8,
+            "slide_type": "content",
+            "module": "MODULE 3: ENTERPRISE DRIVERS",
+            "topic": "Cost Savings & Speed",
+            "title": "Pay-as-you-go models and instant provisioning drive massive cost savings and fast market innovation.",
+            "visible_content": [
+              "Cost Efficiency: Eradicating data center leasing, hardware failures, and large dedicated IT support teams.",
+              "Speed-to-Market: Single-click provisioning of servers, databases, and AI toolsets accelerates product iteration."
+            ],
+            "instructor_notes": "CFO Perspective: Aligning IT expenses directly with revenue generation (unit economics) eliminates idle asset depreciation and high upfront capital outlays.",
+            "citations": ["Why Cloud Matters Today Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 9,
+            "slide_type": "content",
+            "module": "MODULE 3: ENTERPRISE DRIVERS",
+            "topic": "Resilience & Security",
+            "title": "Global reach, fault tolerance, and enterprise security make cloud adoption an operational necessity.",
+            "visible_content": [
+              "Global Footprint: Deploying applications across international regions with a single click to minimize latency.",
+              "Reliability & Security: Multi-billion dollar hyperscale investments in high availability, automated failover, and compliance."
+            ],
+            "instructor_notes": "Business Continuity: Global crises like the pandemic proved that cloud-native architectures are mandatory for organizational survival during disruptions.",
+            "citations": ["Why Cloud Matters Today Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 10,
+            "slide_type": "separator",
+            "module": "MODULE 4: SERVICE MODELS",
+            "topic": "Module Introduction",
+            "title": "Module 4: Cloud Service Models (IaaS, PaaS, SaaS)",
+            "subtitle": "Exploring the architectural layers of cloud computing and managing operational responsibilities.",
+            "visible_content": [
+              "Breaking down Infrastructure, Platform, and Software as a Service.",
+              "Understanding the spectrum of control versus developer velocity."
+            ],
+            "instructor_notes": "Module Focus: Deconstructs how cloud capabilities are packaged and delivered to consumers across different abstraction layers.",
+            "citations": ["Understanding Iaas, Paas, Saas Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 11,
+            "slide_type": "content",
+            "module": "MODULE 4: SERVICE MODELS",
+            "topic": "IaaS, PaaS, and SaaS",
+            "title": "Service models define the exact boundary between provider management and customer control.",
+            "visible_content": [
+              "IaaS: Rents raw virtual servers and storage; customer manages OS and apps (Empty apartment analogy).",
+              "PaaS: Provides managed runtime environments and databases; customer writes code only (Semi-furnished house).",
+              "SaaS: Delivers fully functional applications over the web; zero infrastructure management (Hotel stay analogy)."
+            ],
+            "instructor_notes": "Comparative Framework: IaaS provides maximum control; PaaS provides development velocity; SaaS provides absolute convenience and zero maintenance.",
+            "citations": ["comapring service models_2.pdf", "Understanding Iaas, Paas, Saas Transcript_2.pdf"]
+          },
+          {
+            "slide_number": 12,
+            "slide_type": "separator",
+            "module": "MODULE 5: SECURITY & GOVERNANCE",
+            "topic": "Module Introduction",
+            "title": "Module 5: The Shared Responsibility Model",
+            "subtitle": "Defining operational security boundaries between hyperscale cloud providers and tenant organizations.",
+            "visible_content": [
+              "Establishing clear boundaries for cloud security and governance.",
+              "Differentiating security of the cloud versus security in the cloud."
+            ],
+            "instructor_not
