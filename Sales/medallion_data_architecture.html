@@ -86,4 +86,79 @@ h1{font:700 clamp(30px,3.15vw,48px)/1.08 "Plus Jakarta Sans";letter-spacing:-.04
   <header class="top">
     <div class="eyebrow">Data platform · ingestion to insight</div>
     <h1>Medallion Data Architecture</h1>
-    <div class="subtitle">A controlled progression from source 
+    <div class="subtitle">A controlled progression from source files to trusted analytical products.</div>
+    <div class="legend">
+      <span><i class="dot" style="background:#bd7546"></i>Processing</span>
+      <span><i class="dot" style="background:#c45c54"></i>Exception path</span>
+      <span><i class="dot" style="background:#bd963e"></i>Consumption</span>
+    </div>
+  </header>
+
+  <section class="pipeline" aria-label="Data processing stages">
+    <article class="stage raw">
+      <div class="stage-card">
+        <div class="stage-head"><span class="stage-name">Source</span><span class="stage-index">00 / INPUT</span></div>
+        <div class="stage-mark"></div>
+        <div class="visual"><div class="file-stack"><div class="file back"></div><div class="file"></div><div class="file front"></div></div></div>
+        <div class="stage-caption"><strong>Raw CSVs</strong><br>Incoming files · immutable landing</div>
+      </div>
+      <div class="arrow"></div>
+    </article>
+
+    <article class="stage bronze">
+      <div class="flow-label">Ingest · preserve</div>
+      <div class="stage-card">
+        <div class="stage-head"><span class="stage-name">Bronze</span><span class="stage-index">01 / RAW</span></div>
+        <div class="stage-mark"></div>
+        <div class="visual"><div class="parquet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="audit">AUDIT ↗</span></div></div>
+        <div class="stage-caption"><strong>Parquet + audit lineage</strong><br>Schema capture · source trace · load metadata</div>
+      </div>
+      <div class="arrow"></div>
+    </article>
+
+    <article class="stage quarantine">
+      <div class="flow-label">Validate · isolate</div>
+      <div class="stage-card">
+        <div class="stage-head"><span class="stage-name">Quarantine</span><span class="stage-index">↘ EXCEPTION</span></div>
+        <div class="stage-mark"></div>
+        <div class="visual"><div class="quarantine-box"><span class="q-tag">DEFECTS</span></div></div>
+        <div class="stage-caption"><strong>Defect isolation</strong><br>Invalid records held aside for review</div>
+      </div>
+    </article>
+
+    <article class="stage silver">
+      <div class="flow-label">Clean · conform</div>
+      <div class="stage-card">
+        <div class="stage-head"><span class="stage-name">Silver</span><span class="stage-index">02 / TRUSTED</span></div>
+        <div class="stage-mark"></div>
+        <div class="visual"><div class="table-stack"><div class="table-sheet back"><i></i><i></i><i></i></div><div class="table-sheet"><i></i><i></i><i></i></div></div></div>
+        <div class="stage-caption"><strong>Hudi · Copy-on-Write</strong><br>Validated · deduplicated · conformed tables</div>
+      </div>
+      <div class="arrow"></div>
+    </article>
+
+    <article class="stage gold">
+      <div class="flow-label">Model · serve</div>
+      <div class="stage-card">
+        <div class="stage-head"><span class="stage-name">Gold</span><span class="stage-index">03 / SERVE</span></div>
+        <div class="stage-mark"></div>
+        <div class="visual"><div class="gold-stack"><div class="gold-layer"></div><div class="gold-layer"></div><div class="gold-layer"></div></div></div>
+        <div class="stage-caption"><strong>Analytical marts</strong><br>Business-ready metrics · reporting · decisions</div>
+      </div>
+    </article>
+  </section>
+
+  <div class="route" aria-hidden="true"></div>
+  <div class="route-label">Rejected records remain traceable · remediation before re-entry</div>
+
+  <footer class="bottom">
+    <div class="bottom-left">
+      <div class="metric"><span class="mini">✓</span><b>QUALITY GATES</b><span>before promotion</span></div>
+      <div class="metric"><span class="mini">↗</span><b>LINEAGE</b><span>across every layer</span></div>
+      <div class="metric"><span class="mini">↻</span><b>REPROCESSING</b><span>controlled recovery</span></div>
+    </div>
+    <div class="footer-note">From raw records to trusted insight</div>
+  </footer>
+</main>
+</body>
+</html>
