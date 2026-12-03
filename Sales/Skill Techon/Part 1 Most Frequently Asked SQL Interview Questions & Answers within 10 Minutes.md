@@ -113,4 +113,118 @@ Source: https://www.youtube.com/watch?v=oRNjBDjk1N0
 
 **[2:40]** user one. Revoke removes permissions
 
-**[2
+**[2:44]** from the user. So so whatever access we
+
+**[2:47]** gave to the users using grant command
+
+**[2:51]** that can be revoked or removed using
+
+**[2:53]** revoke command. Next one is TCL
+
+**[2:56]** transaction control language. TCL
+
+**[2:59]** commands are used to manage database
+
+**[3:01]** transactions.
+
+**[3:03]** For example, we have in TCL commit roll
+
+**[3:05]** back save point. Commit is used to save
+
+**[3:09]** all changes made in the current
+
+**[3:10]** transaction permanently.
+
+**[3:14]** Roll back roll back is used to undo the
+
+**[3:17]** changes in the current transaction
+
+**[3:20]** whereas save point is used to set a save
+
+**[3:24]** point within a transaction for partial
+
+**[3:27]** roll backs.
+
+**[3:29]** Question number three is what is the
+
+**[3:31]** primary key? A primary key is a unique
+
+**[3:34]** identifier for a record in a database
+
+**[3:37]** table. It ensures that no two rows have
+
+**[3:41]** the same value in the specified column
+
+**[3:43]** or columns and prevent null values.
+
+**[3:47]** Question number four, what is a foreign
+
+**[3:49]** key? A foreign key is a column or a set
+
+**[3:52]** of columns in one table that stabilizes
+
+**[3:56]** a link to the primary key in another
+
+**[3:59]** table. It is used to maintain reference
+
+**[4:03]** and integrating between two tables.
+
+**[4:06]** Question number five, what is the
+
+**[4:08]** difference between where and having?
+
+**[4:12]** So where close is used to filter rows
+
+**[4:15]** before any grouping occurs and it is
+
+**[4:18]** used with individual rows whereas having
+
+**[4:22]** filters group of rows after grouping is
+
+**[4:25]** done. It is used with an aggregate
+
+**[4:28]** functions.
+
+**[4:29]** Question number six, what is the
+
+**[4:31]** difference between delete and truncate?
+
+**[4:35]** So delete remove rows one by one and it
+
+**[4:39]** can be specified with a wear clause and
+
+**[4:42]** it is reversible with roll back. So
+
+**[4:46]** whenever we are using delete we use a
+
+**[4:48]** wear clause to tell the system to remove
+
+**[4:51]** the rows which met some conditions in
+
+**[4:53]** the wear clause.
+
+**[4:55]** truncate whereas it removes all rows and
+
+**[4:58]** it is very much faster than delete and
+
+**[5:00]** but it is irreversible.
+
+**[5:03]** You can't reverse it using roll back.
+
+**[5:07]** Now one more thing delete is almost
+
+**[5:10]** similar to truncate if you don't use
+
+**[5:12]** where close. So if you don't use a wear
+
+**[5:16]** close in delete it will remove all the
+
+**[5:18]** rows in the table. One common thing
+
+**[5:20]** between delete and truncate is they're
+
+**[5:22]** removing rows from the table.
+
+**[5:25]** It doesn't delete the or remove the
+
+**[5:28]** structure of the table. Question
