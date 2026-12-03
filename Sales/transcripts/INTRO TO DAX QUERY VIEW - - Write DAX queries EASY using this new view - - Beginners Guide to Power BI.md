@@ -565,4 +565,284 @@ Source: https://www.youtube.com/watch?v=MA2hekxhscU
 
 **[11:00]** everything that you have in your current
 
-**
+**[11:03]** project in your current report file but
+
+**[11:05]** if you have well actually let's just go
+
+**[11:07]** through and click that because the other
+
+**[11:08]** one is in this table which is grayed out
+
+**[11:11]** because we don't have any measures in
+
+**[11:12]** that table and that's because we
+
+**[11:13]** organize all of our measures usually in
+
+**[11:16]** our measures table here now if we right
+
+**[11:19]** click on that you will notice that both
+
+**[11:22]** of these options are available which is
+
+**[11:24]** basically the same thing so let's go and
+
+**[11:26]** Define all the measures in this model so
+
+**[11:29]** here we are so what it's done is it's
+
+**[11:30]** created a Define here which just gives
+
+**[11:32]** us all of the measures that is available
+
+**[11:34]** to us that is in this model as well as
+
+**[11:36]** showing us and running those measures to
+
+**[11:39]** show what the results of those measures
+
+**[11:41]** are so this is actually a very handy
+
+**[11:44]** view especially if you're wanting to
+
+**[11:46]** catalog all of the measures that you're
+
+**[11:47]** using in your data model so now that
+
+**[11:49]** we've gone through the options that you
+
+**[11:51]** have on the tables let's try to
+
+**[11:54]** rightclick one of the measures here
+
+**[11:56]** because they have a few other different
+
+**[11:59]** options available for you so here we
+
+**[12:01]** have some few options here so here we
+
+**[12:03]** have a few new options available to us
+
+**[12:05]** you have the evaluate which if I click
+
+**[12:07]** here it will simply just show or run the
+
+**[12:11]** the query for us the Dex query just to
+
+**[12:13]** show us the results of that if we go and
+
+**[12:16]** right click and Define and evaluate what
+
+**[12:19]** it does is it shows us the the syntax
+
+**[12:23]** that is in that measure so what how it's
+
+**[12:25]** written as well as you know running that
+
+**[12:28]** that that query and you have another
+
+**[12:29]** option here uh which is the Define with
+
+**[12:32]** references and evaluate so this is an
+
+**[12:35]** option that I found extremely useful
+
+**[12:38]** especially if you have measures that are
+
+**[12:40]** referencing other measures which are
+
+**[12:41]** referencing other measures so if you
+
+**[12:43]** have kind of chain measures like that
+
+**[12:45]** where it can be very difficult to track
+
+**[12:48]** you know what the actual logic is
+
+**[12:50]** because it's always depending on on
+
+**[12:52]** others this actually lets you see that
+
+**[12:55]** whole Chain by defining all of the
+
+**[12:57]** references that are being being made in
+
+**[12:59]** those measures so that you can see them
+
+**[13:01]** all in one page so just for an example
+
+**[13:04]** here I've created a measure here which
+
+**[13:07]** is basically Target Delta which if I
+
+**[13:10]** just simply Define and evaluate it
+
+**[13:12]** calculates using the sales it's
+
+**[13:14]** referencing the sales measure as part of
+
+**[13:16]** its calculation but is in the sales
+
+**[13:19]** measure we don't really know unless we
+
+**[13:21]** go into the sales and then if there are
+
+**[13:23]** any other references in the sales then
+
+**[13:25]** we have to go deeper and deeper now with
+
+**[13:27]** this new Option quick queries
+
+**[13:29]** Define with references and evaluate in
+
+**[13:31]** this same view now you can see the
+
+**[13:34]** definition of the target Delta as well
+
+**[13:36]** as any other references to other
+
+**[13:38]** measures so the sales as well is over
+
+**[13:40]** here perfect now let's have a look at
+
+**[13:43]** this pretty cool KN thing that I found
+
+**[13:45]** that you can do from this view so let's
+
+**[13:47]** say we want to update some of our
+
+**[13:50]** measures like let's say we want to
+
+**[13:52]** change this target Delta and change its
+
+**[13:55]** calculation maybe we want it doesn't
+
+**[13:56]** make any sense at the moment but uh
+
+**[13:58]** let's just pretend we want to change
+
+**[13:59]** something in this expression so let's
+
+**[14:01]** say we want to change it into let's say
+
+**[14:04]** 9,000 as you can see as I've written
+
+**[14:06]** that you can see this new Option here
+
+**[14:08]** that pops up update model overwrite
+
+**[14:11]** measure so what it will do is it will
+
+**[14:13]** save the changes that I made to this
+
+**[14:16]** measure save it to the model without me
+
+**[14:18]** having to do that directly into the
+
+**[14:20]** model itself so if I click that update
+
+**[14:23]** model now if we go to the Target Delta
+
+**[14:27]** which is uh let's just go back to this
+
+**[14:29]** view here let's go to the Target Delta
+
+**[14:31]** as you can see there we go the changes
+
+**[14:33]** have been overwritten through the Dax
+
+**[14:36]** query view so it's really handy for that
+
+**[14:40]** another thing that you probably would
+
+**[14:42]** have noticed in this view is the
+
+**[14:43]** intelligence so as I was writing you
+
+**[14:46]** know some values for example you will
+
+**[14:47]** notice that the intelligence work in the
+
+**[14:50]** same way that it works in the formula
+
+**[14:52]** bar which is really really handy it's a
+
+**[14:54]** lot of it's one of the I guess drawbacks
+
+**[14:57]** of using third party tools is that it
+
+**[14:59]** doesn't really support intelligence the
+
+**[15:01]** same way that native Dax editing in
+
+**[15:04]** powerb desktop does but another thing
+
+**[15:07]** that is really cool here is that for
+
+**[15:08]** example we were talking about references
+
+**[15:10]** earlier and when you hover over measures
+
+**[15:12]** like this for example as you can see it
+
+**[15:14]** gives you the definition of those
+
+**[15:16]** measures as well so it means that for
+
+**[15:19]** simple references that don't go too deep
+
+**[15:21]** this gives you a really quick Insight on
+
+**[15:24]** what those measures actually do without
+
+**[15:26]** having to switch your views so that's
+
+**[15:28]** pretty cool and I think that pretty much
+
+**[15:30]** covers the basic things that you can do
+
+**[15:33]** with the new da queare revew now I'm
+
+**[15:35]** sure I have missed something because
+
+**[15:38]** I've just covered kind of the the kind
+
+**[15:40]** of basic elements of what you can do
+
+**[15:42]** with it however if you want to read more
+
+**[15:45]** and are you know pretty interested about
+
+**[15:46]** using this and finding out more about
+
+**[15:48]** the other things that you can do with it
+
+**[15:49]** I'll leave the link to the full blog
+
+**[15:51]** post in the description box below thanks
+
+**[15:53]** for watching as usual give this video a
+
+**[15:55]** like if you found it useful give it a
+
+**[15:57]** dislike if you didn't so not to do
+
+**[15:58]** better for next time ask you questions
+
+**[16:00]** in the comment section box below so I
+
+**[16:02]** can help you and you can help others if
+
+**[16:04]** you like this video we have a patron
+
+**[16:06]** page where you can support the channel
+
+**[16:07]** and get exclusive perks like Early
+
+**[16:09]** Access demo files and credits at the end
+
+**[16:12]** of these videos thanks again for
+
+**[16:13]** watching and see you in the next one
+
+**[16:14]** bye-bye
