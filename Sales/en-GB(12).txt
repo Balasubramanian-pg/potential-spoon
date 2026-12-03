@@ -141,4 +141,76 @@ This is the function that computes the
 RMSSD. So this is how we are
 calculating HRV as a domain specific
 feature for this particular healthcare
-domain. Let's visualise this. This
+domain. Let's visualise this. This is a
+piece of code that helps us plot the
+visualisations. The actual values, the
+RR intervals. This is the RMSSD of the
+heart rate variability, and this is the
+estimated heart rate itself, which is
+in beats per minute. Now how are RR
+intervals and HRV related? RR intervals
+are the raw data for HRV. HRV is
+calculated from a series of RR
+intervals. For example, if our RR
+intervals are 800 milliseconds, 790
+milliseconds, and 810 milliseconds, we
+see variability. But if they're all 800
+milliseconds exactly, there's no
+variability. The significance here is
+that high HRV indicates a healthy,
+flexible cardiovascular system. So
+there is a good balance between
+sympathetic and parasympathetic nervous
+systems, whereas a low HRV indicates
+reduced adaptability and can indicate
+stress, fatigue, or health issues.
+In general, ECG is also analysed to
+obtain insights into other heart
+conditions such as arrhythmia, which is
+abnormal heart rhythms where the heart
+beats too fast, too slow, or irregular.
+Now what we've seen is some feature
+extraction on time series data for
+synthetic data which represented RR
+intervals. Let's look at a real ECG
+data set. The one I'm showing is the
+MIT arrhythmia data set from Physio.
+There are 4 ECG arrhythmia data sets in
+here. They contain features extracted
+from ECG signals collected by a Holter
+device with 2 leads. Now if you open
+one of these, it looks like this. Since
+the features are extracted from ECG
+signals collected by a Holter device
+with 2 leads. There will be values
+reported by both the leads in each of
+the data sets. The first column named
+record, is the name of the subject name
+or the ID of the subject or the patient,
+and each data contains 5 classes of
+categories, which is indicated by the
+type label normal, supraventricular
+ectopic. Beat and then there is V, F,
+and Q. So there are 5 classes or
+categories of beats. This is the column
+that indicates that target variable.
+The remaining 34 columns, so we will
+have 34 columns in this data set, they
+contain 17 features for each ECG lead.
+That means 17 features for lead 2 and
+17 features for lead B5. Out of these
+34 features, some are related to RR
+intervals. For example, this is. 0
+pre-RR0 post-RR. And this is one pre-RR,
+one post-RR. A pre-RR and post-RR
+describe the timing of heartbeats
+immediately before and after a given
+beat, so that gives temporal context
+about heart rhythm variability. They
+are essential features for rhythm
+analysis and for detecting arrhythmias
+in ACG data.
+To summarise, what we have done in this
+example is to simulate RR intervals and
+perform feature engineering on that
+time series data.
