@@ -139,4 +139,154 @@ Source: https://www.youtube.com/watch?v=yVmCMPFlv-U
 
 **[2:54]** as LSS B so now it will be easier to
 
-**[2:58]** understand so select so from 
+**[2:58]** understand so select so from author's
+
+**[3:01]** table a we want author name a
+
+**[3:05]** do author
+
+**[3:09]** name
+
+**[3:11]** comma we
+
+**[3:13]** want count of the books so we are going
+
+**[3:17]** to count the book IDs we are going to
+
+**[3:20]** use the aggregation
+
+**[3:21]** function and we are going to apply it on
+
+**[3:24]** B do book ID
+
+**[3:29]** and we are going to give this count of
+
+**[3:32]** b. book ID as a LS
+
+**[3:36]** number
+
+**[3:39]** books now we want from author's table
+
+**[3:42]** left join books
+
+**[3:45]** B now we need to give the condition on
+
+**[3:49]** which we are going to join the two
+
+**[3:51]** tables so we are going to join the two
+
+**[3:53]** tables based on author ID so a do author
+
+**[3:57]** ID should be equal to B do
+
+**[4:02]** ID and we are to group the tables by a
+
+**[4:07]** do name now let's run this query to
+
+**[4:12]** check our output so we got the output so
+
+**[4:15]** we have author C two books B two books e
+
+**[4:21]** two books author a also has written two
+
+**[4:23]** books and author D has also written two
+
+**[4:26]** books so all the authors has written two
+
+**[4:29]** books
+
+**[4:31]** now let me explain this query to you
+
+**[4:34]** again so first we are selecting a auor
+
+**[4:37]** name so we are selecting the name of the
+
+**[4:39]** author from the author's
+
+**[4:43]** table and we have given it as a LSS a
+
+**[4:46]** author table LSS a that's why we are
+
+**[4:49]** writing a do author name now this count
+
+**[4:52]** B do B ID as number of books we are
+
+**[4:56]** counting the number of books for each
+
+**[4:58]** author and the earliest of this count
+
+**[5:02]** is number of
+
+**[5:06]** books now from we are selecting author's
+
+**[5:10]** table a so we are specifying the
+
+**[5:13]** author's table and giving it as LSS a
+
+**[5:16]** then we are using left
+
+**[5:18]** join books table B giving it as LS as a
+
+**[5:23]** B on on the condition a do author ID
+
+**[5:27]** equal to B do author ID so we are
+
+**[5:29]** performing a left join between author
+
+**[5:32]** table a and the books table
+
+**[5:35]** B on the author ID field this ensures
+
+**[5:39]** that all the authors are included in the
+
+**[5:41]** result even if they have not written any
+
+**[5:45]** books now we are grouping by a author
+
+**[5:48]** name so this groups the result by the
+
+**[5:51]** author's names this is necessary to get
+
+**[5:53]** the count of the books for each author
+
+**[5:56]** so this is how we are solving the query
+
+**[6:01]** okay now let's go to the next question
+
+**[6:04]** next we need to find the books published
+
+**[6:06]** in the last year and the corresponding
+
+**[6:10]** authors for this what we are going to do
+
+**[6:13]** is we are going to use inner join and we
+
+**[6:16]** are going to use the where close to get
+
+**[6:20]** the necessary
+
+**[6:22]** output okay so first select so we will
+
+**[6:26]** be selecting something as we are going
+
+**[6:28]** to join to so from we are going to join
+
+**[6:31]** table B so we are giving it as l b and
+
+**[6:35]** we are going to use inner join so we can
+
+**[6:37]** write join or we can write as inner join
+
+**[6:40]** as well and we are going to join process
+
+**[6:43]** table
+
+**[6:44]** a now let's write what we want in the
+
+**[6:47]** select statement so in the select
+
+**[6:50]** statement we want book title we do
+
+**[6:56]** book comma we want author name a do
+
+**
