@@ -359,4 +359,190 @@ Source: https://www.youtube.com/watch?v=sBZEu_egauc
 
 **[9:22]** 45,000.
 
-**[9:24]** Now this is also one of
+**[9:24]** Now this is also one of the mistakes
+
+**[9:27]** people do. You can't do any type of
+
+**[9:30]** calculations
+
+**[9:32]** using plus minus or multiplication sign
+
+**[9:36]** with the columns where we have null
+
+**[9:38]** values. Now how to write this in a
+
+**[9:40]** correct way? For this case we can use
+
+**[9:43]** col. So select star comma col bracket
+
+**[9:48]** salary comma 0 plus col bracket bonus
+
+**[9:55]** comma zero as total
+
+**[10:00]** income
+
+**[10:02]** employees type. Now let's run this
+
+**[10:04]** query.
+
+**[10:05]** Now if we say ait salary 50,000 bonus
+
+**[10:09]** 5,000 total income 55,000. Okay. Nha
+
+**[10:13]** salary 60,000
+
+**[10:15]** bonus null total income 60,000 Raj
+
+**[10:20]** salary null bonus 3,000 total income
+
+**[10:24]** 3,000 puja salary 45,000 bonus null
+
+**[10:29]** total income 45,000. So whenever we are
+
+**[10:33]** doing calculations and we have columns
+
+**[10:35]** which have null values we should always
+
+**[10:39]** use this callish function always. Now
+
+**[10:43]** one of the tricky question is count and
+
+**[10:46]** null.
+
+**[10:48]** If we are using count function right
+
+**[10:50]** with null columns it becomes a little
+
+**[10:52]** tricky. Now the question is we want to
+
+**[10:57]** find out the number of rows in the
+
+**[10:59]** table. Okay. So what we can do is select
+
+**[11:03]** count of star as total
+
+**[11:08]** rows
+
+**[11:10]** from employees table.
+
+**[11:13]** Now if we run this the output will be
+
+**[11:16]** four because there are four rows in the
+
+**[11:19]** table. However let me pull the original
+
+**[11:23]** table again. Employees. Now suppose the
+
+**[11:26]** question is we want to find the number
+
+**[11:29]** of rows in the salary column and we only
+
+**[11:33]** want to calculate the non-null rows. So
+
+**[11:36]** in this case what we can do is let's put
+
+**[11:38]** a comma here then count of column name
+
+**[11:41]** salary as salary
+
+**[11:45]** row count. Now let's run this query.
+
+**[11:49]** What will be the output? In salary there
+
+**[11:51]** is one null column. So the output will
+
+**[11:53]** be 1 2 3. So there are four employees
+
+**[11:56]** and three people are getting paid in
+
+**[11:59]** salary. Same we can do for bonus as
+
+**[12:01]** well. So let me copy this
+
+**[12:04]** and paste it here and change the column
+
+**[12:07]** name to bonus. Let's write bonus here.
+
+**[12:11]** Now if we run this query. So there are
+
+**[12:13]** four employees. Three are salaried
+
+**[12:15]** employee and two of them are getting
+
+**[12:18]** bonus. There is one more tricky thing.
+
+**[12:21]** Suppose there is a fifth row and all the
+
+**[12:24]** values are null then also the count of
+
+**[12:27]** star right it will give the output as
+
+**[12:29]** four only because count function never
+
+**[12:32]** counts the null values ever it will
+
+**[12:35]** never count the null values that's why
+
+**[12:38]** okay let's me go back to the original
+
+**[12:40]** table now the question is we want the
+
+**[12:43]** sum of the salary column sum of the
+
+**[12:47]** bonus column from the employee table
+
+**[12:49]** it's very simple select sum in the
+
+**[12:52]** bracket salary comma sum again in the
+
+**[12:58]** bracket bonus from employees. Now let's
+
+**[13:02]** run this query. So the sum is 1 lakh
+
+**[13:05]** 55,000. Okay, let me write it here as a
+
+**[13:07]** num sum salary as sum bonus because we
+
+**[13:14]** are not able to get it right. What is
+
+**[13:15]** this sum about to what is this sum
+
+**[13:17]** about? So it's better to give an alias.
+
+**[13:20]** [clears throat]
+
+**[13:21]** So the salary sum is 1 lakh 55,000.
+
+**[13:25]** Bonus sum is 8,000. Now if we are using
+
+**[13:29]** sum right for a column, the null values
+
+**[13:32]** are ignored. But if all the values, let
+
+**[13:35]** me go back to the original table.
+
+**[13:38]** Suppose if the bonus column, right, if
+
+**[13:40]** all the values were null, then the
+
+**[13:43]** result will also be null only. It won't
+
+**[13:46]** be zero or anything else. Okay, I hope
+
+**[13:49]** you got an idea about how to solve
+
+**[13:51]** questions related to null and how to
+
+**[13:54]** answer questions related to null in an
+
+**[13:56]** interview. If you want us to solve any
+
+**[13:58]** questions, you can put it in the comment
+
+**[14:00]** section. We'll look into it and solve it
+
+**[14:02]** in the next videos. Thank you for
+
+**[14:04]** watching. We'll see you in the next
+
+**[14:06]** video. Happy learnings.
