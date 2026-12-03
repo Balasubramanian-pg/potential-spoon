@@ -84,4 +84,47 @@ at each original feature alone. They
 reduce redundancy and highlight the key
 factors that explain most of the
 variation. A higher end components
-value retains more i
+value retains more information but
+keeps higher dimensionality. A lower
+end components value reduces the
+dimensionality more aggressively, which
+can speed up models and reduce noise
+but may also lose some information. The
+next line, Svd.fit transform. This line
+fits the SVD model to our data x and
+transforms it in one step. The fit
+basically learns the components from
+the data and the transform projects the
+data onto those learned components. The
+result is x_SVD. Which is a new matrix
+with only 2 features per sample. So if
+the original shape of x was 1000
+samples and 50 features, after this
+transformation, the x_SVD shape would
+be again 1000 samples and 2 features.
+So in simple terms, these lines reduce
+the data x to two dimensions using
+truncated SVD. The result x_SVD
+captures the most important patterns.
+In just two features. So here's a
+visualisation after the SPD is done,
+uh, again, we are doing, we are
+plotting component one against
+component one against component two,
+component one in the x axion, component
+two in the y axis, and this is the, uh,
+plot. Each digit, each, uh, colour here
+again represents one digit, and, uh,
+we've seen that after SVD, the tape has
+changed 1797.2. To summarise, SVD, or
+singular value decomposition, is a
+powerful mathematical technique used to
+break down a metrics into three simple
+simpler components. It reveals the
+underlying structure of data by
+identifying patterns, reducing
+dimensions, and capturing the most
+important features, making it
+especially useful in areas like image
+compression, noise reduction, and
+recommendation systems.
