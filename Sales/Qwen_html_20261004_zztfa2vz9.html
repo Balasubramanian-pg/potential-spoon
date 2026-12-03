@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supervised Classification Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #B11226;
+    --charcoal: #1A1A1A;
+    --slate: #5C5C5C;
+    --border: #E5E5E5;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+  body {
+    background: var(--white);
+    font-family: 'Afacad', sans-serif;
+    color: var(--charcoal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px;
+  }
+
+  .slide-container {
+    width: 100%;
+    max-width: 1400px;
+    aspect-ratio: 16/9;
+    background: var(--white);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header-zone {
+    padding: 32px 48px 24px;
+    border-bottom: 2px solid var(--crimson);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .action-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .meta-tag {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--slate);
+    background: #F4F4F4;
+    padding: 6px 12px;
+    border-radius: 2px;
+  }
+
+  /* MAIN DIAGRAM AREA */
+  .diagram-zone {
+    flex-grow: 1;
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  /* FLOW COMPONENTS */
+  .flow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 180px;
+    position: relative;
+  }
+
+  .node-icon {
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--crimson);
+    border-radius: 50%;
+    display:
