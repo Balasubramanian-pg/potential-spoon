@@ -9,4 +9,10 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-ann
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+annotation PBI_QueryOrder = ["Account Manager", "Customer", "Product", "Orders", "Date", "Invoice Lines", "Budget Lines", "DataFolder"]
+
+ref table 'Account Manager'
+ref table Customer
+ref ta
