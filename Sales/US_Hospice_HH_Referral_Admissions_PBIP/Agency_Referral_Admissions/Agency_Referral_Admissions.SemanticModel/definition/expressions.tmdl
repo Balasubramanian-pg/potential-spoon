@@ -1,2 +1,5 @@
 expression DataFolderPath = "C:\PowerBI\Agency_Referral_Admissions\SampleData" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageT
+	lineageTag: 27166bae-b08f-45f3-9086-8a6f36e75057
+
+	annotation PBI_ResultType = Text
+
