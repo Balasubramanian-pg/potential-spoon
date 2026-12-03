@@ -274,4 +274,146 @@ dictionary_data = [
         "Units_or_Levels": "millions/cmm (2.1 to 8.0)",
         "Known_Anomalies_Missingness": "~130 missing values; whitespace and tab corruption",
         "Planned_Imputation_Strategy": "Strip whitespace/tabs, cast to float, impute with median",
-        "Planned_Feat
+        "Planned_Feature_Transformation": "StandardScaler",
+        "Clinical_Relevance": "Erythrocyte depletion confirms renal anemia syndrome"
+    },
+    {
+        "Variable_Name": "htn",
+        "Display_Name": "Hypertension History",
+        "Variable_Role": "Input Feature",
+        "Raw_Type": "object",
+        "Target_Type": "binary",
+        "Units_or_Levels": "[yes, no]",
+        "Known_Anomalies_Missingness": "~2 missing values; trailing spaces present",
+        "Planned_Imputation_Strategy": "Mode imputation ('no')",
+        "Planned_Feature_Transformation": "Binary map: no=0, yes=1",
+        "Clinical_Relevance": "Major vascular etiology accelerating renal disease progression"
+    },
+    {
+        "Variable_Name": "dm",
+        "Display_Name": "Diabetes Mellitus History",
+        "Variable_Role": "Input Feature",
+        "Raw_Type": "object",
+        "Target_Type": "binary",
+        "Units_or_Levels": "[yes, no]",
+        "Known_Anomalies_Missingness": "~2 missing values; typo anomalies ('\\tyes', ' yes', 'no')",
+        "Planned_Imputation_Strategy": "Clean string casing, mode imputation",
+        "Planned_Feature_Transformation": "Binary map: no=0, yes=1",
+        "Clinical_Relevance": "Primary etiology of diabetic nephropathy (key study variable)"
+    },
+    {
+        "Variable_Name": "cad",
+        "Display_Name": "Coronary Artery Disease",
+        "Variable_Role": "Input Feature",
+        "Raw_Type": "object",
+        "Target_Type": "binary",
+        "Units_or_Levels": "[yes, no]",
+        "Known_Anomalies_Missingness": "~2 missing values; typo anomalies ('\\tno')",
+        "Planned_Imputation_Strategy": "Clean string casing, mode imputation ('no')",
+        "Planned_Feature_Transformation": "Binary map: no=0, yes=1",
+        "Clinical_Relevance": "Cardiovascular comorbidity (Cardiorenal Syndrome interaction)"
+    },
+    {
+        "Variable_Name": "appet",
+        "Display_Name": "Appetite Status",
+        "Variable_Role": "Input Feature",
+        "Raw_Type": "object",
+        "Target_Type": "binary",
+        "Units_or_Levels": "[good, poor]",
+        "Known_Anomalies_Missingness": "~1 missing value",
+        "Planned_Imputation_Strategy": "Mode imputation ('good')",
+        "Planned_Feature_Transformation": "Binary map: good=0, poor=1",
+        "Clinical_Relevance": "Uremic toxicity induces anorexia and metabolic acidosis"
+    },
+    {
+        "Variable_Name": "pe",
+        "Display_Name": "Pedal Edema",
+        "Variable_Role": "Input Feature",
+        "Raw_Type": "object",
+        "Target_Type": "binary",
+        "Units_or_Levels": "[yes, no]",
+        "Known_Anomalies_Missingness": "~1 missing value",
+        "Planned_Imputation_Strategy": "Mode imputation ('no')",
+        "Planned_Feature_Transformation": "Binary map: no=0, yes=1",
+        "Clinical_Relevance": "Sodium/fluid retention symptom due to loss of renal clearance"
+    },
+    {
+        "Variable_Name": "ane",
+        "Display_Name": "Anemia Status",
+        "Variable_Role": "Input Feature",
+        "Raw_Type": "object",
+        "Target_Type": "binary",
+        "Units_or_Levels": "[yes, no]",
+        "Known_Anomalies_Missingness": "~1 missing value",
+        "Planned_Imputation_Strategy": "Mode imputation ('no')",
+        "Planned_Feature_Transformation": "Binary map: no=0, yes=1",
+        "Clinical_Relevance": "Symptomatic presentation of chronic hypoproliferative anemia"
+    },
+    {
+        "Variable_Name": "class",
+        "Display_Name": "Renal Disease Status (Target)",
+        "Variable_Role": "Target Variable",
+        "Raw_Type": "object",
+        "Target_Type": "binary int",
+        "Units_or_Levels": "[ckd, notckd]",
+        "Known_Anomalies_Missingness": "Typo in raw data ('ckd\\t' present in multiple rows)",
+        "Planned_Imputation_Strategy": "No imputation; strip whitespace and invalid characters",
+        "Planned_Feature_Transformation": "Binary map: notckd=0 (Negative), ckd=1 (Positive/At-Risk)",
+        "Clinical_Relevance": "Primary prediction target for classification and odds-ratio analysis"
+    }
+]
+df_dictionary = pd.DataFrame(dictionary_data)
+
+# -------------------------------------------------------------
+# 4. Save to Excel with Professional Formatting
+# -------------------------------------------------------------
+excel_filename = r"C:\Users\ASUS\Downloads\chronic+kidney+disease\Chronic_Kidney_Disease\Chronic_Kidney_Disease\Apex_Project.xlsx"
+print(f"Writing to Excel workbook: '{excel_filename}'...")
+
+with pd.ExcelWriter(excel_filename, engine="openpyxl") as writer:
+    df_metadata.to_excel(writer, sheet_name="Dataset_Overview", index=False)
+    df_dictionary.to_excel(writer, sheet_name="Data_Dictionary", index=False)
+    df_raw_complete.to_excel(writer, sheet_name="Raw_Dataset", index=False)
+    
+    wb = writer.book
+    
+    # Styling specifications
+    header_fill = PatternFill(start_color="1F497D", end_color="1F497D", fill_type="solid")
+    header_font = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
+    cell_border = Border(
+        left=Side(style='thin', color='E0E0E0'),
+        right=Side(style='thin', color='E0E0E0'),
+        top=Side(style='thin', color='E0E0E0'),
+        bottom=Side(style='thin', color='E0E0E0')
+    )
+    
+    for ws in wb.worksheets:
+        ws.views.sheetView[0].showGridLines = True
+        ws.freeze_panes = "A2"  # Freeze top row
+        
+        # Style header row
+        for cell in ws[1]:
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        
+        # Format body cells and auto-adjust column widths
+        for col in ws.columns:
+            max_len = 0
+            col_letter = col[0].column_letter
+            for cell in col:
+                if cell.row != 1:
+                    cell.border = cell_border
+                    cell.alignment = Alignment(vertical="center")
+                val_str = str(cell.value or '')
+                if len(val_str) > max_len:
+                    max_len = len(val_str)
+            
+            # Bound column widths between 12 and 45 characters
+            ws.column_dimensions[col_letter].width = min(max(max_len + 3, 12), 45)
+
+print("Workbook generated successfully!")
+print("Sheets included:")
+print("  1. 'Dataset_Overview' - Project & metadata summary")
+print("  2. 'Data_Dictionary'  - Attribute-level clinical mappings")
+print(f"  3. 'Raw_Dataset'      - Complete raw data ({df_raw_complete.shape[0]} rows x {df_raw_complete.shape[1]} columns)")
