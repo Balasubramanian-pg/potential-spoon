@@ -20,4 +20,15 @@ def run_analytical_transforms():
     print("Refreshed analytical marts: fct_hospice_discharges, agg_annual_hospice_trends, agg_demographic_distribution, agg_county_hospice_utilization")
 
 with DAG(
-    dag_id=
+    dag_id='03_transform_healthcare_models',
+    default_args=default_args,
+    schedule=[HEALTHCARE_DUCKDB_STG_DATASET],
+    catchup=False,
+    description='Execute analytical transformations within DuckDB',
+    outlets=[HEALTHCARE_MART_DATASET]
+) as dag:
+
+    transform_task = PythonOperator(
+        task_id='transform_healthcare_marts',
+        python_callable=run_analytical_transforms
+    )
