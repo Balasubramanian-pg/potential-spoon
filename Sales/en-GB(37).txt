@@ -1,0 +1,137 @@
+Hello to all of you. We are in the
+course, Data preprocessing. We're
+discussing Module 6, which is Data
+reduction. Today's topic is attribute
+sub-selection. So the learning
+objective of this video is we are
+talking about data reduction. Data
+reduction can be done in terms of rows,
+in terms of columns. We saw two ways of
+reducing the number of rows or tuples.
+One is histogram. In the last video we
+saw a sample. Now we will focus on how
+to reduce the number of attributes. So
+attribute subselection is a type of
+method or it's a category or a group of
+methods that can help us in selecting
+the important attributes. So in this
+video we will focus on understanding
+the concept and purpose of attribute
+subselection or feature selection
+method to reduce the dimensionality of
+the data. We are going to look into
+different methods like statistical
+methods, step by selection, backward
+elimination, decision tree induction,
+etc. etc. for. The emissionality
+reduction. So let's start right away.
+Reducing the attribute subselection
+will focus on how can we select the
+important attributes. So if you
+remember, we are talking about reducing
+the data, so volume can be removed from
+here, and we already discussed these
+things in the last few videos. Now we
+are trying to reduce the number of
+columns. So attribute sub selection, or
+also known as feature selection. It is
+a process of identifying and retaining
+only relevant and informative
+attributes from the data set. So
+choose only attributes that are
+relevant for you. Select only
+attributes that are relevant for the
+problem statement which we are working
+on it. The rest of them can be
+discarded. This is the basic idea of
+attribute subselection.
+So reducing the dimensionality of the
+data will remove or eliminate
+irrelevant and redundant features.
+Irrelevant, that means those are not
+relevant for the prediction. For
+example, if I want to predict your CGPA,
+your name would be irrelevant for that
+prediction. Your ID number would be
+irrelevant for the prediction.
+Redundant features redundant features
+means two attributes. Having similar
+sort of prediction power, so they will
+be redundant in nature. They are
+actually same, almost the same, and
+then we can identify them and remove
+them. So it improves model performance,
+interpretability, and computational
+efficiency. This will avoid overfitting,
+remove noise in predictive modeling. So
+feature reduction, all right. Actually
+detects irrelevant and weakly relevant
+attributes. That means that attributes
+which contribute very less for
+protection. How we do that, we are
+going to see in this video. Attributes,
+some of the attributes can be
+immediately detected by the deleted by
+the domain experts based on common
+sense. For example, I already gave the
+example. If I want to predict your CGPA,
+your name would be irrelevant. So a
+domain expert would tell. You can
+remove to predict your CGPA, right,
+removing your name, removing your ID
+number, removing from which city you
+belong is irrelevant and should be
+deleted from the original data. So
+these columns might be deleted from the
+original data.
+So what are redundant features?
+Redundant features are duplicate
+features that have almost the same
+information, right? We can have one or
+many features like that. So duplicate
+all the information containing in one
+or more attributes are almost the same.
+For example, Right? What is the
+purchase price of the product and what,
+what amount of sales tax we have paid,
+right? So let's suppose I am selling
+product A, B, and C, and all are
+actually incurring 18% tax. So the tax
+amount and the original price are
+essentially correlated, right? You can
+see. A is, let's suppose ₹100 the tax
+would be ₹18 the total price will be
+118. Let's suppose item B is 200, the
+tax price will be 36 to 36, and so on,
+right? So these are correlated, right?
+So we will, these are almost redundant,
+so I'm going to remove one of them,
+right? Irrelevant features are those
+features that contain no information
+that is useful for predicting the data
+mining task at hand. For example, your
+ID number is irrelevant for predicting
+your GPA. Your name, your city, from
+which you belong to, is irrelevant for
+predicting the GPA CGPA. Right. Now,
+how do we select attributes? So,
+assuming I have some attributes, let's
+suppose I have 3 attributes.
+Attribute A, attribute B, attribute C.
+So I have 3 attributes. I want to
+select good subset for final prediction
+and That subject selection is called,
+the method is called attribute
+sub-selection. So, in very layman terms,
+if I have 3 attributes, how many
+combinations I can have? I can choose
+none of these attributes. I can choose
+only a.
+I can choose only B. 0 means I'm not
+taking that attribute. I can only
+choose C. I can choose A, B. I can
+choose BC. I can choose.
+AC I can choose ABC. So how many
+combinations are possible?
+1234.
+45678. So how do we determine that it
