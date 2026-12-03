@@ -33,4 +33,36 @@
           ]
         },
         "Y": {
-          "projections": 
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Trend Actual"
+                }
+              },
+              "queryRef": "Sales.Trend Actual",
+              "nativeQueryRef": "Trend Actual",
+              "displayName": "Actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Trend Plan"
+                }
+              },
+              "queryRef": "Sales.Trend Plan",
+              "nativeQueryRef": "Trend Plan",
+              "displayName": "Plan"
+            },
+            {
+    
