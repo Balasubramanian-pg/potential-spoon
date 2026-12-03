@@ -531,4 +531,270 @@ Source: https://www.youtube.com/watch?v=V8etUojIQmw
 
 **[10:39]** so so just as an example here uh I've
 
-**[10:4
+**[10:42]** already created all of the thumbnails
+
+**[10:44]** that I wanted to use for the button
+
+**[10:46]** slicer all I needed to do is just drag
+
+**[10:48]** them into this website just hit upload
+
+**[10:52]** and what it will do is it will just give
+
+**[10:54]** us that direct link URL which we can
+
+**[10:56]** then use uh in our data model so I've
+
+**[10:59]** done all of the leg work so you don't
+
+**[11:01]** have to what I've done is I've just
+
+**[11:03]** created all of those images linked them
+
+**[11:06]** to the right categories and then just
+
+**[11:08]** merge them so that you didn't have to
+
+**[11:09]** worry about you know fussing around with
+
+**[11:12]** it yeah so now that we have those images
+
+**[11:15]** set up let's start customizing our
+
+**[11:18]** buttom slicer so first things first
+
+**[11:21]** let's go through it from top to bottom
+
+**[11:24]** so let's adjust the shape of this to a
+
+**[11:27]** rounded rectangle because as I said I
+
+**[11:29]** quite like that that look so let's
+
+**[11:32]** adjust the rounded Corners to 10 and uh
+
+**[11:37]** okay so now for the layout we've already
+
+**[11:39]** done that maybe we can even do top I'm
+
+**[11:41]** not sure if that makes any
+
+**[11:43]** difference yeah that's it so let's go
+
+**[11:46]** now to the call out
+
+**[11:48]** label let's keep the value as it is and
+
+**[11:52]** uh for the label itself let's enable
+
+**[11:55]** that because we want to show the
+
+**[11:56]** description here right so we're going to
+
+**[11:58]** add data go to categories and then just
+
+**[12:01]** use description there so here we go it's
+
+**[12:03]** a little bit small so we're going to
+
+**[12:05]** make it a little bit smaller and we're
+
+**[12:06]** going to just expand this a little bit
+
+**[12:08]** so we can see that
+
+**[12:10]** writing okay so actually just make it a
+
+**[12:14]** little bit bigger here we go so now
+
+**[12:17]** let's go to the image let's add the
+
+**[12:19]** image that we want so here we're going
+
+**[12:22]** to add the field the URL field for that
+
+**[12:26]** image um which what it will do I think
+
+**[12:28]** is it will just add it at the top by
+
+**[12:30]** default I'm not sure why you can't see
+
+**[12:32]** it maybe because there's not enough
+
+**[12:33]** space so we're just going to put it in
+
+**[12:34]** the left instead here change the image
+
+**[12:37]** fit to normal and from here just got to
+
+**[12:39]** play around with it really so let's make
+
+**[12:41]** it so that the image size is a little
+
+**[12:45]** bit smaller or rather the image area
+
+**[12:48]** size just to be a little bit smaller
+
+**[12:50]** than
+
+**[12:52]** this yeah so you just play around with
+
+**[12:56]** it as you like uh let's just leave it
+
+**[12:58]** like that I'm not too too fussed about
+
+**[13:00]** that and now let's adjust how the actual
+
+**[13:04]** things react to the different states so
+
+**[13:07]** at the moment when we hover over this
+
+**[13:09]** not like it just uses the default kind
+
+**[13:12]** of interactions but we want to customize
+
+**[13:14]** this a little bit more so let's select
+
+**[13:16]** that again and let's adjust first of all
+
+**[13:19]** from the bottom let's adjust the image
+
+**[13:22]** itself so let's change the saturation of
+
+**[13:24]** this to 0% so that when we're hovering
+
+**[13:27]** over it we want the saturation to be
+
+**[13:30]** 100% so when it's hovering for example
+
+**[13:32]** we'll change the saturation to 100% so
+
+**[13:36]** it's a lot more like you can see that
+
+**[13:38]** you are actually hovering over it which
+
+**[13:41]** looks pretty neat so same thing that
+
+**[13:43]** we'll do with the selected just make
+
+**[13:45]** sure that the saturation for the image
+
+**[13:47]** is 100% so when you have beverages
+
+**[13:50]** selected you want the image to be 100%
+
+**[13:53]** saturated so that it's colored and that
+
+**[13:55]** it's clearly depicting that you have
+
+**[13:58]** that selection selected so that is the
+
+**[14:01]** image done the next thing that we're
+
+**[14:03]** going to do is uh we're going to do on
+
+**[14:06]** the buttons themselves so on the borders
+
+**[14:10]** and the fill which by default I think
+
+**[14:13]** this is actually fine by default we're
+
+**[14:16]** just going to change it uh when it's
+
+**[14:18]** hovered for example so we're just going
+
+**[14:20]** to choose the default color here the
+
+**[14:22]** blue for both the border and the fill
+
+**[14:25]** the only thing that we're going to
+
+**[14:26]** change is its transparency so for the
+
+**[14:29]** Border we want it to be
+
+**[14:31]** 75% and then the fill to be a lot
+
+**[14:34]** lighter like 90% so as you hover over
+
+**[14:37]** you'll see that the Border because it's
+
+**[14:39]** 75% it's still you can still see it but
+
+**[14:42]** it's just a little bit darker than the
+
+**[14:44]** actual background fill so we want to
+
+**[14:46]** apply this to the value that we have
+
+**[14:48]** selected not just when it's hovered so
+
+**[14:50]** we're just going to go and uh do that so
+
+**[14:52]** un selected just do the same thing so
+
+**[14:56]** change it to the same color trans
+
+**[14:58]** transparency border
+
+**[15:00]** 75 fill 90% so the text or the call out
+
+**[15:06]** values don't look too good because when
+
+**[15:08]** it's selected it just changes into white
+
+**[15:10]** so we're just going to adjust that
+
+**[15:12]** quickly which is going to be here in the
+
+**[15:14]** call out values so on Hover just see
+
+**[15:17]** yeah on Hover it's okay so the only
+
+**[15:19]** thing that needs to be adjusted is when
+
+**[15:21]** it's selected which is not meant to be
+
+**[15:23]** white so actually the call out we want
+
+**[15:25]** to be black and the actual label itself
+
+**[15:30]** the description we want this to be blue
+
+**[15:33]** so when it's
+
+**[15:34]** selected you can clearly see what is
+
+**[15:36]** selected based on the coloring and
+
+**[15:38]** that's really it for this video I hope
+
+**[15:40]** that has given you some inspiration and
+
+**[15:42]** some ideas on how you can customize and
+
+**[15:45]** use this new feature for yourself thanks
+
+**[15:47]** for watching as usual give this video a
+
+**[15:49]** like if you found it useful give it a
+
+**[15:51]** dislike if you didn't so to do better
+
+**[15:53]** for next time ask your questions in the
+
+**[15:55]** comment section box below so I can help
+
+**[15:56]** you and you can help others if if you
+
+**[15:58]** like this video we have a patreon page
+
+**[16:00]** where you can support the channel and
+
+**[16:01]** get exclusive perks like Early Access
+
+**[16:04]** demo files and credits at the end of
+
+**[16:06]** these videos thanks again for watching
+
+**[16:07]** and see you in the next one bye-bye
