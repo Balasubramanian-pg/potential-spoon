@@ -23,4 +23,32 @@ visual and SVG measures. Same model, same measures. Sample data only: every comp
 | Product | ProductKey, Product Group | Products |
 | Account Manager | ManagerKey, Manager Name | Account managers |
 | Orders | OrderKey, Order Type | Orders and their type |
-| Dat
+| Date | Date, Year, Month Start | Calendar |
+
+The tables `Sales` (all measures), `Comparison`, `Date Window`, `Ranking Customers` and `Ranking Products`
+hold the logic of the page. The last four are disconnected tables that drive the switches.
+
+## Open it
+
+1. Unzip to the root of your `C:` drive so you get `C:\SalesCockpit\Sales Cockpit.pbip`. The data
+   folder is then exactly where the model expects it (`C:\SalesCockpit\data`) and Refresh works
+   without any change. Any other location works too, see below.
+2. Double-click `Sales Cockpit.pbip`. Power BI Desktop 2.157 or later is required
+   (Power BI Project files must be enabled: *File > Options > Preview features > Power BI Project (.pbip) save option*).
+3. The report opens with data already loaded.
+
+## Refresh the data (optional)
+
+The model reads the CSVs through one parameter, `DataFolder`, which ships as `C:\SalesCockpit\data`.
+If you unzipped somewhere else:
+
+1. *Home > Transform data > Edit parameters*
+2. Set `DataFolder` to the full path of your `data` folder
+3. *Refresh*
+
+## How the finished page is built
+
+| Element | Technique |
+|---|---|
+| KPI cards (Revenue, Customers, Regions, Product groups) | One measure per card returns a complete HTML/SVG string, rendered by the **HTML Content** visual |
+| Bullet bars in the ranking tables | Measure returns an SVG data URL, shown in an imag
