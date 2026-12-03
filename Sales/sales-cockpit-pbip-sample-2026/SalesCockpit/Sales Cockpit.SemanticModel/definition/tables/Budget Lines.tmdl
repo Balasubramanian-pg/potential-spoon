@@ -1,0 +1,20 @@
+/// Plan by customer, product and month (dated on the 1st).
+table 'Budget Lines'
+	lineageTag: 06208736-7804-4ba8-9738-2d056060438c
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 78a71df4-6c31-4e79-a077-a27c0d812935
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a52810f-ea11-43fe-8ea7-c30fb5dad1e7
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column 'Budget Date'
+		dataType: d
