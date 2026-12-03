@@ -191,4 +191,110 @@ slides_data = [
         "Individual competencies provide the skilled workforce necessary to achieve organizational Capability Maturity Level 2."
     ], False),
     ("Demonstrating Functional Execution Excellence", "3.3 Delivery Competencies", [
-        "Encompassing ass
+        "Encompassing assurance, organization management, stakeholder engagement, and business case justification."
+    ], False),
+    ("Rigorous Baseline Management", "3.3 Planning & Control", [
+        "Proving competence in governance planning, delivery scheduling, financial control, and information management."
+    ], False),
+    ("Controlling Scope, Risk, Change, and Resources", "3.3 Technical Components", [
+        "Demonstrating the ability to manage technical requirements, mitigate threats, process change requests, and optimize resource allocation."
+    ], False),
+    ("Mastering Human-Centric Leadership", "3.4 Interpersonal Competencies", [
+        "Applying advanced communication, conflict resolution, delegation, and influencing techniques within temporary teams."
+    ], False),
+    ("Driving Collaborative Success", "3.4 Negotiation & Teamwork", [
+        "Building cohesive teams in matrix and virtual environments and negotiating win-win outcomes with stakeholders."
+    ], False),
+    ("Enacting Lifecycle Processes Effectively", "3.5 Process Competencies", [
+        "Demonstrating capability across identification, definition, delivery, boundary management, and benefit realization."
+    ], False),
+    ("Overseeing Multi-Initiative Structures", "3.5 Portfolio Competencies", [
+        "Competency in initiating, governing, managing, and coordinating portfolios to maximize strategic return."
+    ], False),
+
+    # Module 4: Part 4 - Capability Maturity (39-50)
+    ("Driving Organizational Effectiveness and Efficiency", "4.1 Capability Maturity Overview", [
+        "Balancing internal capability development with external stakeholder reassurance and audit confidence."
+    ], False),
+    ("Columns of Capability and Rows of Maturity", "4.1 The Praxis CMM Architecture", [
+        "Capability (Columns): Assessed per individual function.",
+        "Maturity (Rows): Achieved by integrating functions across lifecycle processes."
+    ], False),
+    ("Progressing from Ad-Hoc to Embedded Practice", "4.2 Defining Capability Levels", [
+        "Level 0: Unrecognized / Unstructured.",
+        "Level 1: Ad-hoc / Individual heroics.",
+        "Level 2: Consistent use of competent staff and plans.",
+        "Level 3: Centrally defined and tailored standards."
+    ], False),
+    ("Establishing Institutionalized Policies and Controls", "4.2.1 Level 2 Generic Goals", [
+        "Organizational policies, management plans, competent resources, assigned responsibilities, monitoring, and assurance."
+    ], False),
+    ("Deploying Tailored Organizational Standards", "4.2.1 Level 3 Generic Goals", [
+        "Centralized procedures, contextual tailoring, independent assurance, and systematic lessons learned capture."
+    ], False),
+    ("Evaluating Roles, Information, and Budgets", "4.2.1 Generic Attributes", [
+        "Standardizing role descriptions, configuration-controlled documentation, dedicated budgets, and interface tracking."
+    ], False),
+    ("Mandating Assurance for Capability Progression", "4.2.2 Assurance Prerequisite", [
+        "Assurance is a mandatory prerequisite; no function can attain Level 2 or Level 3 capability without matching assurance maturity."
+    ], False),
+    ("Embedding Processes Across Lifecycles", "4.3.1 Maturity Levels 2 & 3", [
+        "Ensuring all functions utilized within identification, definition, and delivery processes operate at corresponding capability levels."
+    ], False),
+    ("Shifting from Effectiveness to Efficiency", "4.3.2 Maturity Level 4", [
+        "P3 delivery performance is quantitatively measured, recorded, and governed by accountable oversight bodies (e.g., PMOs)."
+    ], False),
+    ("Data-Driven Organizational Learning", "4.3.2 Level 4 Knowledge Management", [
+        "Establishing formal communities of practice and quantitative knowledge management systems to track performance trends and training ROI."
+    ], False),
+    ("Continuous Innovation and Benchmarking", "4.3.2 Maturity Level 5 (Optimizing)", [
+        "Actively utilizing metrics for continuous improvement, external benchmarking, and influencing wider organizational environments."
+    ], False),
+    ("Summary and Next Steps for Praxis Adoption", "Conclusion", [
+        "Synthesize knowledge, method, competence, and maturity into a synchronized organizational transformation roadmap.",
+        "Open discussion and Q&A."
+    ], False)
+]
+
+# Generate Slides Programmatically
+for title, subtitle_or_cat, points, is_title in slides_data:
+    slide_layout = prs.slide_layouts[6] # Blank layout
+    slide = prs.slides.add_slide(slide_layout)
+    
+    if is_title:
+        set_slide_background(slide, COLOR_BG_DARK)
+        
+        # Title text box
+        tb = slide.shapes.add_textbox(Inches(1.0), Inches(2.2), Inches(11.3), Inches(3.5))
+        tf = tb.text_frame
+        tf.word_wrap = True
+        
+        p = tf.paragraphs[0]
+        p.text = title
+        p.font.name = FONT_NAME
+        p.font.size = Pt(40)
+        p.font.bold = True
+        p.font.color.rgb = COLOR_TEXT_LIGHT
+        p.space_after = Pt(20)
+        
+        p2 = tf.add_paragraph()
+        p2.text = subtitle_or_cat
+        p2.font.name = FONT_NAME
+        p2.font.size = Pt(22)
+        p2.font.color.rgb = RGBColor(148, 163, 184)
+        p2.space_after = Pt(20)
+        
+        for pt in points:
+            p3 = tf.add_paragraph()
+            p3.text = f"• {pt}"
+            p3.font.name = FONT_NAME
+            p3.font.size = Pt(14)
+            p3.font.color.rgb = RGBColor(203, 213, 225)
+    else:
+        set_slide_background(slide, COLOR_BG_LIGHT)
+        add_header(slide, title, subtitle_or_cat)
+        add_bullet_points(slide, points)
+
+# Save presentation
+prs.save("Praxis_Framework_50_Slides.pptx")
+print("Presentation generated successfully: Praxis_Framework_50_Slides.pptx")
