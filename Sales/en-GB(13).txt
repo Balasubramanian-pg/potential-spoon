@@ -22,3 +22,16 @@ indicators like the 7 day moving
 average and relative strength index or
 RSI allow us to detect momentum and
 overbought or oversold conditions,
+which are insights crucial for
+forecasting market behaviour. In
+healthcare, features like heart rate
+variability or HRV enable us to measure
+autonomic nervous system activity,
+helping uncover patterns linked to
+patient health and stress levels.
+Overall, the module emphasised the
+importance of blending statistical
+techniques with domain expertise to
+craft meaningful, predictive features
+tailored to the structure and purpose
+of time series data.
