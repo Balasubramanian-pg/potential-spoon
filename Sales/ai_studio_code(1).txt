@@ -276,4 +276,157 @@
     <path d="M 88, 43 L 96, 43" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)" />
 
     <!-- map -->
-    <rect x="10
+    <rect x="100" y="32" width="28" height="20" rx="3" fill="#bbf7d0" stroke="#16a34a" />
+    <text x="114" y="45" fill="#14532d" font-size="9" font-weight="800" text-anchor="middle">1:1</text>
+    <text x="114" y="64" fill="#334155" font-size="9" font-weight="700" text-anchor="middle">map</text>
+
+    <path d="M 132, 43 L 140, 43" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)" />
+
+    <!-- reduceByKey -->
+    <rect x="144" y="32" width="46" height="20" rx="3" fill="#fecaca" stroke="#dc2626" />
+    <text x="167" y="45" fill="#7f1d1d" font-size="8.5" font-weight="800" text-anchor="middle">reduceKey</text>
+    <text x="167" y="64" fill="#334155" font-size="8.5" font-weight="700" text-anchor="middle">reduceBy</text>
+  </g>
+
+  <!-- Step 4 Text -->
+  <text x="169" y="405" fill="#1f2937" font-size="13" font-weight="700" text-anchor="middle">4. Driver reads the lazy plan.</text>
+
+  <!-- Arrow to Stages & Tasks -->
+  <path d="M 276, 350 L 372, 350" stroke="#1b7f8e" stroke-width="3" fill="none" marker-end="url(#arrow)" />
+
+  <!-- Stages & Tasks Box -->
+  <g transform="translate(380, 303)" filter="url(#card-shadow)">
+    <rect width="134" height="80" rx="8" fill="#eaf3f9" stroke="#102a43" stroke-width="1.8" />
+    <text x="67" y="19" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">Stages</text>
+    
+    <!-- Stage block -->
+    <text x="36" y="38" fill="#1e293b" font-size="11" font-weight="700" text-anchor="middle">Stages</text>
+    <rect x="16" y="44" width="18" height="14" rx="2" fill="#93c5fd" />
+    <rect x="38" y="44" width="18" height="14" rx="2" fill="#6ee7b7" />
+    
+    <!-- Tasks block -->
+    <text x="96" y="38" fill="#1e293b" font-size="11" font-weight="700" text-anchor="middle">Tasks</text>
+    <rect x="76" y="44" width="18" height="14" rx="2" fill="#86efac" />
+    <rect x="98" y="44" width="18" height="14" rx="2" fill="#86efac" />
+
+    <line x1="67" y1="28" x2="67" y2="72" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" />
+  </g>
+
+  <!-- Step 5 Text -->
+  <text x="450" y="415" fill="#1f2937" font-size="13" font-weight="700" text-anchor="middle">5. When collect() is called,</text>
+  <text x="450" y="432" fill="#1f2937" font-size="13" font-weight="700" text-anchor="middle">Driver splits job into</text>
+  <text x="450" y="449" fill="#1f2937" font-size="13" font-weight="700" text-anchor="middle">Stages &amp; Tasks.</text>
+
+  <!-- COLLECT() Button & Real Pointer Icon -->
+  <g transform="translate(530, 324)" filter="url(#pop-shadow)">
+    <rect width="118" height="42" rx="7" fill="#1e4e79" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="59" y="27" fill="#ffffff" font-size="15" font-weight="900" letter-spacing="1" text-anchor="middle">COLLECT()</text>
+    <!-- Real Vector Cursor Click Icon -->
+    <g transform="translate(86, 22) scale(0.85)">
+      <use href="#icon-cursor" />
+    </g>
+  </g>
+
+  <!-- Step 6 Description & Task Distribution Paths -->
+  <text x="735" y="415" fill="#0f172a" font-size="13.5" font-weight="800">6. Driver sends tasks to the 4 executors.</text>
+
+  <!-- Task distribution lines -->
+  <path d="M 648, 345 L 755, 345 C 770,345 770,430 755, 455 L 755, 480" stroke="#1b7f8e" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+  <path d="M 755, 420 L 865, 420 C 875,420 875,450 865, 480" stroke="#1b7f8e" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <path d="M 755, 420 L 975, 420 C 985,420 985,450 975, 480" stroke="#1b7f8e" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <path d="M 755, 420 L 1085, 420 C 1095,420 1095,450 1085, 480" stroke="#1b7f8e" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+
+
+  <!-- ========================================================================= -->
+  <!-- ===================== ROW 3: EXECUTION & RESULTS ======================== -->
+  <!-- ========================================================================= -->
+
+  <!-- Worker Node 1 (Processing Tasks with Real Activity/Chart Vector) -->
+  <g transform="translate(712, 486)" filter="url(#card-shadow)">
+    <rect width="90" height="92" rx="6" fill="#f8fafc" stroke="#334e68" stroke-width="1.5" />
+    <path d="M0,5 Q0,0 5,0 L85,0 Q90,0 90,5 L90,22 L0,22 Z" fill="#e0f2fe" />
+    <text x="45" y="15" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">Executor 1</text>
+    <!-- Real Activity Graph Icon -->
+    <g transform="translate(15, 32) scale(1.1)" stroke="#0284c7">
+      <use href="#icon-activity" />
+    </g>
+    <path d="M0,72 L90,72 L90,87 Q90,92 85,92 L5,92 Q0,92 0,87 Z" fill="#1e3a5f" />
+    <text x="45" y="86" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Worker Node</text>
+  </g>
+
+  <!-- Worker Node 2 -->
+  <g transform="translate(822, 486)" filter="url(#card-shadow)">
+    <rect width="90" height="92" rx="6" fill="#f8fafc" stroke="#334e68" stroke-width="1.5" />
+    <path d="M0,5 Q0,0 5,0 L85,0 Q90,0 90,5 L90,22 L0,22 Z" fill="#e0f2fe" />
+    <text x="45" y="15" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">Executor 2</text>
+    <g transform="translate(15, 32) scale(1.1)" stroke="#f97316">
+      <use href="#icon-activity" />
+    </g>
+    <path d="M0,72 L90,72 L90,87 Q90,92 85,92 L5,92 Q0,92 0,87 Z" fill="#1e3a5f" />
+    <text x="45" y="86" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Worker Node</text>
+  </g>
+
+  <!-- Worker Node 3 -->
+  <g transform="translate(932, 486)" filter="url(#card-shadow)">
+    <rect width="90" height="92" rx="6" fill="#f8fafc" stroke="#334e68" stroke-width="1.5" />
+    <path d="M0,5 Q0,0 5,0 L85,0 Q90,0 90,5 L90,22 L0,22 Z" fill="#e0f2fe" />
+    <text x="45" y="15" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">Executor 3</text>
+    <g transform="translate(15, 32) scale(1.1)" stroke="#16a34a">
+      <use href="#icon-activity" />
+    </g>
+    <path d="M0,72 L90,72 L90,87 Q90,92 85,92 L5,92 Q0,92 0,87 Z" fill="#1e3a5f" />
+    <text x="45" y="86" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Worker Node</text>
+  </g>
+
+  <!-- Worker Node 4 -->
+  <g transform="translate(1042, 486)" filter="url(#card-shadow)">
+    <rect width="90" height="92" rx="6" fill="#f8fafc" stroke="#334e68" stroke-width="1.5" />
+    <path d="M0,5 Q0,0 5,0 L85,0 Q90,0 90,5 L90,22 L0,22 Z" fill="#e0f2fe" />
+    <text x="45" y="15" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">Executor 4</text>
+    <g transform="translate(15, 32) scale(1.1)" stroke="#0284c7">
+      <use href="#icon-activity" />
+    </g>
+    <path d="M0,72 L90,72 L90,87 Q90,92 85,92 L5,92 Q0,92 0,87 Z" fill="#1e3a5f" />
+    <text x="45" y="86" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Worker Node</text>
+  </g>
+
+  <!-- Return Flow: Step 7 Arrow back to Driver -->
+  <path d="M 710, 545 L 305, 545" stroke="#1b7f8e" stroke-width="3.5" fill="none" marker-end="url(#arrow)" />
+
+  <text x="510" y="525" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">
+    7. Executors process data in parallel
+  </text>
+  <text x="510" y="542" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">
+    &amp; send results back to Driver.
+  </text>
+
+  <!-- Driver Result Node (Step 8) with Spark Icon -->
+  <g transform="translate(95, 508)">
+    <path d="M28,6 L36,6 L38,12 L44,15 L49,11 L55,16 L52,22 L56,27 L62,28 L62,36 L56,38 L53,44 L57,50 L51,55 L45,52 L40,56 L38,62 L30,62 L28,56 L22,53 L16,57 L11,51 L15,45 L11,40 L6,38 L6,30 L11,28 L15,22 L10,16 L16,11 L22,15 L27,11 Z" fill="#00897b" />
+    <circle cx="34" cy="34" r="22" fill="#ffffff" />
+    <g transform="translate(22, 22) scale(1)">
+      <use href="#icon-apachespark" fill="#E25A1C" />
+    </g>
+  </g>
+
+  <!-- Result Output Tag -->
+  <g transform="translate(182, 530)" filter="url(#card-shadow)">
+    <rect width="68" height="28" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+    <text x="34" y="19" fill="#15803d" font-size="12" font-weight="800" text-anchor="middle">Result</text>
+  </g>
+
+  <!-- Step 8 Text -->
+  <text x="175" y="605" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">
+    8. Driver returns the final result.
+  </text>
+
+
+  <!-- ========================================================================= -->
+  <!-- ======================== FOOTER TAKEAWAY BANNER ========================= -->
+  <!-- ========================================================================= -->
+  <rect x="0" y="635" width="1200" height="45" fill="url(#header-grad)" />
+  <text x="600" y="663" fill="#ffffff" font-size="14" font-weight="500" text-anchor="middle">
+    <tspan font-weight="900" fill="#38bdf8">IN SHORT:</tspan> Cluster Manager is the cluster's resource supplier (gives machines/executors). Driver coordinates the actual Spark job.
+  </text>
+
+</svg>
