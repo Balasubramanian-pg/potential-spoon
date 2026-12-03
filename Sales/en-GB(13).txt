@@ -9,4 +9,16 @@ effectively, can significantly enhance
 model performance and interpretability.
 We introduced foundational techniques
 like lag features which help capture
-autocorrelation and rolling statisti
+autocorrelation and rolling statistics
+such as moving averages and standard
+deviations that provide smooth insights
+into recent behaviour. These tools are
+essential for revealing underlying
+patterns that are not immediately
+visible in raw data. Building on this,
+we then examined how domain knowledge
+shapes future engineering. In finance,
+indicators like the 7 day moving
+average and relative strength index or
+RSI allow us to detect momentum and
+overbought or oversold conditions,
