@@ -188,4 +188,142 @@ h1{font:700 clamp(30px,3.15vw,48px)/1.08 "Plus Jakarta Sans";letter-spacing:-.04
         <div class="stage-head"><span class="stage-name">Silver</span><span class="stage-index">02 / TRUSTED</span></div>
         <div class="stage-mark"></div>
         <div class="visual"><div class="table-stack"><div class="table-sheet back"><i></i><i></i><i></i></div><div class="table-sheet"><i></i><i></i><i></i></div></div></div>
-        <div class="s
+        <div class="stage-caption"><strong>Hudi · Copy-on-Write</strong><br>Validated · deduplicated · conformed tables</div>
+      </div>
+      <div class="arrow"></div>
+    </article>
+
+    <article class="stage gold">
+      <div class="flow-label">Model · serve</div>
+      <div class="stage-card">
+        <div class="stage-head"><span class="stage-name">Gold</span><span class="stage-index">03 / SERVE</span></div>
+        <div class="stage-mark"></div>
+        <div class="visual"><div class="gold-stack"><div class="gold-layer"></div><div class="gold-layer"></div><div class="gold-layer"></div></div></div>
+        <div class="stage-caption"><strong>Analytical marts</strong><br>Business-ready metrics · reporting · decisions</div>
+      </div>
+    </article>
+  </section>
+
+  <div class="route" aria-hidden="true"></div>
+  <div class="route-label">Rejected records remain traceable · remediation before re-entry</div>
+
+
+  <section class="engineering" aria-label="Platform engineering guarantees">
+    <div class="engineering-heading">
+      <div>
+        <div class="eyebrow">Platform engineering principles</div>
+        <h2>Built for trust. Designed for change.</h2>
+      </div>
+      <div class="engineering-kicker">DATA INTEGRITY / GOVERNANCE / RECOVERY</div>
+    </div>
+    <div class="principles">
+      <article class="principle">
+        <div class="principle-icon bronze-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 12 3l8 3.5-8 3.5-8-3.5Z"/><path d="M4 11.5 12 15l8-3.5M4 16.5 12 20l8-3.5"/></svg>
+        </div>
+        <div class="principle-content">
+          <div class="principle-label">01 · DATA LAYERING</div>
+          <h3>Medallion tiering</h3>
+          <p>Raw CSVs move through <b>Bronze</b> (Parquet + audit lineage), <b>Quarantine</b> (defect isolation), <b>Silver</b> (Hudi COW tables) and <b>Gold</b> (analytical marts).</p>
+        </div>
+      </article>
+      <article class="principle">
+        <div class="principle-icon silver-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 19 5.6v5.2c0 4.7-2.8 8.2-7 10.4-4.2-2.2-7-5.7-7-10.4V5.6l7-2.8Z"/><path d="m8.5 12.2 2.3 2.3 4.8-5"/></svg>
+        </div>
+        <div class="principle-content">
+          <div class="principle-label">02 · TRANSACTION SAFETY</div>
+          <h3>ACID guarantees</h3>
+          <p>Apache Hudi’s serialized commit timeline coordinates concurrent batch writes, supporting <b>atomicity, consistency, isolation and durability</b>.</p>
+        </div>
+      </article>
+      <article class="principle">
+        <div class="principle-icon gold-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 3h8"/><path d="m16 6 4 4-4 4"/><path d="M20 17h-6l-2-3H4"/><path d="m8 10-4 4 4 4"/></svg>
+        </div>
+        <div class="principle-content">
+          <div class="principle-label">03 · STATE CONTROL</div>
+          <h3>Deterministic ordering</h3>
+          <p>A composite key — <code>event_sequence × 10<sup>10</sup> + unix_timestamp</code> — prevents late-arriving stale updates from regressing committed state.</p>
+        </div>
+      </article>
+      <article class="principle">
+        <div class="principle-icon green-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.2-5.7"/><path d="M3.5 4.5v4.8h4.8"/><path d="M12 7v5l3.2 2"/></svg>
+        </div>
+        <div class="principle-content">
+          <div class="principle-label">04 · AUDIT &amp; FORENSICS</div>
+          <h3>Time-travel capability</h3>
+          <p>Point-in-time snapshot queries with <code>as.of.instant</code> enable zero-copy audit diffing and historical compliance forensics.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <div class="bottom-left">
+      <div class="metric"><span class="mini">✓</span><b>QUALITY GATES</b><span>before promotion</span></div>
+      <div class="metric"><span class="mini">↗</span><b>LINEAGE</b><span>across every layer</span></div>
+      <div class="metric"><span class="mini">↻</span><b>REPROCESSING</b><span>controlled recovery</span></div>
+    </div>
+    <div class="footer-note">From raw records to trusted insight</div>
+  </footer>
+</main>
+
+<main class="canvas detail-slide">
+  <header class="top">
+    <div class="eyebrow">Storage architecture · operational contract</div>
+    <h1>Where every record lives</h1>
+    <div class="subtitle">A layer-by-layer view of storage paths, physical formats and operational intent.</div>
+    <div class="detail-stamp">DATA PLATFORM / STORAGE MAP</div>
+  </header>
+
+  <section class="storage-table" aria-label="Medallion storage layer reference">
+    <div class="storage-row storage-header">
+      <div>Layer</div><div>Directory path</div><div>Format / storage engine</div><div>Primary operational responsibility</div>
+    </div>
+
+    <div class="storage-row raw-row">
+      <div class="layer-cell"><span class="layer-symbol raw-symbol"><i></i></span><span><b>Raw Input</b><small>Source landing</small></span></div>
+      <div class="path-cell"><code>raw/*.csv</code></div>
+      <div class="format-cell"><span class="format-tag neutral-tag">CSV</span><span>Unprocessed CSV<br><small>4 datasets</small></span></div>
+      <div class="responsibility">Immutable landing zone for operational source batches, including dirty data.</div>
+    </div>
+
+    <div class="storage-row bronze-row">
+      <div class="layer-cell"><span class="layer-symbol bronze-symbol"><i></i></span><span><b>Bronze Layer</b><small>Captured &amp; traceable</small></span></div>
+      <div class="path-cell"><code>processed/bronze/</code></div>
+      <div class="format-cell"><span class="format-tag bronze-tag">PARQUET</span><span>Apache Parquet<br><small>Columnar storage</small></span></div>
+      <div class="responsibility">Permissive capture schema with audit lineage metadata: <code>_ingestion_timestamp</code> and <code>_batch_id</code>.</div>
+    </div>
+
+    <div class="storage-row quarantine-row">
+      <div class="layer-cell"><span class="layer-symbol quarantine-symbol"><i></i></span><span><b>Quarantine</b><small>Defect isolation</small></span></div>
+      <div class="path-cell"><code>processed/quarantine/</code></div>
+      <div class="format-cell"><span class="format-tag quarantine-tag">PARQUET / CSV</span><span>Diagnostic records<br><small>Rejected rows retained</small></span></div>
+      <div class="responsibility">Complete defect isolation; stores raw rejected rows with diagnostic <code>dq_failure_reason</code> tags.</div>
+    </div>
+
+    <div class="storage-row silver-row">
+      <div class="layer-cell"><span class="layer-symbol silver-symbol"><i></i></span><span><b>Silver Layer</b><small>Validated &amp; transactional</small></span></div>
+      <div class="path-cell"><code>processed/silver/</code></div>
+      <div class="format-cell"><span class="format-tag silver-tag">HUDI COW</span><span>Apache Hudi<br><small>Copy-on-Write</small></span></div>
+      <div class="responsibility">Validated, deduplicated transactional tables: <code>orders_hudi</code>, <code>inventory_hudi</code> and <code>movements_hudi</code>.</div>
+    </div>
+
+    <div class="storage-row gold-row">
+      <div class="layer-cell"><span class="layer-symbol gold-symbol"><i></i></span><span><b>Gold Layer</b><small>Business consumption</small></span></div>
+      <div class="path-cell"><code>processed/gold/</code></div>
+      <div class="format-cell"><span class="format-tag gold-tag">CSV · SINGLE PART</span><span>Coalesced output<br><small>Executive-ready marts</small></span></div>
+      <div class="responsibility">Aggregated analytical business marts persisted in overwrite mode for executive reporting.</div>
+    </div>
+  </section>
+
+  <footer class="detail-footer">
+    <div class="detail-key"><span class="key-line"></span> Progressive refinement <span class="key-arrow">→</span> from source fidelity to business consumption</div>
+    <div class="footer-note">MEDALLION STORAGE REFERENCE · 02</div>
+  </footer>
+</main>
+
+</body>
+</html>
