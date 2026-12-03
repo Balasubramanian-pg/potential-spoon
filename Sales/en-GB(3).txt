@@ -1,0 +1,57 @@
+Now let's look at some more techniques
+that are commonly used in text feature
+engineering. We will cover unigrams,
+n-grams, one hard encoding, and pause
+tagging. All of these techniques help
+transform raw text into features that
+machine learning models can learn from.
+They are core steps in feature
+engineering for NLP, just like scaling
+or encoding is for tabular data. So
+unigrams and n-grams are feature
+extraction techniques that convert text
+into numerical features. For example,
+We can represent text using unigram,
+single word counts, or bigram, which is
+a pair of word counts. N-grams capture
+local contexts and word combinations.
+For example, New York City as a trigram
+gives more insight than individual
+words. Bigrams and trigrams help detect
+phrases like machine learning, data
+science, etc. They help the model learn
+patterns like great movie or not good.
+One hot encoding converts categorical
+data into binary vectors. For text, one
+hot encoding can mean turning each word
+into a unique vector with a single one.
+Part of speech tagging or pause tagging
+labels each word with its grammatical
+role, which is noun, verb, adjective,
+etc. These tags can be used as features
+in models. For example, we might count
+the number of adjectives in a text to
+predict sentiment. Advanced NLP
+pipelines use pa stags to do parsing or
+sequence models. Let's look at this
+code for.
+Demonstrating unigrams, n-grams, and
+post tagging, we're using the
+countervectorizer from SK Learn convert
+text in feature metrics, right? Again,
+we are using the clean text from our
+small data set, the subset that is 2000
+records from our 20 news groups data
+set on which we had done some cleaning
+earlier. This cleaning that we had done
+and we created underscorem, and this
+column clean text will. Have those
+clean text in data records for the
+20001st, 2000 records in the 20,000
+news groups data set. So that is what
+we're using here also for unigrams, for
+demonstrating unigrams and n-grams.
+This unveizer by default creates
+unigram features, and if you do afield
+transform of that on the clean text,
+then it w
