@@ -281,4 +281,288 @@ Source: https://www.youtube.com/watch?v=MA2hekxhscU
 
 **[5:31]** on the top here so we have a few things
 
-**[5:34]** li
+**[5:34]** like cut copy and paste but on the
+
+**[5:36]** editing side of things we have a few
+
+**[5:38]** things here so we have this one format
+
+**[5:40]** query which as you can see if I click it
+
+**[5:42]** it simply just creates the indentations
+
+**[5:45]** and line braks to make your code a
+
+**[5:47]** little bit easier to read it's
+
+**[5:49]** especially helpful in sort of the coding
+
+**[5:51]** environment especially if you have Dax
+
+**[5:54]** queries that are lines and lines long it
+
+**[5:57]** just makes it a little bit easier for
+
+**[5:58]** other developers to read your code we
+
+**[6:01]** have comment and uncomment here so these
+
+**[6:04]** just whatever line you have selected it
+
+**[6:06]** will just comment or add those uh
+
+**[6:09]** commenting lines here it just gets
+
+**[6:10]** ignored as you know already and the
+
+**[6:13]** uncomment does the reverse you can also
+
+**[6:15]** highlight a few lines like this so
+
+**[6:17]** similar to how you would expect from a
+
+**[6:19]** coding IDE so you highlight multiple
+
+**[6:22]** rows and then hit comment and uncomment
+
+**[6:25]** which will just make that process a
+
+**[6:27]** little bit faster for you and then you
+
+**[6:29]** have your typical ones like find if
+
+**[6:31]** you're trying to look for a specific
+
+**[6:33]** keywords again if you have a huge code
+
+**[6:36]** and you want to find um certain keywords
+
+**[6:38]** or maybe you want to find and replace
+
+**[6:40]** you can also do that so again like how
+
+**[6:43]** you would typically code if you have
+
+**[6:45]** some naming conventions that you want to
+
+**[6:47]** change you can use find and replace to
+
+**[6:49]** kind of easily do that so along with
+
+**[6:52]** that there is also this command pet here
+
+**[6:55]** which has a lot of other commands here
+
+**[6:58]** more advanced commands that you can
+
+**[7:00]** actually use to make your life a little
+
+**[7:02]** bit more convenient if you know how to
+
+**[7:03]** use them so but for now we're not going
+
+**[7:05]** to go through the command pallet so
+
+**[7:07]** let's go back to the comments here that
+
+**[7:09]** the Dax query view has generated for us
+
+**[7:12]** so it's telling us here that it's saying
+
+**[7:13]** that here's a sample of the Dax query
+
+**[7:15]** from your model click run which is what
+
+**[7:17]** we've done and then on the third line
+
+**[7:19]** here it says try other Dax queries by
+
+**[7:21]** right clicking a table column or measure
+
+**[7:24]** in the data Pane and choosing one from
+
+**[7:26]** Quick queries so let's have a go at
+
+**[7:28]** doing that in in one of our tables here
+
+**[7:31]** so let's look at let's say the order
+
+**[7:33]** details and let's from this view right
+
+**[7:35]** click on this data pane so as you can
+
+**[7:37]** see there is a new option for you on
+
+**[7:40]** this rightclick menu we have the quick
+
+**[7:42]** queries and you have a few things here
+
+**[7:43]** so you have show top 100 show column
+
+**[7:46]** statistics and a few things here so
+
+**[7:48]** let's start by clicking the shop show
+
+**[7:51]** top 100 rows here we go so as you can
+
+**[7:54]** see what it's done is first of all it's
+
+**[7:55]** created a second tab here a second query
+
+**[7:58]** so that means that that your first query
+
+**[8:00]** is saved on that first Tab and as I
+
+**[8:03]** mentioned before you can have a lot of
+
+**[8:04]** queries in the same data model you can
+
+**[8:06]** rename them and you can keep them saved
+
+**[8:09]** so that you can work on them later so
+
+**[8:11]** from this code here as you can see it
+
+**[8:13]** generated the right Dax query for us
+
+**[8:17]** that generates the top 100 rows from
+
+**[8:20]** this order details table so you have
+
+**[8:22]** your top 100 all of the columns in that
+
+**[8:25]** table and then it ordered it by order ID
+
+**[8:28]** ascending and then what it's done is it
+
+**[8:30]** also ran the query to show the results
+
+**[8:32]** here so it's giving us already the top
+
+**[8:34]** 100 rows from the order details table so
+
+**[8:38]** while these are generated Dax queries
+
+**[8:40]** that doesn't mean that you can't edit
+
+**[8:42]** them so you can change what is being
+
+**[8:43]** shown or even how it's sorted by just
+
+**[8:46]** modifying and rerunning the query that
+
+**[8:48]** is generated for you so that's probably
+
+**[8:50]** the fastest way that you can start
+
+**[8:52]** getting a Quon yourself with the Dax
+
+**[8:54]** query view so for example let's say we
+
+**[8:56]** don't want the discount to show in this
+
+**[8:59]** result we can just simply delete that
+
+**[9:02]** from the result here and also maybe we
+
+**[9:04]** don't want to order it by ID maybe we
+
+**[9:06]** want to order it by well actually let's
+
+**[9:09]** order it by order ID but we want to sort
+
+**[9:12]** it the sending instead so I will just
+
+**[9:15]** show us the latest orders from our
+
+**[9:17]** database so if we hit run as you can see
+
+**[9:20]** it removed the discounts column from our
+
+**[9:22]** results and it sorted it descending
+
+**[9:25]** order so it giving us the latest or most
+
+**[9:28]** recent order orders from our table so
+
+**[9:31]** looking now at this results pane here at
+
+**[9:33]** the bottom so obviously you can see the
+
+**[9:36]** table that is generated to us you can
+
+**[9:38]** highlight them and you know well
+
+**[9:41]** actually just scroll through them if you
+
+**[9:44]** have multiple or if you have a lot of
+
+**[9:46]** results you can you know go through and
+
+**[9:49]** paginate through those different results
+
+**[9:51]** and you can also copy the result that is
+
+**[9:54]** returned from this Dax Square View and
+
+**[9:56]** copy it somewhere else like an Excel for
+
+**[9:58]** examp example however this is what I
+
+**[10:00]** would typically use for testing purposes
+
+**[10:03]** if I wanted to check the values that are
+
+**[10:05]** being returned but not necessarily part
+
+**[10:07]** of my process let's have a look at some
+
+**[10:09]** of the other options that is available
+
+**[10:11]** for you in the quick queries menu so on
+
+**[10:14]** the same table let's click quick queries
+
+**[10:16]** and then go show column statistics so if
+
+**[10:19]** we click on that what it will do is it
+
+**[10:21]** will just give us all of the columns
+
+**[10:24]** that are available for you in that I
+
+**[10:27]** just focus on the results here so what
+
+**[10:28]** it does is it gives us all of the
+
+**[10:30]** columns within this table and it gives
+
+**[10:32]** us some statistics about these columns
+
+**[10:34]** so how many rows of data there are how
+
+**[10:37]** many distinct values there are so the
+
+**[10:39]** typical things that you would get when
+
+**[10:40]** you're trying to understand the makeup
+
+**[10:43]** of your data now again you can get all
+
+**[10:45]** of these stats from the data view but
+
+**[10:47]** find that having another option which is
+
+**[10:50]** a little bit quicker is is always good
+
+**[10:52]** let's look at the other thing that is
+
+**[10:54]** available for you that is not grade out
+
+**[10:56]** which is Define all measures in this
+
+**[10:57]** model now there is the model means
+
+**[11:00]** everything that you have in your current
+
+**
