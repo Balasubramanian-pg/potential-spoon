@@ -186,3 +186,120 @@
       ]
     }
   },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2ef284e21bd6fb72159f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimReferrer"
+              }
+            },
+            "Property": "referrerName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f5802b0b677256d54a78",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimReferrer"
+              }
+            },
+            "Property": "channel"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9a4b079c244d262cc706",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimReferrer"
+              }
+            },
+            "Property": "tier"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c91d60de29469d847ffc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimReferrer"
+              }
+            },
+            "Property": "accountExecutive"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "bd319e7cd014d8ba76dd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Total Referrals"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "de5f4516189dd12c3be9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Total Admissions"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e5c6dc42c619dcf6f7d0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Conversion Rate %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b29d8e6fae3bad4bd23b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Admitted Episode Revenue"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
