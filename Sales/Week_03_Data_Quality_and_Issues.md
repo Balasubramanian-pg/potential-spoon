@@ -214,4 +214,218 @@
     Signal-to-Noise Ratio (SNR):
 
     $$
-    \text{SNR} = \frac
+    \text{SNR} = \frac{\sigma^2_{\text{signal}}}{\sigma^2_{\text{noise}}} = \frac{\text{Var}(Y_{\text{true}})}{\text{Var}(\epsilon)}
+    $$
+
+    ### Outlier Detection Methods
+
+    **Z-Score Method:**
+    ```python
+    import numpy as np
+    from scipy import stats
+
+    # Z-score outlier detection
+    z_scores = np.abs(stats.zscore(data))
+    outliers = data[z_scores > 3]  # Beyond 3σ
+
+    # Formula: z_i = (x_i - μ) / σ
+    # If |z_i| > threshold (typically 3), flag as outlier
+    # Assumes normal distribution: P(|Z| > 3) ≈ 0.003
+    ```
+
+    **IQR Method:**
+    ```python
+    Q1 = np.percentile(data, 25)
+    Q3 = np.percentile(data, 75)
+    IQR = Q3 - Q1
+
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+
+    outliers = data[(data < lower_bound) | (data > upper_bound)]
+
+    # Robust to skewed distributions (no normality assumption)
+    ```
+
+    **Isolation Forest:**
+    ```python
+    from sklearn.ensemble import IsolationForest
+
+    # Isolation Forest: isolates anomalies by recursive partitioning
+    iso_forest = IsolationForest(
+        n_estimators=100,
+        contamination=0.1,  # Expected outlier proportion
+        random_state=42
+    )
+
+    # Anomaly score: path length in isolation tree
+    # Shorter path = more anomalous
+    # Score = 2^(-E[h(x)]/c(n)) where c(n) = average path length
+    outlier_labels = iso_forest.fit_predict(X)  # -1 = outlier, 1 = inlier
+    anomaly_scores = iso_forest.decision_function(X)
+    ```
+
+    **Local Outlier Factor (LOF):**
+    ```python
+    from sklearn.neighbors import LocalOutlierFactor
+
+    lof = LocalOutlierFactor(n_neighbors=20, contamination=0.1)
+    outlier_labels = lof.fit_predict(X)
+
+    # LOF score for point p:
+    # LOF_k(p) = (Σ lrd_k(o)/lrd_k(p)) / |N_k(p)|
+    # where lrd = local reachability density
+    # LOF >> 1 → outlier, LOF ≈ 1 → inlier
+    ```
+
+    ### Mermaid: Noise vs. Outlier Decision Flow
+
+    ```mermaid
+    flowchart TD
+        A[Data Point] --> B{Is it a valid extreme?}
+        B -->|Yes| C[Keep: Genuine signal]
+        B -->|No| D{Is it random error?}
+        D -->|Yes| E[Noise: Smooth/Filter]
+        D -->|No| F{Is it anomalous?}
+        F -->|Yes| G[Outlier: Investigate]
+        F -->|No| H[Data Entry Error: Correct]
+        G --> I{Impact on model?}
+        I -->|High| J[Winsorize / Remove]
+        I -->|Low| K[Robust model / Keep]
+        E --> L[Moving Average / Median Filter]
+        H --> M[Source correction / Imputation]
+    ```
+
+    ---
+
+    ## Section 5: Data Validation & Constraint Checking
+
+    ### Constraint Types
+
+    | Constraint | Formula | Example |
+    |-----------|---------|---------|
+    | **Range** | $x \in [\min, \max]$ | Age $\in [0, 120]$ |
+    | **Set** | $x \in \{v_1, v_2, ...\}$ | Gender $\in \{M, F, N/A\}$ |
+    | **Pattern** | $x \sim \text{regex}$ | Email: `^[\w.-]+@[\w.-]+\.\w+$` |
+    | **Cross-field** | $f(x_1, x_2) = \text{True}$ | `start_date < end_date` |
+    | **Referential** | $x \in \text{FK}(\text{table})$ | `dept_id` exists in `departments` |
+    | **Statistical** | $P(|z| < 3) = 0.997$ | Z-score within bounds |
+
+    ### Great Expectations Validation
+    ```python
+    import great_expectations as gx
+
+    context = gx.get_context()
+    datasource = context.sources.add_pandas("my_datasource")
+    data_asset = datasource.add_dataframe_asset(name="my_data")
+
+    # Define expectations (constraints)
+    batch_request = data_asset.build_batch_request(dataframe=df)
+    validator = context.get_validator(
+        batch_request=batch_request,
+        expectation_suite_name="my_suite"
+    )
+
+    # Expect column values to be between 0 and 100
+    validator.expect_column_values_to_be_between(
+        column="score",
+        min_value=0,
+        max_value=100
+    )
+
+    # Expect column values to match regex
+    validator.expect_column_values_to_match_regex(
+        column="email",
+        regex=r"^[\w.-]+@[\w.-]+\.\w+$"
+    )
+
+    # Expect column pair values to satisfy condition
+    validator.expect_column_pair_values_to_be_equal(
+        column_A="total",
+        column_B="sum_of_parts"
+    )
+
+    # Validate
+    result = validator.validate()
+    ```
+
+    ### Data Quality Rule Engine
+    ```python
+    import pandas as pd
+    from pandera import Column, DataFrameSchema, Check
+
+    # Define schema with validation rules
+    schema = DataFrameSchema({
+        "age": Column(int, Check.greater_than_or_equal_to(0), nullable=False),
+        "salary": Column(float, Check.greater_than(0), nullable=True),
+        "email": Column(str, Check.str_matches(r"^[^@]+@[^@]+\.[^@]+$"), nullable=False),
+        "department": Column(str, Check.isin(["HR", "IT", "Sales", "Finance"]), nullable=False),
+        "start_date": Column("datetime64[ns]", nullable=False),
+        "end_date": Column("datetime64[ns]", nullable=True),
+    }, checks=[
+        # Cross-column check
+        Check(lambda df: df["end_date"] > df["start_date"], 
+            element_wise=False, 
+            error="end_date must be after start_date")
+    ])
+
+    # Validate
+    try:
+        validated_df = schema.validate(df, lazy=True)
+    except Exception as e:
+        print(f"Validation errors: {e}")
+    ```
+
+    ---
+
+    ## Section 6: Data Profiling & Quality Metrics Dashboard
+
+    ### Automated Profiling
+    ```python
+    from ydata_profiling import ProfileReport
+
+    # Generate comprehensive data profile
+    profile = ProfileReport(
+        df, 
+        title="Data Quality Profile",
+        explorative=True,
+        missing_diagrams={'bar': True, 'matrix': True, 'heatmap': True}
+    )
+
+    # Key metrics extracted:
+    # - Missing cells: n_missing / n_total
+    # - Duplicate rows: n_duplicates / n_total  
+    # - Memory size: bytes
+    # - Variable types: numeric, categorical, datetime, etc.
+    profile.to_file("data_quality_report.html")
+    ```
+
+    ### Quality Metrics Computation
+    ```python
+    import pandas as pd
+    import numpy as np
+
+    def compute_quality_metrics(df):
+        metrics = {}
+        n_rows, n_cols = df.shape
+        n_cells = n_rows * n_cols
+
+        # Completeness
+        missing_cells = df.isnull().sum().sum()
+        metrics['completeness'] = (1 - missing_cells / n_cells) * 100
+
+        # Uniqueness
+        n_duplicates = df.duplicated().sum()
+        metrics['uniqueness'] = (1 - n_duplicates / n_rows) * 100
+
+        # Validity (example: numeric ranges)
+        valid_count = 0
+        total_checks = 0
+        for col in df.select_dtypes(include=[np.number]).columns:
+            q1, q3 = df[col].quantile([0.25, 0.75])
+            iqr = q3 - q1
+            lower, upper = q1 - 3*iqr, q3 + 3*iqr
+            valid = df[col].between(lower, upper) | df[col].isnull()
+            valid_count += valid.sum()
+            total_checks += len(df)
+        metrics['validity'] = (valid_count / total_checks) * 100 if total_checks > 0
