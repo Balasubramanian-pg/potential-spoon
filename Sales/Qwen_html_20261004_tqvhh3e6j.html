@@ -185,4 +185,67 @@
     <div class="phase-title">Exploratory Analysis (EDA)</div>
     <ul class="detail-list">
       <li>Biomarker distribution checks: skewness and log-normality testing</li>
-      <li>Correl
+      <li>Correlation matrix & Multicollinearity screening (<span class="highlight-text">VIF analysis</span>)</li>
+      <li>Clinical risk separation visualization</li>
+    </ul>
+  </div>
+
+  <!-- Row 2: Modeling Core -->
+  <div class="phase-card">
+    <div class="phase-num">Phase 05</div>
+    <div class="phase-title">Clinical Feature Engineering</div>
+    <ul class="detail-list">
+      <li>Derivation of Mean Arterial Pressure (MAP) from systolic/diastolic inputs</li>
+      <li>Log transformation of skewed biomarkers (Creatinine, Urea)</li>
+      <li>Robust Feature Scaling using StandardScaler</li>
+    </ul>
+  </div>
+
+  <div class="phase-card">
+    <div class="phase-num">Phase 06</div>
+    <div class="phase-title">Baseline Logistic Regression</div>
+    <ul class="detail-list">
+      <li>L2 regularized fit on clean training set</li>
+      <li>Coefficient extraction with <span class="highlight-text">95% Confidence Intervals</span></li>
+      <li>Log-Odds interpretation for clinical stakeholders</li>
+    </ul>
+  </div>
+
+  <div class="phase-card">
+    <div class="phase-num">Phase 07</div>
+    <div class="phase-title">Refinement & Experimentation</div>
+    <ul class="detail-list">
+      <li>Comparative penalty evaluation: L1 (Lasso) vs. L2 (Ridge) vs. Elastic-Net</li>
+      <li>Handling class imbalance via balanced class weighting</li>
+    </ul>
+  </div>
+
+  <div class="phase-card">
+    <div class="phase-num">Phase 08</div>
+    <div class="phase-title">Evaluation & Calibration</div>
+    <ul class="detail-list">
+      <li>Metrics: ROC-AUC, PR-AUC, Sensitivity, Specificity, Brier Score</li>
+      <li>Custom Decision-Threshold optimization based on Cost Penalty matrix</li>
+    </ul>
+  </div>
+
+  <!-- Row 3: Business Translation -->
+  <div class="phase-card span-4">
+    <div class="phase-num">Final Output</div>
+    <div class="phase-title">Business & Underwriting Translation</div>
+    <ul class="detail-list">
+      <li>Conversion of probabilistic model outputs into discrete <span class="highlight-text">Risk Stratification Scorecards</span></li>
+      <li>Stakeholder-ready documentation linking statistical features to actuarial risk bands</li>
+      <li>Audit trail preservation from raw ingestion through final scoring logic</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="slide-footer">
+  <span>Source: Clinical ML Pipeline Framework v2.4</span>
+  <span>CONFIDENTIAL — For Internal Stakeholder Review Only</span>
+</div>
+
+</body>
+</html>
