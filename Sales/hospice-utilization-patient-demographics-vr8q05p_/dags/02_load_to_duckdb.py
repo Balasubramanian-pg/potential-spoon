@@ -29,4 +29,21 @@ def load_data_into_duckdb():
     surveillance_df = pd.read_parquet(surveillance_path) if os.path.exists(surveillance_path) else None
     fda_events_df = pd.read_parquet(fda_events_path) if os.path.exists(fda_events_path) else None
     fda_recalls_df = pd.read_parquet(fda_recalls_path) if os.path.exists(fda_recalls_path) else None
-    cdc_chroni
+    cdc_chronic_df = pd.read_parquet(cdc_chronic_path) if os.path.exists(cdc_chronic_path) else None
+
+    load_staging_data(hospice_df, surveillance_df, fda_events_df, fda_recalls_df, cdc_chronic_df)
+    print("Loaded all multi-source healthcare datasets into DuckDB staging tables.")
+
+with DAG(
+    dag_id='02_load_to_duckdb',
+    default_args=default_args,
+    schedule=[HEALTHCARE_RAW_DATASET],
+    catchup=False,
+    description='Load staged multi-source healthcare files into DuckDB',
+    outlets=[HEALTHCARE_DUCKDB_STG_DATASET]
+) as dag:
+
+    load_duckdb_task = PythonOperator(
+        task_id='load_staging_to_duckdb',
+        python_callable=load_data_into_duckdb
+    )
