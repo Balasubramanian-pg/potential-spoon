@@ -45,4 +45,34 @@
                 }
               }
             },
-            
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Preventable Revenue at Risk'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4ebe92fd2bbb86504117",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Preventable Revenue at Risk"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
