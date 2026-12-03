@@ -24,4 +24,20 @@ jobs:
         with:
           fetch-depth: 0
 
-      - nam
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Split Markdown
+        run: |
+          python scripts/markdown_splitter.py \
+            --source data_warehouse.md \
+            --output docs/data_warehouse
+
+      - name: Validate generated links
+        run: |
+          python scripts/markdown_splitter.py \
+            --validate \
+            --source data_warehouse.md \
+            --output docs/data_war
