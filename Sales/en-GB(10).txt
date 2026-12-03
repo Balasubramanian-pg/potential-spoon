@@ -172,4 +172,90 @@ helps us capture local patterns, so
 they let the model learn recent
 behaviour rather than only raw values.
 It helps us highlight variability, so
-rolling standard devia
+rolling standard deviation or variance
+shows how much values are changing over
+time. Rolling statistics are a powerful
+way to summarise recent behaviour and
+smooth our time series, creating
+features that can boost our model's
+predictive power. Let's look at an
+example on how to create rolling
+statistics. We were using the same um
+synthetic data set, and we are creating
+a seven-day rolling mean, a 7 day
+rolling standard deviation, and that
+we're displaying at the end of it,
+right? So this particular line here.
+The value, create a rolling window,
+window of width 7 and calculate the
+mean. That's what this does, and that
+is the rolling mean at that particular
+value. Similarly, for a rolling window
+of 7, calculate the standard deviation.
+And that's the value that gets stored
+as rolling standard 7, right? So this
+is the uh rolling mean and rolling
+standard deviation created for a window
+of 7 for each value. This nance is
+because there is no value before the
+first one, and therefore it starts from
+the 8th. In the 7th position There is
+also a rolling slope that we can create,
+which is a function to compute the
+slope. There is a function to compute
+the slope over a rolling window using
+linear regression. We're defining a
+custom function called rolling slope,
+and window is passed and the series is
+also passed as argument into the
+function. And what it does is for every
+window, it fits a linear regression
+model on that small set of values
+within the window, and find out the
+slopes, right? Find out the slope of
+that particular linear regression uh
+coefficient, and that is what this is,
+uh, showing, right? So this is a
+function to compute the slope or a
+trend over a rolling window using
+linear regression. The slope here
+represents the rate of change or trend
+in time series over that window. It
+says steeply is a time series
+increasing or decreasing over the last
+window steps. Rolling slopes are useful
+because they quantify local trends in
+our data. For example, is the value
+trending upward recently, or is there a
+downward trend? How strong is the trend?
+By adding rolling slopes as features,
+we help our model learn dynamic trend
+information that can improve our
+forecasts. A positive slope indicates
+an upward trend in the window. A
+negative slope indicates a downward
+trend in the window. Now let's look at
+these visualisations of whatever we've
+done so far. The visualisations show
+rolling statistics against each.
+Uh, value, this particular graph here,
+they show the rolling mean and rolling
+standard deviation of the last 7 days.
+The green graph here is a rolling
+standard deviation. The blue one is the
+original values, and the orange line or
+graph is a rolling mean, right? This
+logic is to plot those on a graph
+visually, and that's this is one plot.
+Another plot is showing the value, the
+original value versus the rolling and
+slope. The blue line is the values,
+original values, and the orange graph
+here is the rolling trend slope. The
+visualisations show the rolling
+statistics against each original value.
+We can see that the rolling mean
+smooths out autumn noise and reveals
+underlying trend, and rolling standard
+deviation indicates the variability
+over a seven day window.
