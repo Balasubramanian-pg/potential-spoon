@@ -181,4 +181,190 @@ Source: https://www.youtube.com/watch?v=QoFSpaNCq4Y
 
 **[4:08]** Right? So we only want the year that's
 
-**[4:10]** 
+**[4:10]** why we are going to use extract and we
+
+**[4:13]** are going to give it as alias as year
+
+**[4:16]** comma. Now we want the sum of the amount
+
+**[4:19]** column. So this column amount we are
+
+**[4:22]** going to sum it up as
+
+**[4:26]** total revenue from the transactions
+
+**[4:30]** table transactions and we are going to
+
+**[4:33]** group it by the year. So here we are
+
+**[4:38]** grouping it by the year that's why we
+
+**[4:40]** are going to copy this extract year from
+
+**[4:43]** transaction date. Let's copy this. Now
+
+**[4:46]** let's run this
+
+**[4:48]** query. So we are getting an error
+
+**[4:50]** because here we missed buy, right? So we
+
+**[4:53]** are using group by. Now let's run this
+
+**[4:55]** query again. Okay, we are getting the
+
+**[4:58]** output. So we have year 2024 total
+
+**[5:02]** revenue is 1650 2023 950 2022 450. Okay.
+
+**[5:08]** Now we are going to put all of this
+
+**[5:10]** under a city. City is common table
+
+**[5:14]** expression. Okay. So what we are going
+
+**[5:16]** to do with let's name this city as
+
+**[5:19]** yearly revenue.
+
+**[5:22]** yearly revenue as let's put all of this
+
+**[5:27]** inside the
+
+**[5:31]** bracket. So now here what we did is we
+
+**[5:34]** created a city. So yearly revenue is our
+
+**[5:37]** city. It creates a temporary result.
+
+**[5:41]** Then we used extract function to pull
+
+**[5:44]** the year from each transaction. Then we
+
+**[5:47]** used group by to group all transactions
+
+**[5:50]** by year. So this is what we did here.
+
+**[5:53]** Now we are going to use join with
+
+**[5:56]** previous year. We are going to use a
+
+**[5:58]** self join in the table. So we have only
+
+**[6:01]** single table right transaction. So we
+
+**[6:03]** are going to use self join to join the
+
+**[6:06]** table with the previous year. So here
+
+**[6:09]** select. Now before writing anything
+
+**[6:12]** let's write the two tables which we are
+
+**[6:14]** going to form. So we are going to join
+
+**[6:17]** this yearly revenue table which is our
+
+**[6:20]** city table. So we are going to join
+
+**[6:22]** this. So yearly revenue and we are going
+
+**[6:25]** to give it as the alias as curve. Okay.
+
+**[6:29]** Then we are going to use a join. So what
+
+**[6:32]** type of join we'll be using? We'll
+
+**[6:34]** discuss it later. For the time being
+
+**[6:36]** let's write join only. and we are going
+
+**[6:39]** to join it on the same table yearly
+
+**[6:42]** revenue. So we are going to use self
+
+**[6:44]** join right that's why we are joining the
+
+**[6:46]** same tables and let's name it previous
+
+**[6:49]** so p now let's write the query inside
+
+**[6:52]** the select statement right so we want so
+
+**[6:55]** from yearly revenue table right so
+
+**[6:58]** current table so we want current year so
+
+**[7:03]** save dot year as current year okay now
+
+**[7:10]** we also want the total revenue from C R
+
+**[7:14]** table. So this yearly revenue table
+
+**[7:16]** which is named as CR from this table we
+
+**[7:19]** want total revenue. So C R
+
+**[7:24]** dot revenue. Now we want the previous
+
+**[7:27]** revenue column. So for previous revenue
+
+**[7:30]** column what we are going to use is we
+
+**[7:33]** are going to use this pre table. So we
+
+**[7:35]** named it as pre right? So from pre table
+
+**[7:38]** we are going to get the previous revenue
+
+**[7:41]** table. So P dot total
+
+**[7:44]** revenue as previous year revenue. Now we
+
+**[7:48]** are going to calculate the yearon-year
+
+**[7:50]** growth percentage. So yearon year growth
+
+**[7:54]** percentage is current revenue minus
+
+**[7:56]** previous revenue divided by previous re
+
+**[8:00]** revenue into 100. So let's write this.
+
+**[8:04]** So the current revenue is see cur dot
+
+**[8:07]** total revenue is our current
+
+**[8:09]** revenue
+
+**[8:11]** minus pref dot total revenue is our
+
+**[8:14]** previous
+
+**[8:15]** revenue. Okay. Now let's put all of this
+
+**[8:18]** inside a
+
+**[8:20]** bracket. Now let's divide it by previous
+
+**[8:25]** revenue. So prep dot total revenue. Now
+
+**[8:29]** all of this will be multiplied by 100.
+
+**[8:31]** So let put all of this inside a bracket
+
+**[8:34]** again. So
+
+**[8:36]** bracket into 100 as yearon year growth
+
+**[8:42]** percent. So this is our year on year
+
+**[8:45]** growth percent. Now what type of join we
+
+**[8:49]** are going to use is we are going to use
+
+**[8:51]** a left join.
+
+**[8:54]** So left join we are doing because it
+
+**[8:56]** ensures that we include al
