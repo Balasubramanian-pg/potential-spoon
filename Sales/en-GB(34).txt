@@ -1,0 +1,69 @@
+We're going to talk about 2 popular
+wrapper methods for feature selection.
+Sequential forward selection, SFS and
+sequential backward selection, SBS.
+Let's start with SFS. Um, think of
+sequential forward selection as a
+building up approach.
+How does it work? We start with no
+features in the model, evaluate each
+feature one by one, add the feature
+that improves the model the most, and
+repeat it. At each step, test all the
+remaining features and add the one that
+gives the best boost, and we continue
+this approach until we reach the
+desired number of features or no
+further improvement is found. For
+example, if we have 10 features, first
+step, we pick the single best one. At
+step 2, we find the second feature that
+best complements the first, and so on.
+The advantage of this is that it's
+intuitive and easy to implement, and
+often finds a good subset without
+testing all combinations. It works well
+when we have many features, but we want
+to keep only a few highly predictive
+ones. Let's talk about the second
+approach, the sequential backward
+selection. This works in the opposite
+manner of SFS. It's more like a pruning
+down approach. So we start with all
+features in our model, we train the
+model on all the features, and then we
+start removing one feature at a time.
+At each step we drop the feature whose
+removal hurts the performance of the
+model the least. And we repeat this
+until we are left with the desired
+number of features. For example, if we
+have 10 features, we start with all 10,
+remove the least important one based on
+model performance, and then test.
+Removing the next least useful, and so
+on.
+The advantage here is that it is good
+for spotting and removing redundant or
+irrelevant features and is useful when
+we suspect most features are helpful,
+but we want to slim down. To compare
+SFS and SBS, SFS builds from nothing.
+It's great when we want a small, high
+quality subset of features. And we can
+miss interactions that need multiple
+features together to matter. SBS starts
+with everything and then comes down.
+It's good when most features are useful
+and can better handle feature
+interactions since it starts with them
+all included. However, there are
+limitations for both methods. Both of
+them can be computationally expensive.
+They require repeatedly training the
+model. And they don't guarantee the
+absolute best subset, they use a greedy
+strategy, which making the locally best
+choice at each step, but they're often
+very effective in practice. So to
+summarize, SFS starts with no
