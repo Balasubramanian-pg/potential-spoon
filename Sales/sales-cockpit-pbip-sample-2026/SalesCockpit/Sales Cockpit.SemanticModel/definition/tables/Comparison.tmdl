@@ -2,4 +2,15 @@
 table Comparison
 	lineageTag: a646b6cd-0326-40be-834a-56e4d4e9680b
 
-	/// Plan or Prior year.
+	/// Plan or Prior year. Sorted so Plan comes first.
+	column Compare
+		dataType: string
+		lineageTag: 654d954c-8091-450e-bf1a-35de4781dc56
+		summarizeBy: none
+		sourceColumn: [Compare]
+		sortByColumn: Sort
+
+	column Sort
+		dataType: int64
+		isHidden
+		lineage
