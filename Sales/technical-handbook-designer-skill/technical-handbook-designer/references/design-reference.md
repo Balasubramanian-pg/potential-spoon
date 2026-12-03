@@ -59,4 +59,25 @@ Where suitable, include:
 - page number;
 - clickable contents and cross-references in digital output.
 
-Keep running elem
+Keep running elements quiet. They should orient the reader without competing with the content.
+
+## Page archetypes
+
+Build reusable archetypes for cover, contents, part opener, chapter divider, overview, concept, process, architecture, code reference, comparison, worked example, troubleshooting, checklist, glossary, and references.
+
+A consistent design system does not mean every page should look identical.
+
+## Anti-patterns
+
+- Repeating the same three-card layout on every page.
+- Oversized headings that waste space without improving hierarchy.
+- Decorative diagrams that restate a heading but explain nothing.
+- Random accent colours.
+- Unlabelled arrows and ambiguous connectors.
+- Tiny text inside complex diagrams.
+- Tables used where a process diagram would explain the relationship better.
+- Screenshots used where editable diagrams or code examples would be clearer.
+- Unnecessary gradients, shadows, glass effects, and rounded-card overload.
+- A white panel behind every diagram when it breaks the page's visual continuity.
+- Full-page chapter dividers that add no useful orientation.
+- PDF pages that look acceptable only at browser zoom, not at actual print size.
