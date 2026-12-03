@@ -11,4 +11,17 @@ examined code that demonstrates these
 techniques and built a text
 classification model that is trained on
 the 2 news groups data set. There are
-several other techni
+several other techniques too. For
+example, word embeddings represent
+words in a dense vector space and helps
+capture semantic meaning. There are
+libraries such as Word to vec or glove
+that can learn word representations
+such that similar words have similar
+vectors. Each number in the vector
+doesn't have an obvious meaning on its
+own, but together they encode things
+like semantic similarity, synthetic
+relationships, and contextual usage.
+Contextual embeddings such as those in
+BET and GPT. Generates 
