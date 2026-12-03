@@ -1,0 +1,16 @@
+Welcome to this module on feature
+engineering for text data. Before we
+get into specific techniques, let's
+start by understanding why feature
+engineering for text is fundamentally
+different from what we do with
+traditional structured data. In most
+machine learning tasks with tabular
+data, we deal with well-defined
+features like age, income, or product
+price. These are numerical or
+categorical, and we can directly apply
+techniques like normalisation, binning,
+or encoding, but text is messy. It's
+unstructured, highly variable, and
+context dependen
