@@ -37,4 +37,43 @@ every label for zero, we're getting an
 F1 score of 0.96, for label one, we're
 getting an F1 score of 97, for label
 we're getting an F1 score of 89%, and
-so on
+so on. Right, so this is in general our
+accuracy score is 91.85. If we are
+using the raw sample in a logistic
+regression classifier. In the next step,
+we will feed not the raw pixels, but
+the hog features to the same classifier,
+logistic regression classifier. We are
+again in the 1st 1000, 1000 images and
+calling this function extract hog
+features, which we saw earlier, that
+click on the hawk features. Right, and
+that is what we are. Using convert list
+of feature vectors, that is what we're
+using create our feature vectors and
+finally into a 2D array, right? So the
+X_ hog and Y_hog is the features list
+and the labels list, and then we're
+using that to train a logistic
+regression classifier. Before that, we
+are saying that the interest ratio is
+80% for training and 20% for testing,
+and then we are. Invoking a logistic
+regression classifier and cleaning it
+based on the hog features, right? So
+this is based on hog features and the
+earlier one was based on raw pixel
+values. Now we will predict and
+evaluate how the current model works,
+and what we see is that the accuracy
+score is 93.8 when compared to the
+91.8% that we got earlier. Right, so
+this is a detailed report. We have a
+better reference score for most of
+these, uh, labels, and overall accuracy
+score is also better than when we used
+raw pixel values. So this example just
+illustrates in a simple manner how we
+can use extracted features from hog to
+train classifiers as against using raw
+pixels, and what
