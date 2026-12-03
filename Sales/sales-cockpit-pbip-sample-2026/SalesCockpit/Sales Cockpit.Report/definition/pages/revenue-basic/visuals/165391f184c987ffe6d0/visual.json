@@ -22,4 +22,17 @@
                     "SourceRef": {
                       "Entity": "Sales"
                     }
-              
+                  },
+                  "Property": "Prior Year Same Window"
+                }
+              },
+              "queryRef": "Sales.Prior Year Same Window",
+              "nativeQueryRef": "Prior Year Same Window",
+              "displayName": "Prior Year"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
