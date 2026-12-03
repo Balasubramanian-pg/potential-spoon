@@ -70,4 +70,75 @@ rest versus active periods.
 Arrrhythmias can distort the average.
 So if someone has irregular rhythms,
 the average RR can be misleading or
-unstable. How
+unstable. However, daily average RR or
+resting HR may be used in variables and
+long-term trend tracking, but it's
+usually paired with heart rate
+variability or HRV or time segmented
+data. OK, so with this synthetic data
+that is simulating one R hour interval
+per day, we extract some time-based
+features, lag features and rolling
+statistics, and rolling trend slope. So
+here is how we're extracting time-based
+features, right? So using index.day,
+index.weekday, index.month. And ISO
+calendar we're extracting in the same
+manner that we did on the previous
+synthetic data sets. We are extracting
+time-based features for this data set
+also, and the next thing we're doing is
+to create lag features, which is 3 lag
+features lag 1, lag 3, and lag 7, which
+is creating the previous day's RR
+interval, RR interval from 3 days ago,
+and RR interval from 1 week ago
+respectively, and The third thing is
+rolling statistics. We are calculating
+the 7 day rolling mean and the 7 day
+rolling standard deviation for of the
+RR intervals. This could be an
+indicator of heart rate variability
+over time. And the next feature, the
+straightforward feature that we are
+extracting, is rolling trend slope
+again, like just like how we did
+earlier, we are taking a window of 7
+and then fitting a linear regression
+model on that and finding out the slope
+of the coefficient, right? These are
+like a few straightforward features
+that we're extracting from the
+synthetic data that we generated which
+represent RR intervals over
+which represent RR intervals per day.
+Now the domain specific feature we're
+extracting is heart rate variability or
+HRV. HRV is a variation in time
+intervals between heartbeats. It's not
+the average heart rate itself, but how
+much the RR intervals fluctuate over
+time. HRV is a measure of how adaptable
+and responsive the heart is to
+physiological demands. There are some
+measures of HRV. One is SDNN, standard
+deviation of all RR intervals. Then
+there's also RMSSD, root means square
+of successive difference between RR
+intervals, and also frequency domain
+measures, which helps us analyse how
+variability is distributed across
+different frequencies. Now here is how
+we are computing the RMSSD, the root
+mean square of successive differences.
+We are finding the successive
+differences between RR intervals and
+then squaring the differences, and that
+helps us emphasise larger variations.
+And then finding out the rolling mean
+and then square root for a 7 day window.
+This is the function that computes the
+RMSSD. So this is how we are
+calculating HRV as a domain specific
+feature for this particular healthcare
+domain. Let's visualise this. This
