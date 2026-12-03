@@ -118,3 +118,61 @@
             "y": -21.324653671127294
           },
           "nodeIndex": "Orders",
+          "nodeLineageTag": "71452895-5330-4b13-bd17-f6c661cbe85b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 356.86513742670058,
+            "y": 153.63685756664205
+          },
+          "nodeIndex": "Product",
+          "nodeLineageTag": "fabff5dd-c793-4101-8640-da89b14982f5",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2016.5005403400835,
+            "y": 240.20842213683903
+          },
+          "nodeIndex": "Ranking Customers",
+          "nodeLineageTag": "e957a200-6033-4585-a0e7-ab1a799ddeac",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2300.5005403400837,
+            "y": 240.20842213683903
+          },
+          "nodeIndex": "Ranking Products",
+          "nodeLineageTag": "41190229-4292-4db1-9ecd-77cb4b51b151",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
