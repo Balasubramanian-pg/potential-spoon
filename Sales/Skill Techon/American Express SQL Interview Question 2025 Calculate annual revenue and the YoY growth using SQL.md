@@ -367,4 +367,186 @@ Source: https://www.youtube.com/watch?v=QoFSpaNCq4Y
 
 **[8:54]** So left join we are doing because it
 
-**[8:56]** ensures that we include al
+**[8:56]** ensures that we include all current
+
+**[8:58]** years even if there is no previous years
+
+**[9:01]** to compare with that's why we are going
+
+**[9:04]** to use the left join and we are going to
+
+**[9:07]** join it on current year that is current
+
+**[9:10]** do year equal to dot year plus 1. So
+
+**[9:18]** previous year plus one because current
+
+**[9:19]** year is 2023 then previous year will be
+
+**[9:23]** 2022 right. So 22 + 1 23 it will be
+
+**[9:27]** there that's why + one and we are going
+
+**[9:29]** to order
+
+**[9:32]** by card dot year. Now let's put a
+
+**[9:35]** semicolon here. So we have done with our
+
+**[9:37]** query. Now let's run this query and
+
+**[9:40]** check if it is working or
+
+**[9:43]** not. Okay it's working. So what we got?
+
+**[9:47]** So we got the current year correct
+
+**[9:49]** format which we wanted 2022 23 24 total
+
+**[9:53]** revenue 450 950 for 2023 1650 for 24
+
+**[9:59]** previous year revenue for 2022 is null
+
+**[10:02]** 2023 is 450 correct 2024 950 which is
+
+**[10:06]** also correct. Now year on year growth
+
+**[10:09]** percent for current year it is null 2022
+
+**[10:13]** so it is for 2023 it's
+
+**[10:16]** 11.11111. So in 2024 also
+
+**[10:21]** 73.6842. So what we can do is to get
+
+**[10:25]** this year growth percentage in a correct
+
+**[10:27]** format right in a format which looks
+
+**[10:29]** better we are going to round it up. So
+
+**[10:33]** we are going to use a round function
+
+**[10:35]** here.
+
+**[10:36]** So here we are going to write it as
+
+**[10:39]** round. Let's put a bracket here. Then
+
+**[10:42]** after 100 let's put a comma. Then two.
+
+**[10:45]** So we are going to round it up till two
+
+**[10:48]** digit. Okay, it looks fine. Now let's
+
+**[10:52]** run this
+
+**[10:54]** query. Now let's check our output. Okay,
+
+**[10:57]** it looks good.
+
+**[10:59]** 111.11 is the yearon-year growth percent
+
+**[11:02]** for 2023. for 2024 it is
+
+**[11:06]** 73.68. Okay. Now let's check our PPT
+
+**[11:11]** again so that we can find out if it is
+
+**[11:13]** correct or not. Same output right?
+
+**[11:16]** 111.11 73.68 and here null we got null
+
+**[11:20]** 450 950 450 950 650. So this is the same
+
+**[11:24]** output we got using our SQL query as
+
+**[11:27]** well. Now let's look into this query
+
+**[11:30]** again. So we created a CTE then
+
+**[11:33]** extracted year from the transaction date
+
+**[11:35]** column. Then we sum the amount value to
+
+**[11:38]** get the total revenue and we group it by
+
+**[11:41]** the extracted year. Then we selected
+
+**[11:44]** current year have two table where we
+
+**[11:46]** have used lab joint. So one table we
+
+**[11:49]** named it as cur which is current year.
+
+**[11:51]** Then we have pre as the previous year
+
+**[11:54]** table. So the same table we you named it
+
+**[11:58]** differently curve and pref and we have
+
+**[12:01]** used the left joint to join the border
+
+**[12:04]** table. So it's a self join actually as
+
+**[12:06]** we are using the same table to join.
+
+**[12:09]** Then we got the current year from this
+
+**[12:11]** cur table then total revenue from this
+
+**[12:14]** cur table then previous revenue from
+
+**[12:18]** prep table. Then we wrote the formula to
+
+**[12:22]** get the year and year growth percentage.
+
+**[12:24]** The formula is current year total
+
+**[12:27]** revenue minus previous year total
+
+**[12:29]** revenue divided by previous year total
+
+**[12:32]** revenue into 100. So here we have used a
+
+**[12:35]** round function to round it up the values
+
+**[12:38]** up to two digit. Then we have joined
+
+**[12:41]** both the tables based on year. So for
+
+**[12:45]** current table which is the current year
+
+**[12:46]** table we have used year and for previous
+
+**[12:49]** table year table so prep.ear year table
+
+**[12:52]** we have used + one to join both the
+
+**[12:54]** tables on the same values as for career
+
+**[12:58]** we'll be getting the current year for
+
+**[13:00]** preier we'll be getting the current year
+
+**[13:02]** minus one right that's why we used plus
+
+**[13:05]** one year and we we have ordered the
+
+**[13:07]** table by curl I hope you have got an
+
+**[13:10]** idea how we have solved this
+
+**[13:13]** query if you have any questions or any
+
+**[13:16]** queries which you want us to solve you
+
+**[13:18]** can write in the comment section and
+
+**[13:20]** we'll look into it and get it back to
+
+**[13:22]** you in the next video. Thank you for
+
+**[13:24]** watching. We'll see you in the next
+
+**[13:26]** video.
