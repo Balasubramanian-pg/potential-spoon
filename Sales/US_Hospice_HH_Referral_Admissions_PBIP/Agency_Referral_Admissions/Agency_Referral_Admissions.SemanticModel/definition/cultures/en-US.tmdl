@@ -5473,4 +5473,2574 @@ cultureInfo en-US
 			          }
 			        }
 			      },
-			      "Phrasings"
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "dim_date.month_num"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_month_nums"
+			        }
+			      ]
+			    },
+			    "dim_date_has_quarter_label": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "dim_date.quarter_label": {
+			          "Target": {
+			            "Entity": "dim_date.quarter_label"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "dim_date.quarter_label"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_quarter_labels"
+			        }
+			      ]
+			    },
+			    "dim_date_has_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "dim_date.quarter": {
+			          "Target": {
+			            "Entity": "dim_date.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "dim_date.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_quarters"
+			        }
+			      ]
+			    },
+			    "dim_date_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "dim_date.year": {
+			          "Target": {
+			            "Entity": "dim_date.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "dim_date.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_years"
+			        }
+			      ]
+			    },
+			    "dim_date_has_date_key": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "dim_date.date_key": {
+			          "Target": {
+			            "Entity": "dim_date.date_key"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "dim_date.date_key"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_date_keys"
+			        }
+			      ]
+			    },
+			    "dim_referrer_has_bed_or_panel_size": {
+			      "Binding": {
+			        "ConceptualEntity": "DimReferrer"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_referrer": {
+			          "Target": {
+			            "Entity": "dim_referrer"
+			          }
+			        },
+			        "dim_referrer.bed_or_panel_size": {
+			          "Target": {
+			            "Entity": "dim_referrer.bed_or_panel_size"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Object": {
+			              "Role": "dim_referrer.bed_or_panel_size"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_referrers_have_bed_or_panel_size"
+			        }
+			      ]
+			    },
+			    "dim_referrer_has_account_executive": {
+			      "Binding": {
+			        "ConceptualEntity": "DimReferrer"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_referrer": {
+			          "Target": {
+			            "Entity": "dim_referrer"
+			          }
+			        },
+			        "dim_referrer.account_executive": {
+			          "Target": {
+			            "Entity": "dim_referrer.account_executive"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Object": {
+			              "Role": "dim_referrer.account_executive"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_referrers_have_account_executives"
+			        }
+			      ]
+			    },
+			    "dim_referrer_has_tier": {
+			      "Binding": {
+			        "ConceptualEntity": "DimReferrer"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_referrer": {
+			          "Target": {
+			            "Entity": "dim_referrer"
+			          }
+			        },
+			        "dim_referrer.tier": {
+			          "Target": {
+			            "Entity": "dim_referrer.tier"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Object": {
+			              "Role": "dim_referrer.tier"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_referrers_have_tiers"
+			        }
+			      ]
+			    },
+			    "dim_referrer_has_region": {
+			      "Binding": {
+			        "ConceptualEntity": "DimReferrer"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_referrer": {
+			          "Target": {
+			            "Entity": "dim_referrer"
+			          }
+			        },
+			        "dim_referrer.region": {
+			          "Target": {
+			            "Entity": "dim_referrer.region"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Object": {
+			              "Role": "dim_referrer.region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_referrers_have_regions"
+			        }
+			      ]
+			    },
+			    "dim_referrer_has_channel": {
+			      "Binding": {
+			        "ConceptualEntity": "DimReferrer"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_referrer": {
+			          "Target": {
+			            "Entity": "dim_referrer"
+			          }
+			        },
+			        "dim_referrer.channel": {
+			          "Target": {
+			            "Entity": "dim_referrer.channel"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Object": {
+			              "Role": "dim_referrer.channel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_referrers_have_channels"
+			        }
+			      ]
+			    },
+			    "dim_referrer_has_referrer_name": {
+			      "Binding": {
+			        "ConceptualEntity": "DimReferrer"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_referrer": {
+			          "Target": {
+			            "Entity": "dim_referrer"
+			          }
+			        },
+			        "dim_referrer.referrer_name": {
+			          "Target": {
+			            "Entity": "dim_referrer.referrer_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Object": {
+			              "Role": "dim_referrer.referrer_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_referrers_have_referrer_names"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Name": {
+			              "Role": "dim_referrer.referrer_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "referrer_names_are_names_IDs_of_dim_referrers"
+			        }
+			      ]
+			    },
+			    "dim_referrer_has_referrer_id": {
+			      "Binding": {
+			        "ConceptualEntity": "DimReferrer"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_referrer": {
+			          "Target": {
+			            "Entity": "dim_referrer"
+			          }
+			        },
+			        "dim_referrer.referrer_id": {
+			          "Target": {
+			            "Entity": "dim_referrer.referrer_id"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Object": {
+			              "Role": "dim_referrer.referrer_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_referrers_have_referrer_ids"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Name": {
+			              "Role": "dim_referrer.referrer_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "referrer_ids_are_names_IDs_of_dim_referrers"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_nursing_fte": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.nursing_fte": {
+			          "Target": {
+			            "Entity": "dim_branch.nursing_fte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "dim_branch.nursing_fte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_nursing_fte"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_clinical_capacity_pct": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.clinical_capacity_pct": {
+			          "Target": {
+			            "Entity": "dim_branch.clinical_capacity_pct"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "dim_branch.clinical_capacity_pct"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_clinical_capacity_pcts"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_monthly_admit_target": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.monthly_admit_target": {
+			          "Target": {
+			            "Entity": "dim_branch.monthly_admit_target"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "dim_branch.monthly_admit_target"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_monthly_admit_target"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_region": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.region": {
+			          "Target": {
+			            "Entity": "dim_branch.region"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "dim_branch.region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_regions"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_state": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.state": {
+			          "Target": {
+			            "Entity": "dim_branch.state"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "dim_branch.state"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_states"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_city": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.city": {
+			          "Target": {
+			            "Entity": "dim_branch.city"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "dim_branch.city"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_cities"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_branch_name": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.branch_name": {
+			          "Target": {
+			            "Entity": "dim_branch.branch_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "dim_branch.branch_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_branch_names"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Name": {
+			              "Role": "dim_branch.branch_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "branch_names_are_names_IDs_of_dim_branches"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_branch_id": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.branch_id": {
+			          "Target": {
+			            "Entity": "dim_branch.branch_id"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "dim_branch.branch_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_branch_ids"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Name": {
+			              "Role": "dim_branch.branch_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "branch_ids_are_names_IDs_of_dim_branches"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_hospice_GIP_mix_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.hospice_GIP_mix_": {
+			          "Target": {
+			            "Entity": "fact_referral.hospice_GIP_mix_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.hospice_GIP_mix_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_hospice_GIP_mix_"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_active_referral_accounts": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.active_referral_accounts": {
+			          "Target": {
+			            "Entity": "fact_referral.active_referral_accounts"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.active_referral_accounts"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_active_referral_accounts"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_admitted_episode_revenue": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.admitted_episode_revenue": {
+			          "Target": {
+			            "Entity": "fact_referral.admitted_episode_revenue"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.admitted_episode_revenue"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_admitted_episode_revenue"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_avg_auth_turnaround_hrs": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.avg_auth_turnaround_hrs": {
+			          "Target": {
+			            "Entity": "fact_referral.avg_auth_turnaround_hrs"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.avg_auth_turnaround_hrs"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_avg_auth_turnaround_hrs"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_entity_24h_intake_response_SLA_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.entity_24h_intake_response_SLA_": {
+			          "Target": {
+			            "Entity": "fact_referral.entity_24h_intake_response_SLA_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.entity_24h_intake_response_SLA_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_24h_intake_response_SLA_"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_median_days_to_SOC": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.median_days_to_SOC": {
+			          "Target": {
+			            "Entity": "fact_referral.median_days_to_SOC"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.median_days_to_SOC"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_median_days_to_SOC"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_preventable_revenue_at_risk": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.preventable_revenue_at_risk": {
+			          "Target": {
+			            "Entity": "fact_referral.preventable_revenue_at_risk"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.preventable_revenue_at_risk"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_preventable_revenue_at_risk"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_preventable_leakage_count": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.preventable_leakage_count": {
+			          "Target": {
+			            "Entity": "fact_referral.preventable_leakage_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.preventable_leakage_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_preventable_leakage_count"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_nonadmit_rate_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.nonadmit_rate_": {
+			          "Target": {
+			            "Entity": "fact_referral.nonadmit_rate_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.nonadmit_rate_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_nonadmit_rate_"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_nonadmit_count": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.nonadmit_count": {
+			          "Target": {
+			            "Entity": "fact_referral.nonadmit_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.nonadmit_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_nonadmit_count"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_scheduled_SOC_count": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.scheduled_SOC_count": {
+			          "Target": {
+			            "Entity": "fact_referral.scheduled_SOC_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.scheduled_SOC_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_scheduled_SOC_count"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_auth_verified_count": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.auth_verified_count": {
+			          "Target": {
+			            "Entity": "fact_referral.auth_verified_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.auth_verified_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_auth_verified_count"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_clinically_screened_count": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.clinically_screened_count": {
+			          "Target": {
+			            "Entity": "fact_referral.clinically_screened_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.clinically_screened_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_clinically_screened_count"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_home_health_conversion_rate_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.home_health_conversion_rate_": {
+			          "Target": {
+			            "Entity": "fact_referral.home_health_conversion_rate_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.home_health_conversion_rate_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_home_health_conversion_rate_"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_hospice_conversion_rate_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.hospice_conversion_rate_": {
+			          "Target": {
+			            "Entity": "fact_referral.hospice_conversion_rate_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.hospice_conversion_rate_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_hospice_conversion_rate_"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_conversion_rate_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.conversion_rate_": {
+			          "Target": {
+			            "Entity": "fact_referral.conversion_rate_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.conversion_rate_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_conversion_rate_"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_admit_target_attainment_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.admit_target_attainment_": {
+			          "Target": {
+			            "Entity": "fact_referral.admit_target_attainment_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.admit_target_attainment_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_admit_target_attainment_"
+			        }
+			      ]
+			    },
+			    "dim_date_has_fact_referral_admit_target_attainment_": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "fact_referral.admit_target_attainment_": {
+			          "Target": {
+			            "Entity": "fact_referral.admit_target_attainment_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.admit_target_attainment_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_admit_target_attainment_"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_fact_referral_admit_target_attainment_": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "fact_referral.admit_target_attainment_": {
+			          "Target": {
+			            "Entity": "fact_referral.admit_target_attainment_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.admit_target_attainment_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_admit_target_attainment_"
+			        }
+			      ]
+			    },
+			    "dim_date_has_fact_referral_monthly_admit_target": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "fact_referral.monthly_admit_target": {
+			          "Target": {
+			            "Entity": "fact_referral.monthly_admit_target"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.monthly_admit_target"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_monthly_admit_target"
+			        }
+			      ]
+			    },
+			    "dim_branch_has_fact_referral_monthly_admit_target": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "fact_referral.monthly_admit_target": {
+			          "Target": {
+			            "Entity": "fact_referral.monthly_admit_target"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.monthly_admit_target"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_have_monthly_admit_target1"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_admissions_YoY_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.admissions_YoY_": {
+			          "Target": {
+			            "Entity": "fact_referral.admissions_YoY_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.admissions_YoY_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_admissions_YoY_"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_referrals_prior_year": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.referrals_prior_year": {
+			          "Target": {
+			            "Entity": "fact_referral.referrals_prior_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.referrals_prior_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_referrals_prior_year"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_total_admissions": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.total_admissions": {
+			          "Target": {
+			            "Entity": "fact_referral.total_admissions"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.total_admissions"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_total_admissions"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_total_referrals": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.total_referrals": {
+			          "Target": {
+			            "Entity": "fact_referral.total_referrals"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.total_referrals"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_total_referrals"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_primary_diagnosis": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.primary_diagnosis": {
+			          "Target": {
+			            "Entity": "fact_referral.primary_diagnosis"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.primary_diagnosis"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_primary_diagnoses"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_estimated_episode_value": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.estimated_episode_value": {
+			          "Target": {
+			            "Entity": "fact_referral.estimated_episode_value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.estimated_episode_value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_estimated_episode_values"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "fact_referral.estimated_episode_value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "estimated_episode_value_indicates_how_expensive_fact_referrals_are"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_auth_turnaround_hour": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.auth_turnaround_hour": {
+			          "Target": {
+			            "Entity": "fact_referral.auth_turnaround_hour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.auth_turnaround_hour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_auth_turnaround_hours"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_hour_to_first_contact": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.hour_to_first_contact": {
+			          "Target": {
+			            "Entity": "fact_referral.hour_to_first_contact"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.hour_to_first_contact"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_hour_to_first_contact"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_day_to_SOC": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.day_to_SOC": {
+			          "Target": {
+			            "Entity": "fact_referral.day_to_SOC"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.day_to_SOC"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_day_to_SOC"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_is_preventable_leakage": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.is_preventable_leakage": {
+			          "Target": {
+			            "Entity": "fact_referral.is_preventable_leakage"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.is_preventable_leakage"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_is_preventable_leakages"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_non_admit_reason": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.non_admit_reason": {
+			          "Target": {
+			            "Entity": "fact_referral.non_admit_reason"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.non_admit_reason"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_non_admit_reason"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_is_admitted": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.is_admitted": {
+			          "Target": {
+			            "Entity": "fact_referral.is_admitted"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.is_admitted"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_is_admitted"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_funnel_stage_reached": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.funnel_stage_reached": {
+			          "Target": {
+			            "Entity": "fact_referral.funnel_stage_reached"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.funnel_stage_reached"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_funnel_stage_reached"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_payer_category": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.payer_category": {
+			          "Target": {
+			            "Entity": "fact_referral.payer_category"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.payer_category"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_payer_categories"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_level_of_care": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.level_of_care": {
+			          "Target": {
+			            "Entity": "fact_referral.level_of_care"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.level_of_care"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_level_of_care"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_service_line": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.service_line": {
+			          "Target": {
+			            "Entity": "fact_referral.service_line"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.service_line"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_service_lines"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_soc_date": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.soc_date": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.soc_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_soc_dates"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_referral_date": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.referral_date": {
+			          "Target": {
+			            "Entity": "fact_referral.referral_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.referral_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_referral_dates"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_referral_id": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.referral_id": {
+			          "Target": {
+			            "Entity": "fact_referral.referral_id"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.referral_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_referral_ids"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Name": {
+			              "Role": "fact_referral.referral_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "referral_ids_are_names_IDs_of_fact_referrals"
+			        }
+			      ]
+			    },
+			    "dim_referrer_in_region": {
+			      "Binding": {
+			        "ConceptualEntity": "DimReferrer"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_referrer": {
+			          "Target": {
+			            "Entity": "dim_referrer"
+			          }
+			        },
+			        "dim_referrer.region": {
+			          "Target": {
+			            "Entity": "dim_referrer.region"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "dim_referrer.region"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "dim_referrer.region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_referrers_are_in_regions"
+			        }
+			      ]
+			    },
+			    "dim_branch_in_region": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.region": {
+			          "Target": {
+			            "Entity": "dim_branch.region"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "dim_branch.region"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "dim_branch.region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_are_in_regions"
+			        }
+			      ]
+			    },
+			    "dim_branch_in_state": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.state": {
+			          "Target": {
+			            "Entity": "dim_branch.state"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "dim_branch.state"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "dim_branch.state"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_are_in_states"
+			        }
+			      ]
+			    },
+			    "dim_branch_in_city": {
+			      "Binding": {
+			        "ConceptualEntity": "DimBranch"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_branch": {
+			          "Target": {
+			            "Entity": "dim_branch"
+			          }
+			        },
+			        "dim_branch.city": {
+			          "Target": {
+			            "Entity": "dim_branch.city"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "dim_branch.city"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "dim_branch"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "dim_branch.city"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_branches_are_in_cities"
+			        }
+			      ]
+			    },
+			    "fact_referral_is_admitted": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "fact_referral.is_admitted": {
+			          "Target": {
+			            "Entity": "fact_referral.is_admitted"
+			          }
+			        }
+			      },
+			      "Conditions": [
+			        {
+			          "Target": {
+			            "Role": "fact_referral.is_admitted"
+			          },
+			          "Operator": "Equals",
+			          "Value": {
+			            "Boolean": [
+			              true
+			            ]
+			          }
+			        }
+			      ],
+			      "Phrasings": [
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Adjectives": [
+			              {
+			                "admitted": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ]
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "some_fact_referrals_are_admitted_fact_referrals"
+			        }
+			      ]
+			    },
+			    "dim_referrer_refer_fact_referral": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_referrer": {
+			          "Target": {
+			            "Entity": "dim_referrer"
+			          }
+			        },
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Verb": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Verbs": [
+			              {
+			                "refer": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "fact_referral"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.75,
+			          "ID": "dim_referrers_refer_fact_referrals"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "dim_referrer"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_dim_referrers"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_referrer"
+			            },
+			            "Object": {
+			              "Role": "fact_referral"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_referrers_have_fact_referrals"
+			        }
+			      ]
+			    },
+			    "fact_referral_has_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral": {
+			          "Target": {
+			            "Entity": "fact_referral"
+			          }
+			        },
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral"
+			            },
+			            "Object": {
+			              "Role": "dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_referrals_have_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "fact_referral"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_fact_referrals"
+			        }
+			      ]
+			    },
+			    "fact_referral_soc_date_has_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral.soc_date": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date"
+			          }
+			        },
+			        "fact_referral.soc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral.soc_date"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.soc_date.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "soc_dates_have_soc_date_hierarchies"
+			        }
+			      ]
+			    },
+			    "fact_referral_soc_date_date_hierarchy_has_fact_referral_soc_date_year": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral.soc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date.date_hierarchy"
+			          }
+			        },
+			        "fact_referral.soc_date.year": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral.soc_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.soc_date.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "soc_date_hierarchies_have_soc_years"
+			        }
+			      ]
+			    },
+			    "fact_referral_soc_date_date_hierarchy_has_fact_referral_soc_date_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral.soc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date.date_hierarchy"
+			          }
+			        },
+			        "fact_referral.soc_date.quarter": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral.soc_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.soc_date.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "soc_date_hierarchies_have_soc_quarters"
+			        }
+			      ]
+			    },
+			    "fact_referral_soc_date_date_hierarchy_has_fact_referral_soc_date_month": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral.soc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date.date_hierarchy"
+			          }
+			        },
+			        "fact_referral.soc_date.month": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral.soc_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.soc_date.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "soc_date_hierarchies_have_soc_months"
+			        }
+			      ]
+			    },
+			    "fact_referral_soc_date_date_hierarchy_has_fact_referral_soc_date_day": {
+			      "Binding": {
+			        "ConceptualEntity": "FactReferrals"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_referral.soc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date.date_hierarchy"
+			          }
+			        },
+			        "fact_referral.soc_date.day": {
+			          "Target": {
+			            "Entity": "fact_referral.soc_date.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_referral.soc_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fact_referral.soc_date.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "soc_date_hierarchies_have_soc_days"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+
