@@ -1,0 +1,100 @@
+table FactReferrals
+	lineageTag: 54c19dcd-3b0e-416e-809f-e02447fdcd95
+
+	/// Total inbound Hospice and Home Health patient referrals received.
+	measure 'Total Referrals' = COUNTROWS(FactReferrals)
+		formatString: #,##0
+		displayFolder: 01. Volume & Growth
+		lineageTag: 3912b1e7-3f41-45b8-894a-0d06027487df
+
+	/// Confirmed Start-of-Care (SOC) patient admissions completed.
+	measure 'Total Admissions' = CALCULATE(COUNTROWS(FactReferrals), FactReferrals[isAdmitted] = TRUE())
+		formatString: #,##0
+		displayFolder: 01. Volume & Growth
+		lineageTag: 5b753709-2257-45ba-b74b-c16017e9bf80
+
+	/// Same-period prior-year referral volume using DimDate.
+	measure 'Referrals Prior Year' = CALCULATE([Total Referrals], SAMEPERIODLASTYEAR(DimDate[dateKey]))
+		formatString: #,##0
+		displayFolder: 01. Volume & Growth
+		lineageTag: 2dd00e3c-7d19-48ef-849e-3c35f73c7a01
+
+	/// Year-over-year percentage change in completed Start-of-Care admissions.
+	measure 'Admissions YoY %' = ```
+				VAR PriorAdmits = CALCULATE([Total Admissions], SAMEPERIODLASTYEAR(DimDate[dateKey]))
+				RETURN
+				DIVIDE([Total Admissions] - PriorAdmits, PriorAdmits, 0)
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01. Volume & Growth
+		lineageTag: 7bc21a36-9e63-45b3-ad07-23d942a3932f
+
+	/// Target admissions across selected branches and active months.
+	measure 'Monthly Admit Target' = ```
+				SUMX(
+					VALUES(DimBranch[branchId]),
+					CALCULATE(MAX(DimBranch[monthlyAdmitTarget])) * DISTINCTCOUNT(DimDate[monthSort])
+				)
+			```
+		formatString: #,##0
+		displayFolder: 01. Volume & Growth
+		lineageTag: 78300793-52ea-4cad-9a71-b848e2901230
+
+	/// Ratio of actual admissions vs. branch operational budget target.
+	measure 'Admit Target Attainment %' = DIVIDE([Total Admissions], [Monthly Admit Target], 0)
+		formatString: 0.0%
+		displayFolder: 01. Volume & Growth
+		lineageTag: 4e38fe9f-bf2d-4aa6-abb2-f16d548a640e
+
+	/// End-to-end referral-to-Start-of-Care admission conversion rate.
+	measure 'Conversion Rate %' = DIVIDE([Total Admissions], [Total Referrals], 0)
+		formatString: 0.0%
+		displayFolder: 02. Funnel & Conversion
+		lineageTag: 476cf7df-2c49-43ae-a208-5220419f7c52
+
+	/// Referral-to-SOC conversion rate specifically for Hospice referrals.
+	measure 'Hospice Conversion Rate %' = CALCULATE([Conversion Rate %], FactReferrals[serviceLine] = "Hospice")
+		formatString: 0.0%
+		displayFolder: 02. Funnel & Conversion
+		lineageTag: bf192c04-c67f-47a6-b391-f140d7dcc0b5
+
+	/// Referral-to-SOC conversion rate specifically for Home Health referrals.
+	measure 'Home Health Conversion Rate %' = CALCULATE([Conversion Rate %], FactReferrals[serviceLine] = "Home Health")
+		formatString: 0.0%
+		displayFolder: 02. Funnel & Conversion
+		lineageTag: 2eb79366-8376-4363-83d3-001c394f1942
+
+	/// Referrals passing initial geographic and clinical eligibility review.
+	measure 'Clinically Screened Count' = ```
+				CALCULATE(
+					COUNTROWS(FactReferrals),
+					FactReferrals[funnelStageReached] IN {"Clinically Screened", "Auth Verified", "Scheduled", "Admitted"}
+				)
+			```
+		formatString: #,##0
+		displayFolder: 02. Funnel & Conversion
+		lineageTag: 9b15509c-8d9d-45e8-8d51-bffb30781077
+
+	/// Referrals completing payer benefits & prior authorization verification.
+	measure 'Auth Verified Count' = ```
+				CALCULATE(
+					COUNTROWS(FactReferrals),
+					FactReferrals[funnelStageReached] IN {"Auth Verified", "Scheduled", "Admitted"}
+				)
+			```
+		formatString: #,##0
+		displayFolder: 02. Funnel & Conversion
+		lineageTag: 4311dd26-2651-49b9-aada-ae0d1091eb59
+
+	/// Referrals scheduled with an intake nurse for Start-of-Care visit.
+	measure 'Scheduled SOC Count' = ```
+				CALCULATE(
+					COUNTROWS(FactReferrals),
+					FactReferrals[funnelStageReached] IN {"Scheduled", "Admitted"}
+				)
+			```
+		formatString: #,##0
+		displayFolder: 02. Funnel & Conversion
+		lineageTag: 27936aed-eb06-4b7f-bf2f-e5f8db0d6e4f
+
+	/// Total referrals that did not convert into a Start-
