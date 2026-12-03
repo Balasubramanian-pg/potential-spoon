@@ -253,4 +253,130 @@ Source: https://www.youtube.com/watch?v=wWpmkluFoCY
 
 **[5:47]** rank from event rent then order by so it
 
-**[5:52]** is mentioned in the
+**[5:52]** is mentioned in the question that we
+
+**[5:54]** need to order it by the user identifier
+
+**[5:57]** so order by user
+
+**[6:01]** identified now let's run this
+
+**[6:07]** query now if we check so for user
+
+**[6:10]** identifier one we are getting deop null
+
+**[6:13]** then for one we are getting minus 2 then
+
+**[6:16]** for two null then for 2 - 3 3 null then
+
+**[6:21]** 3 - 1 4 so this null value is because
+
+**[6:25]** for the first event there is no previous
+
+**[6:27]** value that's why so what we can do is we
+
+**[6:30]** are getting the values in minus because
+
+**[6:33]** what we did is this
+
+**[6:36]** subtraction we did previous event date
+
+**[6:38]** minus event date that's why so what we
+
+**[6:41]** are going to do is we are going to
+
+**[6:42]** change it to event date minus previous
+
+**[6:46]** event dat
+
+**[6:48]** and after from event rank what we are
+
+**[6:51]** going to do is we are going to write a
+
+**[6:54]** where close to filter the data so where
+
+**[6:58]** our previous even that is not
+
+**[7:02]** null now let's run this query
+
+**[7:07]** again so this is the desired output so
+
+**[7:11]** if we check for user identifier one deop
+
+**[7:14]** is two for user identifier two it's
+
+**[7:17]** three for is it user identifier three
+
+**[7:20]** it's one and the four it's five now let
+
+**[7:24]** me explain once more the overall query
+
+**[7:27]** how it's working is first first we are
+
+**[7:30]** retrieving the previous event date using
+
+**[7:32]** the leg window function here we have
+
+**[7:35]** created a CT named event rength to
+
+**[7:39]** process the data then we are using the
+
+**[7:42]** leg event de function to retrieve the
+
+**[7:45]** previous event nets for each user
+
+**[7:48]** identifier then we are partitioning it
+
+**[7:50]** by user identifier to ensure that events
+
+**[7:53]** are grouped by each user then we are
+
+**[7:57]** ordering it by evented to to sort the
+
+**[8:00]** events in chronological order then once
+
+**[8:04]** we created the city what we are doing is
+
+**[8:07]** we are Computing the time difference
+
+**[8:09]** event date minus previous event date to
+
+**[8:12]** calculate the number of days between the
+
+**[8:15]** last event and the second to last event
+
+**[8:17]** once it is done what we are doing is we
+
+**[8:19]** are filtering out the rows where
+
+**[8:22]** previous event date is null so the first
+
+**[8:24]** event for each user has no previous
+
+**[8:26]** event so we exclude this rows using
+
+**[8:29]** where close where previous event is not
+
+**[8:32]** null and then we are sorting the result
+
+**[8:35]** using user identifier this is how we are
+
+**[8:38]** getting our desired output let me run
+
+**[8:41]** this again so this is how we are getting
+
+**[8:43]** the output I hope you got the idea how
+
+**[8:47]** we solve this query if you have any
+
+**[8:49]** queries which you want us to solve you
+
+**[8:52]** can post it in the comment section of
+
+**[8:54]** the video and we'll look into it and try
+
+**[8:57]** to solve the questions in our next
+
+**[8:58]** videos thank you we'll see you in the
+
+**[9:01]** next video
