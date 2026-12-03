@@ -127,4 +127,137 @@ Source: https://www.youtube.com/watch?v=1xi46P9qr1U
 
 **[2:50]** to learn all these things during our
 
-**[2:52]** co
+**[2:52]** course as
+
+**[2:53]** well so these are some of the many
+
+**[2:56]** available libraries and python what I
+
+**[2:59]** what's happening is Right python is
+
+**[3:01]** continuously adding new libraries to its
+
+**[3:06]** collection the next one is graphics and
+
+**[3:09]** visualization so python comes with many
+
+**[3:12]** visualization options met plotly
+
+**[3:15]** provides the solid foundation around
+
+**[3:17]** which other libraries like cbone pandas
+
+**[3:20]** plotting and GG plot have been built and
+
+**[3:23]** all these plots we'll be looking into
+
+**[3:26]** during our course in our next module
+
+**[3:31]** so the visualization packages help make
+
+**[3:33]** sense of data it also creates charts
+
+**[3:36]** graphical plots and web ready
+
+**[3:38]** interactive plots and the most important
+
+**[3:41]** one is python community so this
+
+**[3:43]** community is a tight neit one and
+
+**[3:46]** finding a solution to a challenging
+
+**[3:48]** problem has never been
+
+**[3:51]** easier we can do a quick internet search
+
+**[3:54]** and is all you need is you can easily
+
+**[3:56]** find answer to any questions or
+
+**[3:58]** connected with others who may be able to
+
+**[4:01]** help so Pro nowaday programmers can also
+
+**[4:04]** connect with their peers on stake
+
+**[4:09]** overflow now let's get started with
+
+**[4:11]** installing
+
+**[4:13]** Anaconda so I guess most of you know
+
+**[4:16]** about anakonda if some of you doesn't
+
+**[4:19]** know then I'll be showing you how to
+
+**[4:22]** download
+
+**[4:23]** anakonda you can do a Google search of
+
+**[4:25]** anaconda and you will get the link here
+
+**[4:28]** so you need to go to
+
+**[4:31]** Anaconda can go to this
+
+**[4:42]** link and here is it you can
+
+**[4:46]** download you can download anakonda for
+
+**[4:48]** Mac as well
+
+**[4:50]** for Windows as well so I'll be Shing the
+
+**[4:53]** link to download
+
+**[4:55]** anonda below so you can directly go
+
+**[4:58]** through that as well so once anakonda is
+
+**[5:04]** downloaded just open the anakonda
+
+**[5:07]** Navigator go to jupyter notebook click
+
+**[5:10]** on launch and you are ready to go so
+
+**[5:13]** this is The jupyter
+
+**[5:15]** Notebook now let's start with our first
+
+**[5:18]** code so in every programming languages
+
+**[5:22]** right we start with hello world so let's
+
+**[5:24]** print hello world
+
+**[5:38]** you can do Control Plus enter if you're
+
+**[5:40]** using Windows or shift plus enter if
+
+**[5:44]** you're using Mac to run the code or you
+
+**[5:47]** can also run the code here there's a run
+
+**[5:50]** button here you can click on the Run
+
+**[5:51]** button and the code will see we printed
+
+**[5:54]** hello world so I'll ask you to do with
+
+**[5:58]** me side by side so so that you gain
+
+**[6:00]** practical knowledge as well now let's
+
+**[6:04]** print a number
+
+**[6:10]** print
+
+**[6:12]** 12 so the difference between these two
+
+**[6:15]** codes right see I printed 12 then
+
+**[6:17]** printed hello world so in in hello world
+
+**[6:20]** I have used double quotation however
+
