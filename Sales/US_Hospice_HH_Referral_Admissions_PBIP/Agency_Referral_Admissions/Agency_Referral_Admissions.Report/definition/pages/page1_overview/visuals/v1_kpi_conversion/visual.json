@@ -45,4 +45,34 @@
                 }
               }
             },
-        
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Conversion Rate %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "09fe32bd7f642115ad76",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Conversion Rate %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
