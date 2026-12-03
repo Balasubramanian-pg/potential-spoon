@@ -201,4 +201,214 @@ Source: https://www.youtube.com/watch?v=DGrXuMa3m5o
 
 **[4:43]** classroom seating table. Now let's check
 
-**[4:46]** our out
+**[4:46]** our output.
+
+**[4:47]** Now if we see we have row number 1 till
+
+**[4:50]** 8 for every seat ID. So for seat id one
+
+**[4:54]** row number is 1 2 row number is 2 3 is
+
+**[4:57]** three like that 8 is 8. Now what we are
+
+**[5:01]** going to do is we are going to put this
+
+**[5:04]** query under a city. So wait let give the
+
+**[5:08]** city name as numbered numbered as
+
+**[5:13]** brackets. Now let's close this bracket
+
+**[5:16]** here. Now from here on what we are going
+
+**[5:19]** to do is whatever logic we are going to
+
+**[5:22]** apply for grouping it will be based on
+
+**[5:24]** this row number RN not the seat ID.
+
+**[5:28]** Okay. Now why we are using this row
+
+**[5:31]** number is this row number guarantees a
+
+**[5:34]** stable sequence and avoid bugs when seat
+
+**[5:37]** ids are missing or unordered and it also
+
+**[5:41]** makes the grouping logic predictable.
+
+**[5:43]** Now let's put a comma here. Now we are
+
+**[5:46]** going to create another city named as
+
+**[5:50]** group. So let's give this as alias as
+
+**[5:52]** GRP. Grp as brackets. Now select ID
+
+**[5:59]** student
+
+**[6:00]** RN which is our row number. Now I'll
+
+**[6:04]** divide the rows into group of three
+
+**[6:06]** using integer division. So rows 1 to
+
+**[6:09]** three will go into group number zero.
+
+**[6:12]** Rows four to six into group one. and so
+
+**[6:15]** on. For that we are going to write RF -1
+
+**[6:20]** / 3 as PRP ID comma. So now why we are
+
+**[6:26]** using this integer division is so it is
+
+**[6:29]** very simple and fast and it will
+
+**[6:31]** automatically create the fixed size
+
+**[6:34]** groups and no joints or subqueries are
+
+**[6:37]** needed. Now we are going to use the row
+
+**[6:40]** number function again. Row number over
+
+**[6:44]** brackets. Now we are going to partition
+
+**[6:48]** partition by and this partition by we
+
+**[6:52]** are going to do based on our integer
+
+**[6:54]** division. So it will be rn - 1 / 2 and
+
+**[7:01]** order by which is our row number. And
+
+**[7:05]** let's give this as a alias as pause. So
+
+**[7:08]** pause will be the position of the group
+
+**[7:11]** comma. So why we are calculating this
+
+**[7:14]** position inside each group is what we
+
+**[7:16]** are doing here is we are calculating
+
+**[7:19]** inside each group the position of each
+
+**[7:22]** row. This will tell us if a seat is the
+
+**[7:25]** first, second or third seat in the
+
+**[7:27]** group. And why we are using another row
+
+**[7:30]** number function is we are using it to
+
+**[7:33]** make the rotation based on the position.
+
+**[7:36]** So we need to explicitly know who is
+
+**[7:38]** first, second and third to rotate the
+
+**[7:41]** student. Now we are going to use the
+
+**[7:44]** count function to count rows per group
+
+**[7:48]** to detect incomplete groups. So count of
+
+**[7:52]** star over partition by same rn minus 1
+
+**[7:59]** divided by 3 and we are going to give it
+
+**[8:03]** an alias as group size group
+
+**[8:07]** size from so now we are not going to use
+
+**[8:12]** the classroom seating table so we are
+
+**[8:14]** going to pull the data from the numbered
+
+**[8:17]** city so we are going to put from
+
+**[8:20]** numbered. So we are taking the output of
+
+**[8:24]** this numbered city
+
+**[8:26]** and then applying all these calculations
+
+**[8:30]** on this numbered output. So this was the
+
+**[8:33]** output of the numbered city seat ID
+
+**[8:35]** student and RN row number on this output
+
+**[8:39]** we are applying this logic. Now let's
+
+**[8:42]** check select
+
+**[8:45]** spar from GRP. GRP is our second city.
+
+**[8:50]** Now let's run this query.
+
+**[8:53]** Now we can see the output.
+
+**[8:56]** See seat ID student row number group ID.
+
+**[9:01]** So seat ID 1 2 3 is in group zero. Seat
+
+**[9:06]** ID 4 5 6 is in group 1. 7 8 is in group
+
+**[9:11]** two. position seat ID 1 2 3 that is A B
+
+**[9:16]** C are in position 1 2 3 then 4 5 6 which
+
+**[9:21]** is D E F is also in position 1 2 3
+
+**[9:24]** inside the group ID 1. Now inside group
+
+**[9:28]** ID 2 which is 7 8 and GH student the
+
+**[9:32]** position is 1 2. Now the group size so
+
+**[9:36]** group size is how many students are in
+
+**[9:39]** each group. So in group zero there are
+
+**[9:42]** three students. In group one there are
+
+**[9:45]** three students. In group two there are
+
+**[9:47]** two students. So based on this logic we
+
+**[9:50]** are going to rotate the students. Now we
+
+**[9:53]** are going to build the final output. So
+
+**[9:56]** if a rotated student exist I'll use that
+
+**[9:59]** otherwise I'll keep the original
+
+**[10:02]** student. So for that
+
+**[10:05]** we need seat ID in the output.
+
+**[10:10]** Then we need student. So for the student
+
+**[10:14]** we are going to use the cos function.
+
+**[10:18]** Now why we are using this coles
+
+**[10:20]** function? Because cos function handles
+
+**[10:23]** null values cleanly and it also keeps
+
+**[10:26]** the incomplete groups unchanged. So
+
+**[10:29]** first let's name this from grp as g1.
+
+**[10:33]** Okay.
+
+**[10:35]** T1
+
+**[10:37]** dot student
+
+**[10:40]**
