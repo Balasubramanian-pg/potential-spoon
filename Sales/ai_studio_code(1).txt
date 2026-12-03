@@ -122,4 +122,158 @@
   <!-- ======================== ROW 1: INITIALIZATION ========================== -->
   <!-- ========================================================================= -->
 
-  <!-- Driver Brain & Gear / SparkSession Container 
+  <!-- Driver Brain & Gear / SparkSession Container (Step 1) -->
+  <g transform="translate(100, 115)">
+    <!-- Driver Gear Ring -->
+    <path d="M28,6 L36,6 L38,12 L44,15 L49,11 L55,16 L52,22 L56,27 L62,28 L62,36 L56,38 L53,44 L57,50 L51,55 L45,52 L40,56 L38,62 L30,62 L28,56 L22,53 L16,57 L11,51 L15,45 L11,40 L6,38 L6,30 L11,28 L15,22 L10,16 L16,11 L22,15 L27,11 Z" fill="#00897b" />
+    <circle cx="34" cy="34" r="22" fill="#ffffff" />
+    <!-- Embedded Official Apache Spark Icon in Driver center -->
+    <g transform="translate(22, 22) scale(1)">
+      <use href="#icon-apachespark" fill="#E25A1C" />
+    </g>
+  </g>
+
+  <!-- SparkSession Badge -->
+  <g transform="translate(182, 126)">
+    <rect width="94" height="28" rx="6" fill="#f0f6fa" stroke="#334e68" stroke-width="1.5" filter="url(#card-shadow)" />
+    <text x="47" y="19" fill="#102a43" font-size="12" font-weight="800" text-anchor="middle">SparkSession</text>
+  </g>
+
+  <!-- Step 1 Text -->
+  <text x="135" y="208" fill="#143250" font-size="13" font-weight="800" text-anchor="middle">Driver</text>
+  <text x="135" y="226" fill="#1f2937" font-size="13" font-weight="700" text-anchor="middle">1. Driver Starts &amp;</text>
+  <text x="135" y="242" fill="#1f2937" font-size="13" font-weight="700" text-anchor="middle">Creates SparkSession.</text>
+
+  <!-- Step 1 to 2 Arrow -->
+  <path d="M 190, 168 L 298, 168" stroke="#1b7f8e" stroke-width="3" fill="none" marker-end="url(#arrow)" />
+
+  <!-- Request Callout Box (Step 2) -->
+  <g transform="translate(305, 123)" filter="url(#card-shadow)">
+    <rect width="132" height="66" rx="10" fill="#f0f7fb" stroke="#1e3a5f" stroke-width="1.8" />
+    <path d="M 35, 66 L 40, 78 L 52, 66 Z" fill="#f0f7fb" stroke="#1e3a5f" stroke-width="1.8" stroke-linejoin="round" />
+    <rect x="33" y="64" width="22" height="4" fill="#f0f7fb" />
+    <text x="66" y="26" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">Request:</text>
+    <text x="66" y="42" fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle">4 Executors,</text>
+    <text x="66" y="56" fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle">2 Cores each.</text>
+  </g>
+
+  <text x="371" y="226" fill="#1f2937" font-size="13" font-weight="700" text-anchor="middle">2. Driver Asks Cluster</text>
+  <text x="371" y="242" fill="#1f2937" font-size="13" font-weight="700" text-anchor="middle">Manager for Executors.</text>
+
+  <!-- Arrow to Cluster Manager -->
+  <path d="M 442, 168 L 476, 168" stroke="#1b7f8e" stroke-width="3" fill="none" marker-end="url(#arrow)" />
+
+  <!-- Cluster Manager Server Rack Icon Container -->
+  <g transform="translate(485, 122)" filter="url(#card-shadow)">
+    <rect width="78" height="92" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+    <!-- 3 Real Server Bays inside rack -->
+    <g transform="translate(8, 8) scale(1.6)" stroke="#94a3b8" fill="none">
+      <use href="#icon-server" />
+    </g>
+  </g>
+
+  <!-- Step 3 Description -->
+  <text x="590" y="125" fill="#0f172a" font-size="13" font-weight="700">3. Cluster Manager finds</text>
+  <text x="590" y="142" fill="#0f172a" font-size="13" font-weight="700">free nodes &amp; launches 4</text>
+  <text x="590" y="159" fill="#0f172a" font-size="13" font-weight="700">executor processes.</text>
+
+  <text x="895" y="145" fill="#0f172a" font-size="14" font-weight="800">4 executors running.</text>
+
+  <!-- Allocation Pipeline from CM to top 4 executors -->
+  <path d="M 563, 170 L 640, 170 C 660,170 660,205 680,205 L 712, 205" stroke="#1b7f8e" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+  <path d="M 645, 170 C 655,170 655,180 670,180 L 1090, 180 C 1115,180 1115,195 1115,202 L 1115, 206" stroke="#1b7f8e" stroke-width="2" fill="none" stroke-dasharray="3 3" />
+
+  <!-- 4 Top Executor Boxes with Real CPU & RAM SVGs -->
+  <!-- Executor 1 -->
+  <g transform="translate(712, 190)" filter="url(#card-shadow)">
+    <rect width="90" height="85" rx="6" fill="#f8fafc" stroke="#334e68" stroke-width="1.5" />
+    <path d="M0,5 Q0,0 5,0 L85,0 Q90,0 90,5 L90,24 L0,24 Z" fill="#fed7aa" />
+    <text x="45" y="16" fill="#7c2d12" font-size="11.5" font-weight="800" text-anchor="middle">Executor 1</text>
+    <!-- CPU Chip & RAM Icons -->
+    <g transform="translate(10, 31) scale(0.9)" stroke="#0284c7" fill="none">
+      <use href="#icon-cpu" />
+    </g>
+    <text x="35" y="47" fill="#0369a1" font-size="10" font-weight="800">2 CPU</text>
+    <g transform="translate(56, 31) scale(0.9)" stroke="#475569" fill="none">
+      <use href="#icon-ram" />
+    </g>
+    <!-- Worker Node Base -->
+    <path d="M0,66 L90,66 L90,80 Q90,85 85,85 L5,85 Q0,85 0,80 Z" fill="#1e3a5f" />
+    <text x="45" y="79" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Worker Node</text>
+  </g>
+
+  <!-- Executor 2 -->
+  <g transform="translate(822, 190)" filter="url(#card-shadow)">
+    <rect width="90" height="85" rx="6" fill="#f8fafc" stroke="#334e68" stroke-width="1.5" />
+    <path d="M0,5 Q0,0 5,0 L85,0 Q90,0 90,5 L90,24 L0,24 Z" fill="#fed7aa" />
+    <text x="45" y="16" fill="#7c2d12" font-size="11.5" font-weight="800" text-anchor="middle">Executor 2</text>
+    <g transform="translate(10, 31) scale(0.9)" stroke="#0284c7" fill="none">
+      <use href="#icon-cpu" />
+    </g>
+    <text x="35" y="47" fill="#0369a1" font-size="10" font-weight="800">2 CPU</text>
+    <g transform="translate(56, 31) scale(0.9)" stroke="#475569" fill="none">
+      <use href="#icon-ram" />
+    </g>
+    <path d="M0,66 L90,66 L90,80 Q90,85 85,85 L5,85 Q0,85 0,80 Z" fill="#1e3a5f" />
+    <text x="45" y="79" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Worker Node</text>
+  </g>
+
+  <!-- Executor 3 -->
+  <g transform="translate(932, 190)" filter="url(#card-shadow)">
+    <rect width="90" height="85" rx="6" fill="#f8fafc" stroke="#334e68" stroke-width="1.5" />
+    <path d="M0,5 Q0,0 5,0 L85,0 Q90,0 90,5 L90,24 L0,24 Z" fill="#fed7aa" />
+    <text x="45" y="16" fill="#7c2d12" font-size="11.5" font-weight="800" text-anchor="middle">Executor 3</text>
+    <g transform="translate(10, 31) scale(0.9)" stroke="#0284c7" fill="none">
+      <use href="#icon-cpu" />
+    </g>
+    <text x="35" y="47" fill="#0369a1" font-size="10" font-weight="800">2 CPU</text>
+    <g transform="translate(56, 31) scale(0.9)" stroke="#475569" fill="none">
+      <use href="#icon-ram" />
+    </g>
+    <path d="M0,66 L90,66 L90,80 Q90,85 85,85 L5,85 Q0,85 0,80 Z" fill="#1e3a5f" />
+    <text x="45" y="79" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Worker Node</text>
+  </g>
+
+  <!-- Executor 4 -->
+  <g transform="translate(1042, 190)" filter="url(#card-shadow)">
+    <rect width="90" height="85" rx="6" fill="#f8fafc" stroke="#334e68" stroke-width="1.5" />
+    <path d="M0,5 Q0,0 5,0 L85,0 Q90,0 90,5 L90,24 L0,24 Z" fill="#fed7aa" />
+    <text x="45" y="16" fill="#7c2d12" font-size="11.5" font-weight="800" text-anchor="middle">Executor 4</text>
+    <g transform="translate(10, 31) scale(0.9)" stroke="#0284c7" fill="none">
+      <use href="#icon-cpu" />
+    </g>
+    <text x="35" y="47" fill="#0369a1" font-size="10" font-weight="800">2 CPU</text>
+    <g transform="translate(56, 31) scale(0.9)" stroke="#475569" fill="none">
+      <use href="#icon-ram" />
+    </g>
+    <path d="M0,66 L90,66 L90,80 Q90,85 85,85 L5,85 Q0,85 0,80 Z" fill="#1e3a5f" />
+    <text x="45" y="79" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Worker Node</text>
+  </g>
+
+
+  <!-- ========================================================================= -->
+  <!-- ===================== ROW 2: PLANNING & DISPATCH ======================== -->
+  <!-- ========================================================================= -->
+
+  <!-- Lazy Execution Plan Card -->
+  <g transform="translate(68, 305)" filter="url(#card-shadow)">
+    <rect width="202" height="74" rx="8" fill="#eaf3f9" stroke="#102a43" stroke-width="1.8" />
+    <text x="101" y="20" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">Lazy Execution Plan</text>
+    
+    <!-- textFile with File Icon -->
+    <g transform="translate(18, 32) scale(0.75)" stroke="#475569">
+      <use href="#icon-file" />
+    </g>
+    <text x="27" y="64" fill="#334155" font-size="9" font-weight="700" text-anchor="middle">textFile</text>
+
+    <path d="M 44, 43 L 52, 43" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)" />
+
+    <!-- flatMap -->
+    <rect x="56" y="32" width="28" height="20" rx="3" fill="#bfdbfe" stroke="#2563eb" />
+    <text x="70" y="45" fill="#1e3a8a" font-size="9" font-weight="800" text-anchor="middle">f(x)</text>
+    <text x="70" y="64" fill="#334155" font-size="9" font-weight="700" text-anchor="middle">flatMap</text>
+
+    <path d="M 88, 43 L 96, 43" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)" />
+
+    <!-- map -->
+    <rect x="10
