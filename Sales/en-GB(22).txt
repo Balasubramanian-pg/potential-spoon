@@ -17,4 +17,24 @@ features or variables describing each
 data point. Think of a table in a
 spreadsheet. Each column is a dimension.
 For example, if you have a data set
-about houses with columns 
+about houses with columns like size,
+number of bedrooms, price, and location,
+that's 4 dimensions or 4 features.
+In machine learning, especially with
+modern data, we often deal with high
+dimensional data. For example, an image
+with thousands of pixels is described
+by thousands of features. Text data
+transformed into word embeddings can
+have hundreds of dimensions.
+So why is high dimensionality a problem?
+As dimensionality increases, several
+challenges appear. Cursive
+dimensionality refers to the difficulty
+in finding meaningful patterns because
+the distance between points grows,
+making clustering or nearest neighbour
+search less effective. Another issue is
+overfitting. More features mean that
+the model can memorise noise instead of
+learning true 
