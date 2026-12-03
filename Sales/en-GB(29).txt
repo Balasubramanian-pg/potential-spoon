@@ -65,4 +65,71 @@ square feet, distance to city center,
 and house age. We can compute Pearson's
 correlation between each feature and
 the target price. For example, square
-fe
+feet might have a high positive
+correlation with the price. Distance to
+city center might have a high negative
+correlation. With the price, father
+houses cost less. House age might have
+a low correlation if it doesn't predict
+the price well. In this example, we
+likely keep square feet in distance and
+consider dropping house age if its
+correlation is very low. So how do we
+calculate the Pearson's correlation
+coefficient? There's a particular
+formula for Pearson's correlation
+coefficient, and that is calculated as
+a function of covariance and standard
+deviation, covariance of xy. Divided by
+the standard deviation of x times the
+standard deviation of y, it measures
+how x and y vary together, normalized
+by their individual variability.
+Most tools like pandas.co
+function calculate, so there are tools
+or there are APIs from the Pandas
+library to calculate it automatically.
+How do we use Pearson's correlation for
+feature selection? There's a typical
+process is to compute the correlation
+between each feature and the target,
+rank the features by absolute
+correlation values, and select a
+threshold, for example, keep features
+with the correlation coefficient
+greater than 0.2 or 0.3. And drop those
+features with low or no correlation or
+that those that fall below a threshold,
+so that gives us a quick and
+interpretable filter to remove features
+unlikely to help the training of
+machine learning model. However, there
+are some limitations to Pearson's
+correlation. It's simple and fast, but
+then it measures only linear
+relationships. So if our data has
+nonlinear patterns, Pearson's
+correlation may be low, even if the
+feature is useful. It can be sensitive
+to outliers, which can distort the
+correlation value, and it evaluates
+each feature independently, ignoring
+interactions between features. Because
+of this, it's often used as an initial
+step in feature selection and not the
+final word. So to summarize, Pearson's
+correlation is a filter method that
+evaluates the linear relationship
+between each feature and the target
+variable. High absolute values of
+Pearson's correlation coefficient
+suggest a strong relationship and are
+good candidate features. It's easy to
+compute, interpret, and useful for
+quickly pruning irrelevant features.
+However, it only captures linear
+relationships and should be combined
+with other methods or domain knowledge
+for best results. Let's look at some
+code.
+Here's a
