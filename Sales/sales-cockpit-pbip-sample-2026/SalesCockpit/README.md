@@ -51,4 +51,31 @@ If you unzipped somewhere else:
 | Element | Technique |
 |---|---|
 | KPI cards (Revenue, Customers, Regions, Product groups) | One measure per card returns a complete HTML/SVG string, rendered by the **HTML Content** visual |
-| Bullet bars in the ranking tables | Measure returns an SVG data URL, shown in an imag
+| Bullet bars in the ranking tables | Measure returns an SVG data URL, shown in an image column of a matrix |
+| Trend chart | Native line chart, three series: actual, plan, prior year |
+| Deviation chart | Native column chart, colour bound to a measure |
+| Titles and subtitles | Every title is a measure: they change with the slicers |
+| Filter panel | Bookmarks + buttons; chips turn green when a filter is active |
+
+The comparison base (Plan / Prior year) and the Top / Bottom switches are disconnected tables:
+no relationships, the measures read the selection.
+
+## Measures
+
+All measures live in the `Sales` table, grouped in numbered display folders from base measures
+to page-specific text measures. Each one has a description (hover in the field list) and a
+comment block at the top of the DAX:
+
+- `WHAT`: what the measure returns
+- `HOW`: the mechanism, where it is not obvious
+- `ADAPT`: what to change to point it at your own column, measure or field
+
+The HTML cards are split into named variables (`Header`, `Ring`, `RowBest`, `Sparkline`, ...) that
+are concatenated at the end: copy one card, change the variables on top, keep `[KPI Card Frame]`.
+
+The "as of" date of the whole report is `[Anchor Date]`, fixed to 15 Sep 2026 because the sample
+data is static. Actuals run up to this day, plan and prior year are cut to the same window.
+Replace it with `TODAY()` when you connect live data.
+
+---
+Built by Lukas Reese · lukasreese.com
