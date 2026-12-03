@@ -195,4 +195,163 @@
 
         .test-box {
             border: 1px solid var(--border-color);
-          
+            padding: 10px;
+            font-size: 10px;
+            background: #111;
+        }
+
+        .test-box.failed {
+            border-color: var(--highlight-color);
+            color: var(--highlight-color);
+            background: rgba(255, 51, 51, 0.1);
+        }
+
+        .docker-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 80%;
+        }
+
+        .docker-layer {
+            border: 1px solid var(--border-color);
+            padding: 6px;
+            font-size: 10px;
+            background: #111;
+            text-align: center;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            font-family: var(--font-family);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            border-color: var(--text-color);
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* Footer info */
+        footer {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            border-top: 1px dashed var(--border-color);
+            padding-top: 10px;
+        }
+
+        .instagram-handle {
+            color: var(--text-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">PRATHAM EXPLAINS</div>
+        <div class="system-design">SYSTEM DESIGN - 02</div>
+    </header>
+
+    <div class="container">
+        <!-- Pipeline Progress Bar -->
+        <div class="pipeline-bar" id="pipelineBar">
+            <div class="stage-node active" data-stage="0">
+                <div class="cube-icon">✓</div>
+                <span>PUSH</span>
+            </div>
+            <div class="stage-node" data-stage="1">
+                <div class="cube-icon"></div>
+                <span>BUILD</span>
+            </div>
+            <div class="stage-node" data-stage="2">
+                <div class="cube-icon"></div>
+                <span>TEST</span>
+            </div>
+            <div class="stage-node" data-stage="3">
+                <div class="cube-icon"></div>
+                <span>PACKAGE</span>
+            </div>
+            <div class="stage-node" data-stage="4">
+                <div class="cube-icon"></div>
+                <span>REGISTRY</span>
+            </div>
+            <div class="stage-node" data-stage="5">
+                <div class="cube-icon"></div>
+                <span>STAGING</span>
+            </div>
+            <div class="stage-node" data-stage="6">
+                <div class="cube-icon"></div>
+                <span>PROD</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Header Text -->
+        <div class="explanation-header" id="explanationHeader">
+            The moment a developer <span>pushes code</span>, the pipeline starts automatically.
+        </div>
+
+        <!-- Visual Content Card -->
+        <div class="visual-card" id="visualCard">
+            <!-- Dynamic content injected via JS -->
+        </div>
+
+        <!-- Interactive Controls -->
+        <div class="controls">
+            <button id="prevBtn">Prev</button>
+            <button id="playPauseBtn">Pause</button>
+            <button id="nextBtn">Next</button>
+        </div>
+    </div>
+
+    <footer>
+        <div>pipeline #482</div>
+        <div class="instagram-handle">@PRATHAM.EXPLAINS</div>
+    </footer>
+
+    <script>
+        const stages = [
+            {
+                name: "PUSH",
+                title: "The moment a developer <span>pushes code</span>, the pipeline starts automatically.",
+                content: `
+                    <div class="terminal-window">
+                        <div class="terminal-header"><span>TERMINAL</span><span>git</span></div>
+                        <div>$ git push origin main</div>
+                        <div style="color: #88; margin-top: 5px;">3f2a109..8e41d87 main -> main</div>
+                        <div style="color: #fff; margin-top: 10px;">EVENT: PUSH &nbsp;➞&nbsp; pipeline #482 triggered</div>
+                    </div>
+                `
+            },
+            {
+                name: "BUILD",
+                title: "First, the code is <span>built</span>: prepared into a runnable form.",
+                content: `
+                    <div class="terminal-window">
+                        <div class="terminal-header"><span>JOB 01 : BUILD</span><span>pipeline #482</span></div>
+                        <div>> compiling 42 source files...</div>
+                        <div>> resolving dependencies...</div>
+                        <div style="color: #fff; margin-top: 8px;">✓ BUILD SUCCESS - 3.1s</div>
+                        <div style="font-size:10px; color:var(--text-muted); margin-top:10px;">source code &nbsp;➞&nbsp; runnable app (app.jar)</div>
+                    </div>
+                `
+            },
+  
