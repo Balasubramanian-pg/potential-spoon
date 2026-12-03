@@ -45,4 +45,34 @@
                 }
               }
             },
-           
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Active Referral Accounts'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "18e605f2e3d646a78123",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Active Referral Accounts"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
