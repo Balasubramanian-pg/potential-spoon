@@ -104,4 +104,57 @@ for i, step in enumerate(steps):
     rect = patches.FancyBboxPatch(
         (x_start, y_pos - box_height), 
         box_width, 
-        box
+        box_height,
+        boxstyle="round,pad=0.1,rounding_size=0.3",
+        edgecolor=box_edge,
+        facecolor=box_fill,
+        linewidth=2
+    )
+    ax.add_patch(rect)
+    
+    # 2. Draw Number Circle
+    circle = patches.Circle(
+        (x_start + 0.5, y_pos - box_height/2), 
+        radius=0.3, 
+        facecolor=circle_fill, 
+        edgecolor='none'
+    )
+    ax.add_patch(circle)
+    ax.text(
+        x_start + 0.5, y_pos - box_height/2, 
+        str(step["num"]), 
+        ha='center', va='center', 
+        color='white', fontsize=14, fontweight='bold'
+    )
+    
+    # 3. Add Title
+    ax.text(
+        x_start + 1.2, y_pos - 0.35, 
+        step["title"], 
+        ha='left', va='center', 
+        color=text_color, fontsize=12, fontweight='bold'
+    )
+    
+    # 4. Add Bullets (if any)
+    if step["bullets"]:
+        bullet_text = "\n".join([f"• {b}" for b in step["bullets"]])
+        ax.text(
+            x_start + 1.2, y_pos - 0.75, 
+            bullet_text, 
+            ha='left', va='top', 
+            color=bullet_color, fontsize=10
+        )
+    
+    # 5. Draw Arrow (if not the last box)
+    if i < len(steps) - 1:
+        arrow = patches.FancyArrowPatch(
+            (x_start + box_width/2, y_pos - box_height - 0.1),
+            (x_start + box_width/2, y_pos - spacing + 0.1),
+            arrowstyle='->', mutation_scale=20, 
+            color=box_edge, linewidth=2
+        )
+        ax.add_patch(arrow)
+
+# Save the image
+plt.savefig('flowchart.png', dpi=300, bbox_inches='tight')
+plt.show()
