@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fellegi-Sunter match scoring · Handbook page</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600&family=Red+Hat+Display:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#1c1c1e;--muted:#6f6f73;--accent:#b0125c;--deep:#7b0b3d;--band:#f8dde6;--paper:#f8f7f5;--rule:#d9d8d6;--chip:#fbe9ef;--grey:#ececed;--canvas:#e6e4e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--canvas:#1b1a19}}
+:root[data-theme="dark"]{--canvas:#1b1a19}
+body{margin:0;background:var(--canvas)}
+.stage{overflow-x:auto;padding:20px 8px}
+.sheet{width:1123px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.18)}
+.page{position:relative;width:1123px;height:794px;background:var(--paper);overflow:hidden;font-family:'Red Hat Display',system-ui,sans-serif;color:var(--ink);font-size:11.6px;line-height:1.5}
+h1,.hd{font-family:'Plus Jakarta Sans','Red Hat Display',sans-serif;font-weight:600}
+.band{position:absolute;left:38px;right:62px;top:26px;height:32px;border-radius:12px;background:var(--band);display:flex;justify-content:space-between;align-items:center;padding:0 16px;color:var(--accent);font-size:12px}
+.band .hd{font-size:11.5px;letter-spacing:.16em}
+.cols{position:absolute;left:38px;right:62px;top:78px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px}
+h1{font-size:27px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.15}
+h1 i{font-style:normal;color:var(--accent)}
+.layer{display:flex;gap:4px;align-items:center;margin-bottom:9px}
+.layer b{font:600 8.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;color:var(--muted);margin-right:6px}
+.layer span{font:600 8.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;padding:3px 9px;border-radius:10px;background:var(--grey);color:#7d7c7a}
+.layer span.on{background:var(--accent);color:#fff}
+p{margin:0 0 8px}
+code{font-family:'Courier New',monospace;font-size:.92em;background:var(--chip);color:var(--accent);padding:0 4px;border-radius:3px}
+.fig{margin:10px 0 6px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{display:flex;gap:14px;color:var(--muted);font-size:10.4px;line-height:1.45;border-top:1px solid var(--rule);padding-top:7px}
+.cap b{font:600 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;color:var(--accent);white-space:nowrap;padding-top:1px}
+.sec{border-top:1px solid var(--rule);padding:9px 0 3px}
+.sec:first-child{border-top:0;padding-top:0}
+.lab{font-size:9.5px;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;margin:0 0 3px}
+.tabs{position:absolute;right:0;top:84px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.tab{width:34px;height:104px;background:#ebeae8;color:#8b8a88;border-radius:10px 0 0 10px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font:600 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em}
+.tab.on{background:var(--accent);color:#fff;width:42px}
+.foot{position:absolute;left:38px;right:62px;bottom:24px;border-top:1px solid var(--rule);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:12px}
+.foot b{color:var(--accent);font:600 15px 'Plus Jakarta Sans',sans-serif}
+svg text{font-family:'Red Hat Display',sans-serif}
+svg .hd{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600}
+@page{size:297mm 210mm;margin:0}
+@media print{body{background:none}.stage{padding:0;overflow:visible}.sheet{zoom:1!important;box-shadow:none;width:297mm}.page{width:297mm;height:
