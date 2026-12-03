@@ -59,4 +59,63 @@ c5.metric(label="Pipeline Health", value="Active / Fresh")
 
 st.markdown("---")
 
-tab1, tab2, tab3, tab4, tab5 = st.
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    "💊 openFDA Adverse Events",
+    "🚨 openFDA Recalls",
+    "🩺 CDC Chronic Disease Indicators",
+    "🏥 Hospice Demographics & Trends",
+    "🗺️ California County Utilization"
+])
+
+# Tab 1: openFDA Adverse Events
+with tab1:
+    st.subheader("💊 openFDA Pharmacovigilance & Adverse Drug Reactions (FAERS)")
+    st.markdown("Direct public health safety reports ingested from the **openFDA Adverse Event API**.")
+    
+    col_f1, col_f2 = st.columns([1, 1])
+    with col_f1:
+        top_reactions = data['fda_reactions'].head(10)
+        fig_rx = px.bar(
+            top_reactions,
+            x="report_count",
+            y="primary_reaction",
+            orientation="h",
+            title="Top Reported Patient Adverse Reactions",
+            labels={"report_count": "Reports", "primary_reaction": "Adverse Reaction"},
+            color="serious_count",
+            color_continuous_scale="Reds"
+        )
+        fig_rx.update_layout(yaxis=dict(autorange="reversed"))
+        st.plotly_chart(fig_rx, use_container_width=True)
+
+    with col_f2:
+        df_events = data['fda_events']
+        sex_dist = df_events['patient_sex'].value_counts().reset_index()
+        sex_dist.columns = ['Sex', 'Count']
+        fig_sex = px.pie(sex_dist, names='Sex', values='Count', title="Reported Patients by Sex", hole=0.4)
+        st.plotly_chart(fig_sex, use_container_width=True)
+
+    st.subheader("Adverse Events Data Explorer")
+    st.dataframe(df_events[['safety_report_id', 'receive_date', 'patient_sex', 'primary_drug', 'primary_reaction', 'serious', 'seriousness_death', 'seriousness_hospitalization']].head(20), use_container_width=True)
+
+# Tab 2: openFDA Recalls
+with tab2:
+    st.subheader("🚨 openFDA Drug Enforcement & Product Recalls")
+    st.markdown("Nationwide safety recall notices categorized by risk level (Class I: Dangerous, Class II: Temporary, Class III: Minor).")
+    
+    col_r1, col_r2 = st.columns([1, 2])
+    with col_r1:
+        fig_class = px.bar(
+            data['fda_recall_summary'],
+            x="classification",
+            y="total_recalls",
+            title="Recalls by FDA Classification",
+            color="classification",
+            template="plotly_white"
+        )
+        st.plotly_chart(fig_class, use_container_width=True)
+
+    with col_r2:
+        recalls_df = data['fda_recalls']
+        st.markdown("**Recent Enforcements Table**")
+        st.dataframe(recalls_df[['recall_number', 'classification
