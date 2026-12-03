@@ -215,4 +215,133 @@ table FactReferrals
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column br
+	column branchId
+		dataType: string
+		isHidden
+		lineageTag: 3687ce7c-5405-4a20-86fa-4e03f4aa957f
+		summarizeBy: none
+		sourceColumn: branchId
+
+	column referrerId
+		dataType: string
+		isHidden
+		lineageTag: 50d16f67-bd7f-4b95-9e6c-8b76ff5f28cf
+		summarizeBy: none
+		sourceColumn: referrerId
+
+	column serviceLine
+		dataType: string
+		lineageTag: bba9ddb6-5ac3-4ab8-89fc-346007fd6f40
+		summarizeBy: none
+		sourceColumn: serviceLine
+
+	column levelOfCare
+		dataType: string
+		lineageTag: ff98cb44-41ab-4cda-a4d0-3c6deb088551
+		summarizeBy: none
+		sourceColumn: levelOfCare
+
+	column payerCategory
+		dataType: string
+		lineageTag: 5e525c99-6af0-4953-8ce7-df9ed7c1bd93
+		summarizeBy: none
+		sourceColumn: payerCategory
+
+	column funnelStageReached
+		dataType: string
+		lineageTag: 048b4f35-ae3a-41eb-bb9a-7cdf4f1cb710
+		summarizeBy: none
+		sourceColumn: funnelStageReached
+
+	column isAdmitted
+		dataType: boolean
+		lineageTag: 23e7f163-8496-466d-9f98-6e1406246e7b
+		summarizeBy: none
+		sourceColumn: isAdmitted
+
+	column nonAdmitReason
+		dataType: string
+		lineageTag: ac306c74-46e8-4e65-99eb-2cca2d4fbdb7
+		summarizeBy: none
+		sourceColumn: nonAdmitReason
+
+	column isPreventableLeakage
+		dataType: boolean
+		lineageTag: 3625fa6f-6c68-43a1-ace4-2b92b2b6a5b0
+		summarizeBy: none
+		sourceColumn: isPreventableLeakage
+
+	column daysToSOC
+		dataType: double
+		formatString: 0.0
+		lineageTag: 0f334a44-62b7-4677-ba27-4e513a66bcdf
+		summarizeBy: sum
+		sourceColumn: daysToSOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column hoursToFirstContact
+		dataType: double
+		formatString: 0.0
+		lineageTag: fab7df60-958b-4749-829a-6c9b5f739e30
+		summarizeBy: sum
+		sourceColumn: hoursToFirstContact
+
+		annotation SummarizationSetBy = Automatic
+
+	column authTurnaroundHours
+		dataType: double
+		formatString: 0.0
+		lineageTag: 58db6159-70af-4554-ad49-b8127d7ccf08
+		summarizeBy: sum
+		sourceColumn: authTurnaroundHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimatedEpisodeValue
+		dataType: decimal
+		formatString: $#,##0
+		lineageTag: a85bea57-89c0-47c1-954f-c4ed74c7027d
+		summarizeBy: sum
+		sourceColumn: estimatedEpisodeValue
+
+	column primaryDiagnosis
+		dataType: string
+		lineageTag: 2709a90e-02bb-458a-9c85-90825f9695c8
+		summarizeBy: none
+		sourceColumn: primaryDiagnosis
+
+	partition FactReferrals-CSV = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\ASUS\Downloads\US_Hospice_HH_Referral_Admissions_PBIP\Agency_Referral_Admissions\SampleData\FactReferrals.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					CleanedBlanks = Table.ReplaceValue(PromotedHeaders, "", null, Replacer.ReplaceValue, {"socDate", "daysToSOC"}),
+					SelectedCols = Table.SelectColumns(CleanedBlanks, {"referralId", "referralDate", "socDate", "branchId", "referrerId", "serviceLine", "levelOfCare", "payerCategory", "funnelStageReached", "isAdmitted", "nonAdmitReason", "isPreventableLeakage", "daysToSOC", "hoursToFirstContact", "authTurnaroundHours", "estimatedEpisodeValue", "primaryDiagnosis"}),
+					Typed = Table.TransformColumnTypes(SelectedCols, {
+						{"referralId", type text},
+						{"referralDate", type date},
+						{"socDate", type date},
+						{"branchId", type text},
+						{"referrerId", type text},
+						{"serviceLine", type text},
+						{"levelOfCare", type text},
+						{"payerCategory", type text},
+						{"funnelStageReached", type text},
+						{"isAdmitted", type logical},
+						{"nonAdmitReason", type text},
+						{"isPreventableLeakage", type logical},
+						{"daysToSOC", type number},
+						{"hoursToFirstContact", type number},
+						{"authTurnaroundHours", type number},
+						{"estimatedEpisodeValue", Currency.Type},
+						{"primaryDiagnosis", type text}
+					})
+				in
+					Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
