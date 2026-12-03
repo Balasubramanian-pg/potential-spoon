@@ -89,4 +89,61 @@
                 }
               }
             }
-          }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hospice (RHC, GIP, CHC, Respite) & Home Health (Episodic, Per-Visit)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3e5e0959d1468a445f36",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "levelOfCare"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f5f119674ca62bdb66a4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Total Admissions"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
