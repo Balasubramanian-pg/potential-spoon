@@ -269,4 +269,143 @@ coming down, remove that feature. If
 the error is increasing, remove that
 feature. If the error is coming down,
 include that feature. So this is called
-forward selection. Initially you wi
+forward selection. Initially you will
+have 0 features, then 1 feature, then 2
+features. You tried the second one,
+didn't work. 2 features and so on. So
+this is called forward selection. Then
+you have something called backward
+elimination. So what is called backward
+elimination? Repeatedly remove features,
+right? So initially, let's suppose you
+have all the features, right? This is
+the original data set. Build the first
+model with all the features. So, take
+all the features, build a model,
+measure its performance, let's suppose
+using accuracy. I measured its
+performance using accuracy. Right, I
+got some accuracy. Now randomly remove
+one of the attributes. So let's suppose
+I removed a.
+I will build model on BNC. And check
+its performance.
+If accuracy is improved, that means A
+was a bad feature, you have correctly
+removed it. If accuracy of the model
+comes down, A was contributing
+positively, and you should not remove
+it back, remove it, right? So A would
+be retained. Let's suppose it is
+accuracy is accuracy is reduced, so
+you're going to retain it. Let's
+suppose in the next iteration you
+removed.
+B Again, you are going to build the
+model, and accuracy is is increased. So
+B was a bad feature, you have correctly
+removed that. Again, you're going to
+remove another attribute in the next
+iteration. Let's suppose C is removed,
+right? Again, build the model. Again,
+accuracy is improved, so remove C as
+well. Now your model can contain only
+one attribute, which is A. Right, so
+this is backward elimination. Initially,
+have a model with all the features,
+remove features one by one, build model,
+check its performance using accuracy
+error. If the accuracy is increasing.
+Right, By removing a feature, that
+means remove the feature. If the
+accuracy is coming down, that means it
+is contributing positively retain the
+feature. So this is called backward
+elimination. Right? When I said
+randomly choose an attribute, right,
+you can have something called greedy
+algorithm. as well, which you can see
+in the next course, we are now
+discussing, there are algorithms to
+avoid choosing randomly, right? So
+instead of randomly choosing any
+attribute, there is some science behind
+it, some heuristic behind it
+that you can see in the advanced
+courses. This is not part of this
+course, right? So this is called
+forward selection. So you have 6
+attributes. Initially you will start
+with the empty set. randomly choose 1
+attribute, right? Suppose I choose A1,
+build a model. Measure its performance,
+accuracy. Again, choose another
+attribute. Let's suppose A4 is chosen
+now.
+Build a model
+Accuracy, measure its accuracy. If the
+accuracy has improved, that means A4
+has positively contributed, right?
+Again. Randomly choose one more
+attribute. Let's suppose A X was chosen.
+Build a model.
+Measure its performance, accuracy is
+increased, retain a 6. Let's suppose in
+the next iteration you choose. A 5 as
+well.
+Because of A 5, accuracy reduced.
+So this is called forward selection.
+What is backward elimination? This is
+my original data with 6 attributes.
+Initially my model will have all the
+attributes, measure its performance
+using its most accuracy. Randomly
+remove one feature. Let's suppose A2
+was removed. When A2 was removed,
+accuracy of the model was improved, so
+A2 is completely removed. Now remove
+one more. Let's suppose A3 is removed
+in the next iteration. Build a model,
+measure its performance. A3, after
+removing A3 again, the performance was
+increased. So this is the, and this is,
+you do it iteratively to get the best
+set. So this is called backward
+elimination. And then there is a third
+method called decision reduction to
+choose the subset of the attributes. So
+initially you start with all the
+attributes. Now, based on some magic,
+right, and the magic name is called
+information, calculate information gain.
+Right, Again, this is not part of this
+course, so instead of randomly choosing
+any attribute based on a mathematical
+formulation called gain of each
+attribute, right, gain of each
+attribute. So first I'm going to
+calculate gain of each of these
+attributes, and based on the gain, I'm
+going to construct the tree. That can
+help, I mean reducing the features,
+right? So again, this you will see in
+the advanced courses as you move along.
+So in summary, we discussed how to
+reduce the number of attributes in the
+data set. One of the ways to reduce the
+number of attributes is called
+attribute subselection. So attribute
+subselection is a process of
+identifying and retaining only the most
+relevant and informative attributes
+from the data set, thereby reducing the
+dimensionality and improving the data
+quality. We discussed different data
+reduction attribute sub-selection
+methods like forward selection,
+backward elimination, and dysentery
+reduction. That help us in avoiding
+overfeeding and noises. In the next
+session, we will start with a new
+module. Thank you for attending this
+session. Take care. Bye bye.
