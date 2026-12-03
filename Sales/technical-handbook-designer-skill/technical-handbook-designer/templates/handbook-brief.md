@@ -20,4 +20,15 @@ Preferred final format:
 Page size / orientation, if known:
 
 ## Visual direction
-Reference publications or scr
+Reference publications or screenshots:
+Preferred colours / fonts:
+Elements to retain:
+Elements to avoid:
+
+## Constraints
+Offline / self-contained requirement:
+Accessibility or print constraints:
+Deadline or iteration constraints:
+
+## Success criteria
+What should a reader be able to explain, decide, or perform after reading it?
