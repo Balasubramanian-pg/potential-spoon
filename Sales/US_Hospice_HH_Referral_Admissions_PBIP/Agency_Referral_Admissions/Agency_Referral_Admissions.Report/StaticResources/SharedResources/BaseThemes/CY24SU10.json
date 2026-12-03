@@ -14,4 +14,17 @@
   "background": "#FFFFFF",
   "tableAccent": "#118DFF",
   "good": "#1AAB40",
-  "neutra
+  "neutral": "#D9B300",
+  "bad": "#D64554",
+  "maximum": "#118DFF",
+  "center": "#D9B300",
+  "minimum": "#DEEFFF",
+  "null": "#FF7F48",
+  "textClasses": {
+    "callout": {
+      "fontFace": "DIN",
+      "fontSize": 45,
+      "color": "#252423"
+    },
+    "title": {
+      "fontFace": "Segoe 
