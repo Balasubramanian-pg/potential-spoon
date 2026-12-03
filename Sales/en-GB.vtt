@@ -350,4 +350,179 @@ we threshold that to find strong
 
 71
 00:05:37.309 --> 00:05:41.790
-corners. There is
+corners. There is a limitation though
+the response of Harris's corner
+
+72
+00:05:41.790 --> 00:05:45.470
+detection algorithm depends on the
+tunable parameters which we saw the
+
+73
+00:05:45.470 --> 00:05:48.829
+case size and the block size, and
+sometimes it's not robust enough to
+
+74
+00:05:48.829 --> 00:05:54.549
+rank corners accurately. She Tomasi
+improves on this by offering a simpler,
+
+75
+00:05:54.829 --> 00:05:59.480
+more reliable scoring method. She and
+Tomasi proposed that instead of using
+
+76
+00:05:59.480 --> 00:06:04.299
+the Harris response formula we should
+just look at minimum eigenvalue of the
+
+77
+00:06:04.299 --> 00:06:08.769
+local structure tensor. The structure
+tensor summarises local gradient
+
+78
+00:06:08.769 --> 00:06:13.480
+changes. If both eigenvalues are large.
+Strong variation in both directions.
+
+79
+00:06:13.570 --> 00:06:17.600
+That is, it's a corner for Shitomai
+algorithm, we just take the smaller of
+
+80
+00:06:17.600 --> 00:06:22.279
+the two eigenvalues as the corner score.
+This approach is simpler and works
+
+81
+00:06:22.279 --> 00:06:27.440
+better in practise. It produces more
+stable and repeatable corners. So what
+
+82
+00:06:27.440 --> 00:06:31.540
+are the steps in Shitomai corner
+detection? The typical pipeline
+
+83
+00:06:32.200 --> 00:06:36.320
+includes. First, converting the image
+to grey scale if it's not already in
+
+84
+00:06:36.320 --> 00:06:41.640
+grey scale. Secondly, compute the image
+gradients. Third, form the local
+
+85
+00:06:41.640 --> 00:06:46.760
+structure tensor for each window.
+Fourth, compute its gradients. 5th, use
+
+86
+00:06:46.760 --> 00:06:51.549
+the minimum eigenvalue as the corner
+score. And 6th, select points where the
+
+87
+00:06:51.549 --> 00:06:55.640
+score exceeds a certain threshold. What
+we get as output after doing these
+
+88
+00:06:55.640 --> 00:07:00.420
+steps is a set of reliable, well
+localised corners. So here's an example
+
+89
+00:07:00.420 --> 00:07:06.100
+of uh running Shitomasi corner
+detection algorithm. Again, what we're
+
+90
+00:07:06.100 --> 00:07:12.700
+doing is taking the 1st 5 images of the
+MSIS data set and then running the
+
+91
+00:07:12.700 --> 00:07:16.859
+sheettomai corner detection algorithm
+via a custom function, which is detect
+
+92
+00:07:16.859 --> 00:07:21.179
+sheettomai corners by passing each
+image as argument, right? And this is a
+
+93
+00:07:21.179 --> 00:07:25.519
+function definition. We have a
+parameter called max corners, which is
+
+94
+00:07:25.519 --> 00:07:30.429
+set to 40, which is the maximum number
+of corners to return from the algorithm,
+
+95
+00:07:30.769 --> 00:07:35.839
+and we're converting the image into an
+8-bit unsigned in as required by the
+
+96
+00:07:35.839 --> 00:07:43.329
+library. The function that implements
+Sheetomasi is good features to track
+
+97
+00:07:43.329 --> 00:07:48.670
+from the Open CV library. It takes the
+image as the input. The number of
+
+98
+00:07:48.670 --> 00:07:52.549
+corners, maximum number of corners to
+detect the quality level, which is a
+
+99
+00:07:52.549 --> 00:07:56.670
+fraction of the best corner score to
+use as a threshold, higher value of
+
+100
+00:07:56.670 --> 00:08:00.630
+quality level would mean fewer,
+stronger corners. And there's also a
+
+101
+00:08:00.630 --> 00:08:06.350
+minimum distance which is set to 2,
+which this parameter is the minimum
+
+102
+00:08:06.350 --> 00:08:11.549
+distance between detected corners to
+avoid clustering, right? And then we
+
+103
+00:08:11.549 --> 00:08:15.700
+are making a colour version of the
+image for plotting in, uh, plotting
+
+104
+00:08:15.700 --> 00:08:19.059
+corners in, uh, colour. And this is our
+
+105
+00:08:20.649 --> 00:08:26.019
+visualisation for phtomaiconic
+detection on the 1st 5 records of the
+
+106
+00:08:26.019 --> 00:08:26.380
+Amnes set.
+
