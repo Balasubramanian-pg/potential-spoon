@@ -99,4 +99,69 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 17p
   <div class="kpis">
     <div class="card kpi"><div class="kpi-label">Gross Sales · WAC</div><div class="kpi-value" id="grossKpi">$1.24B</div><div class="kpi-foot"><span class="positive">↑ 8.4%</span> vs prior year</div></div>
     <div class="card kpi"><div class="kpi-label">Total GTN Deductions</div><div class="kpi-value negative" id="deductKpi">−$642M</div><div class="kpi-foot">51.8% of gross sales</div></div>
-    <div 
+    <div class="card kpi"><div class="kpi-label">Net Realized Sales</div><div class="kpi-value gold" id="netKpi">$598M</div><div class="kpi-foot">48.2% realization rate</div></div>
+    <div class="card kpi"><div class="kpi-label">Net Price / Unit</div><div class="kpi-value">$1,842</div><div class="kpi-foot">vs $3,820 WAC / unit</div></div>
+  </div>
+  <div class="grid-main">
+    <div class="card">
+      <div class="card-head"><div><div class="card-title">Gross-to-Net Revenue Cascade</div><div class="card-desc">Illustrative deduction waterfall · USD millions</div></div><span class="tag">FY 2025</span></div>
+      <div class="chart-wrap">
+        <svg class="waterfall" viewBox="0 0 760 270" role="img" aria-label="Gross to net waterfall chart">
+          <g stroke="#2a3850" stroke-width="1"><line x1="35" y1="220" x2="740" y2="220"/><line x1="35" y1="165" x2="740" y2="165"/><line x1="35" y1="110" x2="740" y2="110"/><line x1="35" y1="55" x2="740" y2="55"/></g>
+          <g fill="#7888a1" font-size="10"><text x="4" y="223">$0</text><text x="2" y="168">$400</text><text x="2" y="113">$800</text><text x="0" y="58">$1,200</text></g>
+          <g id="wfBars"></g>
+          <g fill="#91a0b8" font-size="9" text-anchor="middle"><text x="83" y="245">Gross</text><text x="148" y="245">Fees</text><text x="213" y="245">Prompt</text><text x="278" y="245">Chargeback</text><text x="343" y="245">Commercial</text><text x="408" y="245">Medicaid</text><text x="473" y="245">340B</text><text x="538" y="245">Medicare</text><text x="603" y="245">Copay</text><text x="668" y="245">Net Sales</text></g>
+        </svg>
+        <div class="legend"><span><i style="background:#c69a58"></i>Gross / Net</span><span><i style="background:#b45f64"></i>GTN deductions</span><span><i style="background:#55c69a"></i>Net realized revenue</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-head"><div><div class="card-title">Brand Realization Matrix</div><div class="card-desc">Net sales realization by product</div></div><span class="tag">PORTFOLIO</span></div>
+      <div class="brand-list">
+        <div class="brand-row"><div class="brand-line"><strong>OncoVex</strong><b class="gold">52.0%</b></div><div class="progress"><b style="width:52%"></b></div><div class="small-meta"><span>Oncology · Infusion</span><span>$182M net</span></div></div>
+        <div class="brand-row"><div class="brand-line"><strong>CardioFlow</strong><b class="gold">42.0%</b></div><div class="progress"><b style="width:42%"></b></div><div class="small-meta"><span>Cardiometabolic · Oral</span><span>$216M net</span></div></div>
+        <div class="brand-row"><div class="brand-line"><strong>ImmunRelief</strong><b class="gold">48.0%</b></div><div class="progress"><b style="width:48%"></b></div><div class="small-meta"><span>Immunology · SubQ</span><span>$200M net</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-three">
+    <div class="card chart-card"><div class="card-head"><div><div class="card-title">Monthly Net Realization</div><div class="card-desc">Rolling trend · illustrative</div></div></div><div class="chart-area"><svg viewBox="0 0 360 145" width="100%" height="145"><g stroke="#29364d"><line x1="25" y1="20" x2="350" y2="20"/><line x1="25" y1="65" x2="350" y2="65"/><line x1="25" y1="110" x2="350" y2="110"/></g><path d="M25 91 L55 83 L85 87 L115 70 L145 74 L175 62 L205 68 L235 49 L265 57 L295 42 L325 48 L350 34" fill="none" stroke="#d7ad62" stroke-width="3" stroke-linecap="round"/><path d="M25 91 L55 83 L85 87 L115 70 L145 74 L175 62 L205 68 L235 49 L265 57 L295 42 L325 48 L350 34 L350 120 L25 120Z" fill="#d7ad62" opacity=".09"/><g fill="#8190a8" font-size="9"><text x="22" y="137">Jan</text><text x="105" y="137">Apr</text><text x="190" y="137">Jul</text><text x="275" y="137">Oct</text></g></svg></div></div>
+    <div class="card chart-card"><div class="card-head"><div><div class="card-title">Deduction Composition</div><div class="card-desc">Share of total deductions</div></div></div><div class="panel-pad"><div class="metric-row"><span>Commercial rebates</span><strong>31.4%</strong></div><div class="metric-row"><span>Medicaid / statutory</span><strong>20.1%</strong></div><div class="metric-row"><span>340B discounts</span><strong>15.8%</strong></div><div class="metric-row"><span>Chargebacks</span><strong>13.2%</strong></div><div class="metric-row"><span>Other deductions</span><strong>19.5%</strong></div></div></div>
+    <div class="card chart-card"><div class="card-head"><div><div class="card-title">Executive Readout</div><div class="card-desc">Signals to investigate</div></div></div><div class="panel-pad"><div class="metric-row"><span>Largest deduction pool</span><strong class="gold">Commercial</strong></div><div class="metric-row"><span>Lowest realization</span><strong>CardioFlow</strong></div><div class="metric-row"><span>Reserve exposure</span><strong>$184M</strong></div><div class="metric-row"><span>Priority watch</span><strong class="negative">340B growth</strong></div></div></div>
+  </div>
+</section>
+
+<section class="page" id="channel">
+  <div class="kpis">
+    <div class="card kpi"><div class="kpi-label">Commercial Volume Share</div><div class="kpi-value">42%</div><div class="kpi-foot">38% average rebate rate</div></div>
+    <div class="card kpi"><div class="kpi-label">Government Volume Share</div><div class="kpi-value">54%</div><div class="kpi-foot">Medicare, Medicaid, 340B & VA</div></div>
+    <div class="card kpi"><div class="kpi-label">340B Discount Rate</div><div class="kpi-value negative">64%</div><div class="kpi-foot">Illustrative channel average</div></div>
+    <div class="card kpi"><div class="kpi-label">PBM Rebate Spend</div><div class="kpi-value">$202M</div><div class="kpi-foot">Preferred and non-preferred</div></div>
+  </div>
+  <div class="section-grid">
+    <div class="card"><div class="card-head"><div><div class="card-title">Channel Volume vs. Discount Rate</div><div class="card-desc">Volume share and average deduction rate</div></div></div><div class="panel-pad"><div class="bars">
+      <div class="bar-group"><div class="bar" style="height:42%;background:#77a9e8"></div><div class="bar" style="height:38%;background:#b45f64"></div><span class="bar-label">Commercial</span></div>
+      <div class="bar-group"><div class="bar" style="height:28%;background:#77a9e8"></div><div class="bar" style="height:46%;background:#b45f64"></div><span class="bar-label">Part D</span></div>
+      <div class="bar-group"><div class="bar" style="height:12%;background:#77a9e8"></div><div class="bar" style="height:72%;background:#b45f64"></div><span class="bar-label">Medicaid</span></div>
+      <div class="bar-group"><div class="bar" style="height:14%;background:#77a9e8"></div><div class="bar" style="height:64%;background:#b45f64"></div><span class="bar-label">340B</span></div>
+      <div class="bar-group"><div class="bar" style="height:4%;background:#77a9e8"></div><div class="bar" style="height:52%;background:#b45f64"></div><span class="bar-label">VA / FSS</span></div>
+    </div><div class="channel-legend"><span><i style="background:#77a9e8"></i>Volume share</span><span><i style="background:#b45f64"></i>Discount rate</span></div></div></div>
+    <div class="card"><div class="card-head"><div><div class="card-title">PBM Rebate & Access Tier Matrix</div><div class="card-desc">Illustrative contracting comparison</div></div></div><div class="panel-pad"><div class="heat"><div class="head">PBM</div><div class="head">Tier 2</div><div class="head">Tier 3</div><div class="head">Rebate</div><div class="rowhead">OptumRx</div><div class="h1">Preferred</div><div class="h2">Parity</div><div class="h2">39%</div><div class="rowhead">CVS Caremark</div><div class="h1">Preferred</div><div class="h3">Restricted</div><div class="h3">43%</div><div class="rowhead">Express Scripts</div><div class="h2">Parity</div><div class="h3">Non-pref.</div><div class="h3">41%</div></div><div class="alert">ⓘ Access trade-off: compare incremental rebate cost against covered lives and expected script pull-through before changing formulary position.</div></div></div>
+  </div>
+  <div class="card table-card"><div class="card-head"><div><div class="card-title">Channel Performance Detail</div><div class="card-desc">Illustrative portfolio channel economics</div></div><span class="tag">FY 2025</span></div><div class="table-scroll"><table><thead><tr><th>Channel</th><th>Volume Share</th><th>Gross Sales</th><th>Deduction Rate</th><th>Net Realization</th><th>Signal</th></tr></thead><tbody>
+  <tr><td>Commercial PBM Preferred</td><td>28%</td><td>$438M</td><td>38%</td><td>62%</td><td><span class="pill good">Access engine</span></td></tr>
+  <tr><td>Commercial PBM Non-Preferred</td><td>14%</td><td>$219M</td><td>49%</td><td>51%</td><td><span class="pill warn">Rebate pressure</span></td></tr>
+  <tr><td>Medicare Part D</td><td>28%</td><td>$348M</td><td>46%</td><td>54%</td><td><span class="pill warn">IRA transition</span></td></tr>
+  <tr><td>Medicaid MDRP</td><td>12%</td><td>$149M</td><td>72%</td><td>28%</td><td><span class="pill bad">High erosion</span></td></tr>
+  <tr><td>340B Covered Entities</td><td>14%</td><td>$174M</td><td>64%</td><td>36%</td><td><span class="pill bad">Monitor growth</span></td></tr>
+  <tr><td>VA / Federal</td><td>4%</td><td>$50M</td><td>52%</td><td>48%</td><td><span class="pill warn">Statutory</span></td></tr>
+  </tbody></table></div></div>
+</section>
+
+<section class="page" id="pvm">
+  <div class="kpis">
+    <div class="card kpi"><div class="kpi-label">Prior-Year Net Sales</div><div class="kpi-value">$552M</div><div class="kpi-foot">FY 2024 baseline</div></div>
+    <div class="card kpi"><div class="kpi-label">Current-Year Net Sales</div><div class="kpi-value gold">$598M</div><div class="kpi-foot"><span class="positive">+$46M</span> year over year</div></div>
+    <div class="card kpi"><div class="kpi-label">Volume Contribution</div><div class="kpi-value positive">+$31M</div><div class="kpi-foot">Growth in distributed units</div></div>
+    <div class="card kpi"><div class="kpi-label">GTN / Mix Headwind</div><div class="kpi-value negative">−$18M</div><div class="kpi-foot">Rebate erosion and channel shift</div></div>
+  </div>
+  <div class="card" style="margin-bottom:15px"><div class="card-head"><div><div class="card-title">Net Revenue PVM Bridge</div><div class="card-desc">Prior year to current year · illustrative variance decomposition</div></div><span class="tag">USD M
