@@ -35,4 +35,37 @@
         "Y": {
           "projections": [
             {
-              "fi
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Total Admissions"
+                }
+              },
+              "queryRef": "FactReferrals.Total Admissions",
+              "nativeQueryRef": "Total Admissions",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Non-Admit Count"
+                }
+              },
+              "queryRef": "FactReferrals.Non-Admit Count",
+              "nativeQueryRef": "Non-Admit Count",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualC
