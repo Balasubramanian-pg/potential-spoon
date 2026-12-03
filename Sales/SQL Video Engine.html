@@ -103,4 +103,60 @@ const SC={
  flow(s,t,box){
   const cols=['linear-gradient(135deg,#6f7dff,#2b3ae0)','linear-gradient(135deg,#8f9bff,#4a58f0)','linear-gradient(135deg,#2b2f66,#12142b)'],sol=['#2b3ae0','#6f7dff','#12142b'],names=['Order date','Ship date','Delivery date'],fk=['order_date_key','ship_date_key','delivery_date_key'];
   const f=mk('div','card',null,box);f.style.cssText+='left:170px;top:300px;width:620px';mk('h3',0,'fact_orders',f);
-  const FR=fk.map((k,i)=>mk('div','r',`<i style="background:${sol[i]}"></i
+  const FR=fk.map((k,i)=>mk('div','r',`<i style="background:${sol[i]}"></i><span>${k}</span>`,f));
+  const d=mk('div','card',null,box);d.style.cssText+='left:1130px;top:300px;width:620px';mk('h3',0,'dim_date',d);
+  ['date_key','full_date','month','quarter'].forEach(k=>mk('div','r',`<span>${k}</span>`,d));
+  tl.fromTo(f,{x:-160,opacity:0,rotationY:18},{x:0,opacity:1,rotationY:0,duration:1,ease:SPR},t+.2).fromTo(d,{x:160,opacity:0,rotationY:-18},{x:0,opacity:1,rotationY:0,duration:1,ease:SPR},t+.35);
+  idle(f,t,s.d);idle(d,t+.4,s.d);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','ov');svg.setAttribute('viewBox','0 0 1920 1080');box.append(svg);
+  fk.forEach((k,i)=>{
+   const y1=300+80+72*i+36,y2=300+80+36+i*100,m=960,p=document.createElementNS(svg.namespaceURI,'path');
+   p.setAttribute('d',`M790 ${y1} C ${m} ${y1} ${m} ${y2} 1130 ${y2}`);p.setAttribute('fill','none');p.setAttribute('stroke',sol[i]);p.setAttribute('stroke-width',5);p.setAttribute('stroke-linecap','round');svg.append(p);
+   const L=p.getTotalLength(),st=t+1.5+i*1.7,lb=mk('div','lbl',names[i],box);lb.style.left=m+'px';lb.style.top=(y1+y2)/2+'px';lb.style.background=cols[i];p.style.strokeDasharray=L;
+   tl.fromTo(FR[i],{backgroundColor:'rgba(43,58,224,0)'},{backgroundColor:'rgba(43,58,224,.12)',duration:.3},st-.2)
+     .fromTo(FR[i],{scale:1},{scale:1.03,duration:.25,yoyo:true,repeat:1},st-.2)
+     .fromTo(p,{strokeDashoffset:L},{strokeDashoffset:0,duration:.8,ease:'power2.inOut'},st)
+     .fromTo(lb,{opacity:0,scale:.5},{opacity:1,scale:1,duration:.6,ease:'back.out(2.4)'},st+.6)});
+ },
+ query(s,t,box){
+  const LN=['<k>SELECT</k> d.month, <k>COUNT</k>(*) <k>AS</k> orders','<k>FROM</k>   fact_orders f','<k>JOIN</k>   dim_date d <k>ON</k> f.ship_date_key = d.date_key','<k>GROUP BY</k> d.month;'];
+  const c=mk('div','code',null,box),T=mk('div');
+  LN.forEach((l,j)=>{T.innerHTML=l;const n=T.textContent.length,e=mk('div','ln',l,c);
+   tl.fromTo(e,{width:'0ch'},{width:n+'ch',duration:n*.022,ease:`steps(${n})`},t+.3+j*.5)});T.remove();
+  tl.fromTo(c,{y:-80,opacity:0,rotationX:10},{y:0,opacity:1,rotationX:0,duration:.8,ease:SPR},t+.1);idle(c,t,s.d);
+  const run=mk('div','run','▶ Run',box);tl.fromTo(run,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.5,ease:'back.out(2.4)'},t+2.1);
+  const cur=mk('div','cur','<svg viewBox="0 0 24 24" width="64" height="64"><path d="M3 2l7 19 3-8 8-3z" fill="#fff" stroke="#2b3ae0" stroke-width="1.4" stroke-linejoin="round"/></svg>',box);
+  tl.fromTo(cur,{x:1600,y:930,opacity:0},{x:1440,y:530,opacity:1,duration:.9,ease:'power3.inOut'},t+2.3)
+    .fromTo([run,cur],{scale:1},{scale:.88,duration:.12,yoyo:true,repeat:1},t+3.3);
+  const rs=mk('div','card',null,box);rs.style.cssText+='left:360px;top:580px;width:900px';mk('h3',0,'result',rs);mk('div','r th','<span>month</span><span>orders</span>',rs);
+  const R=[['Jan',128],['Feb',97],['Mar',143]].map(r=>mk('div','r',`<span>${r[0]}</span><span style="color:${AC};font-weight:700">${r[1]}</span>`,rs));
+  tl.fromTo(rs,{y:140,opacity:0,scale:.94},{y:0,opacity:1,scale:1,duration:.8,ease:'back.out(1.4)'},t+3.5)
+    .fromTo(R,{x:80,opacity:0},{x:0,opacity:1,duration:.5,ease:SPR,stagger:.15},t+3.8);
+ }
+};
+const CAM=[[{scale:1},{scale:1.07}],[{scale:1.1,x:50},{scale:1,x:-30,rotationZ:.6}],[{scale:.95,rotationY:-4,rotationX:2},{scale:1.05,rotationY:3,rotationX:-1}],[{scale:1.22,y:30},{scale:1}]];
+let cur=0,prev=null;
+STORY.forEach((s,i)=>{const t=s.t??cur;cur=t+s.d;
+ const el=mk('div','sc '+(s.theme||'light')),g=mk('i','glow',null,el);amb(el,s,t,i);const box=mk('div','box',null,el);SC[s.type](s,t,box,el);
+ const T=t-.1,c=CAM[i%4];
+ if(i==0)tl.fromTo(el,{opacity:0},{opacity:1,duration:.4},0);
+ else{tl.fromTo(el,{opacity:0},{opacity:1,duration:.001},T).fromTo(el,TR[s.tr||'iris'][0],{...TR[s.tr||'iris'][1],duration:.9,ease:'power3.inOut'},T)
+   .fromTo(prev,{opacity:1},{opacity:0,duration:.001,immediateRender:false},t+.85)}
+ tl.fromTo(box,c[0],{...c[1],duration:s.d+1,ease:'none'},t).fromTo(g,{y:80,scale:1},{y:-80,scale:1.25,duration:s.d,ease:'none'},t);
+ if(i==STORY.length-1)tl.fromTo(el,{opacity:1},{opacity:0,duration:.4,immediateRender:false},t+s.d-.4);
+ prev=el});
+const DUR=cur;
+/* ===== PLAYER ===== */
+const aud=new Audio(),pb=$('#play'),sc=$('#scrub'),tm=$('#tm');let hasA=false;
+const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+$('#file').onchange=e=>{const f=e.target.files[0];if(f){aud.src=URL.createObjectURL(f);hasA=true}};
+pb.onclick=()=>{if(tl.paused()){if(tl.time()>=DUR-.05)tl.time(0);if(hasA){aud.currentTime=tl.time();aud.play()}tl.play()}else{tl.pause();aud.pause()}};
+sc.oninput=()=>{tl.pause();aud.pause();tl.time(sc.value/1000*DUR);if(hasA)aud.currentTime=tl.time()};
+tl.eventCallback('onComplete',()=>aud.pause());
+gsap.ticker.add(()=>{sc.value=tl.time()/DUR*1000;tm.textContent=fmt(tl.time())+' / '+fmt(DUR);pb.textContent=tl.paused()?'Play':'Pause';
+ if(hasA&&!aud.paused&&Math.abs(aud.currentTime-tl.time())>.08)tl.time(aud.currentTime,false)});
+const RENDER=/render/.test(location.search);if(RENDER)document.documentElement.classList.add('render');
+function fit(){const k=Math.min(innerWidth/1920,(innerHeight-(RENDER?0:64))/1080);stage.style.transform=`scale(${k})`;stage.style.left=(innerWidth-1920*k)/2+'px'}
+addEventListener('resize',fit);fit();
+window.seek=t=>{tl.pause();tl.time(t,false);return DUR};window.DURATION=DUR;
+</script></body></html>
