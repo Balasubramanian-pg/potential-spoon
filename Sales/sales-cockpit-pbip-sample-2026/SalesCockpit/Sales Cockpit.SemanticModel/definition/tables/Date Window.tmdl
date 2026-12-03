@@ -7,4 +7,12 @@ table 'Date Window'
 
 	column Date
 		dataType: dateTime
-		for
+		formatString: Short Date
+		lineageTag: d96fabd7-764c-435e-82c1-e88900cf4944
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	partition 'Date Window' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( 'Date', "Date", 'Date'[Date] )
+
