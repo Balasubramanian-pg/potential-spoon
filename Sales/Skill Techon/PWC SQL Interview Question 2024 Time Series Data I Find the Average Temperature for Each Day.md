@@ -155,4 +155,84 @@ Source: https://www.youtube.com/watch?v=MJlzqAgKVok
 
 **[3:21]** readings okay let me remove this GI okay
 
-**[3:25]** now we are going to group our
+**[3:25]** now we are going to group our data so
+
+**[3:29]** we'll be grouping by the reading
+
+**[3:32]** underscore time so let's copy this
+
+**[3:35]** reading underscore time
+
+**[3:38]** here then we'll order by reading s so
+
+**[3:43]** first we are grouping this data based on
+
+**[3:45]** this date so we can actually name it as
+
+**[3:48]** reading undor date instead of time
+
+**[3:51]** because we are extracting the date Here
+
+**[3:53]** Also let's write date now Group by also
+
+**[3:58]** reading undor date so we are first what
+
+**[4:01]** will happen in this query is we'll group
+
+**[4:03]** the data based on date then we'll find
+
+**[4:06]** the average on the groupings now let's
+
+**[4:09]** run this query and check our
+
+**[4:11]** output okay so we got this so we are
+
+**[4:14]** getting on first of July and we have
+
+**[4:17]** average temperature of 27.4 66666 7 then
+
+**[4:22]** on 2 July 2
+
+**[4:25]** 6.36 on 3rd July we have 25.36 on 4th
+
+**[4:29]** July 22.9 but the decimal points right
+
+**[4:33]** there are many decimal points let us
+
+**[4:35]** convert this into only two decimal
+
+**[4:37]** points for that what we can do is we can
+
+**[4:40]** simply write before a
+
+**[4:42]** round let's skip the bracket after
+
+**[4:45]** average temperature comma then put two
+
+**[4:48]** so we want till two decimal points now
+
+**[4:52]** let's run
+
+**[4:54]** this now the answers are in two decimal
+
+**[4:58]** point so on 1 July it is 27.4 7 on 2nd
+
+**[5:01]** July
+
+**[5:03]** 26.371 25.3 7 on 4th July
+
+**[5:08]** 22.9 so in this way we can solve this
+
+**[5:11]** question we can use the date function
+
+**[5:14]** then the average function if you want to
+
+**[5:16]** round it up you can use the round
+
+**[5:17]** function then group the data by date
+
+**[5:21]** then order the data by date I hope you
+
+**[5:24]** got the idea hope we solved it thank you
+
+**[5:27]** we'll see you in the next video
