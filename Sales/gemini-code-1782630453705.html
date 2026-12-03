@@ -127,4 +127,110 @@
         .start-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
-            border-color: var(--text-second
+            border-color: var(--text-secondary);
+            color: var(--text-secondary);
+        }
+
+        /* --- Status Section (Right) --- */
+        .status-panel {
+            flex: 1;
+            background-color: var(--status-bg);
+            padding: 20px 30px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Prevent main panel from scrolling */
+        }
+
+        .log-area {
+            background-color: transparent;
+            color: var(--status-text);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            flex: 1;
+            overflow-y: auto; /* Allow the logs to scroll */
+            padding-right: 15px; /* Space for scrollbar */
+        }
+
+        /* Styling individual log types */
+        .log-entry { margin-bottom: 6px; }
+        .log-prefix { color: var(--status-prefix); }
+        .log-path { color: var(--text-secondary); }
+        .log-file { color: var(--status-folder); text-decoration: underline; }
+        .log-highlight { color: var(--text-primary); }
+        .log-success { color: var(--status-success); font-weight: 700; }
+        .log-info { color: var(--text-secondary); font-style: italic; }
+        .log-error { color: var(--status-error); font-weight: 700; padding: 2px 4px; border: 1px solid var(--status-error); border-radius: 3px;}
+
+        /* Custom Scrollbar */
+        .log-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .log-area::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .log-area::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="input-panel">
+        <h2 class="title-h2">Markdown Question Automator</h2>
+        
+        <form id="automator-form" onsubmit="return false;">
+            <div class="input-group">
+                <label class="input-label">GitHub Token (PAT)</label>
+                <input type="password" id="githubToken" class="input-control" placeholder="ghp_xxxxxxxxxxxx" required autocomplete="current-password">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Groq API Key</label>
+                <input type="password" id="groqKey" class="input-control" placeholder="gsk_xxxxxxxxxxxx" required autocomplete="current-password">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">GitHub Repository Folder URL</label>
+                <input type="text" id="repoUrl" class="input-control" placeholder="https://github.com/user/repo/tree/main/1. Fundamentals" required>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Custom System Prompt</label>
+                <textarea id="systemPrompt" class="input-control" placeholder="Act as a tech lead and answer the following interview question for a PySpark Developer position..." required></textarea>
+            </div>
+
+            <div class="button-group">
+                <button id="startBtn" class="start-btn" onclick="startProcessing()">[ START AUTOMATION ]</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="status-panel">
+        <div class="log-area" id="logArea">
+            <div class="log-entry log-info">[Idle] Ready to process. Enter credentials and parameters.</div>
+            </div>
+    </div>
+</div>
+
+<script>
+    // Constants for API endpoints
+    const BACKEND_API_URL = '/process'; // Update this to your absolute backend URL if needed
+
+    // Function to handle logging to the Status Panel
+    function appendLog(htmlContent) {
+        const logArea = document.getElementById('logArea');
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerHTML = `<span class="log-prefix">-></span> ${htmlContent}`;
+        logArea.appendChild(entry);
+        // Auto-scroll to the bottom
+        logArea.scrollTop = logArea.scrollHeight;
+    }
+
+    // Comprehensive error handling method for API communication
+    function handleApiError
