@@ -13,4 +13,19 @@ deep, meaningful features from
 relational data without manual coding.
 Next, we focused on TS Fresh, a library
 specialised in extracting hundreds of
-statistic
+statistical features. From raw time
+series data, we saw how TS Fresh
+handles unique challenges of temporal
+data, including managing missing values
+with the impute function and filtering
+for relevance with the select features
+function, which applies statistical
+hypothesis testing to pick only the
+most informative features. Finally, we
+introduced Feature Wiz, which is a fast
+and intelligent tool for feature
+selection on wide data sets. Feature
+Wiz uses the Sulo method to remove
+highly correlated redundant features
+early on. Then it applies an XT
+boost-b
