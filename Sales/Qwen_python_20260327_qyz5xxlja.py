@@ -149,4 +149,85 @@ def scan_directory(source_dir: Path) -> List[Path]:
         if item.is_file():
             if item.suffix.lower() in valid_extensions:
                 # Skip hidden files and editor backups
-                if item.name.startswith('.') or ite
+                if item.name.startswith('.') or item.name.startswith('~$'):
+                    logger.info(f"Skipping hidden/temp file: {item.name}")
+                    continue
+                files.append(item)
+            else:
+                logger.info(f"Skipping non-presentation file: {item.name}")
+
+    return sorted(files, key=lambda x: x.name)
+
+def process_batch(source_dir: str) -> BatchStats:
+    """Process all presentations in a directory."""
+    source = Path(source_dir).resolve()
+    stats = BatchStats()
+
+    if not source.exists():
+        logger.error(f"Directory not found: {source}")
+        return stats
+
+    if not source.is_dir():
+        logger.error(f"Path is not a directory: {source}")
+        return stats
+
+    logger.info(f"Scanning directory: {source}")
+    pptx_files = scan_directory(source)
+
+    if not pptx_files:
+        logger.warning("No valid presentation files found in directory")
+        return stats
+
+    logger.info(f"Found {len(pptx_files)} presentation file(s)")
+
+    # Calculate total estimated space requirement
+    total_estimated_mb = 0
+    for pptx_file in pptx_files:
+        try:
+            slide_count, file_size_mb = get_presentation_info(pptx_file)
+            total_estimated_mb += file_size_mb * slide_count
+        except Exception as e:
+            logger.warning(f"Could not estimate size for {pptx_file.name}: {e}")
+
+    logger.info(f"Estimated total space requirement: {total_estimated_mb:.2f}MB")
+
+    if not check_disk_space(source, total_estimated_mb):
+        logger.error("Aborting batch due to insufficient disk space")
+        return stats
+
+    # Process each file
+    for i, pptx_file in enumerate(pptx_files, 1):
+        logger.info(f"\n[{i}/{len(pptx_files)}] Processing: {pptx_file.name}")
+        split_single_presentation(pptx_file, stats)
+
+    return stats
+
+def main():
+    default_path = r"C:\Users\ASUS\Downloads\Gsuite Shared With Me Data\drive-download-20240816T104542Z-002"
+
+    if len(sys.argv) > 1:
+        input_path = sys.argv[1]
+    else:
+        logger.info(f"No argument provided. Using default path: {default_path}")
+        input_path = default_path
+
+    logger.info("=" * 60)
+    logger.info("PPTX Batch Splitter - Starting")
+    logger.info("=" * 60)
+
+    stats = process_batch(input_path)
+
+    logger.info("=" * 60)
+    logger.info(stats.summary())
+
+    if stats.failed > 0:
+        logger.warning("Some files failed processing. Check log for details.")
+        logger.warning("Failures:")
+        for failure in stats.failures:
+            logger.warning(f"  - {failure['file']}: {failure['error']}")
+        sys.exit(1)
+
+    logger.info("Batch processing completed successfully.")
+
+if __name__ == "__main__":
+    main()
