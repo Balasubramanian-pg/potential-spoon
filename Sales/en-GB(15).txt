@@ -1,0 +1,153 @@
+Feature Tools is one of the most
+popular open source libraries for
+automated feature engineering. Feature
+Tools was created to make it easier to
+generate new, meaningful features from
+raw data, especially when you're
+working with complex, structured, or
+relational data sets. Instead of
+manually thinking through every
+possible aggregation or transformation,
+we can use feature tools to automate
+this process, helping us build better
+machine learning models faster. At the
+heart of feature tools is the concept
+of deep feature synthesis or DFS. This
+is the core algorithm it uses to
+automatically generate features by
+stacking basic operations like sums,
+averages, counts, or more complex
+functions across different levels of
+our data. Let's take a simple example.
+Imagine we are analysing retail data.
+We might have a customer's table, an
+orders table, and a products table.
+Instead of manually coding features
+like total spent per customer or
+average order size, Feature tools can
+automatically generate these
+aggregations for us. It understands the
+relationships between tables, like
+which customer placed which orders and
+builds features by applying and
+combining transformations. This
+approach is especially useful for
+relational data, where traditional
+feature engineering can get messy.
+Feature tools lets us define these
+relationships once and then
+automatically explores the space of
+possible features in a systematic way.
+It also supports custom primitives.
+Primitives are the basic building
+blocks of features like mathematical
+operations, aggregations, or custom
+functions that we define. We can use
+built-in primitives or create our own
+to match our domain needs, but it's
+important to remember that automated
+feature engineering is not magic. While
+feature tools can save us time and help
+discover useful patterns we might have
+missed, it can also produce a very
+large number of features. That's why
+it's a good practise to use feature
+selection or dimensionality reduction
+afterward and always think critically
+about whether the generated features
+make sense in our context. To sum up,
+Feature tools is a powerful tool for
+automating feature creation from
+structured data by handling complex
+relationships and applying systematic
+transformations. It helps us go from
+raw data to model ready features more
+efficiently. So in this example, we
+will explore feature tools with an
+example. In this example, we are using
+the German Credit data set, which is a
+popular data set used for machine
+learning and data analysis tasks,
+especially in the context of credit
+scoring and risk assessment. It
+contains data about about individuals
+seeking credit with information used to.
+Predict whether they are good or bad
+credit risks. So here's the data set.
+This is the description of the data set.
+The target variable is binary. The
+primary objective of the target
+variable is to credit worthiness of
+individuals, which is labelled as good
+or bad. Good indicates a reliable or
+low risk borrower, and bad indicates a
+high risk borrower who may default on
+their loan. These are some of the
+attributes in the data set. The first
+attribute is the status of all existing
+checking accounts. The 2nd attribute is
+a duration in months. The 3rd attribute
+is credit history, and so on. Now the
+values of these A11, a 12, they all
+have different meanings. The credit
+history A 30 indicates no credits taken
+or all credits paid back duly. A 32
+indicates existing credits paid back
+duly till now, and so on, right? So
+this is how the data set looks, right?
+A11 is the first attribute, and that
+indicates one value of the status of
+checking account. Similarly, credit
+history, A 30. The value here is a 34.
+The A34 indicates it's a critical
+account. Like that, there are several
+attributes, about 20 or 21 attributes.
+Uh, in the data set, there are two
+versions of the data set. One is In
+this form, the other is in this numeric
+form where every attribute has been
+converted to numerical format. So
+depending on the usage, one can choose
+this one or the numeric data set. So we
+are loading that data set into our
+programme, Fetch OpenML. This is the
+API that helps us load the data set
+that contains 1000 rows and 21 columns,
+and we are looking at the basic
+information and structure of the data
+set. So the shape is 1000. Rows and 21
+columns. The column names are these.
+The 21 column names are these, and this
+next print gives the preview of the 5,
+the 1st 5 rows. So it's checking status,
+duration, credit history, purpose,
+credit amount, savings status,
+employment, and so on, right? So these
+are the 1st 5 records of the, uh,
+credit data set, German credit data set.
+We will just play around with this data
+set a bit to get to know it better. So
+let's visualise the data distributions
+first. What we will do is we will plot
+the distribution of the target class,
+the good or bad credit risk, call a
+column, then we will plot the
+distribution of credit amount to
+understand the financial exposure.
+Using histograms, and then we will plot
+the age distribution also using
+histogram, and this is how the
+visualisations look like there's a
+target class distribution. There's more
+good credit risk class than bad credit
+risk class. This is how the
+distribution of credit amount looks
+like, and this is how the distribution
+of applicant age looks like. So this is
+some basic visualisations that we do
+just to understand the data set better.
+So next thing that we will do. I try to
+apply this feature tools on the data
+set, but before we apply feature tools,
+there are some steps that we have to do
+to make
