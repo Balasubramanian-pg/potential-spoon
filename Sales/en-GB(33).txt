@@ -12,4 +12,20 @@ features. We can think of them as
 search strategies that try to find the
 best subset of features by evaluating
 how well the model performs with them.
-Here's a simp
+Here's a simple idea. You pick a subset
+of features, train a model only on
+those features, and measure the model's
+performance.
+Repeat this with different combinations
+to find the best performing subset. The
+wrapper part comes from how the
+selection process is literally wrapped
+around the model training and
+evaluation.
+Why use these methods? That's because
+they can find the best feature set for
+a specific model. They also often yield
+better performance than filter methods
+because they consider interactions
+between features.
+But there is a trade-o
