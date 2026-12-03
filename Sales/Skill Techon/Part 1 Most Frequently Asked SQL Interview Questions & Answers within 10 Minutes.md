@@ -227,4 +227,118 @@ Source: https://www.youtube.com/watch?v=oRNjBDjk1N0
 
 **[5:25]** It doesn't delete the or remove the
 
-**[5:28]** structure of the table. Question
+**[5:28]** structure of the table. Question number
+
+**[5:31]** seven, what is a join in SQL? A join in
+
+**[5:35]** SQL is used to combine rows from two or
+
+**[5:38]** more tables based on a related column.
+
+**[5:41]** It helps retrieve data that spans
+
+**[5:44]** multiple table. There are various types
+
+**[5:47]** of joins. Inner join, left join, right
+
+**[5:50]** join, full outer join, cross join. We'll
+
+**[5:53]** be looking into all these types of
+
+**[5:55]** joints later in our videos.
+
+**[5:59]** Question number eight. What is the
+
+**[6:00]** difference between care and verare? Care
+
+**[6:03]** is a fixed length data type that stores
+
+**[6:07]** a predefined number of characters.
+
+**[6:10]** Unused space is padded with blanks. For
+
+**[6:14]** example, if you write care five inside
+
+**[6:17]** the bracket, it always stores five
+
+**[6:19]** characters even for shorter inputs.
+
+**[6:23]** Whereas verare is a variable length data
+
+**[6:26]** type that stores only the actual input
+
+**[6:29]** length up to a defined limit. For
+
+**[6:33]** example, verare in the bracket five if
+
+**[6:36]** you write it stores exactly what is
+
+**[6:38]** input up to five characters without
+
+**[6:41]** padding. Question number nine. What is
+
+**[6:44]** the use of like operator? The like
+
+**[6:46]** operator in SQL is used to search for a
+
+**[6:49]** specified pattern in a column. It is
+
+**[6:53]** often used with wildcard characters like
+
+**[6:56]** percentile symbol. So percentile symbol
+
+**[6:59]** represents zero, one or multiple
+
+**[7:01]** characters
+
+**[7:03]** like here in this example we used select
+
+**[7:05]** star from employees where name like J
+
+**[7:08]** percentile. So in the name column all
+
+**[7:11]** the employees whose name starts with J
+
+**[7:15]** will be taken for the output. Underscore
+
+**[7:19]** represents
+
+**[7:20]** a single character. So it will match
+
+**[7:23]** with a single character only. So if we
+
+**[7:26]** write select star from employees where
+
+**[7:28]** name like underscore
+
+**[7:31]** J percentile
+
+**[7:33]** it will mean that they want the names
+
+**[7:36]** with J as the second character. Question
+
+**[7:41]** number 10. What is the default sorting
+
+**[7:43]** order in SQL? So the default sorting
+
+**[7:46]** order in SQL is ascending.
+
+**[7:49]** So if you use order by close if you
+
+**[7:52]** don't mention anything by default SQL
+
+**[7:55]** will take it in a ascending order. If
+
+**[7:58]** you want in descending order you need to
+
+**[8:00]** use dc in order by close then only it
+
+**[8:04]** will sort the output in descending order
+
+**[8:07]** based on the column you mentioned. Thank
+
+**[8:10]** you. We'll see you in the next video
+
+**[8:12]** with some more most frequently asked SQL
+
+**[8:15]** interview questions and answers.
