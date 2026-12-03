@@ -23,4 +23,30 @@ table 'Invoice Lines'
 		summarizeBy: none
 		sourceColumn: ManagerKey
 
-	column 
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 70b6bc3e-446a-4c4c-a048-6751f73cd7ac
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column Revenue
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9780e34a-a6a5-4d2c-a024-3da3b567a590
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b53c2b86-0d30-4d82-befa-b9f1d4c3d2a7
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Invoice Lines' = m
+		mode: import
+		source =
+				le
