@@ -17,4 +17,19 @@ table Customer
 
 	column Country
 		dataType: string
-		lin
+		lineageTag: 4a606cab-a314-4e70-b0c7-ed9d284454e3
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	/// Sales region = country of the customer.
+	column Region = 'Customer'[Country]
+		dataType: string
+		lineageTag: 8565f3be-6401-418d-9b73-589ad01a7d98
+		summarizeBy: none
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\customers.csv"), [Del
