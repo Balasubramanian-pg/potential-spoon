@@ -502,4 +502,377 @@ body{
           <rect class="plane-body" x="8" y="206" width="164" height="56" rx="4"/>
           <rect x="14" y="210" width="26" height="11" rx="2" fill="rgba(0,0,0,.06)"/>
           <text x="27" y="218.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="var(--deep)" font-family="monospace">03</text>
-          <text class="plane-lbl" x="20" y="234">Repository
+          <text class="plane-lbl" x="20" y="234">Repository</text>
+          <text class="plane-sub" x="20" y="248">AGENTS.md · local standards</text>
+        </g>
+
+        <!-- ACTIVE FILE -->
+        <g>
+          <rect x="268" y="100" width="120" height="106" rx="5" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+          <rect x="276" y="108" width="104" height="18" rx="2" fill="var(--band)"/>
+          <text class="task-lbl" x="328" y="120.5" text-anchor="middle">ACTIVE TASK</text>
+          <text class="task-sub" x="328" y="140" text-anchor="middle">orders_gold.py</text>
+          <line x1="276" y1="150" x2="380" y2="150" stroke="var(--rule)" stroke-width=".7"/>
+          <text class="task-sub" x="328" y="164" text-anchor="middle">Generate daily revenue</text>
+          <text class="task-sub" x="328" y="176" text-anchor="middle">by region · ANSI SQL</text>
+          <text class="task-sub" x="328" y="194" text-anchor="middle" fill="var(--accent)" font-weight="700">context assembled →</text>
+        </g>
+
+        <!-- CONFLICT DIAMOND at the crossing of route--ws and route--repo -->
+        <g class="conflict" transform="translate(232, 140)">
+          <rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="#9a2a1f" stroke="#fff" stroke-width="1.4"/>
+          <line x1="6" y1="-10" x2="52" y2="-48" stroke="#9a2a1f" stroke-width=".9" stroke-dasharray="2 2"/>
+          <text class="conflict-lbl" x="56" y="-46">both tiers set</text>
+          <text class="conflict-lbl" x="56" y="-34">SQL casing</text>
+        </g>
+
+        <!-- legend strip -->
+        <rect x="0" y="272" width="400" height="16" rx="3" fill="var(--band)" opacity=".7"/>
+        <text x="8" y="283" font-size="8.5" font-family="var(--head)" font-weight="700" letter-spacing=".06em" fill="var(--accent)">THREE INSTRUCTION SOURCES ROUTE TO ONE ACTIVE TASK</text>
+      </svg>
+    </div>
+
+    <div class="source-buttons" role="group" aria-label="Highlight an instruction source">
+      <button class="src-btn" data-src="ws"   aria-pressed="true"  aria-controls="p3-detail">Workspace</button>
+      <button class="src-btn" data-src="user" aria-pressed="false" aria-controls="p3-detail">User profile</button>
+      <button class="src-btn" data-src="repo" aria-pressed="false" aria-controls="p3-detail">Repository</button>
+    </div>
+    <div class="src-detail" id="p3-detail" aria-live="polite">
+      <b>WORKSPACE</b> · admin-configured at the workspace root. Intended for non-negotiable boundaries — catalog roots, allowed compute, compliance rules. Not a place for per-team formatting preferences.
+    </div>
+  </div>
+
+  <div class="opener-r">
+    <div>
+      <div class="ch-sec-title hd">I · IN THIS CHAPTER</div>
+      <div class="concept-list">
+        <a class="c-row" href="#page-4"><span><b>01</b>The Engine Mental Model</span><span>04</span></a>
+        <a class="c-row" href="#page-5"><span><b>02</b>The Instruction Hierarchy</span><span>05</span></a>
+        <a class="c-row" href="#page-6"><span><b>03</b>The Silent Override Trap</span><span>06</span></a>
+        <a class="c-row" href="#page-7"><span><b>04</b>The Lean Instruction Budget</span><span>07</span></a>
+      </div>
+    </div>
+
+    <div class="reading-path">
+      <div class="rp-title hd">READING PATH</div>
+      <div class="rp-boxes">
+        <div class="rp-box"><b>I · AGENT MODEL</b>Agent lifecycle and context assembly</div>
+        <div class="rp-arrow">→</div>
+        <div class="rp-box"><b>II · PRECEDENCE</b>Sources, scopes, and where they collide</div>
+        <div class="rp-arrow">→</div>
+        <div class="rp-box"><b>III · BUDGET</b>Why less instruction is more</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on" style="top:64px">ARCH</div>
+    <div class="tab" style="top:179px">EXTEND</div>
+    <div class="tab" style="top:294px">GROUND</div>
+    <div class="tab" style="top:409px">OPERATE</div>
+  </div>
+  <div class="foot"><span>Balasubramanian PG · Databricks Genie Code Handbook</span><b>3</b></div>
+</section>
+
+<!-- ============================================================
+     PAGE 19 · DIRECTORY TREE WALKING
+     ============================================================ -->
+<section class="sheet t-blue" id="p19">
+
+  <div class="band">
+    <span class="hd">II · Skills &amp; Repositories</span>
+    <span>Repository Level Governance · Directory Tree Walking</span>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT · the tree -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Repository · retail_analytics</span>
+        <small>active file: pipelines/orders_gold.py</small>
+      </div>
+
+      <div class="tree" id="p19-tree" role="tree" aria-label="Repository tree">
+        <ul role="group">
+          <li role="none">
+            <button class="node folder" role="treeitem" aria-expanded="true" data-path="retail_analytics/" data-kind="folder">
+              <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5 C2 3.7 2.7 3 3.5 3 H6.5 L7.8 4.3 H12.5 C13.3 4.3 14 5 14 5.8 V11.5 C14 12.3 13.3 13 12.5 13 H3.5 C2.7 13 2 12.3 2 11.5 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              <span>retail_analytics/</span>
+            </button>
+            <ul role="group">
+              <li role="none">
+                <button class="node folder" role="treeitem" aria-expanded="false" data-path="retail_analytics/.assistant/" data-kind="folder">
+                  <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5 C2 3.7 2.7 3 3.5 3 H6.5 L7.8 4.3 H12.5 C13.3 4.3 14 5 14 5.8 V11.5 C14 12.3 13.3 13 12.5 13 H3.5 C2.7 13 2 12.3 2 11.5 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <span>.assistant/</span><span class="mode">skills</span>
+                </button>
+                <ul role="group">
+                  <li role="none">
+                    <button class="node folder" role="treeitem" aria-expanded="false" data-path="retail_analytics/.assistant/skills/" data-kind="folder">
+                      <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5 C2 3.7 2.7 3 3.5 3 H6.5 L7.8 4.3 H12.5 C13.3 4.3 14 5 14 5.8 V11.5 C14 12.3 13.3 13 12.5 13 H3.5 C2.7 13 2 12.3 2 11.5 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                      <span>skills/</span>
+                    </button>
+                    <ul role="group">
+                      <li role="none">
+                        <button class="node file" role="treeitem" data-path="retail_analytics/.assistant/skills/lakeflow-builder/SKILL.md" data-kind="file">
+                          <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 H9.5 L12.5 5 V13 C12.5 13.6 12 14 11.5 14 H3.5 C2.9 14 2.5 13.6 2.5 13 V3 C2.5 2.4 2.9 2 3.5 2 Z M9.5 2 V5 H12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                          <span>SKILL.md</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li role="none">
+                <button class="node folder" role="treeitem" aria-expanded="false" data-path="retail_analytics/dags/" data-kind="folder">
+                  <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5 C2 3.7 2.7 3 3.5 3 H6.5 L7.8 4.3 H12.5 C13.3 4.3 14 5 14 5.8 V11.5 C14 12.3 13.3 13 12.5 13 H3.5 C2.7 13 2 12.3 2 11.5 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <span>dags/</span>
+                </button>
+                <ul role="group">
+                  <li role="none">
+                    <button class="node file" role="treeitem" data-path="retail_analytics/dags/daily_refresh.py" data-kind="file">
+                      <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 H9.5 L12.5 5 V13 C12.5 13.6 12 14 11.5 14 H3.5 C2.9 14 2.5 13.6 2.5 13 V3 C2.5 2.4 2.9 2 3.5 2 Z M9.5 2 V5 H12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                      <span>daily_refresh.py</span>
+                    </button>
+                  </li>
+                </ul>
+              </li>
+              <li role="none">
+                <button class="node folder" role="treeitem" aria-expanded="true" data-path="retail_analytics/pipelines/" data-kind="folder">
+                  <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5 C2 3.7 2.7 3 3.5 3 H6.5 L7.8 4.3 H12.5 C13.3 4.3 14 5 14 5.8 V11.5 C14 12.3 13.3 13 12.5 13 H3.5 C2.7 13 2 12.3 2 11.5 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <span>pipelines/</span>
+                </button>
+                <ul role="group">
+                  <li role="none">
+                    <button class="node file" role="treeitem" data-path="retail_analytics/pipelines/bronze_ingest.py" data-kind="file">
+                      <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 H9.5 L12.5 5 V13 C12.5 13.6 12 14 11.5 14 H3.5 C2.9 14 2.5 13.6 2.5 13 V3 C2.5 2.4 2.9 2 3.5 2 Z M9.5 2 V5 H12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                      <span>bronze_ingest.py</span>
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="node file" role="treeitem" data-path="retail_analytics/pipelines/silver_clean.py" data-kind="file">
+                      <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 H9.5 L12.5 5 V13 C12.5 13.6 12 14 11.5 14 H3.5 C2.9 14 2.5 13.6 2.5 13 V3 C2.5 2.4 2.9 2 3.5 2 Z M9.5 2 V5 H12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                      <span>silver_clean.py</span>
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="node file active" role="treeitem" aria-selected="true" data-path="retail_analytics/pipelines/orders_gold.py" data-kind="file">
+                      <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 H9.5 L12.5 5 V13 C12.5 13.6 12 14 11.5 14 H3.5 C2.9 14 2.5 13.6 2.5 13 V3 C2.5 2.4 2.9 2 3.5 2 Z M9.5 2 V5 H12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="9.5" r="1" fill="currentColor"/></svg>
+                      <span>orders_gold.py</span>
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="node file" role="treeitem" data-path="retail_analytics/pipelines/AGENTS.md" data-kind="file">
+                      <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 H9.5 L12.5 5 V13 C12.5 13.6 12 14 11.5 14 H3.5 C2.9 14 2.5 13.6 2.5 13 V3 C2.5 2.4 2.9 2 3.5 2 Z M9.5 2 V5 H12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                      <span>AGENTS.md</span>
+                    </button>
+                  </li>
+                </ul>
+              </li>
+              <li role="none">
+                <button class="node file" role="treeitem" data-path="retail_analytics/AGENTS.md" data-kind="file">
+                  <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2 L7 5 L3 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 H9.5 L12.5 5 V13 C12.5 13.6 12 14 11.5 14 H3.5 C2.9 14 2.5 13.6 2.5 13 V3 C2.5 2.4 2.9 2 3.5 2 Z M9.5 2 V5 H12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <span>AGENTS.md</span>
+                </button>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RIGHT · inspector -->
+    <div class="panel">
+      <div class="panel-title"><span>Walk inspector</span></div>
+      <div class="inspector" id="p19-inspector" aria-live="polite">
+        <h3>Active file</h3>
+        <div class="active-file" id="p19-active-path">retail_analytics/pipelines/orders_gold.py</div>
+        <h3>Instruction discovery</h3>
+        <ol id="p19-walk"></ol>
+        <p class="note"><b>Nearest wins.</b> The assistant reads upward from the active file's directory, stopping at the repository root. The closest <code>AGENTS.md</code> supplies the local scope; parent files still apply to sibling directories that do not override them.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab" style="top:64px">ARCH</div>
+    <div class="tab on" style="top:179px">EXTEND</div>
+    <div class="tab" style="top:294px">GROUND</div>
+    <div class="tab" style="top:409px">OPERATE</div>
+  </div>
+  <div class="foot"><span>Balasubramanian PG · Databricks Genie Code Handbook</span><b>19</b></div>
+</section>
+
+<!-- ============================================================
+     PAGE 24 · CARDINALITY & FAN TRAPS
+     ============================================================ -->
+<section class="sheet t-green" id="p24" data-mode="raw">
+
+  <div class="band">
+    <span class="hd">III · Unity Catalog Grounding</span>
+    <span>Relational Grounding · Cardinality and Fan Traps</span>
+  </div>
+
+  <div class="stage-wrap">
+
+    <!-- LEFT · the simulator -->
+    <div class="stage">
+      <div class="stage-head">
+        <h1>Cardinality and Fan Traps<i>.</i></h1>
+        <div class="seg" role="group" aria-label="Join mode">
+          <button class="seg-defect" data-mode="raw" aria-pressed="true" aria-controls="p24-sim">Raw 1:N join</button>
+          <button class="seg-fixed"  data-mode="pre" aria-pressed="false" aria-controls="p24-sim">Pre-aggregate</button>
+        </div>
+      </div>
+
+      <div class="sim" id="p24-sim">
+        <div class="columns" aria-hidden="false">
+
+          <!-- col 1 · order -->
+          <div class="col">
+            <div class="col-lbl">Source · orders</div>
+            <div class="col-body">
+              <div class="order">
+                <div class="oid">Order #101</div>
+                <div class="amt">$100.00</div>
+                <div class="grain">Row grain · <b>1 row</b></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- col 2 · join & promos -->
+          <div class="join-arrow" aria-hidden="true">
+            <svg viewBox="0 0 56 120" class="raw-only">
+              <!-- 1 → 3 branch -->
+              <path d="M6 60 C 20 60, 24 24, 40 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M6 60 C 20 60, 24 60, 40 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M6 60 C 20 60, 24 96, 40 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M40 24 L 46 21 L 46 27 Z" fill="currentColor"/>
+              <path d="M40 60 L 46 57 L 46 63 Z" fill="currentColor"/>
+              <path d="M40 96 L 46 93 L 46 99 Z" fill="currentColor"/>
+            </svg>
+            <svg viewBox="0 0 56 120" class="pre-only">
+              <!-- 1 → 1 -->
+              <path d="M8 60 C 24 60, 30 60, 46 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M46 60 L 40 56 L 40 64 Z" fill="currentColor"/>
+            </svg>
+            <div class="join-lbl raw-only">1 : N join</div>
+            <div class="join-lbl pre-only">pre-aggregate</div>
+          </div>
+
+          <div class="col">
+            <div class="col-lbl">Promotions</div>
+            <div class="col-body">
+              <div class="raw-only" style="display:flex;flex-direction:column;gap:6px">
+                <div class="promo">Summer</div>
+                <div class="promo">Loyalty</div>
+                <div class="promo">VIP</div>
+              </div>
+              <div class="pre-only">
+                <div class="promo agg">All matching promos <span class="cnt">n=3</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- output row band -->
+        <div class="columns" style="margin-top:12px;grid-template-columns:1fr 1fr;">
+          <div class="col">
+            <div class="col-lbl">Joined output</div>
+            <div class="col-body">
+              <div class="raw-only" style="display:flex;flex-direction:column;gap:6px">
+                <div class="order ghost"><div class="oid">Order #101 · Summer</div><div class="amt">$100.00</div></div>
+                <div class="order ghost"><div class="oid">Order #101 · Loyalty</div><div class="amt">$100.00</div></div>
+                <div class="order ghost"><div class="oid">Order #101 · VIP</div><div class="amt">$100.00</div></div>
+              </div>
+              <div class="pre-only">
+                <div class="order"><div class="oid">Order #101 · 3 promos</div><div class="amt">$100.00</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="col-lbl">Grain</div>
+            <div class="col-body">
+              <div class="raw-only"><div class="order"><div class="grain" style="margin-top:0">Output row grain</div><div class="amt" style="font-size:15px">order × promo</div><div class="grain">rows after join · <b>3</b></div></div></div>
+              <div class="pre-only"><div class="order"><div class="grain" style="margin-top:0">Output row grain</div><div class="amt" style="font-size:15px">order</div><div class="grain">rows after join · <b>1</b></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- totals -->
+        <div class="total defect raw-only">
+          <span class="lbl">SUM(net_amount)</span>
+          <span><span class="val">$300.00</span> <span class="meta">· 3 rows · 300% over</span></span>
+        </div>
+        <div class="total fixed pre-only">
+          <span class="lbl">SUM(net_amount)</span>
+          <span><span class="val">$100.00</span> <span class="meta">· 1 row · true total</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT · explanation -->
+    <div class="side">
+      <div class="why-card">
+        <h4>What is happening</h4>
+        <span class="raw-text">The join produces one row per matching promotion, so the <span class="amt">$100</span> order amount is <b>repeated three times</b> before aggregation. <b>SUM</b> reads every copy.</span>
+        <span class="pre-text">Promotions are collapsed to a single row per order before the join, so the <span class="amt">$100</span> order amount is <b>counted once</b>. Grain is preserved at order level.</span>
+      </div>
+
+      <div>
+        <div class="side-sec-title">State</div>
+        <div class="kv"><span class="k">Mode</span><span class="v" id="p24-mode">raw join</span></div>
+        <div class="kv"><span class="k">Rows</span><span class="v bad" id="p24-rows">3</span></div>
+        <div class="kv"><span class="k">Total</span><span class="v bad" id="p24-total">$300.00</span></div>
+      </div>
+
+      <div class="why-card" style="border-left-color:var(--deep)">
+        <h4>Rule</h4>
+        <span class="raw-text">Pre-aggregate one-to-many children before joining any parent table whose metrics you intend to sum.</span>
+        <span class="pre-text">Pre-aggregation or a <code>DISTINCT</code>-safe grain check belongs in the CTE, not in a later <code>WHERE</code>.</span>
+      </div>
+
+      <div class="why-card" style="border-left-color:#9a2a1f;background:#fdf2f0">
+        <h4 style="color:#9a2a1f">Test</h4>
+        <span style="font-size:11px;color:#7a1a12">Compare the joined sum against <code>SELECT SUM(net_amount) FROM orders</code>. If they differ, the grain has drifted.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab" style="top:64px">ARCH</div>
+    <div class="tab" style="top:179px">EXTEND</div>
+    <div class="tab on" style="top:294px">GROUND</div>
+    <div class="tab" style="top:409px">OPERATE</div>
+  </div>
+  <div class="foot"><span>Balasubramanian PG · Databricks Genie Code Handbook</span><b>24</b></div>
+</section>
+
+<!-- ============================================================
+     COMPARISON SHEET
+     ============================================================ -->
+<section class="sheet t-teal" id="cmp">
+  <div class="band">
+    <span class="hd">Prototype comparison</span>
+    <span>Three visual grammars · one book</span>
+  </div>
+
+  <div class="cmp">
+    <div class="card">
+      <h3>Page 3 · Chapter opener</h3>
+      <div class="thumb">
+<svg viewBox="0 0 220 160" style="width:100%">
+  <rect x="6" y="12" width="86" height="30" rx="2" fill="var(--accent)"/>
+  <rect x="10" y="48" width="86" height="30" rx="2" fill="var(--deep
