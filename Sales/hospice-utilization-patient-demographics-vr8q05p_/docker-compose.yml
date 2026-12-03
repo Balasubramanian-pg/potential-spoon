@@ -49,4 +49,28 @@ services:
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
       - MINIO_ENDPOINT=minio:9000
       - MINIO_ACCESS_KEY=minioadmin
-      - MINIO_SECRE
+      - MINIO_SECRET_KEY=minioadmin
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./include:/opt/airflow/include
+      - ./hospice-demographics-18-23-dataset.xlsx:/opt/airflow/hospice-demographics-18-23-dataset.xlsx
+      - ./requirements.txt:/opt/airflow/requirements.txt
+    command: >
+      bash -c "pip install -r requirements.txt && airflow scheduler"
+
+  streamlit:
+    image: python:3.10-slim
+    container_name: healthcare-streamlit
+    restart: always
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./streamlit_app:/app/streamlit_app
+      - ./include:/app/include
+      - ./requirements.txt:/app/requirements.txt
+    working_dir: /app
+    command: >
+      bash -c "pip install -r requirements.txt && streamlit run streamlit_app/app.py --server.port 8501 --server.address 0.0.0.0"
+
+volumes:
+  minio_data:
