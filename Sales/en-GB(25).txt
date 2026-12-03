@@ -23,4 +23,31 @@ domain specific indicators. Feature
 construction can reveal relationships
 not immediately obvious in the raw data
 and can significantly boost model
-performance. Feature selecti
+performance. Feature selection is about
+identifying the most relevant features
+to use in our models. Removing
+irrelevant or redundant features can
+reduce overfitting, improve
+interpretability, and decrease
+computation time. We'll examine three
+main categories of feature selection
+methods. One is filter methods, which
+rely on statistical measures to score
+and rank features. Examples include
+Pearson's correlation and Spearman's
+correlation to assess linear and
+monotonic relationships. The Second one
+is chi square test for categorical data.
+A 3rd technique is information
+theoretic measures like mutual
+information. And the 4th 1 is Fisher
+score to evaluate class separation.
+These are 4 filter methods in the
+feature selection techniques that we
+will see. Then there are wrapper
+methods which use predictive models to
+evaluate subsets of features.
+Techniques here include sequential
+forward selection and sequential
+backward selection. SFS is where
+features ar
