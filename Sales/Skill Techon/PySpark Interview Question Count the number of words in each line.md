@@ -224,4 +224,113 @@ Source: https://www.youtube.com/watch?v=mh1dyRK8qqM
 **[5:27]** function as well. lambda
 
 **[5:30]** and lambda line
-
+
+**[5:33]** we are going to pass it line comma
+
+**[5:38]** underscore word words
+
+**[5:41]** count words
+
+**[5:44]** inside this line will be passed.
+
+**[5:47]** Now let's run this. Now what this
+
+**[5:51]** function does is the map transformation
+
+**[5:54]** will apply the count of words function
+
+**[5:56]** to each line and creates a new RDD with
+
+**[6:00]** tpples containing original line and the
+
+**[6:03]** word count. So this is what this
+
+**[6:06]** function will do. Now we are going to
+
+**[6:08]** collect the results which we are getting
+
+**[6:10]** through the functions. So for that
+
+**[6:13]** result
+
+**[6:16]** for counts let copy this dot collect.
+
+**[6:23]** So collect is the function through which
+
+**[6:26]** we can get the results in RDD as we are
+
+**[6:29]** dealing with a RDD data type. So let's
+
+**[6:32]** run this. Now we are going to write a
+
+**[6:34]** for loop to get the results and prints
+
+**[6:39]** each line along with its word counts or
+
+**[6:42]** line comma
+
+**[6:50]** in results.
+
+**[7:01]** line
+
+**[7:06]** contents
+
+**[7:08]** count.
+
+**[7:15]** So now let's run this.
+
+**[7:18]** So now if we check see so in the first
+
+**[7:21]** line there are 12 words. In the second
+
+**[7:24]** line there are 13 words. In the third
+
+**[7:27]** line also there are 13 words. In the
+
+**[7:30]** fourth line there are 18 words. In the
+
+**[7:33]** fifth line there are 27 words. Then in
+
+**[7:36]** the sixth line we have 29 words. And in
+
+**[7:39]** the seventh line we have 19 words. After
+
+**[7:42]** seventh eighth there is no words in the
+
+**[7:44]** line. So zero words. So this is how we
+
+**[7:47]** can print the result. I hope you get it.
+
+**[7:50]** So first what we did we created the
+
+**[7:53]** spark session. Then we read the text
+
+**[7:55]** file using spark.spark context.ext file
+
+**[7:59]** and we provided the path of the file. We
+
+**[8:01]** can also do it by spark read.format
+
+**[8:04]** text.load provide the path. Then we
+
+**[8:07]** check the file df.colct.
+
+**[8:10]** Then we count the words. We wrote a
+
+**[8:12]** function to count the words in the
+
+**[8:15]** single line. Then we applied the
+
+**[8:18]** function to every line
+
+**[8:21]** in the file. Then we collected the
+
+**[8:23]** results. Then we wrote a for loop to
+
+**[8:26]** print the result for each line. This is
+
+**[8:30]** how we can do it.
+
+**[8:32]** I hope this is clear. We'll see you in
+
+**[8:35]** the next video. Thank you.
