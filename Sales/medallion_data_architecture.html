@@ -47,4 +47,43 @@ h1{font:700 clamp(30px,3.15vw,48px)/1.08 "Plus Jakarta Sans";letter-spacing:-.04
 .file:after{content:"";position:absolute;left:10px;top:29px;width:33px;height:2px;background:#b6c0b8;box-shadow:0 9px #b6c0b8,0 18px #b6c0b8}
 .file.back{left:9px;top:14px;transform:rotate(-8deg);opacity:.55}
 .file.front{left:34px;top:5px;transform:rotate(7deg)}
-.parquet{width:86px;height:76px;border:1.5px solid #d3a17d;border-radius:7px;background:var(--bronze-bg);position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows
+.parquet{width:86px;height:76px;border:1.5px solid #d3a17d;border-radius:7px;background:var(--bronze-bg);position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:9px;gap:4px;transform:rotate(-5deg)}
+.parquet i{background:#d6a17b;border-radius:2px;opacity:.75}
+.audit{position:absolute;right:-12px;bottom:0;background:#fff;border:1px solid #e5d7ca;border-radius:5px;padding:5px 7px;font-size:8px;color:#a56a42;box-shadow:0 3px 9px #0000000c}
+.quarantine-box{width:84px;height:78px;border:1.5px solid #d98c84;background:var(--quarantine-bg);border-radius:9px;position:relative;display:flex;align-items:center;justify-content:center}
+.quarantine-box:before,.quarantine-box:after{content:"";position:absolute;width:28px;height:1.5px;background:#c96b63;transform:rotate(45deg)}
+.quarantine-box:after{transform:rotate(-45deg)}
+.q-tag{position:absolute;bottom:-8px;right:-18px;background:#fff;border:1px solid #e7c4c0;color:#b34f49;border-radius:4px;padding:4px 6px;font-size:8px;letter-spacing:.08em}
+.table-stack{width:100px;height:80px;position:relative}
+.table-sheet{position:absolute;width:75px;height:58px;border:1.5px solid #9aadb7;border-radius:5px;background:var(--silver-bg);left:12px;top:10px;padding:10px 9px;display:grid;gap:5px}
+.table-sheet:before{content:"";height:4px;background:#9eb1bb;border-radius:2px}
+.table-sheet i{height:3px;background:#c1cdd2;border-radius:2px}
+.table-sheet.back{left:20px;top:2px;opacity:.55}
+.gold-stack{width:94px;height:82px;position:relative}
+.gold-layer{position:absolute;left:12px;width:70px;height:19px;border:1.5px solid #c5a454;background:#f6efd9;border-radius:5px;transform:skewY(-19deg)}
+.gold-layer:nth-child(1){top:10px}.gold-layer:nth-child(2){top:28px;background:#f1e4bd}.gold-layer:nth-child(3){top:46px;background:#ead9a6}
+.arrow{position:absolute;right:-24px;top:115px;width:25px;height:14px;display:flex;align-items:center;justify-content:center;color:#9ba69e}
+.arrow:before{content:"";width:19px;height:1.5px;background:#aab4ac}
+.arrow:after{content:"";position:absolute;right:1px;width:6px;height:6px;border-top:1.5px solid #aab4ac;border-right:1.5px solid #aab4ac;transform:rotate(45deg)}
+.quarantine .arrow{display:none}
+.flow-label{position:absolute;top:-29px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#9aa49d}
+.quarantine .stage-card{border-color:#e8c9c5;background:#fffdfc}
+.quarantine .stage-card:after{content:"";position:absolute;inset:7px;border:1px dashed #e8c9c5;border-radius:8px;pointer-events:none}
+.route{position:absolute;left:40%;top:263px;width:20%;height:35px;border-bottom:1.5px dashed #ce827b;border-left:1.5px dashed #ce827b;border-right:1.5px dashed #ce827b;border-radius:0 0 9px 9px}
+.route-label{position:absolute;top:302px;left:30%;width:40%;text-align:center;font-size:9px;color:#b45c55;letter-spacing:.08em;text-transform:uppercase}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:58px;padding-top:18px;border-top:1px solid #dfe4de}
+.bottom-left{display:flex;gap:26px;align-items:center}
+.metric{display:flex;align-items:center;gap:9px;font-size:10px;color:#748078}
+.metric b{font:700 10px "Plus Jakarta Sans";color:#3d4a43;letter-spacing:.04em}
+.metric .mini{width:18px;height:18px;border:1px solid #bdc8be;border-radius:5px;display:grid;place-items:center;font-size:9px;color:#718b77}
+.footer-note{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9aa49d}
+@media(max-width:900px){body{padding:0}.canvas{aspect-ratio:auto;min-height:100vh;padding:35px 24px}.legend{position:static;margin-top:20px}.pipeline{grid-template-columns:1fr;gap:25px;margin-top:42px}.stage-card{height:220px}.arrow{display:none}.flow-label{display:none}.route,.route-label{display:none}.bottom{margin-top:35px;gap:20px;flex-wrap:wrap}}
+@media print{body{padding:0;background:white}.canvas{box-shadow:none;width:100%;}}
+</style>
+</head>
+<body>
+<main class="canvas">
+  <header class="top">
+    <div class="eyebrow">Data platform · ingestion to insight</div>
+    <h1>Medallion Data Architecture</h1>
+    <div class="subtitle">A controlled progression from source 
