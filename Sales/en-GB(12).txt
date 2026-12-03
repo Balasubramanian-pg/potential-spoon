@@ -1,0 +1,73 @@
+In this video we will look at feature
+engineering for time series data from
+the medical or the healthcare domain.
+As an example here, we are simulating
+RR intervals from ECG values. Here's
+some background on this. This is how an
+ECG signal looks like.
+The RR interval is the time frame
+between two successive R peaks on an
+ECG. It measures one complete cardiac
+cycle and is usually expressed in
+milliseconds or seconds.
+It directly relates to heart rate in
+beats per minute. For a healthy adult
+at rest, normal RR intervals is between
+600 and 1200 milliseconds. And this
+corresponds to a heart rate of 50 to
+100 beats per minute. Shorter RR
+intervals mean faster heart rate, and
+longer RR intervals means slower heart
+rate.
+Here's the example for this, what we're
+doing in this video. In this code we
+are generating 100 days of
+synthetic RR interval data. From this
+synthetic data we will now extract
+time-based features, lag features,
+rolling statistics, and rolling trend
+slope. Now the synthetic data, if you
+look at this, This is how the data
+generated data looks like. For every
+day there is a certain RR value, that
+is RR interval value that is generated,
+and this is the 1st 5 rows of the data
+set. Now the synthetic data is
+generated such that there is 1 RR
+interval per day. In reality, what we
+will have is ECG signals captured using
+some device, say a Holter device. The
+RR intervals have to be extracted from
+the ECG signals, which means that there
+will typically be one RR interval per
+heartbeat. Forn beats, we get n minus 1
+RR intervals since the intervals are
+between beats. So does our synthetic
+data mean anything? We can compute the
+average RR interval over a day, and it
+does have some meaning, but with some
+important caveats. The daily average
+hour interval gives a general picture
+of our resting heart rate and can
+reflect things like our fitness level.
+For example, athletes tend to have
+higher RR or lower RR, lower HR. It can
+reflect. Things like our fitness levels,
+for example, athletes tend to have
+higher RR, stress levels, fatigue, or
+illness, or medications, for example,
+beta blockers, slow heart rate. So yes,
+it's meaningful, but it's coarse. The
+issues are that it misses variability.
+Heart rate variability is more
+informative than just the average RR.
+Two people could have the same average
+RR, but very different nervous system
+balance. Daily RR is affected by sleep,
+activity, meals, etc. so the average
+can be distorted if we don't separate
+rest versus active periods.
+Arrrhythmias can distort the average.
+So if someone has irregular rhythms,
+the average RR can be misleading or
+unstable. How
