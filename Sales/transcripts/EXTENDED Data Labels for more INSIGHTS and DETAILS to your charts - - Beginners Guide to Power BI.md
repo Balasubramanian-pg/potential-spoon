@@ -199,4 +199,210 @@ Source: https://www.youtube.com/watch?v=e93gqYzO-fM
 
 **[3:37]** the charts and now here we are at the
 
-**[3:39]** bottom so we have 
+**[3:39]** bottom so we have you will notice
+
+**[3:42]** something familiar if you have been
+
+**[3:44]** playing around with the new card visual
+
+**[3:46]** it's going to look very familiar because
+
+**[3:48]** this whole idea of title value detail
+
+**[3:51]** exists here so that means you can add
+
+**[3:53]** three layers of let's say description or
+
+**[3:57]** insights to your labels that didn't
+
+**[3:59]** exist before for so previously you only
+
+**[4:01]** had access to Value which is what is
+
+**[4:04]** being shown on the actual data labels
+
+**[4:07]** you can adjust its font how it's colored
+
+**[4:10]** transparency how if it's blank but now
+
+**[4:14]** you have two other things here that you
+
+**[4:16]** can customize and change independently
+
+**[4:19]** which is I think is a really good
+
+**[4:21]** addition so let's say for example at the
+
+**[4:23]** moment we're only showing the total
+
+**[4:25]** sales by product for August 1996 however
+
+**[4:29]** maybe we want to add some more details
+
+**[4:31]** to this other information that is not
+
+**[4:33]** just about sales let's say we want to
+
+**[4:36]** add order quantity so how many products
+
+**[4:40]** quantity of that product was ordered in
+
+**[4:42]** that month and maybe we want to show how
+
+**[4:45]** that changed month on month so how did
+
+**[4:48]** that volume of order change from
+
+**[4:50]** compared to previous months so compared
+
+**[4:52]** to July 1996 we want to show that as a
+
+**[4:54]** percentage this three options is
+
+**[4:57]** basically all you'll need and a bit of
+
+**[4:59]** Dax code so let's start by sorting out
+
+**[5:01]** the Dax code first because that will
+
+**[5:03]** just make this process a lot smoother so
+
+**[5:06]** let's start by just uh creating some new
+
+**[5:10]** Dax measures here just going to create
+
+**[5:13]** one we're just going to call this one
+
+**[5:15]** value which is I'm just going to name it
+
+**[5:18]** where we're going to put it so I don't
+
+**[5:19]** get confused so I'm just going to call
+
+**[5:21]** this one
+
+**[5:22]** orders and then just append it with the
+
+**[5:26]** where is that %c uhhuh I lost
+
+**[5:30]** you orders like this and the orders
+
+**[5:33]** measure by the way is simply a measure
+
+**[5:37]** that's calculates or just sums up the
+
+**[5:40]** quantity data that already exists in our
+
+**[5:42]** data model so that this one is just the
+
+**[5:45]** label for our value the next one is
+
+**[5:48]** going to
+
+**[5:49]** be for the detail which is the order
+
+**[5:53]** comparing the quantity of order from the
+
+**[5:55]** current month to the previous month so
+
+**[5:57]** we're going to call this one detail
+
+**[5:59]** again so that I don't get confused we're
+
+**[6:01]** going to start by declaring a few
+
+**[6:03]** variables here we're going to first get
+
+**[6:06]** the the previous order quantity so we're
+
+**[6:10]** going to calculate orders previous month
+
+**[6:13]** use the calendar date like this and then
+
+**[6:17]** we're going to declare another one which
+
+**[6:19]** is just I'm just going to call it
+
+**[6:20]** percent and this bit just calculates the
+
+**[6:23]** actual percentage between those two
+
+**[6:25]** months so we're going to use divide
+
+**[6:28]** we're going to use orders which which is
+
+**[6:29]** the current month compared to the
+
+**[6:31]** previous month so this will just give us
+
+**[6:33]** a percentage value now I'm going to wrap
+
+**[6:36]** this up with the format and this
+
+**[6:39]** basically just make sure that we are
+
+**[6:41]** showing the percentage in the right
+
+**[6:44]** format so I'm just going to use zero and
+
+**[6:48]** percent that is the format of our
+
+**[6:51]** percentage cool so now we're going to
+
+**[6:53]** start our return and we're just going to
+
+**[6:55]** add some if statements here just to
+
+**[6:58]** account for things things going wrong
+
+**[7:00]** like for example we might have products
+
+**[7:02]** that don't have anything sold on the
+
+**[7:04]** previous month so we just want to make
+
+**[7:05]** sure that we are not showing some values
+
+**[7:08]** on those I'm going to say if the
+
+**[7:10]** previous value is blank we'll just keep
+
+**[7:14]** it empty
+
+**[7:16]** else we'll do whatever we want so we're
+
+**[7:18]** going to create another if statement
+
+**[7:20]** well actually before we do an if
+
+**[7:22]** statement we just want to show the
+
+**[7:23]** percentage if it's not empty and then
+
+**[7:27]** I'm going to add the space here then add
+
+**[7:30]** our if statement so the if statement is
+
+**[7:33]** if the orders is greater than if the
+
+**[7:37]** current is greater than the previous one
+
+**[7:40]** we need to add or use an arrow so I want
+
+**[7:43]** to show an arrow to signify if it's
+
+**[7:45]** going up or down very simple so we're
+
+**[7:47]** using Windows dots to bring up the Emoji
+
+**[7:50]** board here and I think that should be
+
+**[7:54]** everything that we need to do so now
+
+**[7:56]** we've created all of the Dax code that
+
+**[7:59]** we we need let's start by or let's let's
+
+**[8:03]** assign them to the right field Wells so
+
+**[8:05]** let'
