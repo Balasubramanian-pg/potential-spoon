@@ -1,0 +1,27 @@
+table DimReferrer
+	lineageTag: f9087a8f-58f3-4b09-bb9f-52b10769c747
+
+	column referrerId
+		dataType: string
+		isKey
+		lineageTag: 3acb9f15-295d-4b79-8564-71af38433d3d
+		summarizeBy: none
+		sourceColumn: referrerId
+
+	column referrerName
+		dataType: string
+		lineageTag: b78e6ce8-e5fc-4d25-ae57-b42019c25ac7
+		summarizeBy: none
+		sourceColumn: referrerName
+
+	column channel
+		dataType: string
+		lineageTag: 2a846596-5c48-4604-ae52-7796fbb98426
+		summarizeBy: none
+		sourceColumn: channel
+
+	column region
+		dataType: string
+		lineageTag: 47d38cd8-d490-4ced-9e2d-f9f664c4025e
+		summarizeBy: none
+		sourceColumn
