@@ -92,4 +92,112 @@
     height: 64px;
     border: 2px solid var(--crimson);
     border-radius: 50%;
-    display:
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    background: white;
+    z-index: 2;
+  }
+
+  .node-label {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .node-sub {
+    font-size: 11px;
+    color: var(--slate);
+    font-weight: 500;
+  }
+
+  /* CONNECTORS */
+  .connector {
+    width: 80px;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    margin-top: -32px; /* Align with circle center */
+  }
+
+  .connector::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 0; 
+    height: 0; 
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid var(--border);
+  }
+
+  .connector-label {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--crimson);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* BLACK BOX MODEL VISUALIZATION */
+  .model-core {
+    width: 200px;
+    height: 120px;
+    border: 2px solid var(--charcoal);
+    background: #FAFAFA;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0 20px;
+  }
+
+  .model-core::before {
+    content: 'f(x)';
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .model-sub {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--slate);
+  }
+
+  /* OUTPUT BRANCHING */
+  .output-branch {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-left: 20px;
+  }
+
+  .class-pill {
+    padding: 8px 24px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate);
+    background: white;
+    min-width: 100px;
+    text-align: center;
+  }
+
+  .class-pill.active {
+    border-color: var(--crimson);
+    color: var(--crimson);
+    bac
