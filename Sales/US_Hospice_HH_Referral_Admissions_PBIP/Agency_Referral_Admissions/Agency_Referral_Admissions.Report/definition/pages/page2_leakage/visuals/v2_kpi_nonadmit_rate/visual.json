@@ -45,4 +45,34 @@
                 }
               }
             },
-            
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Non-Admit Leakage Rate %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a1db21d168f7b5044d31",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Non-Admit Rate %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
