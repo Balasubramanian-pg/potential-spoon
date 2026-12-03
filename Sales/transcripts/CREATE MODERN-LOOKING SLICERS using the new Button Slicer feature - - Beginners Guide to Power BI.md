@@ -263,4 +263,272 @@ Source: https://www.youtube.com/watch?v=V8etUojIQmw
 
 **[5:05]** just to keep it simple so now that we
 
-**[5:07]** have sorted the layout let's 
+**[5:07]** have sorted the layout let's go back up
+
+**[5:11]** one level here just to show you the
+
+**[5:13]** other things that are available in this
+
+**[5:15]** so you have the shape uh which is the
+
+**[5:17]** shape of the the buttons here you have
+
+**[5:19]** the rectangle by default but you can
+
+**[5:21]** choose other things here like the
+
+**[5:22]** rounded rectangle I really like this uh
+
+**[5:25]** this view so just to have maybe just a
+
+**[5:27]** bit of rounded corners here you can
+
+**[5:30]** customize that or you can have a snip
+
+**[5:32]** tab like this if you want to and both of
+
+**[5:36]** these views have the ability for you to
+
+**[5:38]** customize the style so if you wanted to
+
+**[5:40]** have rounded corners on certain corners
+
+**[5:43]** only you can adjust that here so maybe
+
+**[5:45]** you just want the top corner to be
+
+**[5:48]** arounded like this so maybe we'll just
+
+**[5:51]** change that to 10 and it kind of looks
+
+**[5:53]** like tabs so if you arrange that
+
+**[5:56]** horizontally it could look like sort of
+
+**[5:58]** page navigation which is which could be
+
+**[6:00]** a pretty cool implementation so we've
+
+**[6:02]** gone through the shapes the layout and
+
+**[6:04]** now we're going to move on to the call
+
+**[6:06]** out values which is essentially the
+
+**[6:09]** value that you see on the actual buttons
+
+**[6:11]** themselves now the call out value the
+
+**[6:14]** values and the label all of these you
+
+**[6:17]** will notice has this option the state
+
+**[6:20]** option so what this means is that it
+
+**[6:22]** lets you control how the buttons look
+
+**[6:25]** like based on what the state of that
+
+**[6:27]** button is so what should the writing say
+
+**[6:31]** if you have it hovered or by default or
+
+**[6:34]** when it's selected you can adjust a lot
+
+**[6:36]** of its States from and using this uh
+
+**[6:39]** this option so we're going to go through
+
+**[6:41]** an example of how you can you know fully
+
+**[6:43]** customize your buttons using this
+
+**[6:45]** formatting option so along with that you
+
+**[6:47]** also have some other options here uh
+
+**[6:50]** like label uh which just adds another uh
+
+**[6:53]** set of data underneath your main call
+
+**[6:55]** out we're going to use that later and
+
+**[6:57]** I'm going to show you how you can use it
+
+**[6:59]** um by but you know you have other
+
+**[7:00]** customization options you available for
+
+**[7:02]** you here for different states if you
+
+**[7:04]** wanted to so values is just what is
+
+**[7:07]** currently being shown here so the text
+
+**[7:09]** itself if you want to change the font or
+
+**[7:12]** you know how it's uh displayed the
+
+**[7:14]** alignment things like this the images
+
+**[7:17]** here lets you add an image for each of
+
+**[7:20]** your buttons now at the moment you can't
+
+**[7:22]** upload it you need to use a direct URL
+
+**[7:25]** image so again that's something that I'm
+
+**[7:27]** going to show you how you can do later
+
+**[7:29]** but from these image you can customize
+
+**[7:32]** the image things like how it fits
+
+**[7:34]** transparency saturation position things
+
+**[7:37]** like this there a bunch of ways that you
+
+**[7:39]** can customize how your image is being
+
+**[7:42]** shown on the buttons throughout all of
+
+**[7:44]** these changes and formatting options
+
+**[7:46]** what I really like is the fact that
+
+**[7:48]** there's so many ways that you can you
+
+**[7:50]** know you can conditionally format
+
+**[7:52]** various things so for example if you go
+
+**[7:55]** back to the call out values I just saw
+
+**[7:57]** there just a bunch of things that you
+
+**[7:59]** can add conditional formatting to which
+
+**[8:01]** as someone who likes to customize you
+
+**[8:04]** know how my values are shown on the page
+
+**[8:06]** is extremely helpful just because it
+
+**[8:08]** means that I can just write my own Dax
+
+**[8:10]** query and then just use this as a way to
+
+**[8:13]** control those properties so now we've
+
+**[8:17]** gone through the images the call out
+
+**[8:20]** values and the buttons are you know the
+
+**[8:24]** same type of thing that you would use
+
+**[8:26]** for buttons and same things that you
+
+**[8:27]** would customize so things like borders
+
+**[8:30]** fills Shadows glows accent bars if you
+
+**[8:33]** wanted to use them so that's pretty
+
+**[8:35]** handy um we're going to go through
+
+**[8:38]** adjusting these now so we can make this
+
+**[8:41]** look a little bit neater so now that
+
+**[8:43]** we've gone through the basic features
+
+**[8:46]** that you can customize using the new
+
+**[8:48]** button slicer let's have a go at this
+
+**[8:50]** example that I was talking to you about
+
+**[8:52]** and I want to just try to copy and and
+
+**[8:55]** you already saw the format but I wanted
+
+**[8:57]** to copy the the example that the parbi
+
+**[9:00]** team has showed us as on the November
+
+**[9:02]** 2023 blog and this is basically the what
+
+**[9:05]** we're going to try to copy today so the
+
+**[9:07]** things that are selected are sort of
+
+**[9:10]** highlighted as blue and then if they are
+
+**[9:12]** not selected they are kind of faded out
+
+**[9:14]** like this with a low saturation and you
+
+**[9:17]** know which looks a lot better than the
+
+**[9:19]** current tile slicer so let's go back to
+
+**[9:22]** this bit here let's just delete this one
+
+**[9:26]** and let's just start from the beginning
+
+**[9:28]** here so let's start by adding the
+
+**[9:30]** category name and using the new slicer
+
+**[9:34]** here I'm going to adjust the layout like
+
+**[9:38]** before so adjust it to eight rows one
+
+**[9:41]** column it's a little bit big so just
+
+**[9:43]** make it a little bit smaller here so
+
+**[9:46]** this just gives us the default view of
+
+**[9:48]** what you would get if you have or are
+
+**[9:50]** just working on this for the first time
+
+**[9:53]** now before we start customizing the
+
+**[9:55]** slicer I just want to try to sort out
+
+**[9:58]** the image URLs that we're going to need
+
+**[10:01]** to visualize those these different
+
+**[10:03]** categories so what you'll notice here is
+
+**[10:05]** that in my data model in my categories
+
+**[10:08]** data model and it's the only one that
+
+**[10:10]** we'll be kind of looking at today we
+
+**[10:12]** have the category name which is going to
+
+**[10:15]** be our call out the description which is
+
+**[10:16]** going to be our detail or label and then
+
+**[10:20]** we have an image URL here which is a
+
+**[10:22]** direct URL link to the actual images
+
+**[10:25]** themselves so for my images at least for
+
+**[10:28]** public images I use this website called
+
+**[10:30]** image BB and it lets you upload and get
+
+**[10:35]** direct links for your images
+
+**[10:39]** so so just as an example here uh I've
+
+**[10:4
