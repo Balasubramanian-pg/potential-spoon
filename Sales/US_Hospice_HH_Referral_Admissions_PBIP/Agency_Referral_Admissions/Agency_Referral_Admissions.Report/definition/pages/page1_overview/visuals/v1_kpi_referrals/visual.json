@@ -45,4 +45,34 @@
                 }
               }
             },
-        
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Referrals'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2ce0a37d980757494b70",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Total Referrals"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
