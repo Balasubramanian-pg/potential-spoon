@@ -165,4 +165,101 @@
     padding: 8px 16px;
     font-size: 12px;
     font-weight: 700;
-    text-trans
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  /* Footer */
+  .footer-zone {
+    padding: 16px 48px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Responsive Scaling */
+  @media (max-width: 1024px) {
+    .slide-container { aspect-ratio: auto; height: auto; }
+    .pipeline-grid { grid-template-columns: repeat(2, 1fr); margin: 16px; }
+    .span-full { grid-column: span 2; flex-direction: column; align-items: flex-start; gap: 16px;}
+    .header-zone { padding: 24px 16px; flex-direction: column; align-items: flex-start; gap: 12px;}
+    .action-title { max-width: 100%; font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="slide-container">
+  
+  <!-- HEADER -->
+  <div class="header-zone">
+    <div class="action-title">Eight-stage clinical risk pipeline transforms raw tabular data into auditable underwriting scorecards</div>
+    <div class="meta-tag">Methodology Adopted</div>
+  </div>
+
+  <!-- GRID SYSTEM -->
+  <div class="pipeline-grid">
+    
+    <!-- PHASE 1 -->
+    <div class="grid-cell">
+      <div class="cell-index">01 Ingestion</div>
+      <div class="visual-anchor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--crimson)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <div class="cell-title">Raw Tabular Data</div>
+      <ul class="detail-list">
+        <li>UCI/Kaggle repository sourcing</li>
+        <li>Schema validation against clinical dictionary</li>
+      </ul>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="grid-cell">
+      <div class="cell-index">02 Integrity</div>
+      <div class="visual-anchor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--crimson)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="cell-title">Cleaning & Validation</div>
+      <ul class="detail-list">
+        <li>Anomaly replacement ("?", "N/A" → NaN)</li>
+        <li>Regex correction of string-numeric types</li>
+        <li>Binary mapping of questionnaires</li>
+      </ul>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="grid-cell">
+      <div class="cell-index">03 Stratification</div>
+      <div class="visual-anchor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--crimson)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><path d="M3 12h9"/></svg>
+      </div>
+      <div class="cell-title">Imputation Protocol</div>
+      <ul class="detail-list">
+        <li><span class="highlight">Stratified 80/20 split</span> (zero leakage)</li>
+        <li>Median/Mode imputation on Train only</li>
+      </ul>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="grid-cell">
+      <div class="cell-index">04 Discovery</div>
+      <div class="visual-anchor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--crimson)" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div class="cell-title">Exploratory Analysis</div>
+      <ul class="detail-list">
+        <li>Biomarker skewness & log-normality checks</li>
+        <li>VIF multicollinearity screening</li>
+        <li>Clinical risk separation plots</li>
+      </ul>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="grid-cell">
+      <div class="cell-index">05 Engineering</div>
+      <div class="visual-anchor">
+        <svg width="24" height="24" viewBox="0 0 2
