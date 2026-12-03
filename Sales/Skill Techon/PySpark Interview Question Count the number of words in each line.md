@@ -105,4 +105,123 @@ Source: https://www.youtube.com/watch?v=mh1dyRK8qqM
 
 **[2:32]** to count. Okay. Now let's upload the
 
-**[2:36]** file. So text fi
+**[2:36]** file. So text file 1.xt.
+
+**[2:40]** Done.
+
+**[2:42]** Okay. So this is the file. text file
+
+**[2:45]** 1.txt. Click on the drop-down. Copy
+
+**[2:48]** path. Copy. Close. Now let's go back to
+
+**[2:52]** the notebook. In the notebook, let's
+
+**[2:54]** paste it here. The file
+
+**[2:57]** path.
+
+**[2:59]** Now let's run this.
+
+**[3:02]** Okay. Now we have read the text file.
+
+**[3:05]** There is one other way
+
+**[3:08]** in which you can read the text file
+
+**[3:10]** which is spark read.format.load.
+
+**[3:13]** load. So let's read the df equal to arc
+
+**[3:19]** dot read
+
+**[3:21]** dot format.
+
+**[3:23]** So inside format you need to type text
+
+**[3:27]** because we are reading a text file text
+
+**[3:32]** dot load. Now inside load you need to
+
+**[3:36]** provide the path of the file.
+
+**[3:39]** Let's copy this. Now paste. Now let's
+
+**[3:43]** run.
+
+**[3:45]** So these are the two ways you can read
+
+**[3:47]** the text file. Now if you want to check
+
+**[3:50]** the contents of the text file, you can
+
+**[3:53]** use TF docolct.
+
+**[3:57]** So collect is a method through which you
+
+**[3:59]** can read a RDD file.
+
+**[4:03]** So this is the file we have imported.
+
+**[4:07]** Now we are going to write a function to
+
+**[4:09]** count the words in a line. Let's define
+
+**[4:13]** our function as count
+
+**[4:18]** words
+
+**[4:21]** return
+
+**[4:23]** length of
+
+**[4:25]** line dotsplit.
+
+**[4:28]** Now what this function does is this
+
+**[4:30]** function will take a line of text. it
+
+**[4:33]** will split it into words using spaces
+
+**[4:36]** and returns the number of words. Let's
+
+**[4:39]** run this. Okay, we need to pass the
+
+**[4:42]** value as well, right? So, we'll write
+
+**[4:43]** line. Now, let's run this.
+
+**[4:47]** So, this function will take line as an
+
+**[4:49]** input. It will split it, then count the
+
+**[4:52]** number of words in the line. Next, we
+
+**[4:54]** are going to write
+
+**[4:57]** the code so that we can apply the
+
+**[5:00]** function to each line. Let's name it as
+
+**[5:03]** word
+
+**[5:05]** comments equal to. So we need to give
+
+**[5:08]** the name of the file. So we have saved
+
+**[5:10]** the file in df as well as rd. So right.
+
+**[5:14]** So any one we can use. Let's use df or
+
+**[5:18]** let's use dd dot.
+
+**[5:21]** So we are going to use the map function.
+
+**[5:24]** So map.
+
+**[5:25]** Now we are going to write a lambda
+
+**[5:27]** function as well. lambda
+
+**[5:30]** and lambda line
+
