@@ -77,4 +77,44 @@ highest mutual information scores.
 These are the features that are most
 likely to improve our model's
 predictions. Let's look at a piece of
-code that demonstrat
+code that demonstrates this. We are
+again, uh, using the same data set,
+which is the Telco Customer churn data
+set. Here is the, this encoded is the
+data, uh, the categorical variables in
+the data, and this is the API, Mutual
+Information Classifier is the API or
+the feature scoring function from
+Psychic Learn that calculates mutual
+information between each feature and
+the target variable. So here we are
+using this mutual information
+classifier API and uh on the on the
+categorical variables and then convert
+the scores into a data frame for
+readability. And then finally plotting
+the feature importance using bar chart.
+So when we do that, we find that the
+mutual information or information gain
+is highest for average charges per
+service, then for contract, then for
+tenure. So if we were to choose the top.
+Three features only for this particular
+data set for predicting customer churn,
+that would be average charges per
+service, contract, and tenure.
+Information gained for the remaining
+features are also given here. So if you
+look at gender or phone service,
+there's really no relationship between
+these two features and the target
+variable. So in a nutshell, information
+theoretic measures like mutual
+information evaluate how much a feature
+reduces our uncertainty about the
+target. They filter methods that score
+and rank features before modeling.
+They're powerful because they can
+uncover nonlinear, complex
+relationships that simpler measures
+might miss.
