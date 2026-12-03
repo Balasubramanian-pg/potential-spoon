@@ -1,0 +1,91 @@
+% Format 2: Editorial Two-Column Resume (Photo Header + Full Summary + Split Body)
+% Self-contained LaTeX resume using the built-in Noto Sans font family.
+% Replace [Add phone number] before sharing.
+
+\documentclass[10pt,a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper,top=12mm,bottom=11mm,left=13mm,right=13mm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+% --- LAYOUT & STYLING PACKAGES ---
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\urlstyle{same}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% --- PALETTE ---
+\definecolor{ink}{HTML}{14171A}
+\definecolor{bodyink}{HTML}{272C33}
+\definecolor{muted}{HTML}{59636E}
+\definecolor{rulegray}{HTML}{2B3036}
+\definecolor{placeholderbg}{HTML}{ECEFF2}
+
+% --- SECTION HEADING WITH CRISP UNDERLINE ---
+\newcommand{\cvsection}[1]{%
+  {\bfseries\fontsize{9.8}{11.6}\selectfont\color{ink}\MakeUppercase{#1}}\par
+  \vspace{2.5pt}
+  {\color{rulegray}\hrule height 0.8pt}
+  \vspace{5.5pt}
+}
+
+% --- RULED CONTACT ROW (Signature Adam Top-Right Style) ---
+\newcommand{\contactrow}[1]{%
+  {\color{rulegray}\hrule height 0.65pt}\vspace{2.5pt}%
+  {\fontsize{7.9}{9.6}\selectfont\color{bodyink}#1}\par\vspace{2.5pt}%
+}
+
+\setlist[itemize]{
+  leftmargin=1.15em,
+  itemsep=2pt,
+  topsep=2.5pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+\begin{document}
+\color{bodyink}
+\fontsize{8.45}{10.6}\selectfont
+
+% =========================================================================
+% TOP HEADER: PHOTO (LEFT) | NAME + TITLE (CENTER) | RULED CONTACT (RIGHT)
+% =========================================================================
+\noindent
+\begin{minipage}[c]{26mm}
+  \begin{tikzpicture}
+    \fill[placeholderbg] (0,0) rectangle (26mm,26mm);
+    \node[align=center,font=\fontsize{7.2}{9}\selectfont,text=muted] at (13mm,13mm) {\textbf{Photo}\\Placeholder};
+    \draw[color=rulegray, line width=0.6pt] (0,0) rectangle (26mm,26mm);
+  \end{tikzpicture}
+\end{minipage}%
+\hspace{5mm}%
+\begin{minipage}[c]{92mm}
+  {\fontsize{16.5}{19}\selectfont\color{ink} BALASUBRAMANIAN}\par
+  {\bfseries\fontsize{16.5}{19}\selectfont\color{ink} P. G.}\par
+  \vspace{3pt}
+  {\fontsize{9.2}{11}\selectfont\color{muted} Data Engineer \textbar{} Databricks \textbar{} Healthcare MDM}
+\end{minipage}%
+\hspace{5mm}%
+\begin{minipage}[c]{56mm}
+  \contactrow{\href{mailto:balupg51@gmail.com}{balupg51@gmail.com}}
+  \contactrow{[Add phone number]}
+  \contactrow{Pune, India}
+  \contactrow{\href{https://www.linkedin.com/in/balasubramanianpg2022/}{LinkedIn} \textbar{} \href{https://github.com/Balasubramanian-pg}{GitHub} \textbar{} \href{https://balasubramanian-pg.github.io/Portfolio-Website/}{Portfolio}}
+  {\color{rulegray}\hrule height 0.65pt}
+\end{minipage}
+
+\vspace{9pt}
+
+% =========================================================================
+% FULL-WIDTH SUMMARY
+% =========================================================================
+\cvsection{Summary}
+Data Engineer with nearly 4 years of experience across healthcare data engineering and analytics. Hands-on experien
