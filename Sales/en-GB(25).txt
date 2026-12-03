@@ -50,4 +50,29 @@ evaluate subsets of features.
 Techniques here include sequential
 forward selection and sequential
 backward selection. SFS is where
-features ar
+features are added one by one to
+improve performance, and SBS starts
+with all the features in the beginning
+and removes the least useful
+iteratively. While powerful, these
+methods can be computationally
+intensive. The 3rd feature selection
+method, the 3rd type of feature
+selection method, is embedded methods,
+which incorporate feature selection as
+part of the model training process
+itself. Examples include regularization
+techniques like lasso, which shrink
+less important feature coefficients to
+0. And decision tree-based methods that
+provide inherent feature importance
+scores. Throughout this module, we will
+explore these concepts with practical
+examples and show you how to implement
+them in real world workflows. By the
+end of this module, we would have a
+solid understanding of how to extract
+meaningful features from raw data,
+construct new features that reveal
+hidden patterns, and select the most
+informative features for our models.
