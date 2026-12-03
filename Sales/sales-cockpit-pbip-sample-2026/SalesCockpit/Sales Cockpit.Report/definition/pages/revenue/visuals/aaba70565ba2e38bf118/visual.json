@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "aaba70565ba2e38bf118",
+  "position": {
+    "x": 394,
+    "y": 90,
+    "z": 6000,
+    "height": 192,
+    "width": 268,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "KPI Card Customers"
+                }
+              },
+              "queryRef": "Sales.KPI Card Customers",
+              "nativeQueryRef": "KPI Card Customers"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties"
