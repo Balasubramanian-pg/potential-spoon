@@ -411,4 +411,210 @@ Source: https://www.youtube.com/watch?v=DGrXuMa3m5o
 
 **[10:37]** dot student
 
-**[10:40]**
+**[10:40]** let me put G1 here as well. V1 seat id
+
+**[10:45]** now before I complete the cos right
+
+**[10:48]** statement completed so it's not complete
+
+**[10:51]** we are also going to use the self join
+
+**[10:53]** function to rotate students safely so
+
+**[10:56]** let's write left join the file table grp
+
+**[11:00]** let's name it as g2 so now we are going
+
+**[11:04]** to join the table itself so each seat
+
+**[11:08]** can pull a student from another position
+
+**[11:11]** in the same group and what we are going
+
+**[11:14]** to do is we are also going to restrict
+
+**[11:16]** rotation to groups that have exactly
+
+**[11:19]** three rows. So the condition will be on
+
+**[11:22]** T1 dot GRP id
+
+**[11:27]** equal to T2 dot GRP
+
+**[11:31]** ID
+
+**[11:33]** and the condition is G1 dot
+
+**[11:37]** GRP dot size which is group size equal
+
+**[11:41]** to three. So wherever the group size is
+
+**[11:44]** three on that group only we are changing
+
+**[11:47]** the students that is we are rotating the
+
+**[11:50]** students. So now call as G1 dot student
+
+**[11:54]** comm
+
+**[11:57]** and we are going to name it as student.
+
+**[12:01]** Okay. And one more condition G1 dot was
+
+**[12:06]** equal to 1 and G2 dot was equal to 3 or
+
+**[12:12]** G1 dot was
+
+**[12:15]** = 2 and P2 dot was = 1 or P1 dot pause =
+
+**[12:29]** P2 dot was equal to two. Now this whole
+
+**[12:35]** logic right three conditions right this
+
+**[12:37]** will all be under this end statement. So
+
+**[12:41]** let's put the brackets. Now here this is
+
+**[12:44]** the actual rotation logic. So here the
+
+**[12:47]** first seat takes from the third second
+
+**[12:51]** seat from the first and the third seat
+
+**[12:54]** takes the values from the second. And
+
+**[12:56]** writing it this way makes the logic very
+
+**[12:59]** clear and easy to debug. And why we are
+
+**[13:02]** giving this explicit condition is it's
+
+**[13:04]** easy to read less error pro and it's
+
+**[13:08]** very interview friendly logic. Now we
+
+**[13:11]** are going to order by id. Now let's run
+
+**[13:15]** this whole query once. Now let's check
+
+**[13:18]** our out. Okay, we did something wrong.
+
+**[13:21]** Let's check.
+
+**[13:24]** Okay. So what we did wrong is let's look
+
+**[13:27]** into the query.
+
+**[13:29]** Okay. So here in college okay it will be
+
+**[13:32]** G2. It will be G1. So call is G2.
+
+**[13:35]** Student comm G1 student as a student. So
+
+**[13:40]** let's run this query again.
+
+**[13:43]** I think it will work.
+
+**[13:46]** So let's
+
+**[13:48]** run this query. Now let's check our
+
+**[13:50]** output.
+
+**[13:52]** So seat ID 1 is student C, seat ID 2 is
+
+**[13:55]** student A, seat ID three student B. So
+
+**[13:59]** four is F, five is D, six is E, 7 G, 8
+
+**[14:03]** H. So we have rotated the students in
+
+**[14:06]** each group. So in the last group 7 8 one
+
+**[14:10]** was missing, the ninth one is missing.
+
+**[14:12]** So it's remain unchanged.
+
+**[14:15]** So this is how we can solve this query.
+
+**[14:18]** So this approach avoids tricky lag and
+
+**[14:21]** lead bugs. So we can also use lag and
+
+**[14:24]** lead function here. But it's tricky
+
+**[14:27]** using lead and lag functions. So using
+
+**[14:30]** row number only we can solve it easily.
+
+**[14:33]** So by using row numbers grouping and a
+
+**[14:36]** self join the logic stays clear and
+
+**[14:40]** safe. So this is the kind of solution
+
+**[14:42]** that works reliably in interviews and
+
+**[14:45]** real projects. Now let's quickly recap
+
+**[14:48]** what we did. First we created a clear
+
+**[14:52]** row order using row number because SQL
+
+**[14:55]** tables don't have a natural order. So
+
+**[14:58]** the row number we created is Rn.
+
+**[15:01]** Then we grouped rows into blocks of
+
+**[15:03]** three and identified each seats position
+
+**[15:06]** inside its group. So we created a group
+
+**[15:09]** ID then identified the position then
+
+**[15:12]** created a group size column as well.
+
+**[15:14]** Then we rotated the students only when
+
+**[15:17]** the group had exactly three seats and we
+
+**[15:20]** left incomplete groups unchanged. So
+
+**[15:23]** instead of relying on tricky leg and
+
+**[15:26]** lead offsets, we used a simple self
+
+**[15:28]** choice to make the rotation logic
+
+**[15:31]** explicit and safe. So the key takeaway
+
+**[15:34]** from this is when window functions
+
+**[15:37]** starts getting confusing, switch to
+
+**[15:40]** clear row matrix. It's very simple and
+
+**[15:42]** readable logic always. We should always
+
+**[15:45]** remember that simple and readable logic
+
+**[15:47]** always wins especially in interviews. I
+
+**[15:51]** hope you got an idea how to solve this
+
+**[15:53]** query. If you have any questions, you
+
+**[15:55]** can put it in in the comment section and
+
+**[15:58]** we'll reply on that. And if you have any
+
+**[16:00]** interview questions which you need us to
+
+**[16:02]** solve, you can also put that in the
+
+**[16:04]** comment section. We'll look into it.
+
+**[16:06]** Thank you for watching. We'll see you in
+
+**[16:08]** the next video. Happy learning.
