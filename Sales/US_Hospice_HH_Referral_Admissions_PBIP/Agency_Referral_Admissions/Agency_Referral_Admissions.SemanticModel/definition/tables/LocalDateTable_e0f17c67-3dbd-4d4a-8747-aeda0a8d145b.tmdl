@@ -78,4 +78,39 @@ table LocalDateTable_e0f17c67-3dbd-4d4a-8747-aeda0a8d145b
 	column Day = DAY([Date])
 		dataType: int64
 		isHidden
-		forma
+		formatString: 0
+		lineageTag: e6ed43f4-5bad-4d3e-849d-633193b638f9
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 4f5d3a4e-86f2-4a07-a0ce-41eacb7e226d
+
+		level Year
+			lineageTag: 9e6449bb-5395-49d9-9719-f621b29700f8
+			column: Year
+
+		level Quarter
+			lineageTag: 9007a67a-ec2d-47f2-9d58-53fc0d41c0c1
+			column: Quarter
+
+		level Month
+			lineageTag: 544d7777-5602-4625-ab89-200ee3558583
+			column: Month
+
+		level Day
+			lineageTag: 0bc552a5-5043-416f-b3a4-3145d9edb81e
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_e0f17c67-3dbd-4d4a-8747-aeda0a8d145b = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('FactReferrals'[socDate])), 1, 1), Date(Year(MAX('FactReferrals'[socDate])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
