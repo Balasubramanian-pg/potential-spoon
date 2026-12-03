@@ -173,4 +173,184 @@ Source: https://www.youtube.com/watch?v=M-a7sgpHaFE
 
 **[3:19]** it sales beverages right then we're
 
-**[3:21]** going to wrap it 
+**[3:21]** going to wrap it with calculate so we're
+
+**[3:23]** going to use sales as our expression and
+
+**[3:26]** on the filter context we're just going
+
+**[3:27]** to say if the category name
+
+**[3:30]** name is
+
+**[3:34]** beverages so if I drag this table or
+
+**[3:37]** this measure into the table you'll see
+
+**[3:39]** where the difference lies what it does
+
+**[3:41]** is if you pay attention to the total at
+
+**[3:42]** the bottom here it gives you the right
+
+**[3:44]** value which is beverages so total sales
+
+**[3:47]** for beverages is £
+
+**[3:49]** 286,000 which is exactly what you would
+
+**[3:52]** expect however the interesting thing
+
+**[3:55]** that happens is that on every single Row
+
+**[3:58]** in this table it's it's the same it's
+
+**[4:00]** giving us the same value for the
+
+**[4:02]** Beverages and that's because the
+
+**[4:03]** calculate filter here that we've added
+
+**[4:06]** in our measure overrides what is the
+
+**[4:09]** applied filter onto this table so
+
+**[4:13]** instead of saying okay give me beverages
+
+**[4:16]** here on the beverages line it does but
+
+**[4:19]** when it gets to the second line where it
+
+**[4:20]** looks at condiments so although there is
+
+**[4:22]** a condiments filter here it ignores that
+
+**[4:25]** and instead just looks at all of the
+
+**[4:28]** sales and it just adds the filter for
+
+**[4:30]** beverages so which is why you get this
+
+**[4:32]** repeated value it ignores the already
+
+**[4:34]** applied filters on that measure and
+
+**[4:36]** instead just takes the filter context in
+
+**[4:39]** the calculate if you have a scenario in
+
+**[4:41]** which you want to use or keep the
+
+**[4:44]** filters applied to your measures while
+
+**[4:46]** at the same time adding another filter
+
+**[4:49]** on top of it this is the perfect use
+
+**[4:51]** case scenario for the keep filters
+
+**[4:53]** function so let's see what the
+
+**[4:55]** documentation says about the keep
+
+**[4:56]** filters function so here we have a very
+
+**[4:59]** short description here which is just
+
+**[5:01]** saying that how it applies or changes
+
+**[5:03]** how the filters are applied when you use
+
+**[5:05]** it with a calculate or calculate table
+
+**[5:07]** function there are some remarks here but
+
+**[5:11]** if I'm being honest with you this didn't
+
+**[5:13]** really help me understand what key
+
+**[5:15]** filters function is U so I had to search
+
+**[5:18]** on Google but I hope that my video is
+
+**[5:21]** going to give you a little bit more
+
+**[5:23]** understanding on what it is and kind of
+
+**[5:25]** how it works right so instead of looking
+
+**[5:27]** at this I want to show you how how you
+
+**[5:30]** would use it here and how it differs so
+
+**[5:33]** let's create a new measure here we're
+
+**[5:36]** going to say
+
+**[5:37]** sales keep
+
+**[5:40]** filters
+
+**[5:42]** beverages we're going to use the same
+
+**[5:44]** syntax calculate sales now instead of
+
+**[5:48]** just adding the beverages filter we're
+
+**[5:50]** going to wrap it with the keep filters
+
+**[5:52]** function so category
+
+**[5:56]** name beverages something like this
+
+**[6:00]** if you drag it in you will see where the
+
+**[6:02]** difference lies so the total still shows
+
+**[6:05]** the right total however the difference
+
+**[6:07]** is that on the row by row basis on this
+
+**[6:10]** table it now understands that not all of
+
+**[6:13]** the rows are beverages so it understands
+
+**[6:16]** that the beverages is not condiments so
+
+**[6:20]** that is blank the only place where it
+
+**[6:22]** shows up is in the beverages row where
+
+**[6:26]** it's already got the same filter applied
+
+**[6:28]** so it gives you that so total which is
+
+**[6:30]** what You' normally expect so you're
+
+**[6:31]** probably thinking to yourself well why
+
+**[6:33]** does it matter then if the total value
+
+**[6:36]** that I get is the same as what you would
+
+**[6:38]** normally expect so like when would I or
+
+**[6:41]** when is the right scenario in which this
+
+**[6:44]** might be appropriate and uh maybe I can
+
+**[6:46]** show you in an example so that you can
+
+**[6:48]** understand where maybe this will be a
+
+**[6:51]** powerful place to use so at the moment
+
+**[6:54]** we have the category name the sales the
+
+**[6:57]** sales Beverages and the key filters
+
+**[6:59]** version of it in the same table here the
+
+**[7:01]** totals are correct which is fine but the
+
+**[7:04]** only kind of unpredictable on
