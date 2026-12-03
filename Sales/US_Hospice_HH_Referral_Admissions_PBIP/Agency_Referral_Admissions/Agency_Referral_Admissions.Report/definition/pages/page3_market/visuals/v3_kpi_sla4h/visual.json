@@ -45,4 +45,34 @@
                 }
               }
             },
-          
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'4h First-Contact SLA %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9e7b23bb85b7492807b9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "24h Intake Response SLA %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
