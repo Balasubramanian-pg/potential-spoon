@@ -80,4 +80,45 @@ numerator and denominator as defined
 here, right? So this is how the, the
 Fisher score is calculated. So it's
 basically mean. Of class 0 minus mean
-of class 1 squared,
+of class 1 squared, divided by variants
+of class 0 plus variants of class 1,
+right, there is a small epsilon added
+to prevent division by 0. So this is
+our custom implementation of Fisher
+score. Now what are we doing? What
+we're doing is we are selecting certain
+columns, right, uh, selecting certain
+numerical features to apply Fisher
+score on. We're also adding average
+charges per service, which is the
+feature that we had added earlier, and
+then we are calling this function on
+these selected features, right? And
+finally we are sorting and showing the
+top scoring features, so feature
+scores.sort values that gives us the
+top scoring features. This is, these
+are the top scoring features, and we're
+also doing a plot of that so it becomes
+easy to visualize. Here from the plot
+we see that tenure, average charges per
+service, and total charges, tenure and
+average charges per service are the
+most important features, and then total
+charges is a little way behind, right?
+So this is how Fisher score works. It
+helps us calculate a particular score
+and helps us to identify the important
+features in predicting the target
+variables.
+The advantages of this is that it's
+simple and easy to interpret. It's fast
+to compute even on large data sets, and
+is particularly effective for binary
+and multi-class classification. However,
+it works best only for numeric features,
+and it assumes that classes can be
+separated based on mean differences. It
+also doesn't capture complex nonlinear
+interactions or dependencies between
+features.
