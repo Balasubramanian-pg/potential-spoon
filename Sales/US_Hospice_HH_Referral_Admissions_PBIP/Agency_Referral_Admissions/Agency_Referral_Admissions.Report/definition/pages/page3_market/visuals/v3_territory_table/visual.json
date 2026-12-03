@@ -87,4 +87,102 @@
                       "Entity": "FactReferrals"
                     }
                   },
-                  "Property": "Total Referral
+                  "Property": "Total Referrals"
+                }
+              },
+              "queryRef": "FactReferrals.Total Referrals",
+              "nativeQueryRef": "Total Referrals",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Total Admissions"
+                }
+              },
+              "queryRef": "FactReferrals.Total Admissions",
+              "nativeQueryRef": "Total Admissions",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Conversion Rate %"
+                }
+              },
+              "queryRef": "FactReferrals.Conversion Rate %",
+              "nativeQueryRef": "Conversion Rate %",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReferrals"
+                    }
+                  },
+                  "Property": "Admitted Episode Revenue"
+                }
+              },
+              "queryRef": "FactReferrals.Admitted Episode Revenue",
+              "nativeQueryRef": "Admitted Episode Revenue",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Key Referral Partner & Account Executive Territory Scorecard'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Account tier, channel, volume, conversion %, and admitted revenue'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
