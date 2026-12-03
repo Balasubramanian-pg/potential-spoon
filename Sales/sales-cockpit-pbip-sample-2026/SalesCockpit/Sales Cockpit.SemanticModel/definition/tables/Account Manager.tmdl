@@ -1,0 +1,14 @@
+/// Account managers.
+table 'Account Manager'
+	lineageTag: 912dd2de-1cf0-4698-84eb-1682b8555887
+
+	column ManagerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cf8be651-0689-4ddb-8c41-56683800a8aa
+		summarizeBy: none
+		sourceColumn: ManagerKey
+
+	column 'Manager Name'
+		dataType: string
+		lineageTag: 572e1032
