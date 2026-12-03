@@ -1474,4 +1474,607 @@
           <div class="schematic-box">
             <svg viewBox="0 0 520 170" class="schematic-svg" role="img" aria-label="Three-VPC peering diagram showing VPC A, VPC B, and VPC C">
               <rect x="16" y="42" width="136" height="86" rx="4" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
-              <text x="84" y="72" text-ancho
+              <text x="84" y="72" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">VPC A (Dev)</text>
+              <text id="svg-vpca-cidr" x="84" y="92" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" fill="var(--secondary)">10.1.0.0/16</text>
+
+              <rect x="192" y="42" width="136" height="86" rx="4" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="260" y="72" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">VPC B (Shared)</text>
+              <text x="260" y="92" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" fill="var(--tertiary)">10.2.0.0/16</text>
+
+              <rect x="368" y="42" width="136" height="86" rx="4" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="436" y="72" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">VPC C (Prod)</text>
+              <text id="svg-vpcc-cidr" x="436" y="92" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" fill="var(--secondary)">10.3.0.0/16</text>
+
+              <line x1="152" y1="85" x2="192" y2="85" stroke="var(--positive)" stroke-width="3"/>
+              <line x1="328" y1="85" x2="368" y2="85" stroke="var(--positive)" stroke-width="3"/>
+
+              <path id="svg-peer-arc" d="M 84 42 Q 260 4 436 42" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 4" opacity="0.25"/>
+              <text id="svg-peer-status" x="260" y="22" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" font-weight="700" fill="var(--positive)">Direct Private Link Active (A &lt;-&gt; B)</text>
+            </svg>
+          </div>
+
+          <div class="inspector-card" aria-live="polite">
+            <div class="inspector-kicker" id="peer-kicker">Peering Rule · Direct 1-to-1 Link</div>
+            <h4 class="inspector-heading" id="peer-title">Private AWS Backbone Communication Permitted</h4>
+            <p class="inspector-body" id="peer-desc">Traffic between VPC A and VPC B flows via private IPs over AWS's internal network—no VPN, NAT, or internet gateway required. Both route tables must be updated manually, and SGs/NACLs still apply.</p>
+          </div>
+        </div>
+
+        <!-- Right: Interactive VPC Security Posture Audit -->
+        <div class="exhibit-panel">
+          <div class="panel-bar">
+            <h3 class="panel-title">Executive Defense-in-Depth Readiness Audit</h3>
+            <span class="panel-hint" id="audit-score-label">Posture Score: 100% (6/6 Controls Active)</span>
+          </div>
+
+          <div class="score-bar-track" aria-hidden="true">
+            <div class="score-bar-fill" id="audit-bar" style="width: 100%;"></div>
+          </div>
+
+          <div class="audit-list" role="group" aria-label="VPC security best practice controls">
+            <button type="button" class="audit-item" aria-checked="true" onclick="toggleAudit(this)">
+              <span class="audit-box" aria-hidden="true">✓</span>
+              <span class="audit-text">
+                <strong>Network Segmentation</strong>
+                <span>Separate public, application, and database subnets.</span>
+              </span>
+            </button>
+            <button type="button" class="audit-item" aria-checked="true" onclick="toggleAudit(this)">
+              <span class="audit-box" aria-hidden="true">✓</span>
+              <span class="audit-text">
+                <strong>Zero Public DB Exposure</strong>
+                <span>Minimize public IPs; databases stay strictly private.</span>
+              </span>
+            </button>
+            <button type="button" class="audit-item" aria-checked="true" onclick="toggleAudit(this)">
+              <span class="audit-box" aria-hidden="true">✓</span>
+              <span class="audit-text">
+                <strong>Restricted Admin Access</strong>
+                <span>Avoid 0.0.0.0/0 SSH; use VPN or Bastion hosts.</span>
+              </span>
+            </button>
+            <button type="button" class="audit-item" aria-checked="true" onclick="toggleAudit(this)">
+              <span class="audit-box" aria-hidden="true">✓</span>
+              <span class="audit-text">
+                <strong>Continuous Monitoring</strong>
+                <span>Enable VPC Flow Logs, CloudTrail, and GuardDuty.</span>
+              </span>
+            </button>
+            <button type="button" class="audit-item" aria-checked="true" onclick="toggleAudit(this)">
+              <span class="audit-box" aria-hidden="true">✓</span>
+              <span class="audit-text">
+                <strong>IAM Change Governance</strong>
+                <span>Restrict who can alter routes, SGs, and NACLs.</span>
+              </span>
+            </button>
+            <button type="button" class="audit-item" aria-checked="true" onclick="toggleAudit(this)">
+              <span class="audit-box" aria-hidden="true">✓</span>
+              <span class="audit-text">
+                <strong>Default-Deny Mindset</strong>
+                <span>Block everything by default; allow only required ports.</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Key Insight: Good VPC security is thoughtful layering and continuous visibility—not accumulating ad-hoc rules.</span>
+        <span>Source: VPC Peering, VPC Security Best Practices, Module Summary</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sources-footer">
+    <div class="sources-box">
+      <h3>Source Grounding &amp; Briefing Scope</h3>
+      <p>
+        All architectural principles, configuration parameters, and operational workflows in this executive briefing are synthesized directly from the 12 module transcripts: Module Introduction, VPC Basics, CIDR &amp; IP Addressing, Public vs. Private Subnets, VPC Routing Essentials, Internet Gateway (IGW) &amp; NAT Gateway, Connecting Resources Across Subnets, NACLs vs. Security Groups, Assigning Public IPs vs. Elastic IPs, VPC Peering, VPC Security Best Practices, 2-Tier Architecture Design, and Module Summary.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll navigation for jump bar
+    function scrollToExhibit(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Exhibit 01: VPC Layer Inspector
+    const vpcZoneData = {
+      vpc: {
+        kicker: `Network Layer · Logical Isolation`,
+        title: `Amazon VPC (Virtual Private Cloud)`,
+        desc: `Your isolated, software-defined private network inside AWS. By default, nothing inside the VPC can communicate with the internet until you explicitly attach gateways and configure route tables.`,
+        rule: `Design Mandate: Plan CIDR allocation (e.g., 10.0.0.0/16) up front—once a VPC is created, its primary CIDR block cannot be modified.`
+      },
+      igw: {
+        kicker: `VPC Perimeter · Two-Way Entry Door`,
+        title: `Internet Gateway (IGW)`,
+        desc: `Provides controlled two-way communication between public subnets and the internet. Users entering your website pass through the IGW before reaching the public subnet.`,
+        rule: `Security Check: An IGW alone does not grant access—resources also need a public subnet route, a public IP, and permissive SG/NACL rules.`
+      },
+      public: {
+        kicker: `Tier 1 · Reception Area (10.0.1.0/24)`,
+        title: `Public Subnet & Web Server (EC2)`,
+        desc: `Hosts public-facing components such as the EC2 web server ('app web server') or load balancers. Receives incoming user HTTP requests and forwards database queries internally to Tier 2.`,
+        rule: `Routing Distinction: A subnet is public solely because its route table points 0.0.0.0/0 to an Internet Gateway.`
+      },
+      private: {
+        kicker: `Tier 2 · Locked Vault (10.0.2.0/24)`,
+        title: `Private Subnet & Database Tier (RDS MySQL)`,
+        desc: `Protects sensitive workloads such as Amazon RDS ('AppDB'). Has no route to an Internet Gateway and no public IP address—completely unreachable from the open internet.`,
+        rule: `Isolation Rule: Set RDS Public Access to 'No' and allow inbound TCP 3306 only from the Web Security Group.`
+      },
+      nat: {
+        kicker: `Public Subnet Appliance · Security Receptionist`,
+        title: `NAT Gateway (Outbound-Only Egress)`,
+        desc: `Resides inside a public subnet and acts as the outbound face for private instances that need OS patches or external API calls—without letting the internet initiate inbound connections.`,
+        rule: `Analogy: Employees inside can dial outside, but external callers cannot reach employees directly.`
+      }
+    };
+
+    function selectVpcZone(key) {
+      const data = vpcZoneData[key];
+      if (!data) return;
+      const kickerEl = document.getElementById('vpc-zone-kicker');
+      const titleEl = document.getElementById('vpc-zone-title');
+      const descEl = document.getElementById('vpc-zone-desc');
+      const ruleEl = document.getElementById('vpc-zone-rule');
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (ruleEl) ruleEl.innerHTML = `<strong>Architectural Note:</strong> ` + data.rule;
+
+      const keys = ['vpc', 'igw', 'public', 'private', 'nat'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById('btn-zone-' + keys[i]);
+        if (btn) {
+          const active = keys[i] === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+    }
+
+    // Exhibit 02: Route Table & Longest Prefix Match
+    function evaluateRoute() {
+      const srcEl = document.getElementById('route-source');
+      const dstEl = document.getElementById('route-dest');
+      const tbody = document.getElementById('route-table-body');
+      const kickerEl = document.getElementById('route-kicker');
+      const titleEl = document.getElementById('route-title');
+      const descEl = document.getElementById('route-desc');
+      if (!srcEl || !dstEl || !tbody || !kickerEl || !titleEl || !descEl) return;
+
+      const src = srcEl.value;
+      const dst = dstEl.value;
+      const isInternal = (dst === 'internal' || dst === 'peer');
+
+      let defaultTarget = src === 'public' ? `igw-0a1b2c (Internet Gateway)` : `nat-0f8e7d (NAT Gateway)`;
+      let rowsHtml = ``;
+
+      if (isInternal) {
+        rowsHtml += `
+          <tr class="row-highlight">
+            <td><span class="cmd-chip">10.0.0.0/16</span></td>
+            <td>local</td>
+            <td>/16 (Most Specific)</td>
+            <td><span class="status-badge status-allow">Matched</span></td>
+          </tr>
+          <tr>
+            <td><span class="cmd-chip">0.0.0.0/0</span></td>
+            <td>${defaultTarget}</td>
+            <td>/0 (Default Catch-All)</td>
+            <td><span class="status-badge status-info">Standby</span></td>
+          </tr>
+        `;
+        kickerEl.textContent = `Routing Evaluation · Longest Prefix Match (/16 > /0)`;
+        titleEl.textContent = `Internal Subnet-to-Subnet Path Selected`;
+        descEl.textContent = `The destination falls inside the VPC CIDR (10.0.0.0/16). AWS selects the /16 local route, keeping traffic strictly inside the VPC without traversing any Internet or NAT Gateway.`;
+      } else {
+        rowsHtml += `
+          <tr>
+            <td><span class="cmd-chip">10.0.0.0/16</span></td>
+            <td>local</td>
+            <td>/16 (No Match)</td>
+            <td><span class="status-badge status-info">Skipped</span></td>
+          </tr>
+          <tr class="row-highlight">
+            <td><span class="cmd-chip">0.0.0.0/0</span></td>
+            <td>${defaultTarget}</td>
+            <td>/0 (Default Route)</td>
+            <td><span class="status-badge status-allow">Matched</span></td>
+          </tr>
+        `;
+        if (src === 'public') {
+          kickerEl.textContent = `Routing Evaluation · Public Subnet Egress`;
+          titleEl.textContent = `External Traffic Routed via Internet Gateway`;
+          descEl.textContent = `198.51.100.12 is outside 10.0.0.0/16, so 0.0.0.0/0 matches. Because this Public Subnet points 0.0.0.0/0 to the IGW, two-way internet connectivity is enabled (subject to Security Groups & NACLs).`;
+        } else {
+          kickerEl.textContent = `Routing Evaluation · Private Subnet Egress`;
+          titleEl.textContent = `External Traffic Routed via NAT Gateway`;
+          descEl.textContent = `198.51.100.12 falls outside 10.0.0.0/16. This Private Subnet sends outbound traffic through the NAT Gateway in the public subnet—allowing OS updates while staying hidden from inbound internet requests.`;
+        }
+      }
+      tbody.innerHTML = rowsHtml;
+    }
+
+    // Exhibit 03: Public IP vs Elastic IP Simulator
+    const ipEvents = {
+      running: {
+        pubIp: `54.162.41.18`,
+        pubStatus: `<span class="status-badge status-info">Active (Temporary)</span>`,
+        eipIp: `3.218.90.104`,
+        eipStatus: `<span class="status-badge status-allow">Locked to Account</span>`,
+        kicker: `State: Initial EC2 Launch`,
+        title: `Both IPs Enable Public Connectivity`,
+        desc: `AWS instances are private by default. At launch, an auto-assigned public IP works identically to an Elastic IP—until a stop/start or replacement event occurs.`
+      },
+      restart: {
+        pubIp: `18.204.77.219 (Changed!)`,
+        pubStatus: `<span class="status-badge status-warn">Old IP Released</span>`,
+        eipIp: `3.218.90.104 (Unchanged)`,
+        eipStatus: `<span class="status-badge status-allow">Static Preserved</span>`,
+        kicker: `State: Instance Stopped & Restarted`,
+        title: `Auto-Assigned Public IP Rotates; Elastic IP Remains Static`,
+        desc: `Stopping and starting an EC2 instance releases its temporary public IP and assigns a new one—breaking hardcoded DNS or firewall allowlists. An Elastic IP stays permanently bound to your account.`
+      },
+      failover: {
+        pubIp: `Unbound on Termination`,
+        pubStatus: `<span class="status-badge status-deny">Lost on Failure</span>`,
+        eipIp: `3.218.90.104 -> Standby EC2`,
+        eipStatus: `<span class="status-badge status-allow">Reattached in Seconds</span>`,
+        kicker: `State: Production Failover Event`,
+        title: `Elastic IP Detaches and Reattaches Instantly`,
+        desc: `During a production outage or replacement, an Elastic IP can be detached from a failed server and attached to a healthy standby instance within seconds, preserving external endpoint continuity.`
+      }
+    };
+
+    function simulateIpEvent(evt) {
+      const d = ipEvents[evt];
+      if (!d) return;
+      const pubIp = document.getElementById('sim-pub-ip');
+      const pubSt = document.getElementById('sim-pub-status');
+      const eipIp = document.getElementById('sim-eip-ip');
+      const eipSt = document.getElementById('sim-eip-status');
+      const kicker = document.getElementById('ip-sim-kicker');
+      const title = document.getElementById('ip-sim-title');
+      const desc = document.getElementById('ip-sim-desc');
+
+      if (pubIp) pubIp.innerHTML = `<span class="cmd-chip">` + d.pubIp + `</span>`;
+      if (pubSt) pubSt.innerHTML = d.pubStatus;
+      if (eipIp) eipIp.innerHTML = `<span class="cmd-chip">` + d.eipIp + `</span>`;
+      if (eipSt) eipSt.innerHTML = d.eipStatus;
+      if (kicker) kicker.textContent = d.kicker;
+      if (title) title.textContent = d.title;
+      if (desc) desc.textContent = d.desc;
+
+      const ids = ['running', 'restart', 'failover'];
+      for (let i = 0; i < ids.length; i++) {
+        const b = document.getElementById('btn-ip-' + ids[i]);
+        if (b) {
+          const active = ids[i] === evt;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+    }
+
+    // Exhibit 04: Packet Evaluation Tracer
+    const packetScenarios = {
+      http: {
+        g1Class: 'gate-pass',
+        g1Badge: `<span class="status-badge status-allow">Inbound Allowed</span>`,
+        g1Detail: `Public Subnet NACL evaluates first and permits TCP port 80 inbound traffic into the subnet.`,
+        g2Class: 'gate-pass',
+        g2Badge: `<span class="status-badge status-allow">Inbound Allowed</span>`,
+        g2Detail: `Web Security Group permits HTTP (0.0.0.0/0). No explicit deny rules exist in Security Groups.`,
+        g3Class: 'gate-pass',
+        g3Badge: `<span class="status-badge status-allow">Connection Succeeds</span>`,
+        g3Detail: `SG automatically allows return traffic (stateful); NACL outbound rule permits ephemeral response back to user.`
+      },
+      ec2db: {
+        g1Class: 'gate-pass',
+        g1Badge: `<span class="status-badge status-allow">Local Subnet Flow</span>`,
+        g1Detail: `Private Subnet NACL allows internal VPC CIDR (10.0.0.0/16) traffic on MySQL port 3306.`,
+        g2Class: 'gate-pass',
+        g2Badge: `<span class="status-badge status-allow">Source SG Verified</span>`,
+        g2Detail: `DB Security Group verifies request originates from 'web security group' and accepts TCP 3306.`,
+        g3Class: 'gate-pass',
+        g3Badge: `<span class="status-badge status-allow">Query Executed</span>`,
+        g3Detail: `Stateful DB SG automatically returns query results to the EC2 web server.`
+      },
+      laptop: {
+        g1Class: 'gate-skip',
+        g1Badge: `<span class="status-badge status-deny">No Public Route / IP</span>`,
+        g1Detail: `RDS has Public Access = No and sits in a private subnet with no Internet Gateway route.`,
+        g2Class: 'gate-fail',
+        g2Badge: `<span class="status-badge status-deny">Access Denied</span>`,
+        g2Detail: `Even with the exact RDS endpoint and valid admin password, DB Security Group rejects any source outside 'web security group'.`,
+        g3Class: 'gate-fail',
+        g3Badge: `<span class="status-badge status-deny">Blocked by Design</span>`,
+        g3Detail: `Packet never reaches MySQL engine—proving layered isolation protects data even if credentials leak.`
+      },
+      naclfail: {
+        g1Class: 'gate-pass',
+        g1Badge: `<span class="status-badge status-allow">Inbound Allowed</span>`,
+        g1Detail: `NACL allows inbound HTTP request into the subnet.`,
+        g2Class: 'gate-pass',
+        g2Badge: `<span class="status-badge status-allow">SG Allows &amp; Replies</span>`,
+        g2Detail: `Security Group permits inbound HTTP and automatically permits the stateful response outbound.`,
+        g3Class: 'gate-fail',
+        g3Badge: `<span class="status-badge status-deny">Dropped at Egress</span>`,
+        g3Detail: `Because NACLs are stateless, omitting the explicit outbound NACL rule drops the reply at the subnet boundary—even though SGs are correct.`
+      }
+    };
+
+    function tracePacket(key) {
+      const sc = packetScenarios[key];
+      if (!sc) return;
+      for (let i = 1; i <= 3; i++) {
+        const card = document.getElementById('gate-' + i + '-card');
+        const badge = document.getElementById('gate-' + i + '-badge');
+        const detail = document.getElementById('gate-' + i + '-detail');
+        if (card) {
+          card.classList.remove('gate-pass', 'gate-fail', 'gate-skip');
+          card.classList.add(sc['g' + i + 'Class']);
+        }
+        if (badge) badge.innerHTML = sc['g' + i + 'Badge'];
+        if (detail) detail.textContent = sc['g' + i + 'Detail'];
+      }
+      const keys = ['http', 'ec2db', 'laptop', 'naclfail'];
+      for (let j = 0; j < keys.length; j++) {
+        const btn = document.getElementById('btn-sc-' + keys[j]);
+        if (btn) {
+          const active = keys[j] === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+    }
+
+    // Exhibit 05: 5-Stage Build Stepper, CLI Verification, Multi-AZ
+    const buildSteps = {
+      1: {
+        kicker: `Step 01 of 05 · Tier 1 Provisioning`,
+        title: `Launch Web Server (app web server)`,
+        desc: `Provision an Amazon EC2 instance inside the shared VPC's public subnet (us-east-1c). Create key pair 'simple architecture' for terminal SSH authentication and attach a public IP so internet users can reach the website.`,
+        cfg: `Parameters: Name: app web server · VPC: Default VPC · Key Pair: simple architecture · Public IP: Auto-assigned`
+      },
+      2: {
+        kicker: `Step 02 of 05 · Web Tier Firewall`,
+        title: `Configure Web Security Group`,
+        desc: `Create 'web security group' with two inbound rules: HTTP (port 80) from Anywhere so internet users can browse the site, and SSH (port 22) restricted to My IP (or admin bastion) for server management.`,
+        cfg: `Inbound Rules: HTTP TCP 80 (0.0.0.0/0) · SSH TCP 22 (Admin IP) · Outbound: Stateful automatic`
+      },
+      3: {
+        kicker: `Step 03 of 05 · Tier 2 Provisioning`,
+        title: `Create Private RDS Database (AppDB)`,
+        desc: `Choose Full Configuration (avoid Easy Create defaults), select MySQL engine, name the instance 'AppDB' with master username 'admin' and an auto-generated self-managed password, inside the same VPC with Public Access = No.`,
+        cfg: `Engine: MySQL (Free Tier / Multi-AZ) · DB Identifier: AppDB · Public Access: No · Port: 3306`
+      },
+      4: {
+        kicker: `Step 04 of 05 · Cross-Tier Trust Chain`,
+        title: `Restrict DB Security Group to Web Security Group`,
+        desc: `Never reuse 'web security group' on RDS—doing so would expose the DB to HTTP/SSH traffic. Create 'DB security group', delete its default inbound rule, and set Custom MySQL TCP 3306 with Source = 'web security group'.`,
+        cfg: `DB Security Group Inbound: MySQL/Aurora TCP 3306 · Source: web security group ID · All else denied`
+      },
+      5: {
+        kicker: `Step 05 of 05 · Connectivity Validation`,
+        title: `Verify via MariaDB Client from EC2`,
+        desc: `Connect to EC2, install the MariaDB client package, and run 'mysql -h <RDS-endpoint> -u admin -p'. Executing SHOW DATABASES and CREATE DATABASE MyDB succeeds from EC2—while running the exact same command from a local laptop returns Access Denied.`,
+        cfg: `Validation: EC2 -> RDS (200 OK) · Local Laptop -> RDS (Blocked by DB Security Group)`
+      }
+    };
+
+    function selectBuildStep(num) {
+      const s = buildSteps[num];
+      if (!s) return;
+      const kicker = document.getElementById('build-kicker');
+      const title = document.getElementById('build-title');
+      const desc = document.getElementById('build-desc');
+      const cfg = document.getElementById('build-config');
+      if (kicker) kicker.textContent = s.kicker;
+      if (title) title.textContent = s.title;
+      if (desc) desc.textContent = s.desc;
+      if (cfg) cfg.innerHTML = `<strong>Configuration:</strong> ` + s.cfg;
+
+      for (let i = 1; i <= 5; i++) {
+        const b = document.getElementById('btn-step-' + i);
+        if (b) {
+          const active = i === num;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+    }
+
+    function setTerminalMode(mode) {
+      const label = document.getElementById('term-label');
+      const cmd = document.getElementById('term-cmd');
+      const out = document.getElementById('term-output');
+      if (!label || !cmd || !out) return;
+
+      if (mode === 'ec2') {
+        label.textContent = `EC2 Instance Session (Authorized Source)`;
+        cmd.textContent = `$ sudo dnf install mariadb105 -y && mysql -h appdb.c9x.us-east-1.rds.amazonaws.com -u admin -p`;
+        out.className = `terminal-line terminal-out-ok`;
+        out.innerHTML = `Enter password: ********<br>Welcome to the MariaDB monitor. Commands end with ; or \\g.<br>MySQL [(none)]&gt; SHOW DATABASES; CREATE DATABASE MyDB; USE AppDB; — Query OK (100% Verified)`;
+      } else {
+        label.textContent = `Local Laptop Terminal (Unauthorized External Source)`;
+        cmd.textContent = `$ mysql -h appdb.c9x.us-east-1.rds.amazonaws.com -u admin -p`;
+        out.className = `terminal-line terminal-out-err`;
+        out.innerHTML = `Enter password: ********<br>ERROR 2003 (HY000): Connection timed out / Access Denied.<br>Reason: Source IP is not a member of 'web security group' and RDS Public Access = No.`;
+      }
+      const ec2Btn = document.getElementById('btn-term-ec2');
+      const lapBtn = document.getElementById('btn-term-laptop');
+      if (ec2Btn) {
+        ec2Btn.classList.toggle('is-active', mode === 'ec2');
+        ec2Btn.setAttribute('aria-pressed', mode === 'ec2' ? 'true' : 'false');
+      }
+      if (lapBtn) {
+        lapBtn.classList.toggle('is-active', mode === 'laptop');
+        lapBtn.setAttribute('aria-pressed', mode === 'laptop' ? 'true' : 'false');
+      }
+    }
+
+    const azStates = {
+      normal: {
+        kicker: `Topology: Healthy Primary Zone`,
+        title: `Web & DB Serving Production Traffic`,
+        desc: `EC2 processes user account creation, address details, and payment saves by forwarding verified writes to AppDB in us-east-1a.`
+      },
+      single: {
+        kicker: `Failure Scenario: Single-AZ Outage`,
+        title: `Database Crash Halts All Customer Writes`,
+        desc: `If the architecture runs in only one Availability Zone (us-east-1a) and that zone fails, every save operation returns errors until recovery completes.`
+      },
+      multi: {
+        kicker: `Resilience Pattern: Multi-AZ Replication`,
+        title: `Secondary Zone (us-east-1c / 1d) Takes Over Traffic`,
+        desc: `Replicating resources across another Availability Zone ensures the standby environment serves traffic continuously whenever the primary AZ experiences downtime.`
+      }
+    };
+
+    function setAzMode(mode) {
+      const d = azStates[mode];
+      if (!d) return;
+      const kicker = document.getElementById('az-kicker');
+      const title = document.getElementById('az-title');
+      const desc = document.getElementById('az-desc');
+      if (kicker) kicker.textContent = d.kicker;
+      if (title) title.textContent = d.title;
+      if (desc) desc.textContent = d.desc;
+
+      const modes = ['normal', 'single', 'multi'];
+      for (let i = 0; i < modes.length; i++) {
+        const b = document.getElementById('btn-az-' + modes[i]);
+        if (b) {
+          const active = modes[i] === mode;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+    }
+
+    // Exhibit 06: VPC Peering & Security Audit
+    const peeringStates = {
+      ab: {
+        vpca: `10.1.0.0/16`,
+        vpcc: `10.3.0.0/16`,
+        arcOpacity: `0.25`,
+        svgLabel: `Direct Private Link Active (A <-> B)`,
+        svgColor: `var(--positive)`,
+        kicker: `Peering Rule · Direct 1-to-1 Link`,
+        title: `Private AWS Backbone Communication Permitted`,
+        desc: `Traffic between VPC A and VPC B flows via private IPs over AWS's internal network—no VPN, NAT, or internet gateway required. Both route tables must be updated manually, and SGs/NACLs still apply.`
+      },
+      ac: {
+        vpca: `10.1.0.0/16`,
+        vpcc: `10.3.0.0/16`,
+        arcOpacity: `1`,
+        svgLabel: `BLOCKED: Non-Transitive (A cannot reach C via B)`,
+        svgColor: `var(--error)`,
+        kicker: `Peering Rule · Non-Transitive Topology`,
+        title: `VPC A Cannot Reach VPC C Through VPC B`,
+        desc: `VPC peering is strictly one-to-one and non-transitive. Even though A peers with B and B peers with C, A must establish its own direct peering link to C to communicate.`
+      },
+      overlap: {
+        vpca: `10.2.0.0/16 (Overlap!)`,
+        vpcc: `10.3.0.0/16`,
+        arcOpacity: `0.25`,
+        svgLabel: `BLOCKED: CIDR Overlap (10.2.0.0/16 conflicts with VPC B)`,
+        svgColor: `var(--error)`,
+        kicker: `Peering Rule · Non-Overlapping CIDRs Required`,
+        title: `Peering Fails When IP Address Spaces Overlap`,
+        desc: `If two VPCs share identical or overlapping IP ranges (both using 10.2.0.0/16), AWS cannot route packets unambiguously—peering is rejected. Early CIDR planning prevents this blocker.`
+      }
+    };
+
+    function testPeering(mode) {
+      const p = peeringStates[mode];
+      if (!p) return;
+      const vpca = document.getElementById('svg-vpca-cidr');
+      const vpcc = document.getElementById('svg-vpcc-cidr');
+      const arc = document.getElementById('svg-peer-arc');
+      const lbl = document.getElementById('svg-peer-status');
+      const kicker = document.getElementById('peer-kicker');
+      const title = document.getElementById('peer-title');
+      const desc = document.getElementById('peer-desc');
+
+      if (vpca) vpca.textContent = p.vpca;
+      if (vpcc) vpcc.textContent = p.vpcc;
+      if (arc) arc.setAttribute('opacity', p.arcOpacity);
+      if (lbl) {
+        lbl.textContent = p.svgLabel;
+        lbl.setAttribute('fill', p.svgColor);
+      }
+      if (kicker) kicker.textContent = p.kicker;
+      if (title) title.textContent = p.title;
+      if (desc) desc.textContent = p.desc;
+
+      const modes = ['ab', 'ac', 'overlap'];
+      for (let i = 0; i < modes.length; i++) {
+        const b = document.getElementById('btn-peer-' + modes[i]);
+        if (b) {
+          const active = modes[i] === mode;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+    }
+
+    function toggleAudit(btn) {
+      if (!btn) return;
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', next ? 'true' : 'false');
+      const box = btn.querySelector('.audit-box');
+      if (box) box.textContent = next ? '✓' : '!';
+
+      const allItems = document.querySelectorAll('.audit-item');
+      let activeCount = 0;
+      for (let i = 0; i < allItems.length; i++) {
+        if (allItems[i].getAttribute('aria-checked') === 'true') activeCount++;
+      }
+      const total = allItems.length || 6;
+      const pct = Math.round((activeCount / total) * 100);
+      const lbl = document.getElementById('audit-score-label');
+      const bar = document.getElementById('audit-bar');
+      if (lbl) {
+        lbl.textContent = `Posture Score: ` + pct + `% (` + activeCount + `/` + total + ` Controls Active)`;
+      }
+      if (bar) {
+        bar.style.width = pct + `%`;
+        bar.style.backgroundColor = pct === 100 ? 'var(--positive)' : pct >= 66 ? 'var(--warning)' : 'var(--error)';
+      }
+    }
+
+    // Subtle scroll reveal for slide sheets
+    (function initScrollReveals() {
+      if (!('IntersectionObserver' in window)) return;
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+      const sheets = document.querySelectorAll('.slide-sheet');
+      const observer = new IntersectionObserver(function(entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.remove('reveal-pending');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (let j = 1; j < sheets.length; j++) {
+        sheets[j].classList.add('reveal-pending');
+        observer.observe(sheets[j]);
+      }
+    })();
+  </script>
+</body>
+</html>
