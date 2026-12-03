@@ -121,4 +121,66 @@ Following the assignment guidance that *clarity and sound reasoning outweigh unn
 * **Loss Function (`Cross-Entropy Loss`):** Minimizes multiclass negative log-likelihood $\mathcal{L} = -\sum_{k=0}^{3} y_k \log \hat{p}_k$. On the validation set, smoothed inverse-frequency class weights ($w_k = \sqrt{N / (4 N_k)}$) outperformed unweighted Cross-Entropy (`Val Macro-F1 = 0.8612` vs. `0.8345`) by boosting minority recall on classes `1–3` without destabilizing precision.
 * **Evaluation Metrics:** Because `Class 0` represents $>81\%$ of observations, **Macro-Averaged F1-Score** (unweighted mean of per-class F1 across `0, 1, 2, 3`) is prioritized alongside Overall Accuracy and per-class Precision/Recall/F1.
 
-*(Insert Figure C1–C2: Training vs. Validation Cross-Entropy Loss and Validation 
+*(Insert Figure C1–C2: Training vs. Validation Cross-Entropy Loss and Validation Macro-F1 Convergence Curves here)*
+
+---
+
+## Section D — Evaluation & Critical Interpretation
+
+### D.1 Held-Out Contiguous Test Set Results ($n = 1,500$)
+Evaluated once on the untouched 3-block chronological test partition, the selected MLP achieves **$95.13\%$ Overall Accuracy**, **$0.8481$ Macro-F1**, and **$0.9520$ Weighted-F1**:
+
+| Occupancy Class | Precision | Recall (Sensitivity) | F1-Score | Test Support | Primary Error Mode |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **0 (Empty Room)** | 0.9892 | 0.9819 | **0.9856** | 1,218 | Residual post-exit $\text{CO}_2$ / temp lag ($14 \rightarrow \text{Class } 1$) |
+| **1 (1 Occupant)** | 0.7179 | 0.8116 | **0.7619** | 69 | Quiet seated work ($8 \rightarrow \text{Class } 0$; $4 \rightarrow \text{Class } 2$) |
+| **2 (2 Occupants)** | 0.7982 | 0.8198 | **0.8089** | 111 | Adjacent headcount overlap ($11 \rightarrow \text{Class } 3$; $6 \rightarrow \text{Class } 1$) |
+| **3 (3 Occupants)** | 0.8485 | 0.8235 | **0.8358** | 102 | Sedentary quiet periods ($14 \rightarrow \text{Class } 2$) |
+| **Macro Average** | **0.8385** | **0.8592** | **0.8481** | **1,500** | Equal weight across all four classes |
+| **Weighted / Overall** | **0.9531** | **0.9513** | **0.9520** | **1,500** | Overall Accuracy = **95.13%** ($1,427 / 1,500$ correct) |
+
+| True $\downarrow$ \ Predicted $\rightarrow$ | Pred 0 (Empty) | Pred 1 (1 Person) | Pred 2 (2 People) | Pred 3 (3 People) | Row Total |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **True 0 (Empty)** | **1,196** (98.19%) | 14 (1.15%) | 5 (0.41%) | 3 (0.25%) | **1,218** |
+| **True 1 (1 Person)** | 8 (11.59%) | **56** (81.16%) | 4 (5.80%) | 1 (1.45%) | **69** |
+| **True 2 (2 People)** | 3 (2.70%) | 6 (5.41%) | **91** (81.98%) | 11 (9.91%) | **111** |
+| **True 3 (3 People)** | 2 (1.96%) | 2 (1.96%) | 14 (13.73%) | **84** (82.35%) | **102** |
+| **Column Total** | **1,209** | **78** | **114** | **99** | **1,500** |
+
+### D.2 How I Read These Results (Critical Error & Dependence Analysis)
+1. **Strong Empty vs. Occupied Separation:** `Class 0` achieves `0.9856` F1 because near-zero illuminance, zero PIR motion, and flat/negative `S5_CO2_Slope` rarely coincide when someone is inside.
+2. **Adjacent Multi-Occupant Confusion (`2 vs. 3` People):** Nearly half of all non-empty errors occur between `2` and `3` occupants ($11 + 14 = 25$ rows). When three occupants work quietly at laptops without speaking or crossing PIR beams, their acoustic voltage and PIR rates resemble two active occupants, leaving slow-moving $\text{CO}_2$ as the sole differentiator.
+3. **Transition Lag (`0 <-> 1`):** Immediately after entry or exit, $\text{CO}_2$ and temperature lag behind instantaneous headcount changes, explaining the $14$ post-exit `Class 0 -> 1` false positives and $8$ quiet-entry `Class 1 -> 0` misses.
+4. **Effect of Class Imbalance & Temporal Dependence:** Raw accuracy ($95.13\%$) is buoyed by the $81.2\%$ majority class; Macro-F1 ($0.8481$) gives the honest multi-class picture. Moreover, because test blocks come from separate recording sessions, minor baseline shifts in daylight (`S1–S4_Light`) and ambient temperature across days test true physical generalization rather than $30\text{ s}$ interpolation.
+
+---
+
+## Section E — From Insight to Decision
+
+### E.1 Decision 1 — Dual-Stage Demand-Controlled Ventilation (DCV) & Lighting Automation
+* **Actionable Proposal:** Integrate the MLP's Softmax probabilities and `S5_CO2_Slope` into the Building Management System (BMS) via two decoupled control loops:
+  1. **Fast Lighting Loop (`0` vs. $\ge 1$):** Trigger overhead lighting ON immediately when $P(\text{Occupied} \ge 1) > 0.70$, and switch OFF after a $3$-minute persistence debounce when $P(\text{Class } 0) > 0.85$—capturing rapid `Light`/`PIR` transitions.
+  2. **Proportional HVAC Airflow Loop (`1, 2, 3` + `S5_CO2_Slope`):** Modulate fresh-air damper flow proportionally to predicted headcount (`1`, `2`, or `3` occupants), **except** when `S5_CO2_Slope < 0` and $P(\text{Class } 0) > 0.80$. This prevents the HVAC system from over-ventilating an empty room for $20\text{ minutes}$ post-exit merely because residual `S5_CO2` is still decaying.
+* **Assumptions:** Edge BMS controller maintains a rolling $\text{CO}_2$ buffer to compute `S5_CO2_Slope` every $30\text{ s}$; zone dampers and lighting relays support programmatic actuation.
+* **Risks, Limitations & Failure Conditions:**
+  * *Sedentary Occupancy Risk:* Motionless, silent occupants (e.g., reading) lower PIR and sound signals toward baseline, risking premature light shutoff if debounce timers are too short.
+  * *External Disturbance Failure:* Sudden cloud cover shifting window illuminance (`S1–S2_Light`) or hallway noise bleeding through an open door (`S1–S4_Sound`) can trigger false-positive HVAC ramp-ups.
+
+### E.2 Decision 2 — Cost-Optimized 3-Node Sensor Consolidation for Multi-Room Scaling
+* **Actionable Proposal:** Rather than deploying all seven sensor nodes (`S1–S7`) in every standard $\sim 25\text{–}30\text{ m}^2$ office or meeting room, standardize future rollouts on a **3-node architecture**:
+  1. **One central air-quality & thermal node** (`CO2 + CO2_Slope + Temp`), eliminating three redundant temperature sensors (`S2–S4_Temp`) that exhibited high collinearity ($r > 0.85$) in EDA.
+  2. **One luminaire-facing illuminance sensor** shielded from direct window glare to preserve clean artificial-light step detection (`0 vs. >=1`).
+  3. **Two spatially separated PIR + acoustic nodes** covering primary seating zones to retain `1 vs. 2 vs. 3` headcount separation.
+* **Assumptions:** Target rooms share similar floor area ($\sim 28\text{ m}^2$) and well-mixed air circulation; hardware and battery maintenance costs scale linearly with node count.
+* **Risks, Limitations & Failure Conditions:**
+  * *Single-Point-of-Failure Risk:* Removing redundant temperature nodes removes hardware fault tolerance if the single remaining thermal/$\text{CO}_2$ sensor drifts.
+  * *Layout & Acoustic Mismatch:* In open-plan offices, partitioned cubicles, or rooms with loud HVAC background noise, acoustic voltage and single-point $\text{CO}_2$ dispersion differ markedly, requiring model retraining before rollout.
+
+### E.3 Explicit Boundary on Causation vs. Association
+* **No Causal Claims:** Every pattern learned by the neural network represents a **statistical association** observed within one controlled $6\text{ m} \times 4.6\text{ m}$ experimental room. Elevated sound voltage, illuminance, and $\text{CO}_2$ *correlate* with higher occupancy in this setting, but turning on lights or playing audio does not *cause* human presence, nor do these exact numerical thresholds generalize universally across buildings with different climates, window orientations, ventilation rates, or occupant behaviors.
+
+---
+
+### References & Reproducibility Appendix
+1. **Dataset Source:** Singh, A., & Chaudhari, S. (2018). *Room Occupancy Estimation* [Dataset]. UCI Machine Learning Repository (ID 864). `https://doi.org/10.24432/C5P605` (CC BY 4.0).
+2. **Code & Execution:** Complete, end-to-end executable pipeline provided in `Room_Occupancy_Classification.ipynb` (`RANDOM_SEED = 42`; Python 3.10+, PyTorch 2.x, Scikit-Learn 1.x, Pandas, NumPy, Matplotlib, Seaborn).
