@@ -152,4 +152,162 @@ closer to the bottom of Q1, right? And
 the upper whisker will be much higher
 than the lower whisker.
 On the other hand, If you have
-n
+negatively skewed data distribution,
+then you can see the median would be
+much closer to the top of Q3.
+And the lower whisker.
+Would be much longer than the upper
+whisker.
+Right? So, it is very easy to visualise,
+right? Once you have the box plot, it
+is very easy to visualise what sort of
+data distribution I have in my given,
+in a given data set. So box plot
+provide us compact. Powerful
+visualisation tool for centrality,
+spread, and skewness, how data is
+centrally based, right? So median can
+tell me how it is spread, right, and
+how skewed it is. So this is a great
+example of skewness, and this is a
+symmetric data set. So this is
+symmetric part, symmetric data set.
+This is positively skewed distribution,
+this is negatively skewed distribution.
+Right, now, if I want to measure the
+relationship between two variables,
+right? So let's suppose I have a
+variable or attribute age and another
+attribute salary. I want to measure the
+relationship between these two. If I
+increase age. How it is affecting
+salary. If I increase salary, how it is
+affecting age. So I've given n
+attributes. I take two attributes and
+try to find relationship between those
+two attributes that can be easily find
+out with something called scattered
+plot. That means, given two attributes,
+can you tell me the relationship
+between these two numerical attributes?
+Right now, it can be positive, so that
+can be measured using something called
+correlation. So I can have positive
+correlation, negative correlation, or
+no correlation, right? So basically,
+let me give you an example. Let's
+suppose I have plotted. I have given
+two attributes, age.
+And salary.
+So, if you can see, if my age is
+increasing, right, at this age, this is
+my salary. If my age is increasing, the
+salary is also increasing. If my age is
+increasing, my salary is also
+increasing. If my age is increasing,
+salary is also increasing, my age is
+increasing, salary is also increasing.
+So all these are essentially.
+This is my age attribute, this is my
+salary attribute, and these are my data
+points, right? So, here, age and salary
+are positively correlated. So on each
+axis, I represent the attribute, and
+each data point is a point. Each object
+is a data point in the plot, right? So
+all these are data points. Right? So
+here, at this age, this is my salary.
+So if I increase the age, my salary
+will increase. If the age is further
+increased, the salary is further
+increasing. If the age is further
+increased, the salary is much more
+increasing, right? This is called
+positive correlation.
+Then I have something called negative
+correlation, negative correlation. That
+means if you increase the value of one
+variable, the second variable is
+decreasing, right? Let's take the same
+example, H.
+And
+Salary
+At this age,
+This is my age, and this is my salary.
+If I further increase the age, my
+salary is coming down. If I further
+increase the age, my salary is coming
+down. If my age is further increased,
+my salary is coming down. So here in
+this plot, in this particular data set,
+age is negatively correlated with
+salary. So age in this graph is
+positively correlated with salary. In
+this graph, it is negatively correlated
+with salary.
+In this particular data set. Age. Let's
+suppose I have age on X axis and salary
+on Y axis. Age and salary are not
+correlated. Here you can see, at this
+data point.
+At this age, I have this salary. If I
+increase the age, the salary is also
+increasing. Age, salary is also
+increasing. Age salary decreased. Age,
+this particular age, salary is further
+decreased, so there is no correlation
+between age and salary in this
+particular data set.
+So, correlation means, right?
+If one attribute value increases,
+others tend to also increase, if it
+increases in the same proportion, so
+correlation value can range from -1 to
+02 +1. Plus 1 means if you increase one
+attribute by an X factor, right, the
+other attribute will also increase by
+that same factor, right? That is called
+one correlation. Positively correlated,
+that means both are increasing in the
+same direction, both are increasing,
+right? Plus the magnitude, right, or
+the factor in increment is also the
+same. Zero correlation value means the
+two values are not connected or two
+attributes connected at all. No
+correlation means there is no
+relationship between two different
+attributes. Negative correlation, so
+this is positive correlation.
+This is negative correlation, and this
+is no correlation.
+Right, so negative correlation means if
+you increase the attribute value by X,
+right, there is a by an X factor, right,
+or X magnitude, there will be decrease
+in the other attribute by the same
+factor, right? So in opposite direction,
+one value is increasing, the other
+value is coming down. In the Same
+proportion, right? So one attribute
+value increases, leads to the decrement
+of the other attribute, right? Then we
+call it as a negative correlation, and
+minus 1 means by the same factor, by
+one factor if it is increasing, the
+other attribute will come by the same
+factor or come down by the same factor
+that is called negative correlation. So
+positive, negative, and no correlation.
+So correlation helps us in determining.
+How two attributes are connected? How
+are two attributes are related?
+Now data distribution are broadly of
+two types. There are many types, but
+here I'm going to talk about two types
+of two common types of data
+distribution. The first one is called
+normal distribution, also known as
+Gaussian distribution, also known as
+bell curve, right? So normal
+di
