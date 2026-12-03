@@ -68,4 +68,47 @@
         }
       }
     },
-    "visualC
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Referral Volume & Conversion by Source Channel'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Acute Hospital, Physician Practice, SNF, Assisted Living, Community'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
