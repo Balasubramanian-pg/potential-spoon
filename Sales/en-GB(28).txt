@@ -1,0 +1,95 @@
+Let's look at some code now to
+demonstrate feature extraction and
+feature construction. The data set that
+we're using in this video is the Telco
+Customer churn data set.
+This data set contains.
+Information about a telecom company's
+customers and their behavior with the
+goal of predicting customer churn,
+which is whether customers will leave
+the company or not. It has 21 columns
+which are features, and the target
+variable is churn, that's whether the
+customer has left, yes or no. So here's
+a data set features a customer ID,
+gender, whether the customer is a
+senior citizen or not, whether the
+customer is a partner or not,
+dependence, tenure, you know, several
+features like that.
+And uh finally, there is a target
+variable which is churn, binary target
+variable with only two values, yes or
+no, 1 or zero. The customer ID
+represents a unique ID of each customer,
+the gender, senior citizen, whether the
+customer is a partner or not,
+dependents, and demographic information.
+And then there's tenure.
+Phone service, Internet service.
+Online security, etc. And there are a
+few other features for each customer.
+Financial also including financial
+information such as monthly charges and
+total charges, so some of these
+features are categorical and some are
+numeric.
+What we will do first in this example
+is demonstrate feature extraction using
+PCA on this particular data set.
+So this is the code as usual, we are
+first importing the libraries required
+and then loading the data set, right?
+We are taking a look at, uh, trying to
+get a hold of the data set in terms of
+what it looks like and what are the
+features and all that and the one thing
+that we're doing here is to identify
+the categorical and the numeric
+features. So this line gives us the
+categorical features and this one gives
+us the numerical features.
+Here are our categorical and numerical
+features, so senior citizen, tenure,
+monthly charges, total charges, these
+are our numeric features, and the
+remaining are our categorical features.
+So the next thing that we're doing is
+getting the data ready for feature
+extraction. The method that we're using
+for feature extraction here is. PCA.
+But before we do PCA, there is a bunch
+of things that we will do.
+The first one is to drop the customer
+ID because that's not really a required
+feature, so we do some cleaning and
+preprocessing by dropping the customer
+ID feature and also dropping those rows
+which have missing values, right? So
+that's our clean data set, a very
+minimal cleaning that we're doing.
+That's our cleaned data set, and we're
+also dropping the target variable churn
+from the X, which is only for features
+again. The categorical features that we
+have, which we extracted earlier, that
+we are doing a label encoding of those
+categorical features, right? So this
+particular line does a label encoding.
+Of all the categorical features in the
+data set, the label encoder is used to
+convert categorical labels like strings
+or categories into numeric integers.
+For example, if we have classes like
+apple, banana, orange, and pear, label
+encoding will assign integers to each
+class such that apple gets a value of 0,
+all bananas get a value of 1, all
+oranges get a value of 2, and all pears
+get a value of 3. Right, and the next
+thing that we're doing is to apply.
+Standard scalar.
+is to apply standard scaler on the data
+set, and this is required before doing
+PCA because PCA requires numeric 
