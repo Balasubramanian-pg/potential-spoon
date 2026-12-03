@@ -3,3 +3,9 @@
   "metadata": {
     "type": "SemanticModel",
     "displayName": "Agency_Referral_Admissions"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8d9a2150-3c11-4f82-81a0-72b0e9112002"
+  }
+}
