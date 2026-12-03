@@ -45,4 +45,34 @@
                 }
               }
             },
-          
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hospice GIP Mix %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6e8e96c69d0836f22a88",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReferrals"
+              }
+            },
+            "Property": "Hospice GIP Mix %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
