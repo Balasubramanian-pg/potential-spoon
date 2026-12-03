@@ -178,4 +178,109 @@ For HTML-based handbooks:
 - use reusable components or templates;
 - keep content separate from presentation where practical;
 - include print-specific CSS;
-- define explicit page-break behav
+- define explicit page-break behaviour;
+- prevent code blocks, tables, and figures from splitting badly;
+- ensure links work in both browser and PDF output;
+- avoid dependencies that require network access unless explicitly approved.
+
+For PDF output:
+- choose a stable rendering engine;
+- set page size, margins, and print backgrounds explicitly;
+- embed or reliably load fonts;
+- verify page numbering, hyperlinks, bookmarks, and metadata where supported;
+- avoid relying on browser-only effects that disappear in print.
+
+Keep the source editable. Do not deliver only a flattened PDF if the user needs to maintain the handbook.
+
+### Stage 8: Prototype before scaling
+
+Before building the complete handbook, produce a representative prototype containing at least:
+- cover;
+- contents or learning map;
+- part or chapter divider;
+- standard concept page;
+- dense technical page with code, table, or diagram.
+
+Render the prototype to the intended output format. Inspect it at actual page size.
+
+Check:
+- hierarchy and readability;
+- visual consistency;
+- content density;
+- diagram legibility;
+- page balance;
+- headers and footers;
+- code wrapping;
+- table overflow;
+- page breaks;
+- contrast and print behaviour.
+
+Revise the design system before applying it to every chapter. Do not scale an unvalidated prototype.
+
+### Stage 9: Full production
+
+1. Build chapter by chapter using the approved system.
+2. Preserve the agreed outline and source mapping.
+3. Keep terminology, labels, diagram semantics, and component styling consistent.
+4. Check chapter transitions and cross-references.
+5. Track unresolved source gaps and assumptions.
+6. Generate the complete HTML and PDF outputs.
+7. Keep intermediate files organised and reproducible.
+
+### Stage 10: Visual and editorial QA
+
+Render every page, or use a systematic page-sampling strategy followed by a complete final pass. Inspect contact sheets for global consistency and individual pages for detail.
+
+Look specifically for:
+- clipped or overflowing content;
+- orphaned headings;
+- excessive blank space;
+- cramped text;
+- inconsistent margins;
+- broken or tiny diagrams;
+- awkward page breaks;
+- code lines extending beyond their containers;
+- tables split without repeated headers;
+- inconsistent chapter markers;
+- missing captions or references;
+- low contrast;
+- broken links;
+- font substitution;
+- missing glyphs;
+- unexpected blank pages.
+
+Run a technical content pass separately from the visual pass. A beautiful error is still an error.
+
+Fix defects and regenerate the output. Do not report QA as complete unless the final rendered artifact has been inspected.
+
+## Required deliverables
+
+Unless the user asks for a different package, deliver:
+1. editable source files;
+2. final PDF;
+3. a short build / regeneration instruction;
+4. a list of unresolved content gaps or assumptions;
+5. a brief QA report describing what was rendered and checked.
+
+If only a design prototype is requested, deliver the prototype and clearly label it as such.
+
+## Interaction rules
+
+- Ask one concise question when an essential decision is missing. Do not send a large questionnaire.
+- If enough context exists, make sensible defaults and state them.
+- Do not ask the user to approve every minor design choice.
+- Show the proposed outline and a representative prototype before investing in full production when the scope is substantial.
+- Preserve user-approved decisions in subsequent iterations.
+- When redesigning an existing handbook, identify what should be retained, improved, removed, or reorganised before changing it.
+
+## Definition of done
+
+A handbook is complete only when:
+- the content follows a coherent learning architecture;
+- technical claims are grounded in source material or clearly identified as external research;
+- the visual system is consistent but page layouts are not monotonous;
+- diagrams improve understanding and match the underlying system;
+- the editable source and final output are both available;
+- the final rendered pages have been inspected;
+- material defects have been corrected;
+- known gaps and assumptions are disclosed.
