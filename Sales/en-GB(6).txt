@@ -1,0 +1,36 @@
+In this module we will focus on feature
+engineering for image data. We'll talk
+about why images pose unique challenges
+compared to other types of data and why
+we need special techniques to work with
+them effectively. Let's start with this
+question What makes image data complex?
+Unlike tabular data, where each feature
+is a neatly defined column, an image is
+a grid of pixel values, often thousands
+or millions of them. Pixels have
+spatial relationships, which means
+neighbouring pixels together define
+edges, textures, shapes, and patterns.
+Simply treating all pixel values as
+independent features loses the meaning
+entirely. For example, if you shuffled
+pixels randomly, you wouldn't even
+recognise the image. This spatial
+dependency is the first big challenge.
+Another issue is dimensionality. A
+single colour image can have millions
+of features. Each pixel in 3 colour
+channels. High dimensionality makes
+models slow to train, prone to
+overfitting, and hard to interpret. And
+finally, there is variation. The same
+object can appear at different scales,
+rotations, lighting conditions, or
+backgrounds. Our engineered features
+need to be robust to such changes.
+That's why traditional feature
+engineering for images focuses on
+capturing meaningful, low dimensional
+representations of visual patterns. So
+why feature engineerin
