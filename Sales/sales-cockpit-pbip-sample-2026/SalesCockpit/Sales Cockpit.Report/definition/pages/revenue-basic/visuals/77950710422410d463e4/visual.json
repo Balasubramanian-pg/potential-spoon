@@ -22,3 +22,17 @@
                     "SourceRef": {
                       "Entity": "Sales"
                     }
+                  },
+                  "Property": "Plan Same Window"
+                }
+              },
+              "queryRef": "Sales.Plan Same Window",
+              "nativeQueryRef": "Plan Same Window",
+              "displayName": "Plan"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
