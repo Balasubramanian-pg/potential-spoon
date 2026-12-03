@@ -1,0 +1,84 @@
+In this video we will see how automated
+time series feature engineering can be
+done using a library called TS Fresh.
+TS Fresh stands for Time series feature
+extraction based on.
+Hypothesis tests. Unlike feature tools,
+which works well for relational data
+and deep feature synthesis, TS Fresh is
+built specifically to handle time
+series and extract statistical
+characteristics that capture the
+underlying temporal patterns in our
+data. With just a few lines of code, TS
+Fresh can compute hundreds of time
+series features, things like mean,
+variance, skewness, number of peaks,
+order correlation, FFT coefficients,
+and many more. It doesn't just extract
+them blindly. It also includes a
+built-in feature selection mechanism.
+It applies statistical tests to
+determine which features are actually
+relevant to our target variable and
+which can help reduce noise and improve
+model performance. TS Fresh is
+particularly useful when we're working
+with sensor data, IoT streams,
+financial tick data, or any case where
+we may have individual time series
+across entities or IDs. Let's look at
+how to use the TS Fresh library here.
+With an example, we are using the same
+credit data set, the German credit data
+set here. We're loading it, uh, using
+the Fetch OpenML. API. However, because
+this is for time series data, we are
+simulating some or inducing some time
+seriesness in this data set. So what
+we're doing is simulate synthetic
+monthly credit usage for each customer.
+We'll assume that each customer has 12
+months of credit behaviour data, and
+we'll assign random values around the
+customer's original credit amount. So
+we are repeating each customer ID 12
+times to simulate 12 months per
+customer, and then we are creating a
+time series data frame. With the
+customer IDs in the month. And then
+simulating the credit usage values
+based on the original credit amount
+plus some noise, right, so each month
+we'll have a slightly different value
+using normal distribution. We're using
+a normal distribution here. And then we
+are creating a time series data frame
+with credit usage and the time column,
+right, so this is what our data set now
+looks like from the original German
+credit data set. We have induced some
+time seriousness in it by simulating
+synthetic monthly credit usage for each
+customer, right? So this is how our
+data set now looks like. For every
+customer, so this is the 10, 1st 10
+rows, the customer ID is 0 in each case,
+and we see that more than once it'll be
+repeated 12 times. So how does it look
+like? Let's do a visualisation for the
+1st 5 customers. This is a simulated
+monthly credit usage for the 1st 5
+customers. Right? Each of these lines
+represent one customer each. So now
+that we have some time series data, we
+can use TS Fresh to extract time series
+features. It's the library that we're
+using is TS Fresh, and the purpose is
+to extract statistical features from
+this time series data. The function
+that does it for us is extract features
+from the TS Fresh library. And that API
+is a core function in TS Fresh. It's
+responsible for taking raw time series
+data and
