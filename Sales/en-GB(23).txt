@@ -1,0 +1,77 @@
+Let's look at what PCA is. Our
+principal Component Analysis is. PCA is
+like a super smart that helps us with
+three things find the most important
+features in our messy data set, reduce
+clutter by focusing only on what
+matters most, and rearrange the
+features in a more useful way so
+similar features are grouped and it's
+easier to make sense of everything.
+So our data may have lots of features,
+and PCA figures out which combinations
+of features capture the most variation
+or the big differences across all our
+features. It then creates new summary
+features which are called principal
+components that simplify the messy
+details into something more
+understandable. And we can often use
+just the first few components to
+understand the whole data set. How does
+PCA find the most important features?
+Imagine you're looking at a cloud of
+data points, say, dots on a graph. Each
+point represents something, maybe a
+customer, a face, or a product with a
+bunch of features like age, income,
+preferences, etc. and PCA tries to
+answer. The question
+in what direction does this data vary
+the most? What it actually does is it
+looks at all your features like the
+height, weight, age, etc. and sees how
+they vary together. Then it finds
+combinations of those features that
+explain the most variance. In other
+words, what makes our data points
+spread out or differ the most. The
+first principal component is the
+direction or the pattern where data
+varies the most. The second component
+is the next most important direction,
+but perpendicular to the first, so it
+captures new information. This
+continues for as many features as we
+have, but usually the first few capture
+most of the story. So here's a simple
+example. Say we have two features hours
+studied and exam score. These two are
+strongly related. More study typically
+implies better score. Instead of
+treating them as two separate features,
+PCA would combine them into one main
+component like academic effort because
+they carry similar information. So in a
+sense, PCA doesn't just pick important
+features, it creates new features or
+principal components that are smart
+combinations of the originals, and
+these new features are ranked by how
+much of the story of the data they
+explain. This is done behind the scenes
+using covariance matrices, eigenvectors,
+and eigenvalues. Covariance metrics
+tells us how the features vary together.
+Eigenvectors of the covariance matrix
+gives us the directions or the axis of
+the new space of our principal
+components. Eigenvalues tells. How much
+variance or information is there in
+each of those directions we calculate
+these, and if we sort the components or
+the eigenvectors in descending order of
+the eigenvalues, the first principal
+component is the one with the highest
+eigenvalue, meaning it captures the
+most variants. So 
