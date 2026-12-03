@@ -1,4 +1,8 @@
 branchId,branchName,city,state,region,monthlyAdmitTarget,clinicalCapacityPct,nursingFte
 BR-TX1,Houston Metro Care,Houston,TX,Texas Gulf,22,86,38
 BR-TX2,Austin Hill Country,Austin,TX,Texas Gulf,15,81,26
-BR-SE1,Atlanta 
+BR-SE1,Atlanta Piedmont,Atlanta,GA,Southeast,20,89,34
+BR-SE2,Tampa Bay Coastal,Tampa,FL,Southeast,18,84,31
+BR-MA1,Baltimore Harbor,Baltimore,MD,Mid-Atlantic,16,95,27
+BR-MA2,Northern Virginia,Fairfax,VA,Mid-Atlantic,15,92,25
+BR-MW1,C
