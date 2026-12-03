@@ -49,4 +49,26 @@
         },
         {
           "location": {
- 
+            "x": 338.12004298087322,
+            "y": 275.32817930970953
+          },
+          "nodeIndex": "FactReferrals",
+          "nodeLineageTag": "54c19dcd-3b0e-416e-809f-e02447fdcd95",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
