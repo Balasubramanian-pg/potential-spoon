@@ -37,4 +37,24 @@ making clustering or nearest neighbour
 search less effective. Another issue is
 overfitting. More features mean that
 the model can memorise noise instead of
-learning true 
+learning true patterns, reducing its
+ability to generalise to new data. The
+third issue is computational cost.
+Which means more dimensions leads to
+more calculations, and that can slow
+down training and increase memory usage.
+And the 4th issue is that of
+interpretability, which means it's
+difficult to make sense of models with
+hundreds of thousands of features.
+Reducing dimensions can help us
+visualise and understand data better.
+So that's where dimensionality
+reduction comes in. Dimensionality
+reduction is the process of reducing
+the number of variables in a data set
+while preserving as much important
+information as possible. There are
+several techniques for dimensionality
+reduction. We will look at PCA, SVD,
+and TSSE in this module.
