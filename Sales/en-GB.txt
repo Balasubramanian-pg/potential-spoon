@@ -67,3 +67,73 @@ by which takes an image as a parameter.
 Right, the first thing we do is to
 convert the image into a floor 32,
 because that's what is required by open
+CV Harris function. And this is the
+function, Connor Harris, uh, from this
+open CV library is the function that we
+call to, uh, to apply Harris corner
+detection to the input. So there's grey
+float variable, that is what is given
+as input, and we're using two other
+parameters, block size as 2 and case
+size as 3. The
+the corner Harris function takes an
+image, computes gradients, and builds
+the structure tensor and calculates a
+corner response for each pixel. The
+output is a corner response map, a grey
+scale image, which is a grey scale
+image where higher values indicate
+stronger corner conditions. These two
+variables, block size 2 and K size 3,
+block size is the size of the
+neighbourhood on the image considered
+for corner. Detection and case size is
+the size of the Sobel kernel used to
+get gradients of the image. A larger
+block size means the algorithm
+considers a wider area, potentially
+leading to smoother corner detection,
+but could miss smaller values or more
+localised corners. A smaller block size
+is more sensitive to smaller features
+and noise. A larger casesize value will
+produce smoother gradients, while a
+smaller k size value is more sensitive
+to fine details. Right, so, so after we
+do this step, after getting the corner
+response map, we dilate it. What does
+this mean? This dilate is an image
+morphology operation that goes by
+bright regions. In the context of
+Harris corners, it makes the corner
+responses more prominent, and it helps
+with visualisation by making the
+detected corners thicker and easier to
+see. So after dilation, we can
+threshold the response map to select
+and mark strong corners on the original
+image. That's what this does. What are
+we doing in this piece of code? We are
+again using the MNIS data set. We're
+taking the 1st 5 images.
+Right? And then running Harris corner
+detection algorithm through it and
+plotting the, um, output, right? So
+this is the output of running Harris
+corner detection on the 1st 5 records
+of the MNIS data set. Look at this.
+These corners are, it, it looks
+different from Canny Edge because the
+focus of Canny Edge is highlighting
+edges, whereas the focus of Harris
+Corner is to highlight corners and in
+this particular. Uh, visualisation, we
+can see that some corners are, are
+corners in these images are, uh,
+highlighted well. The classic Harris
+corner detector measures how much the
+image changes when a small window is
+shifted in different directions. It
+produces a corner response. Score and
+we threshold that to find strong
+corners. There is a l
