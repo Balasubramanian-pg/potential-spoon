@@ -19,4 +19,17 @@
               {
                 "textRuns": [
                   {
-                    "value": "MA
+                    "value": "MA prior-auth delays and staffing holds drive 64% of preventable referral leakage",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#051c2c"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "End-to-End Intake Funnel Drop-Off, Non-Admit Root Causes & Turnaround SLA Bottlenecks",
+                    
