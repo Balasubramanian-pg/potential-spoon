@@ -21,4 +21,28 @@
                   "Expression": {
                     "SourceRef": {
                       "Entity": "FactReferrals"
-        
+                    }
+                  },
+                  "Property": "24h Intake Response SLA %"
+                }
+              },
+              "queryRef": "FactReferrals.24h Intake Response SLA %",
+              "nativeQueryRef": "24h Intake Response SLA %",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+          
