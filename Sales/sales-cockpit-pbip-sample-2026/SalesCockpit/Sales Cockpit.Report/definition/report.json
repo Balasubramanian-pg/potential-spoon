@@ -67,4 +67,38 @@
         },
         {
           "name": "icon-manager.png",
-          "path": "icon-manager.png
+          "path": "icon-manager.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-order-type.png",
+          "path": "icon-order-type.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-product.png",
+          "path": "icon-product.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-region.png",
+          "path": "icon-region.png",
+          "type": "Image"
+        },
+        {
+          "name": "sidebar-open.png",
+          "path": "sidebar-open.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}
