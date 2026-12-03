@@ -76,4 +76,83 @@ So let's suppose I have 3 features.
 A, B, and C, right? I have 3 features.
 I want to find out which feature is
 most important for predicting D, which
-is most important fo
+is most important for predicting D. Now,
+what I'm going to do is I can do
+various methods, something called
+forward selection or backward
+elimination. That means I start with an
+empty set, and in the next iteration, I
+add, let's suppose attribute A and
+check the performance of the model.
+Attribute B and check the performance
+of the model. Attribute C and check the
+performance of the model. So various
+subsets I'm going to create and check
+whether the performance is increasing
+or decreasing, and the most the subset
+which is giving me the highest
+performance rate would be selected. So
+permuting various features. So feature
+importance means calculating the
+feature importance for all these guys.
+Right, all these guys. Again, this is
+an advanced level stuff, but I'm just
+giving you pointers so that you can
+visualise that how do you find which
+feature is important and how you can do
+that. So typically we calculate feature
+importance using guinea or maybe
+information gained to find out which
+feature is most important. There is
+something called backward elimination.
+So in this case we started with an
+empty set. In backward elimination, we
+started with the. and remove one
+features one by one and check its
+influence, check its influence. If
+removing the feature doesn't affect my
+prediction, I'm going to retain that
+feature, otherwise the feature will be
+removed. So let's suppose this subset
+is giving me the highest performance.
+These two are the highly influential
+features. If this subset is giving me
+the highest performance, so this
+feature is giving me is highly
+influential. So for example, this was
+age. Salary and income. So if removing
+salary drastically removed the
+performance of my system, then it is an
+important feature. If
+Including salary, increase the
+performance of the feature model
+drastically, then it is one of the
+important features. So permuting
+feature importance is one way of
+calculating, finding out which are the
+important features. So it is a robust
+and a model agnostic way of finding
+what are the globally important
+features, globally important features.
+So out of these three attributes, which
+is the most one, get all the subset.
+Build a model on each of them,
+whichever is giving you the higher
+performance, those features are most
+important for the final prediction.
+Again, this is a computationally
+expensive task, so we use some sort of
+greedy way to reduce this complexity
+out of syllables in this course. But
+I'm giving you some pointers so that
+you are motivated for the next course.
+Another way, right, so this is method 2.
+Method one was using three-base methods
+to finding the important features. So
+calculating guinea values or entropy.
+That means if I have 3 values,
+calculate guinea value for these. How
+do we calculate guinea entropy? Forget
+about this. So some magic we do and we
+get the number here, which is, let's
+suppose g
