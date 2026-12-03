@@ -84,4 +84,92 @@ it's a weekday, Monday through Friday,
 right? Now, we've extracted uh. We've
 extracted five time-based features from
 this, and this is what it looks like,
-day,
+day, weekday, month, week of year, is
+weekend, right? This is only a weekend,
+the 1st of January 2023, the others
+have noted as weekdays. These are the
+time, this is how we extract time-based
+features from time series data.
+Another technique for feature
+engineering in time series data is
+creating lag features. Lag features are
+previous values of our target variable
+or predictors shifted backward in time.
+In other words, a lag feature answers
+the question, what was the value of
+this variable end time steps ago? For
+example, if we are forecasting. Daily
+sales, a lag
+1 feature would be yesterday's sales. A
+lag 7 feature would be sales from a
+week ago. Lag features help our model
+capture temporal dependencies, the idea
+that past values influence future
+values. Real world processes often show
+this behaviour. Today's temperature,
+for example, depends on yesterday's
+temperature. Sales today may be similar
+to sales yesterday. Electricity demand
+at 3 p.m. might be similar to demand at
+2 p.m. Now how are lag features created?
+Lag features are created by shifting
+the original time series, for example,
+10, 110, 120, 130. Is the time series,
+the original series, the lag one
+feature for that would be
+110, 120. The first one is Nan because
+there is no lag one feature for the
+first value, right? So, so for each
+time point, the lag feature contains
+the value from the previous step. We
+can create multiple lags to capture
+different time scales, like daily,
+weekly, or seasonal lags. By adding
+lagged values, we explicitly provide
+the model with memory. And a way to
+learn from past behaviour to make
+better predictions. Lag features are
+especially useful for forecasting
+problems, detecting repeating patterns,
+or delayed effects. Let's look at an
+example of how to use lag features, how
+to create lag features.
+So from the same synthetic data that we
+generated earlier, with this this data
+set.
+We will create lag 1, lag 3, and lag 7
+features, a lag 1, which is valued from
+the previous day.
+3 is value from 3 days ago, and 7 is
+value from 7 days ago. And the function
+that helps us to do that is shift shift
+one will create lag one value.
+If C will create a lag 3 feature and
+shift 7 will create a lag 7 feature. So
+this is how it looks like for each
+value lag 1 is from 1 step before, lag
+3 is from 3 steps before, and lag 7 is
+from 7 steps before. The first value is
+there, you notice the nan nan
+observations, because we don't have
+values before that, right? This is how
+we create lag features. A third
+technique is rolling statistics.
+Rolling statistics are summary measures
+like mean, median, or standard
+deviation calculated over a moving
+window of time. For example, a 7 day
+rolling average computes the average
+for at least computes the average of
+the last 7 days for each day. Why do we
+use rolling statistics? Time series
+data is often noisy and variable.
+Rolling statistics help us by smoothing
+out short-term fluctuations, and they
+reduce random spikes or dips, making
+underlying trends easier to see. It
+helps us capture local patterns, so
+they let the model learn recent
+behaviour rather than only raw values.
+It helps us highlight variability, so
+rolling standard devia
