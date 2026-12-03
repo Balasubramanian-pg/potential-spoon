@@ -48,3 +48,36 @@ def fetch_openfda_adverse_events(limit=100):
             records.append({
                 'safety_report_id': r.get('safetyreportid', 'N/A'),
                 'receive_date': r.get('receivedate', ''),
+                'serious': 1 if str(r.get('serious')) == '1' else 0,
+                'seriousness_death': 1 if str(r.get('seriousnessdeath')) == '1' else 0,
+                'seriousness_hospitalization': 1 if str(r.get('seriousnesshospitalization')) == '1' else 0,
+                'seriousness_life_threatening': 1 if str(r.get('seriousnesslifethreatening')) == '1' else 0,
+                'patient_sex': 'Male' if str(patient.get('patientsex')) == '1' else ('Female' if str(patient.get('patientsex')) == '2' else 'Unknown'),
+                'patient_age': patient.get('patientonsetage', None),
+                'primary_reaction': reactions[0] if reactions else 'Unspecified',
+                'reaction_count': len(reactions),
+                'primary_drug': drugs[0] if drugs else 'Unspecified'
+            })
+        return pd.DataFrame(records)
+    except Exception as e:
+        print(f"Warning: openFDA adverse events API error: {e}")
+        return pd.DataFrame([
+            {'safety_report_id': 'MOCK-001', 'receive_date': '20240115', 'serious': 1, 'seriousness_death': 0, 'seriousness_hospitalization': 1, 'seriousness_life_threatening': 0, 'patient_sex': 'Female', 'patient_age': 67, 'primary_reaction': 'Dyspnea', 'reaction_count': 2, 'primary_drug': 'LISINOPRIL'}
+        ])
+
+def fetch_openfda_recalls(limit=50):
+    url = f"https://api.fda.gov/drug/enforcement.json?limit={limit}"
+    if FDA_API_KEY:
+        url += f"&api_key={FDA_API_KEY}"
+    try:
+        res = requests.get(url, timeout=10)
+        res.raise_for_status()
+        results = res.json().get('results', [])
+        records = []
+        for r in results:
+            records.append({
+                'recall_number': r.get('recall_number', 'N/A'),
+                'status': r.get('status', 'Ongoing'),
+                'classification': r.get('classification', 'Class II'),
+                'recalling_firm': r.get('recalling_firm', 'Unspecified Firm'),
+                'product_description': str(r.get('product_description',
