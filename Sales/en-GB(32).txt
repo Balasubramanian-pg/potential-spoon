@@ -1,0 +1,41 @@
+In this video, let's discuss the Fisher
+score, which is a classic filter method
+for feature selection, especially
+popular in classification problems.
+What is Fisher score? Fundamentally,
+the Fisher score is a way to measure
+how well a feature separates different
+classes. It's like asking, does this
+feature do a good job of distinguishing
+between categories in my target
+variables? If a feature's values are
+very different across classes but
+consistent within each class. It's
+probably useful for classification. So
+an intuitive example, imagine you're
+classifying whether an email is spam or
+not. Suppose we have a feature like the
+number of links in an email. Spam
+emails might have many links, and
+non-spam emails might usually have just
+a few or none at all. The Fisher score
+would be high for this feature because
+the mean number of links is different
+between classes, but within each class
+the variation is low. This clear
+separation makes the feature valuable.
+Now how does it work conceptually? The
+Fisher score evaluates two things
+between class variance, which is how
+much do the average values differ
+between classes. Higher difference
+means better separation, and within
+class variance, how much do values vary
+within the same class? Lower variance
+here implies more consistent signal.
+The Fisher score rewards features where
+class means are far apart and
+individual class values are light. How
+is it used for feature selection? It's
+very straightforward. Compute the
+feature score for each feature
