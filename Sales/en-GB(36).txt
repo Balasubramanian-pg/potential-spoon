@@ -1,0 +1,28 @@
+Let's summarize our module on general
+feature engineering techniques. In this
+module, we explored a wide toolkit of
+techniques that help shape raw data
+into powerful features, features that
+are not only easier for machine
+learning models to process, but also
+more informative for prediction. Let's
+go over the key concepts we covered. We
+began with feature extraction, where we
+transform raw inputs into a structured
+form suitable for modeling. This is
+especially useful when dealing with
+high dimensional, unstructured, or
+semi-structured data like text, images,
+or time series data. Examples include
+extracting statistical summaries from
+numerical signals or TFIDF vectors from
+text. The goal is to pull out
+meaningful representations from raw
+data so models can learn from them
+effectively. Next. We looked at feature
+construction, which is the process of
+creating new features by combining or
+transforming existing ones. We saw how
+this can involve mathematical
+combinations like ratios, products,
+differences, logica
