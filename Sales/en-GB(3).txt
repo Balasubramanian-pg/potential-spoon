@@ -112,4 +112,62 @@ dimensions, right? And one of them will
 be set 1. So the last one being 1
 stands for science, the middle one
 being 1 stands for religion, and the
-first. And being 1 
+first. And being 1 stands for hockey.
+The remaining values are all zeros,
+right? If you had one more word, for
+example, if we had movies, then the
+vector would become 4 values right now
+instead of 3, there'd be 4 values, and
+each word will have any one position,
+and the remaining positions will have a
+0. That's the.
+you know, that's the idea behind one
+heart and Cody.
+Each word becomes a vector with 1 at
+its own index and 0 everywhere else,
+and that helps convert nominal
+categories into machine learning form.
+Last thing that we're gonna see is
+pause tagging, a part of speech tagging,
+uh, which hits in grammatical analysis,
+that is to extract nouns, verbs,
+adjectives, prepositions, etc. We are
+doing this only on one particular
+document. The first document, we are
+using the first document of the upset
+that we created. And we're doing a
+recognising on that, and then we are
+applying pause tag, right, pause
+underscore tag. So the first step is
+this is for simplicity, using the first
+document is only fitting simplicity,
+but the first step to do is tokenize
+the document, one document, and then
+apply pa tagging on the tokens, right?
+The tokens is what is going as input
+into the patag API. All of these are
+coming from the NLTK libraries, right
+here we are importing the NLTK
+libraries cross tag inver organise is
+coming from NLTK and what does the uh
+sample atkins look like? This is our
+kins
+for well is RB, right? And SDP is AJ
+site is NN. So all of these tags, NN
+stands for noun, BJ for a adjective. RB
+for adverb, BBD is for verb, past tense.
+Everything, every ad here has a meaning,
+and so this particular API is used,
+pause tagging is used. It tells us what
+is the grammatical meaning of every
+word in a document. So if you plots the
+frequency in the sample document, we
+know that in that one particular
+document that we picked up, there are
+about 16 nouns, and then there are
+about 8 verbs in the sentence. About
+verbs in the past tense and so on. So
+far what we've seen is techniques like
+unigrams, n-grams, um, one hard
+encoding and past tagging as ways to
+convert text into numeric features.
