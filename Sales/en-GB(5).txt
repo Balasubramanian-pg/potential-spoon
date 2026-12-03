@@ -1,0 +1,14 @@
+In this module, we have seen a few
+feature engineering techniques for text
+data. We spoke about tokens and vectors.
+We also saw techniques like tokenizing,
+removing stop words, TFIDF
+vectorization, using count vectorizer
+to create unigrams, bigrams, and
+trigrams, one hard encoding.
+And part of speech tagging, we also
+examined code that demonstrates these
+techniques and built a text
+classification model that is trained on
+the 2 news groups data set. There are
+several other techni
