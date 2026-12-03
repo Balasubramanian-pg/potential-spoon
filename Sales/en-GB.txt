@@ -1,0 +1,69 @@
+In this video, we will look at two
+techniques for corner detection, which
+is Harris corner detection and
+Shitomasi corner detection. Corners are
+distinctive points in an image where
+edges intersect, so there will be
+significant intensity variations at
+these corners in multiple directions.
+For example, if there's a change in
+colour in both the X and Y directions,
+it's assumed to be a corner. If the
+change in colour is only in X or Y
+direction, it's an edge. So a corner is
+a two dimensional variation and an edge
+is a one dimensional variation. First,
+let's explore Harris corner detection,
+a classic technique in computer vision
+for finding corners in images. Corners
+are important features because they
+often represent areas of high
+information like the intersection of
+edges, and they're useful for tasks
+such as object tracking, 3D
+reconstruction, and image stitching.
+The Harris corner detector works by
+analysing how much the image changes
+when we shift a small window in
+different directions. The entire image
+is divided into several equal sized
+windows. The algorithm determines which
+windows produce big difference in
+intensities when moved in both X and Y
+directions, and this difference in
+intensities are scored. If shifting in
+any direction results in a big change,
+that window likely contains a corner.
+If the change is large in only one
+direction, it's probably an edge. If
+the change is small in all directions,
+it's a flat region. The method
+mathematically measures this change
+using what is called a structure tensor
+or autocorrelation matrix.
+So steps, there are 5 steps that Harris
+corner detection generally involves.
+The first one is a gradient calculation
+that computes the image gradients in
+the X and Y directions to capture
+intensity changes. The second one is a
+structure tensor computation, which is
+to build a matrix summarising gradient
+products in a local window. The third
+step is corner response calculation,
+which is to use a mathematical formula
+to get what is called a corner score
+for each pixel. The 4th step is
+thresholding where we keep only points
+with a response above a certain value,
+and the 5th 1 is non-maximum
+suppression, which is finding local
+maxima to get well-defined corners.
+Let's look at a piece of code that
+demonstrates Harris corner detection.
+We are defining this function as a
+custom function, detect Harris corners
+by which takes an image as a parameter.
+Right, the first thing we do is to
+convert the image into a floor 32,
+because that's what is required by open
