@@ -92,4 +92,98 @@ thing that we're doing is to apply.
 Standard scalar.
 is to apply standard scaler on the data
 set, and this is required before doing
-PCA because PCA requires numeric 
+PCA because PCA requires numeric scaled
+features, right? So this is the
+preprocessing, this is the little bit
+of feature engineering that we're doing
+before we apply PCA to the data set. So
+this is how it looks like now, the
+clean data set.
+And next we are applying PCA to extract
+features from it. PCA is a widely used
+technique in data analysis and machine
+learning for dimensionality reduction.
+It helps us take a high dimensional
+data set and,
+A high dimensional data set, which is
+one with many features, and reduce it
+to a fewer dimensions while preserving
+as much of the important information as
+possible. But why would we want to
+reduce dimensions? We already saw high
+dimensional data can be hard to
+visualize. Models can become more
+complex and prone to overfitting when
+there are too many features. Redundant
+or highly correlated variables don't
+always add value, but do add noise. PCA
+addresses these issues by transforming
+the original features into a set of
+uncorrelated variables called principal
+components. Each principal component is
+a linear combination of the original
+features. The first principal component
+captures the direction of the maximum
+variance in the data, which is the most
+important pattern. The second component
+captures the next highest variance in a
+direction perpendicular to the first,
+and so on. So by keeping only the top
+components, we reduce the dimensions
+but retain the core patterns or
+structure in our data. So that's the
+background of PCA. We will look at PCA
+in more detail in a different module.
+But for now, here PCA equals PCA and
+components equal to this particular
+line is the one that applies PCA to
+reduce the whole of it to two principal
+components. It's telling PCA how many
+principal components we want to keep,
+and our number here is 2, right? In
+this case we are asking for 2
+components. It means the algorithm will
+reduce our data from those 21 features
+to just 2 dimensions. And these two new
+features will capture as much of the
+original variance as possible in just 2
+directions. Here's an example Imagine
+you have a data set with 10 features,
+but many are correlated or redundant.
+Fitting PCA with n components as 2 will
+transform those 10 features into two
+new ones. These two principal
+components will represent the most
+important variation in the data and
+helps us understand its structure more
+easily and making modeling simpler.
+This particular line here,
+XPCA.fit_transform.
+That line finds the directions of the
+maximum variance. And projects our data
+onto.
+Those directions, so it basically fits
+and transforms our data set. The result
+is a new data set with 2 features
+instead of the 21 that we started with.
+This is useful for visualization
+because it's hard to visualize 21
+features. So in this case we'll be able
+to plot the data in 2D to see clusters
+or patterns. It's also helpful for
+preprocessing, which is simplifying the
+data before feeding it into machine
+learning models. Look at the
+visualization. We're using a scatter
+plot to visualize the results of the
+principal component analysis and also
+bring in class labels to show how data
+points are distributed with respect to
+the target variable. Let's break this
+piece of code, uh, line by line. This
+is a, we're using the CBOne, uh,
+library, we're using a CBorne scatter
+plot. Which is a popular Python library
+for visual and statistical graphics.
+Here, um, we are creating a data frame
+for plotting, that tells the fun
