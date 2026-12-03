@@ -969,4 +969,509 @@
               <text x="73" y="46" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">PUBLIC</text>
               <text x="73" y="61" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">INTERNET</text>
               <circle cx="73" cy="145" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
-              <text x="73" y="149" text-anchor="middle
+              <text x="73" y="149" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">Users</text>
+
+              <!-- VPC Outer Fence -->
+              <rect id="svg-vpc-box" x="155" y="18" width="467" height="274" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" class="svg-node" onclick="selectVpcZone('vpc')"/>
+              <text x="172" y="40" font-family="Red Hat Display, sans-serif" font-size="13" font-weight="700" fill="var(--primary)">Amazon VPC (10.0.0.0/16) · Region: us-east-1</text>
+
+              <!-- IGW Gate -->
+              <g id="svg-igw-node" class="svg-node" onclick="selectVpcZone('igw')">
+                <rect x="135" y="118" width="52" height="54" rx="3" fill="var(--primary)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="161" y="142" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">IGW</text>
+                <text x="161" y="157" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="9" fill="var(--primary-container)">Door</text>
+              </g>
+
+              <!-- Flow Arrow Internet <-> IGW -->
+              <line x1="97" y1="145" x2="133" y2="145" stroke="var(--secondary)" stroke-width="2.5"/>
+
+              <!-- Availability Zone Wrapper -->
+              <rect x="200" y="54" width="406" height="222" rx="3" fill="none" stroke="var(--outline-variant)" stroke-dasharray="5 4" stroke-width="1.5"/>
+              <text x="212" y="72" font-family="Google Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">AVAILABILITY ZONE: us-east-1a / 1c</text>
+
+              <!-- Public Subnet -->
+              <g id="svg-public-node" class="svg-node" onclick="selectVpcZone('public')">
+                <rect x="214" y="84" width="180" height="176" rx="4" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="226" y="104" font-family="Google Sans, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)">PUBLIC SUBNET</text>
+                <text x="226" y="119" font-family="Google Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">10.0.1.0/24 · Route -&gt; IGW</text>
+                <rect x="230" y="132" width="148" height="48" rx="3" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="304" y="153" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">Web Tier: EC2</text>
+                <text x="304" y="169" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">HTTP 80 · SSH 22</text>
+              </g>
+
+              <!-- NAT Gateway inside Public Subnet -->
+              <g id="svg-nat-node" class="svg-node" onclick="selectVpcZone('nat')">
+                <rect x="230" y="196" width="148" height="48" rx="3" fill="var(--surface-container-low)" stroke="var(--warning)" stroke-width="1.5"/>
+                <text x="304" y="217" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-size="11" font-weight="700" fill="var(--warning)">NAT Gateway</text>
+                <text x="304" y="233" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Outbound-only egress</text>
+              </g>
+
+              <!-- Flow Arrow IGW -> Public Subnet -->
+              <line x1="187" y1="145" x2="228" y2="145" stroke="var(--secondary)" stroke-width="2.5"/>
+
+              <!-- Private Subnet -->
+              <g id="svg-private-node" class="svg-node" onclick="selectVpcZone('private')">
+                <rect x="414" y="84" width="178" height="176" rx="4" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="426" y="104" font-family="Google Sans, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">PRIVATE SUBNET</text>
+                <text x="426" y="119" font-family="Google Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">10.0.2.0/24 · No IGW Route</text>
+                <rect x="430" y="132" width="146" height="62" rx="3" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="2"/>
+                <text x="503" y="153" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">Data Tier: RDS</text>
+                <text x="503" y="169" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="10" fill="var(--positive)">MySQL 3306 · Locked</text>
+                <text x="503" y="184" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Source: Web SG only</text>
+                <rect x="430" y="206" width="146" height="38" rx="3" fill="var(--error-container)" stroke="var(--error)" stroke-width="1"/>
+                <text x="503" y="229" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="10" font-weight="700" fill="var(--error)">Public Access = No</text>
+              </g>
+
+              <!-- Flow Arrow EC2 -> RDS -->
+              <line x1="378" y1="156" x2="428" y2="156" stroke="var(--positive)" stroke-width="2.5"/>
+              <!-- Flow Arrow Private -> NAT -->
+              <line x1="430" y1="220" x2="378" y2="220" stroke="var(--warning)" stroke-width="2" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+
+          <div class="inspector-card" id="vpc-zone-inspector" aria-live="polite">
+            <div class="inspector-kicker" id="vpc-zone-kicker">Network Layer · Logical Isolation</div>
+            <h4 class="inspector-heading" id="vpc-zone-title">Amazon VPC (Virtual Private Cloud)</h4>
+            <p class="inspector-body" id="vpc-zone-desc">Your isolated, software-defined private network inside AWS. By default, nothing inside the VPC can communicate with the internet until you explicitly attach gateways and configure route tables.</p>
+            <div class="inspector-rule" id="vpc-zone-rule"><strong>Design Mandate:</strong> Plan CIDR allocation up front—once a VPC is created, its primary CIDR block cannot be modified.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Key Insight: Exposure is an explicit architectural decision, never an accidental default.</span>
+        <span>Source: VPC Basics, Public vs. Private Subnets, VPC Security Best Practices</span>
+      </div>
+    </section>
+
+    <!-- EXHIBIT 02: CIDR & ROUTING ESSENTIALS -->
+    <section id="exhibit-02" class="slide-sheet" aria-labelledby="h-exhibit-02">
+      <div class="slide-header">
+        <div class="slide-meta-row">
+          <span class="exhibit-tag">Exhibit 02</span>
+          <span class="exhibit-domain">CIDR Planning &amp; Longest Prefix Match Routing</span>
+        </div>
+        <h2 id="h-exhibit-02" class="slide-title">CIDR slices the VPC address space, while route tables act as road signs directing every packet</h2>
+        <p class="slide-subhead">A common misconception is that a CIDR block determines whether a subnet is public or private. In reality, route tables—evaluated via longest prefix match—govern traffic paths.</p>
+      </div>
+
+      <div class="slide-split-reverse">
+        <div class="exhibit-panel card-wrapper">
+          <div class="panel-bar">
+            <h3 class="panel-title">Interactive Route Table &amp; Longest Prefix Match Simulator</h3>
+            <span class="panel-hint">Select source subnet and packet destination</span>
+          </div>
+
+          <div class="btn-row">
+            <div class="input-group">
+              <label for="route-source" class="input-label">Source Subnet</label>
+              <select id="route-source" class="select-box" onchange="evaluateRoute()">
+                <option value="public">Public Subnet (10.0.1.0/24)</option>
+                <option value="private">Private Subnet (10.0.2.0/24)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="route-dest" class="input-label">Packet Destination IP</label>
+              <select id="route-dest" class="select-box" onchange="evaluateRoute()">
+                <option value="internal">10.0.2.45 (Internal RDS / App Subnet)</option>
+                <option value="peer">10.0.1.20 (Internal Web Subnet)</option>
+                <option value="internet">198.51.100.12 (External Internet IP)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="exec-table" aria-label="Active subnet route table">
+              <thead>
+                <tr>
+                  <th>Destination CIDR</th>
+                  <th>Target</th>
+                  <th>Match Priority</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="route-table-body">
+                <tr class="row-highlight">
+                  <td><span class="cmd-chip">10.0.0.0/16</span></td>
+                  <td>local</td>
+                  <td>/16 (Most Specific)</td>
+                  <td><span class="status-badge status-allow">Matched</span></td>
+                </tr>
+                <tr>
+                  <td><span class="cmd-chip">0.0.0.0/0</span></td>
+                  <td>igw-0a1b2c (Internet Gateway)</td>
+                  <td>/0 (Default Catch-All)</td>
+                  <td><span class="status-badge status-info">Standby</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inspector-card" aria-live="polite">
+            <div class="inspector-kicker" id="route-kicker">Routing Evaluation · Longest Prefix Match</div>
+            <h4 class="inspector-heading" id="route-title">Internal Subnet-to-Subnet Path Selected</h4>
+            <p class="inspector-body" id="route-desc">Because 10.0.2.45 falls inside 10.0.0.0/16, the /16 local route beats 0.0.0.0/0. Subnets inside the same VPC communicate automatically over AWS's private backbone without needing an IGW or NAT Gateway.</p>
+            <div class="inspector-rule" id="route-rule"><strong>Remember:</strong> Route tables only decide <em>where</em> traffic goes—they never allow or block traffic. Security Groups and NACLs enforce permission.</div>
+          </div>
+        </div>
+
+        <div class="prose-block">
+          <ul class="synthesis-list">
+            <li class="synthesis-item">
+              <strong>Smaller Slash = Larger Network</strong>
+              <span>A VPC CIDR such as <span class="cmd-chip">10.0.0.0/16</span> defines the total land owned. Subnets carve smaller plots like <span class="cmd-chip">/20</span> or <span class="cmd-chip">/24</span> from that space. Too small a CIDR exhausts IPs quickly.</span>
+            </li>
+            <li class="synthesis-item">
+              <strong>The Default Local Route</strong>
+              <span>Every VPC route table begins with one mandatory rule: VPC CIDR pointing to <span class="cmd-chip">local</span>. Public and private subnets are not isolated from each other by default—they are logical divisions inside one network.</span>
+            </li>
+            <li class="synthesis-item">
+              <strong>What Makes a Subnet Public vs. Private?</strong>
+              <span>A subnet becomes public only when its route table sends <span class="cmd-chip">0.0.0.0/0</span> to an Internet Gateway. Private subnets route <span class="cmd-chip">0.0.0.0/0</span> to a NAT Gateway (or omit external routes entirely).</span>
+            </li>
+            <li class="synthesis-item">
+              <strong>Immutability &amp; Non-Overlap</strong>
+              <span>Once created, a VPC CIDR cannot be modified. Assigning overlapping CIDRs across VPCs prevents future VPC peering.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Key Insight: Most-specific prefix wins; local VPC routing works out of the box without gateways.</span>
+        <span>Source: CIDR &amp; IP Addressing, VPC Routing Essentials, Connecting Resources Across Subnets</span>
+      </div>
+    </section>
+
+    <!-- EXHIBIT 03: GATEWAYS & IP ADDRESSING STRATEGY -->
+    <section id="exhibit-03" class="slide-sheet" aria-labelledby="h-exhibit-03">
+      <div class="slide-header">
+        <div class="slide-meta-row">
+          <span class="exhibit-tag">Exhibit 03</span>
+          <span class="exhibit-domain">Internet Gateway vs. NAT Gateway · Public IP vs. Elastic IP</span>
+        </div>
+        <h2 id="h-exhibit-03" class="slide-title">Public access is not the same as outbound access—AWS decouples two-way doors from one-way egress</h2>
+        <p class="slide-subhead">Architects pair Internet Gateways with Elastic IPs for stable public ingress, while private backend instances reach external APIs or OS updates through a NAT Gateway.</p>
+      </div>
+
+      <div class="slide-equal">
+        <!-- Left: Gateway Comparison Matrix -->
+        <div class="exhibit-panel">
+          <div class="panel-bar">
+            <h3 class="panel-title">Gateway Architecture Matrix</h3>
+            <span class="panel-hint">IGW vs. NAT Gateway</span>
+          </div>
+          <div class="table-wrap">
+            <table class="exec-table" aria-label="Comparison of Internet Gateway and NAT Gateway">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Internet Gateway (IGW)</th>
+                  <th>NAT Gateway</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Traffic Direction</strong></td>
+                  <td>Two-way (inbound &amp; outbound)</td>
+                  <td>Outbound-only (internet cannot initiate inbound)</td>
+                </tr>
+                <tr>
+                  <td><strong>Operational Analogy</strong></td>
+                  <td>Controlled front entry/exit door to VPC</td>
+                  <td>Security receptionist: staff call out, outsiders cannot call in</td>
+                </tr>
+                <tr>
+                  <td><strong>Placement</strong></td>
+                  <td>Attached to VPC; routed by Public Subnet</td>
+                  <td>Sits inside a Public Subnet; serves Private Subnets</td>
+                </tr>
+                <tr>
+                  <td><strong>Primary Workload</strong></td>
+                  <td>Web servers, load balancers, bastion hosts</td>
+                  <td>Private servers fetching OS patches or external APIs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="inspector-rule">
+            <strong>Three Prerequisites for IGW Access:</strong> Attaching an IGW alone is insufficient. The instance must sit in a public subnet, hold a route to the IGW, and possess a public IP address.
+          </div>
+        </div>
+
+        <!-- Right: Public IP vs Elastic IP Lifecycle Simulator -->
+        <div class="exhibit-panel">
+          <div class="panel-bar">
+            <h3 class="panel-title">IP Stability Simulator: Public IP vs. Elastic IP</h3>
+            <span class="panel-hint">Test instance stop/start &amp; failover events</span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="ctrl-btn is-active" id="btn-ip-running" aria-pressed="true" onclick="simulateIpEvent('running')">1. Initial Launch</button>
+            <button type="button" class="ctrl-btn" id="btn-ip-restart" aria-pressed="false" onclick="simulateIpEvent('restart')">2. Stop &amp; Start Instance</button>
+            <button type="button" class="ctrl-btn" id="btn-ip-failover" aria-pressed="false" onclick="simulateIpEvent('failover')">3. Production Failover</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="exec-table" aria-label="Public IP vs Elastic IP behavior under lifecycle events">
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Auto-Assigned Public IP</th>
+                  <th>Elastic IP (Static)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Assigned Address</strong></td>
+                  <td id="sim-pub-ip"><span class="cmd-chip">54.162.41.18</span></td>
+                  <td id="sim-eip-ip"><span class="cmd-chip">3.218.90.104</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Lifecycle Behavior</strong></td>
+                  <td id="sim-pub-status"><span class="status-badge status-info">Active (Temporary)</span></td>
+                  <td id="sim-eip-status"><span class="status-badge status-allow">Locked to Account</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Analogy &amp; Best Use</strong></td>
+                  <td>Temporary SIM card — best for labs, demos, and short-lived test servers</td>
+                  <td>Persistent corporate number — best for production stability &amp; rapid failover</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inspector-card" aria-live="polite">
+            <div class="inspector-kicker" id="ip-sim-kicker">State: Initial EC2 Launch</div>
+            <h4 class="inspector-heading" id="ip-sim-title">Both IPs Enable Public Connectivity</h4>
+            <p class="inspector-body" id="ip-sim-desc">AWS instances are private by default. At launch, an auto-assigned public IP works identically to an Elastic IP—until a stop/start or replacement event occurs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Key Insight: Use ephemeral public IPs for labs and testing; reserve Elastic IPs for mandatory static stability.</span>
+        <span>Source: Internet Gateway (IGW) &amp; NAT Gateway, Assigning Public IPs vs. Elastic IPs</span>
+      </div>
+    </section>
+
+    <!-- EXHIBIT 04: NACLS VS SECURITY GROUPS -->
+    <section id="exhibit-04" class="slide-sheet" aria-labelledby="h-exhibit-04">
+      <div class="slide-header">
+        <div class="slide-meta-row">
+          <span class="exhibit-tag">Exhibit 04</span>
+          <span class="exhibit-domain">Order of Evaluation · Stateless Subnet NACL vs. Stateful Instance SG</span>
+        </div>
+        <h2 id="h-exhibit-04" class="slide-title">Network ACLs guard the subnet boundary first; Security Groups govern instance access second</h2>
+        <p class="slide-subhead">Because NACLs are stateless and Security Groups are stateful, a missing outbound NACL rule drops return traffic even when Security Groups are configured properly.</p>
+      </div>
+
+      <div class="exhibit-panel card-wrapper">
+        <div class="panel-bar">
+          <h3 class="panel-title">Interactive Packet Evaluation Tracer</h3>
+          <span class="panel-hint">Select a real-world traffic scenario to trace NACL and Security Group decisions</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Traffic evaluation scenarios">
+          <button type="button" class="ctrl-btn is-active" id="btn-sc-http" aria-pressed="true" onclick="tracePacket('http')">User HTTP -&gt; Web EC2</button>
+          <button type="button" class="ctrl-btn" id="btn-sc-ec2db" aria-pressed="false" onclick="tracePacket('ec2db')">Web EC2 -&gt; RDS MySQL</button>
+          <button type="button" class="ctrl-btn" id="btn-sc-laptop" aria-pressed="false" onclick="tracePacket('laptop')">Local Laptop -&gt; RDS Endpoint</button>
+          <button type="button" class="ctrl-btn" id="btn-sc-naclfail" aria-pressed="false" onclick="tracePacket('naclfail')">NACL Missing Outbound Rule</button>
+        </div>
+
+        <div class="pipeline-grid" aria-live="polite">
+          <div class="gate-card gate-pass" id="gate-1-card">
+            <span class="gate-step">Gate 01 · Subnet Level (Stateless)</span>
+            <div class="gate-name">Network ACL Check</div>
+            <div id="gate-1-badge"><span class="status-badge status-allow">Inbound Allowed</span></div>
+            <p class="gate-detail" id="gate-1-detail">Evaluates inbound subnet rule first. Both Allow and explicit Deny rules are supported at the subnet boundary.</p>
+          </div>
+          <div class="gate-card gate-pass" id="gate-2-card">
+            <span class="gate-step">Gate 02 · Instance Level (Stateful)</span>
+            <div class="gate-name">Security Group Check</div>
+            <div id="gate-2-badge"><span class="status-badge status-allow">Inbound Allowed</span></div>
+            <p class="gate-detail" id="gate-2-detail">Web Security Group permits HTTP TCP 80 from anywhere (0.0.0.0/0). No explicit deny rules exist in Security Groups.</p>
+          </div>
+          <div class="gate-card gate-pass" id="gate-3-card">
+            <span class="gate-step">Gate 03 · Response Return Path</span>
+            <div class="gate-name">Return Traffic Verdict</div>
+            <div id="gate-3-badge"><span class="status-badge status-allow">Connection Succeeds</span></div>
+            <p class="gate-detail" id="gate-3-detail">Security Group automatically allows return traffic (stateful); NACL outbound rule permits ephemeral response back to user.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="exec-table" aria-label="Security Groups vs Network ACLs specification">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Security Group (SG)</th>
+              <th>Network ACL (NACL)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Scope of Protection</strong></td>
+              <td>Protects individual EC2 / RDS instances</td>
+              <td>Protects entire subnet boundary</td>
+            </tr>
+            <tr>
+              <td><strong>Statefulness</strong></td>
+              <td><strong>Stateful:</strong> Return traffic is automatically permitted</td>
+              <td><strong>Stateless:</strong> Outbound return traffic must be explicitly allowed</td>
+            </tr>
+            <tr>
+              <td><strong>Rule Capabilities</strong></td>
+              <td>Allow rules only (default deny if unmatched)</td>
+              <td>Supports both Allow and explicit Deny rules</td>
+            </tr>
+            <tr>
+              <td><strong>Evaluation Order</strong></td>
+              <td>Evaluated <strong>second</strong> (only if NACL allows packet through)</td>
+              <td>Evaluated <strong>first</strong> on subnet ingress and egress</td>
+            </tr>
+            <tr>
+              <td><strong>Operational Role</strong></td>
+              <td>Primary application-level firewall in most architectures</td>
+              <td>Used sparingly for broad IP blocking or compliance</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="slide-footer">
+        <span>Key Insight: Security Groups protect instances; Network ACLs protect subnets—and NACLs run first.</span>
+        <span>Source: NACLs vs. Security Groups, Connecting Resources Across Subnets</span>
+      </div>
+    </section>
+
+    <!-- EXHIBIT 05: PRODUCTION 2-TIER ARCHITECTURE WALKTHROUGH -->
+    <section id="exhibit-05" class="slide-sheet" aria-labelledby="h-exhibit-05">
+      <div class="slide-header">
+        <div class="slide-meta-row">
+          <span class="exhibit-tag">Exhibit 05</span>
+          <span class="exhibit-domain">2-Tier Production Blueprint · EC2 Web Tier + RDS MySQL Tier</span>
+        </div>
+        <h2 id="h-exhibit-05" class="slide-title">Chaining security group sources lets EC2 query RDS privately while blocking direct internet access</h2>
+        <p class="slide-subhead">In the production implementation, the RDS instance (<span class="cmd-chip">AppDB</span>) restricts port <span class="cmd-chip">3306</span> exclusively to <span class="cmd-chip">web security group</span>—not an IP range—guaranteeing zero direct user access.</p>
+      </div>
+
+      <div class="slide-split">
+        <div class="exhibit-panel">
+          <div class="panel-bar">
+            <h3 class="panel-title">5-Stage Build &amp; Verification Stepper</h3>
+            <span class="panel-hint">Step through the AWS console &amp; CLI workflow</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Deployment workflow steps">
+            <button type="button" class="ctrl-btn is-active" id="btn-step-1" aria-pressed="true" onclick="selectBuildStep(1)">1. Web EC2</button>
+            <button type="button" class="ctrl-btn" id="btn-step-2" aria-pressed="false" onclick="selectBuildStep(2)">2. Web SG</button>
+            <button type="button" class="ctrl-btn" id="btn-step-3" aria-pressed="false" onclick="selectBuildStep(3)">3. RDS AppDB</button>
+            <button type="button" class="ctrl-btn" id="btn-step-4" aria-pressed="false" onclick="selectBuildStep(4)">4. DB SG Chain</button>
+            <button type="button" class="ctrl-btn" id="btn-step-5" aria-pressed="false" onclick="selectBuildStep(5)">5. CLI Test</button>
+          </div>
+
+          <div class="inspector-card" aria-live="polite">
+            <div class="inspector-kicker" id="build-kicker">Step 01 of 05 · Tier 1 Provisioning</div>
+            <h4 class="inspector-heading" id="build-title">Launch Web Server (<span class="cmd-chip">app web server</span>)</h4>
+            <p class="inspector-body" id="build-desc">Provision an Amazon EC2 instance inside the shared VPC's public subnet (<span class="cmd-chip">us-east-1c</span>). Create key pair <span class="cmd-chip">simple architecture</span> for terminal SSH authentication and attach a public IP so internet users can reach the website.</p>
+            <div class="inspector-rule" id="build-config"><strong>Parameters:</strong> Name: app web server · VPC: Default VPC · Key Pair: simple architecture · Public IP: Auto-assigned</div>
+          </div>
+
+          <!-- CLI Verification Switcher -->
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <span id="term-label">EC2 Instance Session (Authorized Source)</span>
+              <div class="btn-row">
+                <button type="button" class="ctrl-btn is-active" id="btn-term-ec2" aria-pressed="true" onclick="setTerminalMode('ec2')">From Web EC2</button>
+                <button type="button" class="ctrl-btn" id="btn-term-laptop" aria-pressed="false" onclick="setTerminalMode('laptop')">From Local Laptop</button>
+              </div>
+            </div>
+            <div class="terminal-line" id="term-cmd">
+              $ sudo dnf install mariadb105 -y &amp;&amp; mysql -h appdb.c9x.us-east-1.rds.amazonaws.com -u admin -p
+            </div>
+            <div class="terminal-line terminal-out-ok" id="term-output">
+              Enter password: ********<br>
+              Welcome to the MariaDB monitor. Commands end with ; or \g.<br>
+              MySQL [(none)]&gt; SHOW DATABASES; CREATE DATABASE MyDB; USE AppDB; — Query OK (100% Verified)
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Multi-AZ Resilience & Anti-Pattern Matrix -->
+        <div class="exhibit-panel">
+          <div class="panel-bar">
+            <h3 class="panel-title">High Availability: Multi-AZ Failover</h3>
+            <span class="panel-hint">Simulate single-AZ failure vs. replicated Multi-AZ</span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="ctrl-btn is-active" id="btn-az-normal" aria-pressed="true" onclick="setAzMode('normal')">Normal Operations (us-east-1a)</button>
+            <button type="button" class="ctrl-btn" id="btn-az-single" aria-pressed="false" onclick="setAzMode('single')">AZ Outage (Single-AZ)</button>
+            <button type="button" class="ctrl-btn" id="btn-az-multi" aria-pressed="false" onclick="setAzMode('multi')">AZ Outage (Multi-AZ Replicated)</button>
+          </div>
+
+          <div class="inspector-card" aria-live="polite">
+            <div class="inspector-kicker" id="az-kicker">Topology: Healthy Primary Zone</div>
+            <h4 class="inspector-heading" id="az-title">Web &amp; DB Serving Production Traffic</h4>
+            <p class="inspector-body" id="az-desc">EC2 processes user account creation, address details, and payment saves by forwarding verified writes to AppDB in us-east-1a.</p>
+          </div>
+
+          <h4 class="panel-title">Four Critical Implementation Pitfalls to Avoid</h4>
+          <div class="pitfall-grid">
+            <div class="pitfall-card">
+              <h4>1. Making the Database Public</h4>
+              <p>Setting RDS Public Access to Yes exposes sensitive data directly to the internet.</p>
+            </div>
+            <div class="pitfall-card">
+              <h4>2. Opening Random / Broad Ports</h4>
+              <p>Opening DB ports to 0.0.0.0/0 or random ports bypasses source-group isolation.</p>
+            </div>
+            <div class="pitfall-card">
+              <h4>3. Storing State on EC2</h4>
+              <p>Terminating an EC2 instance destroys local data; always persist via RDS or EBS.</p>
+            </div>
+            <div class="pitfall-card">
+              <h4>4. Mixing Tiers on One Instance</h4>
+              <p>Combining web and DB on one host eliminates subnet and security group separation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Key Insight: Reference the Web Security Group ID—not raw IPs—as the inbound source on your DB Security Group.</span>
+        <span>Source: 2-Tier Architecture Design Transcript</span>
+      </div>
+    </section>
+
+    <!-- EXHIBIT 06: VPC PEERING & SECURITY GOVERNANCE -->
+    <section id="exhibit-06" class="slide-sheet" aria-labelledby="h-exhibit-06">
+      <div class="slide-header">
+        <div class="slide-meta-row">
+          <span class="exhibit-tag">Exhibit 06</span>
+          <span class="exhibit-domain">Cross-VPC Peering &amp; Defense-in-Depth Audit</span>
+        </div>
+        <h2 id="h-exhibit-06" class="slide-title">VPC peering links separate environments privately, governed by strict non-transitivity and default-deny</h2>
+        <p class="slide-subhead">Teams isolate Dev, Staging, Production, and Shared Services into separate VPCs. Peering bridges them privately without internet gateways—provided CIDRs never overlap and routes are updated manually.</p>
+      </div>
+
+      <div class="slide-equal">
+        <!-- Left: Interactive VPC Peering Topology -->
+        <div class="exhibit-panel">
+          <div class="panel-bar">
+            <h3 class="panel-title">VPC Peering Constraints Explorer</h3>
+            <span class="panel-hint">Test pathing &amp; CIDR overlap rules</span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="ctrl-btn is-active" id="btn-peer-ab" aria-pressed="true" onclick="testPeering('ab')">A &lt;-&gt; B (Direct Peer)</button>
+            <button type="button" class="ctrl-btn" id="btn-peer-ac" aria-pressed="false" onclick="testPeering('ac')">A &lt;-&gt; C (Transitive Attempt)</button>
+            <button type="button" class="ctrl-btn" id="btn-peer-overlap" aria-pressed="false" onclick="testPeering('overlap')">Overlapping CIDR Test</button>
+          </div>
+
+          <div class="schematic-box">
+            <svg viewBox="0 0 520 170" class="schematic-svg" role="img" aria-label="Three-VPC peering diagram showing VPC A, VPC B, and VPC C">
+              <rect x="16" y="42" width="136" height="86" rx="4" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="84" y="72" text-ancho
