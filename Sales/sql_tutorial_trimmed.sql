@@ -316,4 +316,193 @@ WHERE oi.order_item_id IS NULL;     -- keep only orders with NO items
 -- ============================================================
 -- SECTION 17: UNION ALL
 -- ============================================================
--- UNION ALL stacks the results of 
+-- UNION ALL stacks the results of two queries on top of each other.
+-- Both queries must return the same number of columns
+-- with compatible data types.
+-- UNION ALL keeps duplicates. UNION removes them (slower — avoid unless needed).
+-- Common use case: combining data from different time periods or sources.
+
+SELECT
+    order_id,
+    customer_id,
+    order_date,
+    status,
+    '2023' AS order_year            -- label to identify the source
+FROM `your_project.your_dataset.orders`
+WHERE order_date BETWEEN '2023-01-01' AND '2023-12-31'
+
+UNION ALL
+
+SELECT
+    order_id,
+    customer_id,
+    order_date,
+    status,
+    '2024' AS order_year
+FROM `your_project.your_dataset.orders`
+WHERE order_date BETWEEN '2024-01-01' AND '2024-12-31';
+
+
+-- ============================================================
+-- SECTION 18: Subqueries
+-- ============================================================
+-- A subquery is a query nested inside another query.
+-- You can place it in WHERE (to filter), FROM (as a derived table),
+-- or SELECT (as a scalar value).
+-- Use subqueries when you need the result of one query
+-- to drive another.
+
+SELECT
+    order_id,
+    customer_id,
+    first_name,
+    order_date,
+    status
+FROM `your_project.your_dataset.orders`
+WHERE customer_id IN (              -- subquery in WHERE: filter using another query
+    SELECT DISTINCT customer_id
+    FROM `your_project.your_dataset.orders`
+    WHERE segment = 'Premium'       -- inner query finds all Premium customer IDs
+);
+
+
+-- ============================================================
+-- SECTION 19: CTEs — WITH clause
+-- ============================================================
+-- A CTE (Common Table Expression) is a named subquery defined
+-- at the top of the query using WITH.
+-- CTEs make complex queries easier to read and debug —
+-- think of them as temporary named tables.
+-- Chain multiple CTEs by separating them with a comma.
+
+WITH order_totals AS (              -- first CTE: compute total per order
+    SELECT
+        order_id,
+        ROUND(SUM(quantity * unit_price), 2) AS order_total
+    FROM `your_project.your_dataset.order_items`
+    GROUP BY order_id
+),
+avg_total AS (                      -- second CTE: compute the average of those totals
+    SELECT AVG(order_total) AS avg_order_value
+    FROM order_totals
+)
+SELECT
+    ot.order_id,
+    o.first_name,
+    o.segment,
+    ot.order_total,
+    ROUND(at.avg_order_value, 2) AS avg_order_value
+FROM order_totals AS ot
+INNER JOIN avg_total AS at ON TRUE
+INNER JOIN `your_project.your_dataset.orders` AS o ON o.order_id = ot.order_id
+WHERE ot.order_total > at.avg_order_value   -- filter using the CTE result
+ORDER BY ot.order_total DESC;
+
+
+-- ============================================================
+-- SECTION 20: Window Functions — ROW_NUMBER, RANK
+-- ============================================================
+-- Window functions perform a calculation across a set of rows
+-- related to the current row — without collapsing rows like GROUP BY.
+-- OVER() defines the window. PARTITION BY splits into groups.
+-- ROW_NUMBER: always unique. RANK: ties share the same rank (with gaps after).
+
+WITH product_sales AS (
+    SELECT
+        category,
+        product_name,
+        SUM(quantity) AS total_units
+    FROM `your_project.your_dataset.order_items`
+    GROUP BY category, product_name
+)
+SELECT
+    category,
+    product_name,
+    total_units,
+    ROW_NUMBER() OVER (PARTITION BY category ORDER BY total_units DESC) AS row_num,  -- always unique
+    RANK()       OVER (PARTITION BY category ORDER BY total_units DESC) AS rank_num  -- ties share rank
+FROM product_sales
+ORDER BY category, rank_num;
+
+
+-- ============================================================
+-- SECTION 21: Window Functions — LAG / LEAD
+-- ============================================================
+-- LAG lets you look at a previous row's value within the window.
+-- LEAD lets you look at the next row's value.
+-- Very useful for comparing a value to the prior period
+-- (e.g. month-over-month revenue change).
+
+WITH monthly_revenue AS (
+    SELECT
+        DATE_TRUNC(o.order_date, MONTH)             AS order_month,
+        ROUND(SUM(oi.quantity * oi.unit_price), 2)  AS revenue
+    FROM `your_project.your_dataset.orders`           AS o
+    INNER JOIN `your_project.your_dataset.order_items` AS oi
+        ON o.order_id = oi.order_id
+    WHERE o.status = 'completed'
+    GROUP BY order_month
+)
+SELECT
+    order_month,
+    revenue,
+    LAG(revenue, 1) OVER (ORDER BY order_month)  AS prev_month_revenue,
+    ROUND(
+        revenue - LAG(revenue, 1) OVER (ORDER BY order_month),
+    2) AS revenue_change
+FROM monthly_revenue
+ORDER BY order_month;
+
+
+-- ============================================================
+-- SECTION 22: Window Functions — Running Total with SUM OVER
+-- ============================================================
+-- SUM() OVER() calculates a cumulative (running) total.
+-- ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+-- means "sum everything from the first row up to and including this row".
+-- Great for cumulative revenue, running balances, and progress tracking.
+
+WITH daily_revenue AS (
+    SELECT
+        o.order_date,
+        ROUND(SUM(oi.quantity * oi.unit_price), 2) AS daily_revenue
+    FROM `your_project.your_dataset.orders`           AS o
+    INNER JOIN `your_project.your_dataset.order_items` AS oi
+        ON o.order_id = oi.order_id
+    WHERE o.status = 'completed'
+    GROUP BY o.order_date
+)
+SELECT
+    order_date,
+    daily_revenue,
+    ROUND(
+        SUM(daily_revenue) OVER (
+            ORDER BY order_date
+            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+        ),
+    2) AS cumulative_revenue
+FROM daily_revenue
+ORDER BY order_date;
+
+
+-- ============================================================
+-- SECTION 23: QUALIFY — Filter on Window Function results
+-- ============================================================
+-- QUALIFY is BigQuery-specific (also in Snowflake).
+-- It filters rows AFTER window functions have been computed.
+-- Without QUALIFY, you would need a subquery or CTE just to filter
+-- on a window function result. QUALIFY makes it one clean query.
+-- Most common use: get the latest (or top N) row per group.
+
+SELECT
+    order_id,
+    customer_id,
+    first_name,
+    last_name,
+    order_date,
+    status
+FROM `your_project.your_dataset.orders`
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY customer_id
+    ORDER BY order_date DESC    -- most recent order per customer
+) = 1;
