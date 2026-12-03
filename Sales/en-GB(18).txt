@@ -28,4 +28,19 @@ selection on wide data sets. Feature
 Wiz uses the Sulo method to remove
 highly correlated redundant features
 early on. Then it applies an XT
-boost-b
+boost-based recursive feature
+elimination technique to refine the
+feature set further, ensuring we retain
+only those features that truly matter
+for prediction. Together these
+approaches provide a robust end to end
+workflow from automated feature
+creation to smart, model-driven feature
+selection. Equipping us to build
+effective scalable machine learning
+models on time series and complex data
+sets.
+With these tools and concepts, you're
+now ready to transform raw data into
+powerful features and build models that
+deliver meaningful, actionable insights.
