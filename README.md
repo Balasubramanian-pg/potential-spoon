@@ -763,13 +763,3 @@ It will include:
 - Automated deployment workflow.
 
 By the end, you'll understand not just how to create a Power BI dashboard, but how to develop and maintain Power BI projects like a software engineering team.
-
-**One question before we begin:**
-
-What is your current Power BI experience?
-
-- Beginner — I know Excel, but I'm new to Power BI.
-- Intermediate — I can create dashboards and write basic DAX.
-- Advanced — I know DAX, modelling and Power Query; I want to master PBIP and enterprise development.
-
-Your answer will help me set the right teaching level.
